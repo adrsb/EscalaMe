@@ -75,8 +75,12 @@ Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalan
 _Avoid_: Edição, correção
 
 **Ciclo**:
-Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e só trabalha nele, mas pode ser movido de ciclo.
+Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e deve cumprir nele pelo menos o mínimo da carga horária mensal; o escalante pode movê-lo de ciclo para completar ou compensar horas.
 _Avoid_: Período, quinzena, semana
+
+**Canga de ciclo**:
+Par de militares equivalentes (mesma função e qualificações) de ciclos diferentes, que o escalante pode trocar de ciclo entre si sem quebrar a composição mínima.
+_Avoid_: Par, dupla, espelho
 
 **Sobreaviso**:
 Escala de militares do mesmo ciclo que ficam à disposição fora do quartel. As horas contam por uma fração configurável (padrão: não contam); se acionado, as horas trabalhadas contam inteiras.
@@ -87,7 +91,7 @@ Turno de vigilância dentro de um plantão, revezado entre os militares escalado
 _Avoid_: Ronda, escala de quarto, turno de guarda
 
 **Xerife do dia**:
-Militar responsável pelo plantão do dia, que orienta as trocas no quarto de hora.
+Militar responsável pelo plantão do dia. Qualquer escalado pode trocar o quarto de hora, desde que o xerife do dia autorize.
 _Avoid_: Chefe do dia, comandante da guarda
 
 **Plantão**:
