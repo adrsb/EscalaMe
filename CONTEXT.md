@@ -119,7 +119,7 @@ Registro de toda mudança na escala: quem mudou, quando, o quê e, em plantão p
 _Avoid_: Log, auditoria (na interface)
 
 **Aviso de alteração**:
-Notificação ao militar quando um plantão dele muda, no app e no calendário dele.
+Notificação ao militar quando um plantão dele muda: no app, por e-mail, por WhatsApp e no calendário pessoal.
 _Avoid_: Notificação genérica, alerta (que é sobre regra violada)
 
 **Tipo de plantão**:
@@ -143,7 +143,7 @@ Data do calendário da unidade (feriado ou ponto facultativo). O escalante decid
 _Avoid_: Folga
 
 **Afastamento**:
-Período em que o militar não pode ser escalado (férias, licença, dispensa, curso, missão). Abate proporcionalmente a carga horária mensal, segundo regra configurável.
+Período em que o militar não pode ser escalado (férias, licença, dispensa, curso, missão). Abate proporcionalmente a carga horária mensal somente se o escalante decidir, em cada afastamento.
 _Avoid_: Ausência, falta, indisponibilidade
 
 ## Natureza do serviço
