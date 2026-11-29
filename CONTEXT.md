@@ -17,15 +17,27 @@ Categoria configurável de militar (ex.: Operação, Condutor, Administrativo) q
 _Avoid_: Perfil (sozinho), categoria, função
 
 **Qualificação**:
-Capacidade cadastrável que permite ao militar ocupar uma função no plantão (ex.: Condutor, Socorrista, Chefe de guarnição). Um militar tem um perfil de serviço e várias qualificações.
-_Avoid_: Habilitação, função, especialidade
+Capacidade cadastrável que permite ao militar exercer uma função (ex.: Condutor, Socorrista, Chefe de guarnição). Pode ter validade e pode ser concedida por um curso. Um militar tem um perfil de serviço e várias qualificações.
+_Avoid_: Habilitação, especialidade
+
+**Curso**:
+Formação registrada no perfil do militar (curso ou especialização), que pode conceder qualificações.
+_Avoid_: Capacitação, treinamento
+
+**Setor de serviço**:
+Lugar ou meio onde militares cumprem o plantão: uma viatura (ABT-12), a guarita, a sala de rádio. Cadastrável por unidade, com suas funções e sua composição mínima.
+_Avoid_: Posto (que é o posto hierárquico), viatura (como termo geral), guarnição
 
 **Viatura**:
-Veículo cadastrado de uma unidade (ex.: ABT-12, UR-03), que pode exigir uma composição mínima.
+Tipo de setor de serviço que é um veículo.
 _Avoid_: Carro, VTR (na interface)
 
+**Função**:
+Papel dentro de um setor de serviço (ex.: condutor da ABT-12, sentinela da guarita), que exige uma ou mais qualificações.
+_Avoid_: Cargo, posição
+
 **Composição mínima**:
-Quantidade de militares por qualificação exigida num plantão ou numa viatura. Plantão abaixo dela gera alerta.
+Regra de um setor de serviço: quantidade mínima de militares e funções obrigatórias por plantão. Plantão abaixo dela gera alerta. A distribuição por setor é opcional por unidade.
 _Avoid_: Efetivo mínimo, lotação
 
 **Militar de apoio**:
@@ -41,11 +53,11 @@ Pedido do militar sobre como gostaria de ser escalado (ex.: dia de trabalho, dob
 _Avoid_: Pedido, restrição, disponibilidade
 
 **Administrador**:
-Perfil que define os parâmetros (regimes, tipos de plantão, cargas, regras).
+Perfil de acesso que define os parâmetros (regimes, tipos de plantão, cargas, regras) e cadastra militares.
 _Avoid_: Admin, gestor
 
 **Escalante**:
-Perfil que monta e publica a escala de uma unidade.
+Perfil de acesso que monta a escala de uma unidade, cadastra militares e decide se um feriado abate a carga horária mensal.
 _Avoid_: Escalador, gestor de escala
 
 ## Escala e horas
@@ -97,6 +109,10 @@ _Avoid_: Meta, jornada mensal, horas devidas
 **Saldo**:
 Situação das horas cumpridas no mês em relação à carga horária mensal. Por padrão zera a cada mês e fica registrado; transitar entre meses é configurável por unidade.
 _Avoid_: Banco de horas (exceto quando a unidade ativar a transição entre meses)
+
+**Feriado**:
+Data do calendário da unidade (feriado ou ponto facultativo). O escalante decide, em cada um, se abate a carga horária mensal.
+_Avoid_: Folga
 
 **Afastamento**:
 Período em que o militar não pode ser escalado (férias, licença, dispensa, curso, missão). Abate proporcionalmente a carga horária mensal, segundo regra configurável.
