@@ -12,6 +12,18 @@ _Avoid_: Quartel (como termo genérico), OBM, setor
 Integrante da corporação que é escalado e cujas horas são contadas.
 _Avoid_: Servidor, funcionário, bombeiro, usuário
 
+**Perfil de serviço**:
+Categoria configurável de militar (ex.: Operação, Condutor, Administrativo) que define a carga horária mensal. Não confundir com perfil de acesso.
+_Avoid_: Perfil (sozinho), categoria, função
+
+**Militar de apoio**:
+Militar de outra unidade (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele.
+_Avoid_: Servidor de apoio, agregado, reforço
+
+**Preferência**:
+Pedido do militar sobre como gostaria de ser escalado (ex.: dia de trabalho, dobra, triplica). É uma sugestão ao escalante, nunca uma regra.
+_Avoid_: Pedido, restrição, disponibilidade
+
 **Administrador**:
 Perfil que define os parâmetros (regimes, tipos de plantão, cargas, regras).
 _Avoid_: Admin, gestor
@@ -30,6 +42,22 @@ _Avoid_: Grade, calendário, agenda
 Um período de serviço com início e fim, ao qual militares são atribuídos.
 _Avoid_: Turno, serviço (no sentido de período)
 
+**Plantão avulso**:
+Plantão criado individualmente pelo escalante, fora de um regime. Existe tanto em unidades com regime quanto sem.
+_Avoid_: Plantão extra (que é outra coisa: escala extra)
+
+**Dobra / Triplica**:
+Dois ou três plantões consecutivos cumpridos pelo mesmo militar.
+_Avoid_: Plantão duplo, emenda
+
+**Substituição**:
+Troca do militar atribuído a um plantão por outro. É uma das poucas alterações permitidas num plantão já passado.
+_Avoid_: Permuta, troca (até definir se o militar pode propor)
+
+**Plantão passado**:
+Plantão cujo período já terminou. Fica travado: só aceita substituição e lançamento de afastamento por atestado médico.
+_Avoid_: Escala fechada, plantão encerrado
+
 **Tipo de plantão**:
 Modelo configurável de plantão (duração, horário de início), usado para criar plantões.
 _Avoid_: Modelo, template
@@ -39,12 +67,12 @@ Padrão cíclico de trabalho e folga (ex.: 24x72, 12x36, expediente). É opciona
 _Avoid_: Escala (no sentido de 24x72), jornada
 
 **Carga horária mensal**:
-Total de horas que um militar deve cumprir no mês.
+Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pelo seu perfil de serviço, com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês.
 _Avoid_: Meta, jornada mensal, horas devidas
 
 **Saldo**:
-Diferença entre as horas cumpridas e a carga horária mensal do militar no mês (positivo = excedente, negativo = falta).
-_Avoid_: Banco de horas (até que se decida se o saldo transita entre meses)
+Situação das horas cumpridas no mês em relação à carga horária mensal. Por padrão zera a cada mês e fica registrado; transitar entre meses é configurável por unidade.
+_Avoid_: Banco de horas (exceto quando a unidade ativar a transição entre meses)
 
 **Afastamento**:
 Período em que o militar não pode ser escalado (férias, licença, dispensa, curso, missão). Abate proporcionalmente a carga horária mensal, segundo regra configurável.
