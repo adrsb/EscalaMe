@@ -16,12 +16,28 @@ _Avoid_: Servidor, funcionário, bombeiro, usuário
 Categoria configurável de militar (ex.: Operação, Condutor, Administrativo) que define a carga horária mensal. Não confundir com perfil de acesso.
 _Avoid_: Perfil (sozinho), categoria, função
 
+**Qualificação**:
+Capacidade cadastrável que permite ao militar ocupar uma função no plantão (ex.: Condutor, Socorrista, Chefe de guarnição). Um militar tem um perfil de serviço e várias qualificações.
+_Avoid_: Habilitação, função, especialidade
+
+**Viatura**:
+Veículo cadastrado de uma unidade (ex.: ABT-12, UR-03), que pode exigir uma composição mínima.
+_Avoid_: Carro, VTR (na interface)
+
+**Composição mínima**:
+Quantidade de militares por qualificação exigida num plantão ou numa viatura. Plantão abaixo dela gera alerta.
+_Avoid_: Efetivo mínimo, lotação
+
 **Militar de apoio**:
-Militar de outra unidade (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele.
+Militar de outra unidade cadastrada (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele.
 _Avoid_: Servidor de apoio, agregado, reforço
 
+**Apoio externo**:
+Pessoa de fora do sistema (outro órgão, unidade não cadastrada) registrada só com nome e matrícula para compor um plantão. Não tem carga horária.
+_Avoid_: Militar de apoio (que é cadastrado)
+
 **Preferência**:
-Pedido do militar sobre como gostaria de ser escalado (ex.: dia de trabalho, dobra, triplica). É uma sugestão ao escalante, nunca uma regra.
+Pedido do militar sobre como gostaria de ser escalado (ex.: dia de trabalho, dobra, triplica, função em que prefere atuar), registrado até o prazo da unidade. É uma sugestão ao escalante, que a marca como atendida ou não; nunca uma regra.
 _Avoid_: Pedido, restrição, disponibilidade
 
 **Administrador**:
@@ -55,8 +71,16 @@ Troca do militar atribuído a um plantão por outro. É uma das poucas alteraç�
 _Avoid_: Permuta, troca (até definir se o militar pode propor)
 
 **Plantão passado**:
-Plantão cujo período já terminou. Fica travado: só aceita substituição e lançamento de afastamento por atestado médico.
+Plantão cujo período já terminou. Fica travado: só aceita substituição e lançamento de afastamento por atestado médico, feitos pelo escalante ou administrador, com justificativa obrigatória.
 _Avoid_: Escala fechada, plantão encerrado
+
+**Histórico de alterações**:
+Registro de toda mudança na escala: quem mudou, quando, o quê e, em plantão passado, a justificativa.
+_Avoid_: Log, auditoria (na interface)
+
+**Aviso de alteração**:
+Notificação ao militar quando um plantão dele muda, no app e no calendário dele.
+_Avoid_: Notificação genérica, alerta (que é sobre regra violada)
 
 **Tipo de plantão**:
 Modelo configurável de plantão (duração, horário de início), usado para criar plantões.
