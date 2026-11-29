@@ -75,8 +75,20 @@ Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalan
 _Avoid_: Edição, correção
 
 **Ciclo**:
-Subdivisão do mês usada pela unidade para montar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31).
+Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e só trabalha nele, mas pode ser movido de ciclo.
 _Avoid_: Período, quinzena, semana
+
+**Sobreaviso**:
+Escala de militares do mesmo ciclo que ficam à disposição fora do quartel. As horas contam por uma fração configurável (padrão: não contam); se acionado, as horas trabalhadas contam inteiras.
+_Avoid_: Prontidão, reserva
+
+**Quarto de hora**:
+Turno de vigilância dentro de um plantão, revezado entre os militares escalados quando não há sentinela. Há quartos diurnos e noturnos (o diurno normalmente maior), totalmente configuráveis. Não soma à carga horária mensal.
+_Avoid_: Ronda, escala de quarto, turno de guarda
+
+**Xerife do dia**:
+Militar responsável pelo plantão do dia, que orienta as trocas no quarto de hora.
+_Avoid_: Chefe do dia, comandante da guarda
 
 **Plantão**:
 Um período de serviço com início e fim, ao qual militares são atribuídos.
