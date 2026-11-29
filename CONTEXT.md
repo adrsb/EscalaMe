@@ -66,6 +66,18 @@ _Avoid_: Escalador, gestor de escala
 O conjunto de plantões de uma unidade num mês.
 _Avoid_: Grade, calendário, agenda
 
+**Geração**:
+Uma execução do gerador de escala, guardada no histórico com o resultado que produziu. Qualquer geração anterior pode ser restaurada.
+_Avoid_: Versão, rascunho
+
+**Ajuste manual**:
+Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalante escolhe manter os ajustes manuais ou refazer do início.
+_Avoid_: Edição, correção
+
+**Ciclo**:
+Subdivisão do mês usada pela unidade para montar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31).
+_Avoid_: Período, quinzena, semana
+
 **Plantão**:
 Um período de serviço com início e fim, ao qual militares são atribuídos.
 _Avoid_: Turno, serviço (no sentido de período)
