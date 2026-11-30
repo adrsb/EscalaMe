@@ -45,8 +45,8 @@ Militar de outra unidade cadastrada (ex.: equipe Amapá Verde, apoio operacional
 _Avoid_: Servidor de apoio, agregado, reforço
 
 **Apoio externo**:
-Pessoa de fora do sistema (outro órgão, unidade não cadastrada) registrada só com nome e matrícula para compor um plantão. Não tem carga horária.
-_Avoid_: Militar de apoio (que é cadastrado)
+Função de um plantão preenchida por gente de fora do sistema (ex.: "Apoio operacional"), registrada só como função, sem identificar pessoas e sem carga horária.
+_Avoid_: Militar de apoio (que é cadastrado e pode contar horas)
 
 **Preferência**:
 Pedido do militar sobre como gostaria de ser escalado (ex.: dia de trabalho, dobra, triplica, função em que prefere atuar), registrado até o prazo da unidade. É uma sugestão ao escalante, que a marca como atendida ou não; nunca uma regra.
