@@ -4,13 +4,17 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 ## Unidade (fechado em 2026-12-01)
 
-**Identificação**: nome completo*, sigla*, nível* (Comando, Batalhão/Grupamento, Companhia, Pelotão, Posto avançado; lista editável), unidade superior, município*, endereço, coordenadas, área de atuação (municípios/bairros), telefone, e-mail institucional, brasão (opcional), situação (ativa/arquivada).
+**Identificação**: nome completo*, sigla*, nível* (Comando, Batalhão/Grupamento; lista editável), unidade superior, subunidades (pelotões e postos avançados, cada uma com nome, município e seus setores de serviço), município*, endereço, coordenadas, área de atuação (municípios/bairros), telefone, e-mail institucional, brasão (opcional), situação (ativa/arquivada).
 
-**Responsáveis**: comandante (militar; assina o PDF), administradores da unidade, escalantes.
+**Responsáveis**: comandante (militar; assina o PDF e dá o visto no relatório mensal), administradores da unidade, escalantes, delegações em vigor.
+
+**Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e não mexe em escalas.
+
+**Expediente**: dias e horários por dia da semana (padrão segunda a sexta, 08:00 às 14:00), feriados e pontos facultativos sem expediente, cota operacional por perfil de serviço (padrão 2 plantões de 24h por mês), folga pós-plantão (liga/desliga), chefe de seção como escalante delegado (opcional).
 
 **Comunicação**: link do grupo de WhatsApp da escala, e-mail de cópia dos avisos, fuso horário.
 
-**Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, ciclos.
+**Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, impedimento antecipado, ciclos, expediente, escala extra, permuta, cessão de plantão, banco de horas, pedido de apoio.
 
 **Parâmetros da escala**: ciclos (quantidade e divisão dos dias), plantão (regime ou sem regime, tipo padrão, horário de troca, descanso mínimo), horas (fora da faixa, plantão que vira o mês, saldo entre meses), efeito padrão de afastamentos e feriados, sobreaviso (ciclo de origem, militares por dia, duração, fração), quarto de hora (durações, início do diurno, prioridade, xerife do dia, apoio externo), preferências (prazo, limites), gerador (ponto de corte, ordem de prioridade).
 

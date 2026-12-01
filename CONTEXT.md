@@ -8,6 +8,10 @@ Sistema de escala de serviço de militares do Corpo de Bombeiros Militar, organi
 Uma organização bombeiro militar (ex.: 6º GBM) que tem sua própria escala, seus próprios parâmetros e sua própria gestão. O sistema comporta várias, isoladas entre si: escalantes, comandantes e militares de uma unidade só acessam a própria.
 _Avoid_: Quartel (como termo genérico), OBM, setor
 
+**Subunidade**:
+Parte de uma unidade em outro lugar ou com efetivo próprio (pelotão, posto avançado), gerida pelos escalantes e pelo comandante da unidade. Na escala, aparece como um grupo de setores de serviço.
+_Avoid_: Unidade (que é quem gerencia), destacamento
+
 **Militar**:
 Integrante da corporação que é escalado e cujas horas são contadas.
 _Avoid_: Servidor, funcionário, bombeiro, usuário
@@ -65,8 +69,12 @@ Dia em que o militar pede para não ser escalado, com motivo, antes da geração
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
 **Administrador**:
-Perfil de acesso que define os parâmetros e cadastra militares. Pode haver vários administradores.
+Perfil de acesso que define os parâmetros da unidade e cadastra militares. Pode haver vários administradores.
 _Avoid_: Admin, gestor
+
+**Administrador geral**:
+Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Não mexe na escala de nenhuma unidade.
+_Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:
 Perfil de acesso que monta a escala de uma unidade e cadastra militares. Pode haver vários escalantes. Pode delegar o papel a outro militar da unidade por um período com data de fim.
@@ -229,8 +237,16 @@ Serviço regular que compõe a carga horária mensal.
 _Avoid_: Escala normal, escala principal
 
 **Expediente**:
-Serviço administrativo da unidade em dias úteis, com dias e horários fixos configuráveis por unidade. Os militares do expediente também tiram escala operacional, numa quantidade mínima configurável por unidade.
+Serviço administrativo da unidade em dias úteis, com dias e horários fixos configuráveis por unidade (padrão: segunda a sexta, 08:00 às 14:00, sem expediente em feriados e pontos facultativos). As horas contam inteiras na carga, pelo perfil de serviço do militar (ex.: Administrativo). É organizado pelo escalante, que pode delegá-lo ao chefe da seção. O serviço operacional não tem expediente: funciona 24 horas, todos os dias.
 _Avoid_: Administrativo (como nome da escala), horário de trabalho
+
+**Cota operacional**:
+Número mínimo de plantões operacionais por mês que os militares do expediente devem tirar (padrão: 2 de 24h), configurável por unidade e por perfil de serviço. O gerador os escala só até cumprir a cota, em rodízio entre eles.
+_Avoid_: Escala obrigatória, plantão administrativo
+
+**Folga pós-plantão**:
+Dia seguinte a um plantão operacional em que o militar do expediente não vai ao expediente e não tem essas horas cobradas. Configurável por unidade.
+_Avoid_: Dispensa, folga compensatória
 
 **Escala extra**:
 Serviço além da escala ordinária. Pode ser **remunerada** ou **não remunerada**. O escalante abre vagas, os militares se candidatam e a escolha segue o rodízio de quem tem menos horas extras no mês. Tem limite mensal de horas por militar, e as regras de escala valem somando ordinária e extra. A remunerada gera o relatório de horas por militar para pagamento (sem valores).

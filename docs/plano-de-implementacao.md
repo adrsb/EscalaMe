@@ -1,61 +1,73 @@
 # Plano de implementação do EscalaMe
 
-Base: [CONTEXT.md](../CONTEXT.md) (glossário), [docs/cadastros.md](cadastros.md) (modelo de dados), ADRs em `docs/adr/`, identidade visual "Brasa" (design system publicado) e telas de referência na pasta `design/` do projeto.
+Base: [CONTEXT.md](../CONTEXT.md) (glossário), [docs/cadastros.md](cadastros.md) (modelo de dados), ADRs em `docs/adr/` e telas de referência em `design/telas/{desktop,mobile}/{claro,escuro}` (paleta vermelha "viatura", logo relógio, troca do plantão às 08:00).
 
-Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina com um PR revisado por Adrian. Regras de negócio (horas, alertas, gerador, quarto de hora) vivem em módulos TypeScript puros, escritos com testes primeiro (Vitest). Fluxos principais têm testes de ponta a ponta (Playwright).
+Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina com um PR revisado por Adrian. Regras de negócio (horas, regras de escala, gerador, quarto de hora, permuta, cota operacional) vivem em módulos TypeScript puros, escritos com testes primeiro (Vitest). Fluxos principais têm testes de ponta a ponta (Playwright). Não há MVP: todas as fases compõem a v1 (ADR 0003). Tudo que puder ser configurado é configurado por unidade, a partir de um padrão da corporação.
 
 ## Fase 0 · Fundações
-- Next.js (App Router, TypeScript), Tailwind com os tokens Brasa (claro e escuro), Framer Motion.
-- Projeto Supabase (plano gratuito): Postgres, autenticação, armazenamento de anexos, segurança por linha (RLS) por unidade e perfil de acesso.
-- Login por matrícula e senha; convite por e-mail; tela "Giroflex" e primeiro acesso.
-- Registro de eventos imutável (tabela de alterações gravada por gatilhos) e vigência (válido de/até) desde a primeira tabela (ADR 0002).
-- Casca do app: menu lateral, barra superior, tema, celular.
+- Next.js (App Router, TypeScript), Tailwind com os tokens da paleta vermelha (claro e escuro), Framer Motion.
+- Projeto Supabase (plano gratuito): Postgres, autenticação, armazenamento de anexos, RLS por unidade e perfil de acesso; cada unidade só enxerga a si mesma (ADR 0004).
+- Perfis de acesso: administrador geral, administrador, comandante, escalante, militar; permissões do xerife do dia; delegação com data de fim.
+- Login por matrícula e senha com entrar e primeiro acesso na mesma página (painel que desliza); convite por e-mail; verificação em duas etapas obrigatória para administrador e escalante.
+- Registro de eventos imutável (gatilhos) e vigência desde a primeira tabela (ADR 0002); expurgo de anexos sensíveis após o prazo de guarda (ADR 0006).
+- App instalável (PWA), notificações web, leitura sem internet e fila de envio (ADR 0005).
+- Casca do app: menu lateral, barra superior, paleta de comandos, tema claro, escuro e alto contraste, celular com barra inferior; acessibilidade WCAG AA.
 - Deploy na Vercel (Hobby) e CI com testes no GitHub.
 
-## Fase 1 · Cadastros
-- Catálogo da corporação: postos e graduações, quadros, qualificações, tipos de afastamento, motivos, antiguidade.
-- Unidades em árvore, parâmetros versionados, herança e cópia entre unidades, módulos liga/desliga.
+## Fase 1 · Cadastros e implantação
+- Catálogo da corporação (administrador geral): postos e graduações, quadros, qualificações, tipos de afastamento, motivos, unidades.
+- Unidade: subunidades, parâmetros versionados com padrão da corporação, cópia entre unidades, módulos liga/desliga, regras de troca, expediente e cota operacional.
 - Setores de serviço com guarnição (funções ordenadas), modelos de setor, indisponibilidades.
-- Perfis de serviço, tipos de plantão, regimes, feriados (pré-carga por código IBGE + confirmação), operações.
-- Militares: cadastro completo, importação por planilha com prévia de erros, qualificações, cursos, funções que pode exercer, transferência.
+- Perfis de serviço, tipos de plantão, regimes, modelos de regras prontos (24x72, 24x48, expediente), feriados (pré-carga por IBGE + confirmação) com datas de rodízio, operações.
+- Militares: cadastro completo, importação de militares e da escala atual por planilha com prévia de erros, qualificações, cursos, transferência.
+- Assistente de implantação em 5 passos e unidade de demonstração com dados fictícios.
 
 ## Fase 2 · Escala manual
-- Ciclos do mês, plantões e atribuições; grade militar × dia e quadro de guarnição por setor.
-- Motor de regras: horas (totais, noturnas, que contam), faixa do perfil, composição mínima, descanso, qualificação vencida, afastamentos. Alertas que não bloqueiam.
-- Rascunho salvo, ajustes manuais marcados, cangas e troca de ciclo.
+- Ciclos do mês, plantões e atribuições; grade militar × dia e quadro de guarnição por setor; escala de expediente.
+- Motor de regras: horas (totais, noturnas, que contam), faixa do perfil, composição mínima, descanso, regras de fadiga (dobra, seguidos, descanso após noturno), qualificação vencida, afastamentos, cota operacional, folga pós-plantão. Cada regra alerta ou bloqueia conforme a unidade; liberação com motivo.
+- Rascunho salvo, ajustes manuais marcados, desfazer e refazer, versões do rascunho, cangas e troca de ciclo.
+- Simulação "e se" antes de aplicar uma mudança.
 
 ## Fase 3 · Gerador
-- Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › composição › faixa › equilíbrio › preferências); entrega com alertas quando não fecha.
-- Gerar de novo mantendo ajustes ou refazendo, a partir do ponto de corte; histórico de gerações com comparação e restauração; métricas de cada geração.
+- Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › impedimentos antecipados › composição › faixa › cota operacional › equilíbrio e rodízio de feriados › preferências); entrega com alertas quando não fecha.
+- Gerar de novo mantendo ajustes ou refazendo, a partir do ponto de corte; depois da divulgação, só além do prazo mínimo (padrão 72h) e nunca sobre plantões confirmados.
+- Histórico de gerações com comparação e restauração; métricas de cada geração; explicação de por que cada militar ficou em cada plantão.
 - Decisão técnica do algoritmo (heurística própria x biblioteca de otimização) registrada em ADR no início da fase.
 
 ## Fase 4 · Prévia, divulgação e avisos
+- Preferências e impedimentos antecipados do mês, com prazo e limite (tela de disponibilidade).
 - Prévia com prazo, confirmação por plantão, lembrete configurável, painel de respostas.
-- Divulgação oficial; alterações posteriores exigem motivo.
-- Avisos no app, e-mail, calendário pessoal (link ICS) e botão de WhatsApp com mensagem pronta para o grupo.
+- Divulgação oficial com confirmação de leitura; alterações posteriores exigem motivo.
+- Avisos no app (também fechado), e-mail, calendário pessoal (ICS para Google e Apple) e mensagem pronta do plantão para o WhatsApp com lembrete ao escalante; preferências de aviso por militar.
 
 ## Fase 5 · Dia a dia
-- Afastamentos e atestados (inclusive retroativos) com anexo e substituto.
+- Painel do escalante (atenção agora, próximos 7 dias, guarnição de hoje, horas) e painel do militar.
+- Quem pode cobrir, afastamentos e atestados (inclusive retroativos) com anexo e substituto; acesso restrito ao arquivo e ao CID.
 - Substituições, pedidos de impedimento, plantões passados travados.
-- Cumprimento confirmado pelo xerife do dia ou escalante.
-- Preferências do militar por mês, com prazo e registro de atendimento.
+- Permuta e cessão de plantão: pedido do militar, aceite do colega, aprovação do escalante com checagem das regras.
+- Passagem de serviço e cumprimento confirmados pelo xerife do dia, com viaturas e material.
+- Banco de horas com extrato para o militar; histórico pessoal do militar.
 
-## Fase 6 · Sobreaviso e quarto de hora
+## Fase 6 · Sobreaviso, quarto de hora, escala extra e apoio
 - Sobreaviso por ciclo (mesmo, anterior ou seguinte), fração de horas, acionamentos com tempo de resposta.
 - Quarto de hora diurno e noturno, prioridades configuráveis, xerife do dia, trocas autorizadas.
+- Escala extra remunerada e não remunerada: vagas, candidaturas, rodízio, limite mensal, relatório de horas para pagamento.
+- Pedido de apoio entre unidades, com aprovação da cedente e acesso só ao militar cedido.
 
 ## Fase 7 · Saídas e histórico
-- Exportação por período em PDF, planilha e CSV; ficha do militar em PDF.
+- Exportação por período em PDF, planilha e CSV; ficha do militar em PDF; exportação no modelo do boletim interno (aguarda exemplo de Adrian).
+- Relatório mensal para o comando, gerado no dia 1, com assinatura do escalante e visto do comandante.
 - Tela de histórico de alterações com filtros.
 
 ## Fase 8 · Camada de análise
-- Tabelas de fatos e dimensões, exportação CSV/Parquet, usuário somente leitura, pseudonimização.
-- Indicadores: equidade de horas, noturnas e fins de semana, dobras, cobertura da composição, absenteísmo, substituições, antecedência das alterações, preferências atendidas, tempo de resposta do sobreaviso.
+- Tabelas de fatos e dimensões, exportação CSV/Parquet, API de leitura, usuário somente leitura, pseudonimização.
+- Painel de análises: cobertura por setor, pontualidade, faltas, permutas, equidade no ano (noturnos, fins de semana, feriados), dobras, absenteísmo, antecedência das alterações, preferências atendidas, tempo de resposta do sobreaviso, previsão de déficit a partir de férias, cursos e afastamentos.
 
 ## Escopo
-Não há MVP nem v2 (ADR 0003): todas as fases compõem a v1, inclusive escala extra, permuta proposta pelo militar e banco de horas entre meses. As fases novas que vierem da revisão de design serão acrescentadas aqui.
+Tudo acima é v1 (ADR 0003). Ficam para a v2, por decisão de Adrian: livro do plantão, registro de chegada por QR code e aplicativo nativo.
 
 ## Riscos
-- **Gerador**: é a parte mais difícil; começa simples e melhora com as métricas de geração.
+- **Tamanho da v1**: sem MVP, o primeiro uso real numa unidade vem só no fim. As fases 0 a 3 podem ser testadas com a unidade de demonstração antes disso.
+- **Gerador**: é a parte mais difícil, agora com cota operacional, impedimentos e rodízio de feriados; começa simples e melhora com as métricas de geração.
 - **Limites gratuitos**: Supabase 500 MB e pausa após ~7 dias sem uso; e-mail com limite diário. Acompanhar e, se preciso, exportar a camada de análise para fora do banco.
-- **LGPD**: dados pessoais completos exigem RLS rigoroso e exportações pseudonimizadas.
+- **LGPD**: dados pessoais e de saúde exigem RLS rigoroso, acesso restrito a atestados, expurgo de anexos e exportações pseudonimizadas.
