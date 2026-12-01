@@ -97,3 +97,11 @@ Plantão, função, militar, tipo de ocupante (unidade, apoio, apoio externo). T
 ## Substituição
 
 Atribuição original, substituto, motivo, quem lançou, quando, antecedência em horas até o início do plantão.
+
+## Prévia e confirmação (fechado em 2026-12-01)
+
+Prazos configuráveis por unidade. Padrão: prévia sai 7 dias antes do início do ciclo; militar tem 48h para responder; lembrete automático antes do fim do prazo (padrão 12h, configurável). Sem resposta = "sem resposta" com alerta ao escalante; não bloqueia a divulgação.
+
+## Pedido de impedimento (após a divulgação)
+
+Militar avisa impedimento pelo app; vira pedido para o escalante: atribuição, motivo, descrição, anexo, quando pediu, antecedência, situação (aberto, aceito, recusado), quem resolveu, quando, substituto.
