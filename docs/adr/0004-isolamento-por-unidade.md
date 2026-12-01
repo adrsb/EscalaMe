@@ -4,6 +4,6 @@ Adrian definiu em 01/12/2026 que cada unidade (ex.: 6º GBM) gerencia apenas a p
 
 ## Consequências
 
-- O que cruza unidades passa por fluxos explícitos com aprovação: pedido de apoio (a unidade que pede vê só o militar cedido, só durante a cessão) e transferência de militar.
+- O que cruza unidades passa por fluxos explícitos, feitos pelo administrador geral na v1: transferência de militar e cessão como militar de apoio (a unidade que recebe vê só o militar cedido, só durante a cessão). O pedido de apoio feito pelo próprio escalante, com aprovação da unidade cedente, fica para a v2 (ADR 0003).
 - A herança de parâmetros da unidade superior e a árvore de unidades continuam, mas viram cópia de padrões, não acesso aos dados da outra unidade.
 - Tudo que puder ser configurado é configurado por unidade, partindo de um padrão da corporação.

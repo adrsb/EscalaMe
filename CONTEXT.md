@@ -49,11 +49,11 @@ Conjunto das funções obrigatórias de um setor de serviço, opcionalmente com 
 _Avoid_: Efetivo mínimo, lotação
 
 **Militar de apoio**:
-Militar de outra unidade cadastrada (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele. Chega por um pedido de apoio.
+Militar de outra unidade cadastrada (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele. Na v1 chega por uma cessão registrada pelo administrador geral na lotação; o pedido de apoio pelo app é da v2.
 _Avoid_: Servidor de apoio, agregado, reforço
 
 **Pedido de apoio**:
-Pedido do escalante de uma unidade a outra unidade por militares para um período (por função ou qualificação). O escalante ou comandante da unidade cedente aprova e escolhe quem vai; a unidade que pede só vê o militar cedido, e só durante a cessão.
+Pedido do escalante de uma unidade a outra unidade por militares para um período (por função ou qualificação). O escalante ou comandante da unidade cedente aprova e escolhe quem vai; a unidade que pede só vê o militar cedido, e só durante a cessão. Fica para a v2 (ADR 0003).
 _Avoid_: Empréstimo, requisição
 
 **Apoio externo**:
@@ -81,7 +81,7 @@ Perfil de acesso que monta a escala de uma unidade e cadastra militares. Pode ha
 _Avoid_: Escalador, gestor de escala
 
 **Comandante**:
-Perfil de acesso do comandante da unidade: vê tudo dela, dá o visto no relatório mensal e aprova pedidos de apoio de outras unidades.
+Perfil de acesso do comandante da unidade: vê tudo dela, dá o visto no relatório mensal (na v2, também aprova pedidos de apoio de outras unidades).
 _Avoid_: Chefe, gestor
 
 **Delegação**:

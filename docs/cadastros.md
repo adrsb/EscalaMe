@@ -14,7 +14,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Comunicação**: link do grupo de WhatsApp da escala, e-mail de cópia dos avisos, fuso horário.
 
-**Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, impedimento antecipado, ciclos, expediente, escala extra, permuta, cessão de plantão, banco de horas, pedido de apoio.
+**Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, impedimento antecipado, ciclos, expediente, escala extra, permuta, cessão de plantão, banco de horas (pedido de apoio entre unidades: v2).
 
 **Parâmetros da escala**: ciclos (quantidade e divisão dos dias), plantão (regime ou sem regime, tipo padrão, horário de troca, descanso mínimo), horas (fora da faixa, plantão que vira o mês, saldo entre meses), efeito padrão de afastamentos e feriados, sobreaviso (ciclo de origem, militares por dia, duração, fração), quarto de hora (durações, início do diurno, prioridade, xerife do dia, apoio externo), preferências (prazo, limites), gerador (ponto de corte, ordem de prioridade).
 

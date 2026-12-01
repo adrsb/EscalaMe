@@ -505,7 +505,7 @@ S['28-escala-extra']={html:()=>shell('escala','1º GBM · escala extra · dezemb
 /* 29 · pedido de apoio entre unidades (isolamento: só o militar cedido aparece) */
 const APOIO=[['Recebido','3º GBM · Santana','1 condutor · Sáb 05 e Dom 06/12','s-br','responder até 03/12',1],['Enviado','5º GBM · Oiapoque','2 combatentes · Operação Verão 19/12','s-am','aguardando o 5º GBM',0],['Recebido','2º GBM · Laranjal','1 socorrista · 28/11','s-ok','cedido: Sd BM Teles',0]];
 const CEDE=[['PI','Sd BM Pires','condutor válido até 06/26 · folga nos dois dias',6,1,'s-ok','Mais indicado'],['ME','Cb BM Melo','condutor · cobrindo o Cb BM Rocha até 02/12',2,0,'s-am',''],['SO','3º Sgt BM Souza','condutor · plantão em 05/12',1,0,'s-crit','não pode']];
-S['29-pedido-apoio']={html:()=>shell('militares','1º GBM · pedidos de apoio entre unidades','Pedidos de <span class="it" style="font-size:30px">apoio</span>',`
+S['29-pedido-apoio']={html:()=>shell('militares','Referência da v2 · pedidos de apoio entre unidades','Pedidos de <span class="it" style="font-size:30px">apoio</span>',`
 <div style="display:grid;grid-template-columns:380px 1fr;gap:16px;flex:1;min-height:0">
  <div class="col" style="gap:16px">
   <div class="c" style="gap:8px"><div class="lin esp"><span class="r">Pedidos</span>${pil(['Todos','Recebidos','Enviados'])}</div>
@@ -613,7 +613,7 @@ S['33-analises']={html:()=>shell('painel','1º GBM · julho a novembro de 2026 �
  <div class="col" style="gap:16px">
   <div class="c" style="gap:8px;border:1.5px solid var(--ambar)"><div class="lin esp"><span class="r">Previsão de déficit</span><span class="selo s-am" style="padding:3px 8px">janeiro</span></div>
    <b style="font:600 18px/1.25 var(--d)">Faltam 2 condutores entre 05 e 20/01</b><span class="small">6 férias, 2 cursos de APH e 1 licença já lançados. A UR-03 fica abaixo da mínima em 7 plantões.</span>
-   <span class="btn br" style="justify-content:center;padding:10px;font-size:12.5px">Pedir apoio ao comando</span></div>
+   <span class="btn br" style="justify-content:center;padding:10px;font-size:12.5px">Avisar o comando</span></div>
   <div class="c" style="gap:6px;flex:1"><span class="r">Outros indicadores</span>
    ${[['Permutas aprovadas','12 de 14'],['Preferências atendidas','81%'],['Impedimentos aprovados','92%'],['Resposta do sobreaviso','média 22 min'],['Horas extras remuneradas','140h']].map(r=>`<div class="lin esp" style="padding:4px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}
    <span style="font:600 12px var(--t);color:var(--brasa-t);margin-top:auto">${ic('down','s')} Exportar dados (CSV, Parquet, API)</span></div>

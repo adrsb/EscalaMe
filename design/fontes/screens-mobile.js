@@ -285,7 +285,7 @@ ${VAGAS.map((v,i)=>`<div class="c" style="gap:8px;${i==0?'border:1px solid var(-
 <span class="small" style="text-align:center">A escolha segue quem tem menos horas extras no mês. Você é avisado se for escolhido ou ficar na reserva.</span>`})};
 
 /* ===== Lote 2 ===== */
-M['29-pedido-apoio']={html:()=>mshell({tab:'militares',back:1,eyebrow:'Recebido do 3º GBM · responder até 03/12',title:'Pedido de <span class="it" style="font-size:27px">apoio</span>',acts:'',body:`
+M['29-pedido-apoio']={html:()=>mshell({tab:'militares',back:1,eyebrow:'Referência da v2 · recebido do 3º GBM',title:'Pedido de <span class="it" style="font-size:27px">apoio</span>',acts:'',body:`
 <div class="c" style="gap:8px"><b style="font:600 18px var(--d)">1 condutor · Sáb 05 e Dom 06/12</b><span class="small">Maj BM Castro, comandante do 3º GBM · ABT-07 sem condutor no fim de semana</span></div>
 ${cart('Quem do 1º GBM pode ir',CEDE.map((c,i)=>`<div class="li" style="${i==0?'margin:0 -10px;padding:10px;border:1px solid var(--brasa);background:var(--brasa-s);border-radius:16px':''}${c[5]=='s-crit'?';opacity:.6':''}"><span class="av-l" style="background:${COR[c[3]]}">${c[0]}</span><div class="nm"><b>${c[1]}</b><span>${c[2]}</span></div>${c[4]?`<span style="width:22px;height:22px;border-radius:50%;background:var(--brasa);color:#fff;display:grid;place-items:center">${ic('check','s')}</span>`:c[6]?`<span class="selo ${c[5]}" style="padding:3px 8px">${c[6]}</span>`:`<span style="width:22px;height:22px;border-radius:50%;border:1.5px solid var(--fraco)"></span>`}</div>`).join(''))}
 <div class="c" style="gap:8px"><span class="r">Horas no 3º GBM contam aqui?</span>${pil(['Sim, contam','Não contam'])}<span class="small">O 3º GBM verá só nome, função e qualificações do Sd BM Pires, de 05 a 06/12.</span></div>
@@ -312,7 +312,7 @@ ${cart('Calendário pessoal',`<div class="acoes"><span class="btn">${ic('cal','s
 /* ===== Lote 3 ===== */
 M['33-analises']={html:()=>mshell({tab:'painel',eyebrow:'1º GBM · jul a nov de 2026',title:'Painel de <span class="it" style="font-size:27px">análises</span>',body:`
 <div class="kpis" style="grid-template-columns:1fr 1fr">${[['99,1%','cobertura'],['96%','pontualidade'],['0,2%','absenteísmo'],['23','alterações após divulgar']].map(k=>`<div style="background:var(--cartao);border-color:var(--linha)"><b style="color:var(--tinta)">${k[0]}</b><span style="color:var(--suave)">${k[1]}</span></div>`).join('')}</div>
-<div class="c" style="gap:8px;border:1.5px solid var(--ambar)"><div class="lin esp"><span class="r">Previsão de déficit</span><span class="selo s-am" style="padding:3px 8px">janeiro</span></div><b style="font:600 16px/1.25 var(--d)">Faltam 2 condutores entre 05 e 20/01</b><span class="btn br" style="justify-content:center">Pedir apoio ao comando</span></div>
+<div class="c" style="gap:8px;border:1.5px solid var(--ambar)"><div class="lin esp"><span class="r">Previsão de déficit</span><span class="selo s-am" style="padding:3px 8px">janeiro</span></div><b style="font:600 16px/1.25 var(--d)">Faltam 2 condutores entre 05 e 20/01</b><span class="btn br" style="justify-content:center">Avisar o comando</span></div>
 ${cart('Cobertura por mês',linhaSvg(AN_MES,340,150,95,100))}
 ${cart('Equidade no ano',[['Quartos noturnos','diferença 5','s-ok'],['Fins de semana','diferença 5','s-ok'],['Feriados','diferença 3','s-am'],['Dobras','Lima com 6','s-crit']].map(e=>`<div class="lin esp" style="font-size:13px"><span>${e[0]}</span><span class="selo ${e[2]}" style="padding:3px 8px">${e[1]}</span></div>`).join(''))}`})};
 

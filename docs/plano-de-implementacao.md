@@ -48,11 +48,11 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Passagem de serviço e cumprimento confirmados pelo xerife do dia, com viaturas e material.
 - Banco de horas com extrato para o militar; histórico pessoal do militar.
 
-## Fase 6 · Sobreaviso, quarto de hora, escala extra e apoio
+## Fase 6 · Sobreaviso, quarto de hora e escala extra
 - Sobreaviso por ciclo (mesmo, anterior ou seguinte), fração de horas, acionamentos com tempo de resposta.
 - Quarto de hora diurno e noturno, prioridades configuráveis, xerife do dia, trocas autorizadas.
 - Escala extra remunerada e não remunerada: vagas, candidaturas, rodízio, limite mensal, relatório de horas para pagamento.
-- Pedido de apoio entre unidades, com aprovação da cedente e acesso só ao militar cedido.
+- Militar de apoio cedido pelo administrador geral na lotação, com acesso da unidade que recebe só ao militar cedido.
 
 ## Fase 7 · Saídas e histórico
 - Exportação por período em PDF, planilha e CSV; ficha do militar em PDF; exportação no modelo do boletim interno (aguarda exemplo de Adrian).
@@ -64,7 +64,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Painel de análises: cobertura por setor, pontualidade, faltas, permutas, equidade no ano (noturnos, fins de semana, feriados), dobras, absenteísmo, antecedência das alterações, preferências atendidas, tempo de resposta do sobreaviso, previsão de déficit a partir de férias, cursos e afastamentos.
 
 ## Escopo
-Tudo acima é v1 (ADR 0003). Ficam para a v2, por decisão de Adrian: livro do plantão, registro de chegada por QR code e aplicativo nativo.
+Tudo acima é v1 (ADR 0003). Ficam para a v2, por decisão de Adrian: livro do plantão, registro de chegada por QR code, aplicativo nativo e pedido de apoio entre unidades.
 
 ## Riscos
 - **Tamanho da v1**: sem MVP, o primeiro uso real numa unidade vem só no fim. As fases 0 a 3 podem ser testadas com a unidade de demonstração antes disso.
