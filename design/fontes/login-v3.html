@@ -69,7 +69,7 @@ label{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:va
 </div>
 <script>
 const q=new URLSearchParams(location.search);const v=q.get('v')||'a';
-document.documentElement.dataset.theme=q.get('t')||'dark';document.body.classList.add(v.toUpperCase());
+document.documentElement.dataset.theme=q.get('t')||'dark';document.body.classList.add(v==='c'?'B':v.toUpperCase());
 const fogo='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1.5-4 1-8z"/></svg>';
 document.getElementById('lado').innerHTML = v==='a'
  ? `<span class="giro" style="color:#ff6b52">${fogo}</span><h2>Bom<br>plantão!</h2><p>Sua escala, suas horas e seus avisos num só lugar.</p><span class="ghost">Primeiro acesso? Usar convite →</span>`
@@ -82,10 +82,10 @@ let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpac
 <radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="#c8432c" stop-opacity="${dark?.4:.16}"/><stop offset="1" stop-color="#c8432c" stop-opacity="0"/></radialGradient>
 <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <rect width="1440" height="900" fill="url(#r1)"/><rect width="1440" height="900" fill="url(#r2)"/>`;
-if(v==='a'){
- const L=[['M170 0V300H330'],['M170 900V560H290'],['M1260 0V280H1130'],['M1440 520H1150'],['M1300 900V640H1160'],['M60 380H210'],['M0 470H120V700']];
+if(v==='a'||v==='c'){
+ const L=[['M230 0V300H330'],['M170 900V560H290'],['M1260 0V280H1130'],['M1440 520H1150'],['M1300 900V640H1160'],['M60 380H210'],['M0 470H120V700']];
  g+=L.map(l=>`<path d="${l[0]}" fill="none" stroke="var(--linhaC)" stroke-width="1.5" filter="url(#gl)"/>`).join('');
- g+=[[170,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#ff6b52'}" stroke="#ff6b52" stroke-width="1.5" filter="url(#gl)"/>`).join('');
+ g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#ff6b52'}" stroke="#ff6b52" stroke-width="1.5" filter="url(#gl)"/>`).join('');
 }
 s.innerHTML=g;
 </script></body></html>
