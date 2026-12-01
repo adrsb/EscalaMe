@@ -52,8 +52,8 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Tabelas de fatos e dimensões, exportação CSV/Parquet, usuário somente leitura, pseudonimização.
 - Indicadores: equidade de horas, noturnas e fins de semana, dobras, cobertura da composição, absenteísmo, substituições, antecedência das alterações, preferências atendidas, tempo de resposta do sobreaviso.
 
-## Fora da v1
-Escala extra (remunerada e não remunerada), permuta proposta pelo militar, banco de horas entre meses. O modelo já os comporta.
+## Escopo
+Não há MVP nem v2 (ADR 0003): todas as fases compõem a v1, inclusive escala extra, permuta proposta pelo militar e banco de horas entre meses. As fases novas que vierem da revisão de design serão acrescentadas aqui.
 
 ## Riscos
 - **Gerador**: é a parte mais difícil; começa simples e melhora com as métricas de geração.
