@@ -52,3 +52,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 **Histórico calculado**: horas por mês e ciclo, plantões noturnos, fins de semana e feriados, dobras, substituições feitas e recebidas, afastamentos, preferências atendidas.
 
 **Funcionalidades**: importação por planilha com prévia de erros, convite e reenvio por e-mail, transferência mantendo o cadastro, ficha em PDF, exportação pseudonimizada.
+
+## Feriados (pré-carga)
+
+Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), estaduais e municipais são pré-carregados a cada ano pelo município (código IBGE) de cada unidade, a partir de fontes abertas (ex.: conjunto de dados feriados-brasil, feriadosapi.com). O administrador confirma a lista do ano antes de valer, porque feriados municipais mudam por lei local; pode acrescentar, editar ou desativar qualquer data.
