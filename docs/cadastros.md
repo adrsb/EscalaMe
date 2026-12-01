@@ -56,3 +56,22 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 ## Feriados (pré-carga)
 
 Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), estaduais e municipais são pré-carregados a cada ano pelo município (código IBGE) de cada unidade, a partir de fontes abertas (ex.: conjunto de dados feriados-brasil, feriadosapi.com). O administrador confirma a lista do ano antes de valer, porque feriados municipais mudam por lei local; pode acrescentar, editar ou desativar qualquer data.
+
+## Catálogo da corporação (fechado em 2026-12-01)
+
+- **Postos e graduações**: nome, sigla, ordem hierárquica, círculo, se é oficial.
+- **Quadros**: nome, sigla.
+- **Qualificações**: nome, sigla, categoria, se tem validade, prazo padrão, se exige documento.
+- **Tipos de afastamento**: nome, categoria, se exige documento, se abate por padrão, se aceita lançamento retroativo.
+- **Motivos**: por tipo de alteração (substituição, troca, ajuste manual, preferência não atendida, baixa de viatura).
+
+## Por unidade (fechado em 2026-12-01)
+
+- **Perfis de serviço**: nome, horas mínimas e máximas, participação padrão em sobreaviso e quarto de hora.
+- **Tipos de plantão**: nome, sigla, início, duração, faixa considerada noturna, cor.
+- **Regimes**: nome, sequência trabalho/folga, data de início.
+- **Operações**: nome, período, unidades, observação.
+
+## Lançamento de afastamento (fechado em 2026-12-01)
+
+Militar, tipo, início, fim, abate a carga (decisão do escalante), documento, justificativa, quem lançou, quando lançou, substituto em cada plantão afetado.
