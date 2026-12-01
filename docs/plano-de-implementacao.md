@@ -18,7 +18,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Catálogo da corporação (administrador geral): postos e graduações, quadros, qualificações, tipos de afastamento, motivos, unidades.
 - Unidade: subunidades, parâmetros versionados com padrão da corporação, cópia entre unidades, módulos liga/desliga, regras de troca, expediente e cota operacional.
 - Setores de serviço com guarnição (funções ordenadas), modelos de setor, indisponibilidades.
-- Perfis de serviço, tipos de plantão, regimes, modelos de regras prontos (24x72, 24x48, expediente), feriados (pré-carga por IBGE + confirmação) com datas de rodízio, operações.
+- Catálogo de funções com faixa de horas mensal, tipos de plantão, regimes, modelos de regras prontos (24x72, 24x48, expediente), feriados (pré-carga por IBGE + confirmação) com datas de rodízio, operações.
 - Militares: cadastro completo, importação de militares e da escala atual por planilha com prévia de erros, qualificações, cursos, transferência.
 - Assistente de implantação em 5 passos e unidade de demonstração com dados fictícios.
 

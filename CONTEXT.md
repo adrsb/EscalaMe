@@ -16,12 +16,12 @@ _Avoid_: Unidade (que é quem gerencia), destacamento
 Integrante da corporação que é escalado e cujas horas são contadas.
 _Avoid_: Servidor, funcionário, bombeiro, usuário
 
-**Perfil de serviço**:
-Categoria configurável de militar (ex.: Operação, Condutor, Administrativo) que define a carga horária mensal. Não confundir com perfil de acesso.
-_Avoid_: Perfil (sozinho), categoria, função
+**Função principal**:
+Função de referência do militar, registrada na lotação (ex.: Condutor), que define a sua carga horária mensal. Ele pode ocupar outras funções para as quais esteja qualificado, mas a faixa de horas continua a da função principal.
+_Avoid_: Perfil de serviço (termo antigo), categoria
 
 **Qualificação**:
-Capacidade cadastrável que permite ao militar exercer uma função (ex.: Condutor, Socorrista, Chefe de guarnição). Pode ter validade. Um militar tem um perfil de serviço e várias qualificações.
+Capacidade cadastrável que permite ao militar exercer uma função (ex.: Condutor, Socorrista, Chefe de guarnição). Pode ter validade. Um militar tem uma função principal e várias qualificações.
 _Avoid_: Habilitação, especialidade
 
 **Curso**:
@@ -37,7 +37,7 @@ Tipo de setor de serviço que é um veículo.
 _Avoid_: Carro, VTR (na interface)
 
 **Função**:
-Uma vaga individual e nomeada na guarnição de um setor de serviço, ocupada por um militar por plantão (ex.: na ABT-05: Comandante, Auxiliar do comandante, Condutor, Chefe da 1ª linha, Auxiliar da 1ª linha, Chefe da 2ª linha, Auxiliar da 2ª linha). Tem ordem, qualificações e posto ou graduação mínimo, e pode ser obrigatória.
+Papel exercido por um militar num plantão, cadastrado por unidade (ex.: Comandante, Condutor, Chefe de linha, Socorrista, Auxiliar administrativo). Tem qualificações exigidas, posto ou graduação mínimo e a faixa de horas mensal de quem a tem como função principal (ex.: Condutor 168h a 192h), tudo configurável. A guarnição de um setor de serviço é uma lista ordenada de vagas, cada uma de uma função, ocupada por um militar por plantão, e cada vaga pode ser obrigatória (ex.: na ABT-05: Comandante, Auxiliar do comandante, Condutor, Chefe da 1ª linha, Auxiliar da 1ª linha, Chefe da 2ª linha, Auxiliar da 2ª linha).
 _Avoid_: Posto (que é o posto hierárquico), cargo, vaga
 
 **Guarnição**:
@@ -207,7 +207,7 @@ Padrão cíclico de trabalho e folga (ex.: 24x72, 12x36, expediente). É opciona
 _Avoid_: Escala (no sentido de 24x72), jornada
 
 **Carga horária mensal**:
-Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pelo seu perfil de serviço, com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês.
+Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pela função principal dele (faixa configurada em cada função, por unidade), com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês.
 _Avoid_: Meta, jornada mensal, horas devidas
 
 **Saldo**:
@@ -237,11 +237,11 @@ Serviço regular que compõe a carga horária mensal.
 _Avoid_: Escala normal, escala principal
 
 **Expediente**:
-Serviço administrativo da unidade em dias úteis, com dias e horários fixos configuráveis por unidade (padrão: segunda a sexta, 08:00 às 14:00, sem expediente em feriados e pontos facultativos). As horas contam inteiras na carga, pelo perfil de serviço do militar (ex.: Administrativo). É organizado pelo escalante, que pode delegá-lo ao chefe da seção. O serviço operacional não tem expediente: funciona 24 horas, todos os dias.
+Serviço administrativo da unidade em dias úteis, com dias e horários fixos configuráveis por unidade (padrão: segunda a sexta, 08:00 às 14:00, sem expediente em feriados e pontos facultativos). As horas contam inteiras na carga, pela função principal do militar (ex.: Auxiliar administrativo). É organizado pelo escalante, que pode delegá-lo ao chefe da seção. O serviço operacional não tem expediente: funciona 24 horas, todos os dias.
 _Avoid_: Administrativo (como nome da escala), horário de trabalho
 
 **Cota operacional**:
-Número mínimo de plantões operacionais por mês que os militares do expediente devem tirar (padrão: 2 de 24h), configurável por unidade e por perfil de serviço. O gerador os escala só até cumprir a cota, em rodízio entre eles.
+Número mínimo de plantões operacionais por mês que os militares do expediente devem tirar (padrão: 2 de 24h), configurável por unidade e por função. O gerador os escala só até cumprir a cota, em rodízio entre eles.
 _Avoid_: Escala obrigatória, plantão administrativo
 
 **Folga pós-plantão**:

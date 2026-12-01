@@ -10,7 +10,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e não mexe em escalas.
 
-**Expediente**: dias e horários por dia da semana (padrão segunda a sexta, 08:00 às 14:00), feriados e pontos facultativos sem expediente, cota operacional por perfil de serviço (padrão 2 plantões de 24h por mês), folga pós-plantão (liga/desliga), chefe de seção como escalante delegado (opcional).
+**Expediente**: dias e horários por dia da semana (padrão segunda a sexta, 08:00 às 14:00), feriados e pontos facultativos sem expediente, cota operacional por função (padrão 2 plantões de 24h por mês), folga pós-plantão (liga/desliga), chefe de seção como escalante delegado (opcional).
 
 **Comunicação**: link do grupo de WhatsApp da escala, e-mail de cópia dos avisos, fuso horário.
 
@@ -37,7 +37,9 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 Cada setor tem uma **guarnição** formada por **funções individuais e ordenadas**, uma vaga por militar. Exemplo, ABT-05: 1. Comandante, 2. Auxiliar do comandante, 3. Condutor, 4. Chefe da 1ª linha, 5. Auxiliar da 1ª linha, 6. Chefe da 2ª linha, 7. Auxiliar da 2ª linha.
 
-**Função**: nome*, sigla, ordem na guarnição*, qualificações exigidas (todas/qualquer), posto ou graduação mínimo (e máximo, opcional), obrigatória (sim/não), entra no quarto de hora, aceita militar de apoio, aceita apoio externo.
+**Função (catálogo da unidade)**: nome*, sigla, qualificações exigidas (todas/qualquer), posto ou graduação mínimo (e máximo, opcional), faixa de horas mensal* (mínimo e máximo, para quem a tem como função principal), participação padrão em sobreaviso e quarto de hora, cota operacional (se for do expediente), entra no quarto de hora, aceita militar de apoio, aceita apoio externo.
+
+**Vaga na guarnição**: setor*, função*, ordem*, obrigatória (sim/não).
 
 **Composição**: mínima = funções obrigatórias (+ número mínimo de funções preenchidas, opcional); ideal = todas as funções.
 
@@ -47,7 +49,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Dados pessoais (só administradores)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
 
-**Lotação (com vigência)**: unidade*, ciclo, canga, perfil de serviço* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), cessão como militar de apoio (origem, destino, horas contam na origem).
+**Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), cessão como militar de apoio (origem, destino, horas contam na origem).
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
@@ -71,7 +73,7 @@ Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), esta
 
 ## Por unidade (fechado em 2026-12-01)
 
-- **Perfis de serviço**: nome, horas mínimas e máximas, participação padrão em sobreaviso e quarto de hora.
+- **Faixas de horas**: ficam em cada função do catálogo (ver Setores de serviço); não há mais perfil de serviço.
 - **Tipos de plantão**: nome, sigla, início, duração, faixa considerada noturna, cor.
 - **Regimes**: nome, sequência trabalho/folga, data de início.
 - **Operações**: nome, período, unidades, observação.
