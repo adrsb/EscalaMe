@@ -98,6 +98,18 @@ _Avoid_: Chefe do dia, comandante da guarda
 Um período de serviço com início e fim, ao qual militares são atribuídos.
 _Avoid_: Turno, serviço (no sentido de período)
 
+**Cumprimento**:
+Confirmação, pelo xerife do dia ou escalante, de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
+_Avoid_: Ponto, frequência, presença
+
+**Motivo**:
+Razão padronizada, escolhida de uma lista configurável, que acompanha toda substituição, troca, ajuste manual e preferência não atendida.
+_Avoid_: Justificativa (que é o texto livre complementar)
+
+**Operação**:
+Marcador de período com demanda especial (ex.: Operação Verão, carnaval, eleições) aplicado ao calendário da unidade.
+_Avoid_: Evento, campanha
+
 **Plantão avulso**:
 Plantão criado individualmente pelo escalante, fora de um regime. Existe tanto em unidades com regime quanto sem.
 _Avoid_: Plantão extra (que é outra coisa: escala extra)
