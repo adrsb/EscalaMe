@@ -17,3 +17,11 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 **Calendário**: marcadores de operação (ex.: Operação Verão) por período.
 
 **Funcionalidades**: árvore de unidades com resumo (efetivo, setores, ciclo atual); copiar parâmetros de outra unidade; herdar parâmetros da unidade superior; histórico de parâmetros com data de início de validade (mudança não afeta escalas fechadas); arquivar em vez de excluir.
+
+## Setor de serviço e funções (em discussão)
+
+Cada setor tem uma **guarnição** formada por **funções individuais e ordenadas**, uma vaga por militar. Exemplo, ABT-05: 1. Comandante, 2. Auxiliar do comandante, 3. Condutor, 4. Chefe da 1ª linha, 5. Auxiliar da 1ª linha, 6. Chefe da 2ª linha, 7. Auxiliar da 2ª linha.
+
+**Função**: nome*, sigla, ordem na guarnição*, qualificações exigidas (todas/qualquer), posto ou graduação mínimo (e máximo, opcional), obrigatória (sim/não), entra no quarto de hora, aceita militar de apoio, aceita apoio externo.
+
+**Composição**: mínima = funções obrigatórias (+ número mínimo de funções preenchidas, opcional); ideal = todas as funções.

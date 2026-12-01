@@ -33,11 +33,15 @@ Tipo de setor de serviço que é um veículo.
 _Avoid_: Carro, VTR (na interface)
 
 **Função**:
-Papel dentro de um setor de serviço (ex.: condutor da ABT-12, sentinela da guarita). Cada setor define as suas funções, e cada função pode exigir qualificações.
-_Avoid_: Cargo, posição
+Uma vaga individual e nomeada na guarnição de um setor de serviço, ocupada por um militar por plantão (ex.: na ABT-05: Comandante, Auxiliar do comandante, Condutor, Chefe da 1ª linha, Auxiliar da 1ª linha, Chefe da 2ª linha, Auxiliar da 2ª linha). Tem ordem, qualificações e posto ou graduação mínimo, e pode ser obrigatória.
+_Avoid_: Posto (que é o posto hierárquico), cargo, vaga
+
+**Guarnição**:
+Conjunto de militares que ocupam as funções de um setor de serviço num plantão.
+_Avoid_: Tripulação, equipe
 
 **Composição mínima**:
-Regra de um setor de serviço: quantidade mínima de militares e funções obrigatórias por plantão. Plantão abaixo dela gera alerta. A distribuição por setor é opcional por unidade.
+Conjunto das funções obrigatórias de um setor de serviço, opcionalmente com um número mínimo de funções preenchidas. A composição ideal é todas as funções preenchidas. Plantão abaixo da mínima gera alerta.
 _Avoid_: Efetivo mínimo, lotação
 
 **Militar de apoio**:
