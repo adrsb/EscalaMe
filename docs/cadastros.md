@@ -36,3 +36,19 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 **Função**: nome*, sigla, ordem na guarnição*, qualificações exigidas (todas/qualquer), posto ou graduação mínimo (e máximo, opcional), obrigatória (sim/não), entra no quarto de hora, aceita militar de apoio, aceita apoio externo.
 
 **Composição**: mínima = funções obrigatórias (+ número mínimo de funções preenchidas, opcional); ideal = todas as funções.
+
+## Militar (fechado em 2026-12-01)
+
+**Identificação**: matrícula*, nome completo*, nome de guerra*, posto ou graduação* (com histórico de promoções e datas), quadro (lista editável), nº de classificação no curso de formação, data de inclusão, foto (opcional).
+
+**Dados pessoais (só administradores)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
+
+**Lotação (com vigência)**: unidade*, ciclo, canga, perfil de serviço* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), cessão como militar de apoio (origem, destino, horas contam na origem).
+
+**Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
+
+**Preferências (por mês)**: dias, dobra/triplica, função preferida, folga mínima (1 a 4 dias), observação; registro de atendida ou não.
+
+**Histórico calculado**: horas por mês e ciclo, plantões noturnos, fins de semana e feriados, dobras, substituições feitas e recebidas, afastamentos, preferências atendidas.
+
+**Funcionalidades**: importação por planilha com prévia de erros, convite e reenvio por e-mail, transferência mantendo o cadastro, ficha em PDF, exportação pseudonimizada.
