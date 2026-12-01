@@ -105,3 +105,23 @@ Prazos configuráveis por unidade. Padrão: prévia sai 7 dias antes do início 
 ## Pedido de impedimento (após a divulgação)
 
 Militar avisa impedimento pelo app; vira pedido para o escalante: atribuição, motivo, descrição, anexo, quando pediu, antecedência, situação (aberto, aceito, recusado), quem resolveu, quando, substituto.
+
+## Geração
+
+Número, unidade, ciclo, período, modo (manter ajustes / refazer), quem, quando, duração, retrato dos parâmetros e versão do gerador, restaurada de (se for restauração). Resultado: nº de atribuições, alertas por tipo, % preferências atendidas, % cobertura da composição mínima, dispersão de horas, nº de ajustes manuais posteriores.
+
+## Sobreaviso
+
+Dia, militar, ciclo de origem, duração, fração, confirmação na prévia. Acionamento: hora do chamado, quem acionou, chegada, liberação, motivo, código da ocorrência (outro sistema), horas computadas.
+
+## Quarto de hora
+
+Plantão, faixa horária, diurno/noturno, militar ou apoio externo, critério que definiu a vaga, origem (gerado/troca). Troca: de quem, para quem, quem registrou, quando, xerife do dia que autorizou.
+
+## Preferência
+
+Militar, mês, itens pedidos (dias, dobra/triplica, função, folga mínima, observação), quando pediu; por item: atendida ou não e motivo.
+
+## Aviso
+
+Destinatário, tipo (prévia, divulgação, alteração, lembrete), canal (app, e-mail, WhatsApp, calendário), enviado em, aberto em.
