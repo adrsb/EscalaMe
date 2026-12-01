@@ -75,3 +75,7 @@ Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), esta
 ## Lançamento de afastamento (fechado em 2026-12-01)
 
 Militar, tipo, início, fim, abate a carga (decisão do escalante), documento, justificativa, quem lançou, quando lançou, substituto em cada plantão afetado.
+
+## Antiguidade (fechado em 2026-12-01)
+
+Ordem padrão: posto ou graduação, depois data da promoção, depois número de classificação no curso de formação. A ordem dos critérios é configurável pelo administrador geral.
