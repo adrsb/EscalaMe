@@ -297,3 +297,110 @@ S['21-mensagem-plantao']={html:()=>S['03-painel-escalante-v3'].html()+`<div clas
   <div class="campo"><label>Envio automático</label><div class="in" style="font-size:13px">Todo dia às 20:00 · só se houver mudança<span class="ph">▾</span></div></div>
   <div class="lin" style="gap:10px;margin-top:auto"><span class="btn" style="flex:1;justify-content:center">Copiar texto</span><span class="btn br" style="flex:1.4;justify-content:center">${ic('wa','s')}Abrir no WhatsApp</span></div>
  </div></div></div>`};
+
+/* 22 · troca de plantão entre militares (pedido no celular, aprovação do escalante) */
+const TROCAS=[['CO','Sd BM Costa','PI','Sd BM Pires','Sáb 12/12 ⇄ Qui 10/12 · ABT-12','aceita pelo colega · 30/11 19:40','s-br','aguarda você',2,6],
+ ['AL','Sd BM Almeida','TE','Sd BM Teles','Ter 08/12 ⇄ Sex 11/12 · UR-03','aceita pelo colega · 01/12 09:12','s-am','feriado 08/12',5,6],
+ ['VA','Sd BM Vaz','RE','Sd BM Reis','Dom 13/12 · Sala de rádio','aguarda o colega responder','s-ne','pendente',7,4]];
+const TFEITAS=[['Nunes ⇄ 3º Sgt Souza','recusada · funções diferentes','s-crit'],['Lopes ⇄ Costa','aprovada 26/11','s-ok'],['Cb Melo ⇄ Pires','aprovada 24/11','s-ok']];
+const VALID=[['ok','Mesma função','socorrista por socorrista'],['ok','Descanso mínimo de 24h','os dois mantêm a folga entre plantões'],['ok','Horas na faixa','Costa 144h e Pires 168h, sem mudança'],['ok','Composição do ABT-12','chefe, condutor e 2 combatentes nos dois dias'],['ok','Prazo','pedido 12 dias antes · mínimo de 48h'],['am','Sobreaviso na véspera','Costa está de sobreaviso em 09/12'],['br','Desfaz uma dobra','Costa tinha 12 e 13/12 seguidos']];
+const vIc=k=>`<span style="width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--${k=='ok'?'ok-s':k=='am'?'ambar-s':'brasa-s'});color:var(--${k=='ok'?'ok':k=='am'?'ambar-t':'brasa-t'})">${ic(k=='am'?'alerta':'check','s')}</span>`;
+// semana do militar antes/depois: dias 08..14
+const semT=(nome,cor,av,antes,depois)=>`<div class="col" style="gap:6px"><div class="lin" style="gap:8px"><span class="av-m" style="background:${COR[cor]};color:#fff;border:0;width:26px;height:26px">${av}</span><b style="font-size:13px">${nome}</b></div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">${['08','09','10','11','12','13','14'].map((d,i)=>{const a=antes[i],b=depois[i];const mud=a!==b;const v=b;
+  return `<div style="text-align:center;font:500 10px var(--t);color:var(--suave)">${d}<span class="ch" style="height:26px;line-height:26px;font-size:10.5px;margin-top:3px;${v=='o'?'background:var(--brasa-s);color:var(--brasa-t)':v=='sa'?'background:var(--ambar-s);color:var(--ambar-t)':'background:var(--fundo);color:var(--fraco)'};${mud?'outline:2px solid var(--tinta);outline-offset:-2px':''};${mud&&a=='o'?'color:var(--suave)':''}">${v=='o'?'24h':v=='sa'?'SA':mud?'<s>24h</s>':'·'}</span>${mud&&a=='o'?'<s style="display:block;font-size:9.5px;color:var(--crit);margin-top:2px">sai</s>':mud?'<span style="display:block;font-size:9.5px;color:var(--ok);margin-top:2px">entra</span>':'<span style="display:block;font-size:9.5px;margin-top:2px">&nbsp;</span>'}</div>`}).join('')}</div></div>`;
+S['22-troca-plantao']={html:()=>shell('escala','Ciclo 1 · trocas entre militares · a unidade exige aprovação do escalante','Trocas de <span class="it" style="font-size:30px">plantão</span>',`
+<div style="display:grid;grid-template-columns:400px 1fr;gap:16px;flex:1;min-height:0">
+ <div class="col" style="gap:16px">
+  <div class="c" style="gap:8px">
+   <div class="lin esp"><span class="r">Para decidir · 3</span>${pil(['Pendentes','Todas'])}</div>
+   ${TROCAS.map((t,i)=>`<div style="border:1px solid ${i==0?'var(--brasa)':'var(--linha)'};background:${i==0?'var(--brasa-s)':'transparent'};border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px">
+    <div class="lin" style="gap:6px"><span class="av-m" style="background:${COR[t[8]]};color:#fff;border:0;width:28px;height:28px">${t[0]}</span><span style="color:var(--suave);font-size:13px">⇄</span><span class="av-m" style="background:${COR[t[9]]};color:#fff;border:0;width:28px;height:28px">${t[2]}</span><b style="font-size:13px;margin-left:4px;flex:1">${t[1].replace('Sd BM ','')} e ${t[3].replace('Sd BM ','')}</b><span class="selo ${t[6]}" style="padding:3px 8px">${t[7]}</span></div>
+    <span style="font:600 12.5px var(--t)">${t[4]}</span><span class="small" style="font-size:11.5px">${t[5]}</span></div>`).join('')}
+  </div>
+  <div class="c" style="gap:4px"><span class="r">Decididas neste ciclo</span>
+   ${TFEITAS.map(f=>`<div class="lin esp" style="padding:6px 0;border-top:1px solid var(--linha);font-size:12.5px"><span>${f[0]}</span><span class="selo ${f[2]}" style="padding:3px 8px">${f[1]}</span></div>`).join('')}
+  </div>
+  <div class="c" style="gap:4px;flex:1"><div class="lin esp"><span class="r">Regras de troca do 1º GBM</span><span style="font:600 12px var(--t);color:var(--brasa-t)">Editar →</span></div>
+   ${[['Aprovação do escalante','exigida'],['Antecedência mínima','48h'],['Trocas por militar','2 por ciclo'],['Entre setores diferentes','não']].map(r=>`<div class="lin esp" style="padding:4px 0;font-size:12.5px"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+  </div>
+ </div>
+ <div class="c" style="gap:14px">
+  <div class="lin esp"><div><span class="r">Pedido de Sd BM Costa · 30/11 às 19:02</span><h2 style="font-size:22px">Sáb 12/12 <span style="color:var(--suave)">⇄</span> Qui 10/12 · ABT-12</h2></div><div class="lin" style="gap:6px"><span class="selo s-br" style="padding:4px 10px">aguarda você</span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+   <div style="border:1px solid var(--linha);border-radius:16px;padding:12px 14px" class="col"><span class="r">Costa entrega</span><b style="font:600 17px var(--d)">Sáb 12/12 · 08:00</b><span class="small">ABT-12 · Socorrista</span></div>
+   <div style="border:1px solid var(--linha);border-radius:16px;padding:12px 14px" class="col"><span class="r">Costa recebe de Pires</span><b style="font:600 17px var(--d)">Qui 10/12 · 08:00</b><span class="small">ABT-12 · Socorrista</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:12px 14px;background:var(--fundo);border-radius:16px">
+   ${semT('Sd BM Costa',2,'CO',['.','sa','.','.','o','o','.'],['.','sa','o','.','.','o','.'])}
+   ${semT('Sd BM Pires',6,'PI',['.','.','o','.','.','.','o'],['.','.','.','.','o','.','o'])}
+  </div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1;min-height:0">
+   <div class="col" style="gap:2px"><div class="lin esp" style="margin-bottom:4px"><span class="r">Regras da unidade</span><span class="selo s-ok" style="padding:3px 8px">5 de 5 cumpridas</span></div>
+    ${VALID.map(v=>`<div class="lin" style="gap:10px;padding:5px 0;border-top:1px solid var(--linha)">${vIc(v[0])}<div class="nm" style="flex:1"><b style="font-size:12.5px">${v[1]}</b><span style="font-size:11.5px">${v[2]}</span></div></div>`).join('')}</div>
+   <div class="col" style="gap:10px"><span class="r">Andamento</span>
+    ${[['ok','Costa pediu','30/11 19:02 · pelo celular'],['ok','Pires aceitou','30/11 19:40'],['br','Você aprova','aguardando'],['ne','Escala atualizada','os dois e o grupo são avisados']].map((s,i)=>`<div class="lin" style="gap:10px;align-items:flex-start"><span style="width:12px;height:12px;border-radius:50%;margin-top:3px;flex:none;${s[0]=='ok'?'background:var(--ok)':s[0]=='br'?'background:var(--brasa);box-shadow:0 0 0 4px var(--brasa-s)':'border:2px solid var(--fraco)'}"></span><div class="nm"><b style="font-size:12.5px">${s[1]}</b><span style="font-size:11.5px">${s[2]}</span></div></div>`).join('')}
+    <div class="in" style="font-size:12.5px;margin-top:auto"><span class="ph">Observação para os dois (opcional)…</span></div>
+    <div class="lin" style="gap:10px"><span class="btn" style="flex:1;justify-content:center">Recusar</span><span class="btn br" style="flex:1.6;justify-content:center">${ic('check','s')}Aprovar e avisar</span></div>
+   </div>
+  </div>
+ </div>
+</div>`)};
+
+/* 23 · disponibilidade do militar para o próximo mês (o gerador respeita) */
+const DISP={5:['in','Curso de APH'],6:['in','Curso de APH'],12:['in','Consulta'],19:['pf','Aniversário da filha'],24:['in','Particular'],25:['in','Particular'],31:['pf','Viagem']};
+function mes(d0,n,cel){let h='';for(let i=0;i<d0;i++)h+='<span></span>';for(let d=1;d<=n;d++)h+=cel(d);return h}
+const celD=(d,sz)=>{const x=DISP[d];const sel=[24,25].includes(d);const fer=d==1;
+ return `<span style="height:${sz}px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 ${sz>50?14:12.5}px var(--d);position:relative;
+ ${x?(x[0]=='in'?'background:var(--crit-s);color:var(--crit)':'background:var(--ambar-s);color:var(--ambar-t);border:1.5px dashed var(--ambar)'):fer?'background:var(--fundo);color:var(--brasa-t)':'background:var(--fundo);color:var(--tinta)'};${sel?'outline:2px solid var(--tinta);outline-offset:1px':''}">${d}${sz>50&&x?`<i style="font:500 9.5px var(--t);font-style:normal;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x[1]}</i>`:''}${fer&&sz>50?'<i style="font:500 9.5px var(--t);font-style:normal">feriado</i>':''}${d==15?'<b style="position:absolute;right:-5px;top:8px;bottom:8px;width:2px;background:var(--brasa);border-radius:2px"></b>':''}</span>`};
+S['23-disponibilidade']={html:()=>shell('escala','Sd BM Costa · Janeiro de 2027 · prazo até 20/12','Minha <span class="it" style="font-size:30px">disponibilidade</span>',`
+<div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
+ <div class="c" style="gap:12px">
+  <div class="lin esp"><div class="lin" style="gap:10px"><span class="bt" style="transform:scaleX(-1)">${ic('seta','s')}</span><h2 style="font-size:22px">Janeiro <span class="it" style="font-size:26px">2027</span></h2><span class="bt">${ic('seta','s')}</span></div>
+   <div class="lin" style="gap:14px;font:500 11.5px var(--t);color:var(--suave)"><span class="lin" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--crit-s)"></i>Indisponível</span><span class="lin" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--ambar-s);border:1.5px dashed var(--ambar)"></i>Prefiro não</span><span class="lin" style="gap:6px"><i style="width:12px;height:2px;background:var(--brasa)"></i>Ciclo 1 | Ciclo 2</span></div></div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font:600 11px var(--t);color:var(--suave);letter-spacing:.06em">${['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(d=>`<span>${d}</span>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">${mes(5,31,d=>celD(d,92))}</div>
+  <div class="lin" style="gap:10px;padding:10px 14px;border-radius:14px;background:var(--fundo);font-size:12.5px;color:var(--suave)">${ic('escala','s')}<span>Toque num dia ou arraste para marcar vários. O gerador <b style="color:var(--tinta)">nunca</b> escala você num dia indisponível e <b style="color:var(--tinta)">tenta</b> evitar os dias de preferência.</span></div>
+ </div>
+ <div class="col" style="gap:16px">
+  <div class="c" style="gap:12px"><div class="lin esp"><span class="r">Marcando · 24 e 25/01</span><span class="bt">${ic('x','s')}</span></div>
+   <div class="campo"><label>Tipo</label>${pil(['Indisponível','Prefiro não'])}</div>
+   <div class="campo"><label>Motivo</label><div class="lin" style="gap:6px;flex-wrap:wrap">${['Curso','Consulta','Particular','Estudo','Família','Outro'].map((m,i)=>`<span class="selo ${i==2?'s-br':'s-ne'}" style="padding:6px 11px;font-size:12px">${m}</span>`).join('')}</div></div>
+   <div class="campo"><label>Detalhe (só o escalante vê)</label><div class="in" style="font-size:13px">Casamento do irmão em Macapá</div></div>
+   <div class="lin esp" style="font-size:12.5px"><span class="lin" style="gap:8px;color:var(--suave)">${ic('clip','s')}Anexar comprovante</span><span class="small">opcional</span></div>
+   <span class="btn p" style="justify-content:center">Salvar os 2 dias</span></div>
+  <div class="c" style="gap:8px"><span class="r">Seu mês</span>
+   ${[['Indisponível','5 de 6 dias','s-crit'],['Prefiro não','2 de 4 dias','s-am'],['Enviado ao escalante','ainda não','s-ne']].map(r=>`<div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">${r[0]}</span><span class="selo ${r[2]}" style="padding:3px 9px">${r[1]}</span></div>`).join('')}
+   <div class="meta" style="margin:6px 0 2px"><i style="width:63%"></i></div><span class="small">Faltam 19 dias para o prazo. Depois de 20/12, só por pedido de impedimento.</span>
+   <span class="btn br" style="justify-content:center;padding:13px;margin-top:6px">Enviar ao escalante</span></div>
+  <div class="c" style="gap:6px;padding:14px 18px"><div class="lin esp"><span class="r">Na unidade</span><b style="font:600 13px var(--t)">31 de 42 já enviaram</b></div><div class="meta" style="margin:4px 0 0"><i style="width:74%;background:var(--ok)"></i></div></div>
+ </div>
+</div>`)};
+
+/* 24 · relatório mensal para o comando (PDF) */
+const REL_H=[['1º Sgt BM Lima','Chefe de guarnição',192,'s-am'],['3º Sgt BM Souza','Condutor',168,'s-ok'],['Sd BM Costa','Socorrista',168,'s-ok'],['Cb BM Rocha','Condutor',120,'s-crit'],['Sd BM Nunes','Combatente',144,'s-ok']];
+const papel=(esc)=>`<div style="width:${esc?'100%':'560px'};aspect-ratio:210/297;background:#fff;color:#1d1416;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:${esc?22:34}px;display:flex;flex-direction:column;gap:${esc?10:14}px;font:400 ${esc?8:10}px/1.4 var(--t);overflow:hidden">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #cc200d;padding-bottom:${esc?8:10}px"><div><b style="display:block;font:600 ${esc?11:14}px var(--d)">1º Grupamento de Bombeiros Militar</b><span style="color:#7a6a6e">Relatório mensal da escala · Novembro de 2026</span></div><div style="text-align:right;color:#7a6a6e">Gerado em 01/12/2026 08:00<br>EscalaMe · nº 2026-11</div></div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:${esc?6:8}px">${[['Cobertura','99,1%','424 de 428 vagas'],['Plantões','420','2 ciclos'],['Faltas · atrasos','1 · 6','média 14 min'],['Trocas','14','2 recusadas']].map(k=>`<div style="background:#f6efed;border-radius:6px;padding:${esc?6:9}px"><span style="color:#7a6a6e;font-size:.9em">${k[0]}</span><b style="display:block;font:600 ${esc?14:19}px var(--d);margin:2px 0">${k[1]}</b><span style="color:#7a6a6e;font-size:.85em">${k[2]}</span></div>`).join('')}</div>
+ <div><b style="font:600 ${esc?9.5:11.5}px var(--d)">Cobertura por setor</b>${[['ABT-12',100],['UR-03',97],['Guarita',98],['Sala de rádio',100],['Apoio operacional',100]].map(s=>`<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="width:${esc?70:96}px">${s[0]}</span><i style="flex:1;height:${esc?5:6}px;border-radius:9px;background:#f1e6e3;position:relative;overflow:hidden"><i style="position:absolute;inset:0;width:${s[1]}%;background:${s[1]<99?'#b45309':'#cc200d'};border-radius:9px"></i></i><span style="width:30px;text-align:right">${s[1]}%</span></div>`).join('')}</div>
+ <div><b style="font:600 ${esc?9.5:11.5}px var(--d)">Horas por militar · faixa 144h a 192h</b><table style="width:100%;border-collapse:collapse;margin-top:4px;font-size:1em"><tr style="color:#7a6a6e;text-align:left"><th style="padding:3px 0;font-weight:500">Militar</th><th style="font-weight:500">Função</th><th style="font-weight:500;text-align:right">Horas</th><th style="font-weight:500;text-align:right">Situação</th></tr>
+  ${REL_H.map(r=>`<tr style="border-top:1px solid #eadfdc"><td style="padding:${esc?2:4}px 0">${r[0]}</td><td style="color:#7a6a6e">${r[1]}</td><td style="text-align:right">${r[2]}h</td><td style="text-align:right;color:${r[3]=='s-crit'?'#b91c1c':r[3]=='s-am'?'#b45309':'#1f7345'}">${r[3]=='s-crit'?'abaixo · atestado':r[3]=='s-am'?'no limite':'na faixa'}</td></tr>`).join('')}<tr style="border-top:1px solid #eadfdc;color:#7a6a6e"><td colspan="4" style="padding:${esc?2:4}px 0">+ 37 militares · lista completa no anexo</td></tr></table></div>
+ <div><b style="font:600 ${esc?9.5:11.5}px var(--d)">Ocorrências do mês</b><ul style="margin:4px 0 0;padding-left:14px;color:#3a2e31"><li>5 afastamentos (3 atestados, 2 cursos), todos cobertos.</li><li>UR-03 ficou 2 plantões com 2 de 3 militares (18 e 27/11).</li><li>Equidade: diferença máx. de 2 quartos noturnos entre militares.</li></ul></div>
+ <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px"><div style="flex:1;border-top:1px solid #1d1416;padding-top:4px">Cap BM Ferreira · Escalante<br><span style="color:#7a6a6e">assinado digitalmente em 01/12/2026</span></div><div style="flex:1;border-top:1px solid #1d1416;padding-top:4px">Cmt do 1º GBM<br><span style="color:#7a6a6e">visto</span></div></div>
+</div>`;
+S['24-relatorio-mensal']={html:()=>shell('hist','1º GBM · gerado automaticamente todo dia 1 às 08:00','Relatório de <span class="it" style="font-size:30px">novembro</span>',`
+<div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
+ <div class="c" style="align-items:center;justify-content:flex-start;background:var(--fundo);padding:18px;overflow:hidden;gap:10px">
+  <div class="lin esp" style="width:560px"><span class="r">Prévia · página 1 de 3</span><div class="lin" style="gap:6px"><span class="bt">${ic('mais','s')}</span><span class="small">100%</span></div></div>${papel()}</div>
+ <div class="col" style="gap:16px">
+  <div class="c" style="gap:12px">
+   <div class="campo"><label>Período</label><div class="in" style="font-size:13px">Novembro de 2026 · ciclos 1 e 2<span class="ph">▾</span></div></div>
+   <div class="campo"><label>Seções</label>${[['Resumo e cobertura',1],['Horas por militar',1],['Faltas e atrasos',1],['Trocas e afastamentos',1],['Equidade (noturnos, fins de semana)',1],['Lista completa em anexo',1],['Comparar com outubro',0]].map(o=>`<div class="lin esp" style="font-size:13px;padding:3px 0"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join('')}</div>
+   <div class="campo"><label>Assinatura</label><div class="lin esp" style="font-size:13px"><span>Assinar como Cap BM Ferreira</span><i class="tg on"></i></div><span class="small">Dados de saúde dos atestados não aparecem: só “atestado”.</span></div>
+  </div>
+  <div class="c" style="gap:10px"><div class="campo"><label>Enviar para</label><div class="in" style="font-size:13px">Cmt do 1º GBM · e-mail institucional</div></div>
+   <div class="lin" style="gap:10px"><span class="btn" style="flex:1;justify-content:center">${ic('down','s')}Baixar PDF</span><span class="btn br" style="flex:1.3;justify-content:center">Enviar ao comando</span></div>
+   <div class="lin esp" style="font-size:12px;color:var(--suave)"><span>Também em planilha (CSV)</span><span class="lin" style="gap:4px;color:var(--brasa-t);font-weight:600">${ic('down','s')}novembro.csv</span></div></div>
+  <div class="c" style="gap:6px;padding:14px 18px"><span class="r">Meses anteriores</span>${[['Outubro','enviado 01/11'],['Setembro','enviado 01/10']].map(m=>`<div class="lin esp" style="font-size:13px;padding:3px 0"><span>${m[0]}</span><span class="small">${m[1]}</span></div>`).join('')}</div>
+ </div>
+</div>`)};
