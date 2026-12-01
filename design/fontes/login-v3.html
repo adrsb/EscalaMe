@@ -88,4 +88,9 @@ if(v==='a'||v==='c'){
  g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#ff6b52'}" stroke="#ff6b52" stroke-width="1.5" filter="url(#gl)"/>`).join('');
 }
 s.innerHTML=g;
+// paleta alternativa: ?c=fogo | sangue
+const PAL={fogo:{'#e8553d':'#e63b11','#ff6b52':'#ff5a1f','#ff7a5e':'#ff7a1a','#c8432c':'#c22a0c','#a8321f':'#8f1d07','#bf3a24':'#b8300d','232,85,61':'230,59,17','255,107,82':'255,90,31'},
+ sangue:{'#e8553d':'#d0121f','#ff6b52':'#ef2b3a','#ff7a5e':'#e8333f','#c8432c':'#a80d18','#a8321f':'#6e0710','#bf3a24':'#b00f1b','232,85,61':'208,18,31','255,107,82':'239,43,58'}}[q.get('c')];
+if(PAL){const rep=t=>Object.entries(PAL).reduce((a,[k,v])=>a.split(k).join(v),t);
+ document.querySelectorAll('style').forEach(e=>e.textContent=rep(e.textContent));document.body.innerHTML=rep(document.body.innerHTML);}
 </script></body></html>
