@@ -19,7 +19,7 @@
 /* faixa de destaque com saudação (v60) */
 .faixa{border-radius:28px;padding:24px 28px;background:linear-gradient(120deg,var(--carvao) 0%,#2a2226 55%,#4a2119 100%);color:#f7f3f4;position:relative;overflow:hidden;display:flex;gap:24px;align-items:center;box-shadow:var(--sombra-el)}
 :root[data-theme=dark] .faixa{border:1px solid var(--linha);background:linear-gradient(120deg,#1d1a1e 0%,#241c1f 55%,#3e1d16 100%)}
-.faixa:before{content:"";position:absolute;right:120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,107,82,.35),transparent)}
+.faixa:before{content:"";position:absolute;right:120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,31,.35),transparent)}
 .faixa .r{color:#c9b8be}
 .chip-v{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font:600 11px var(--t);color:#f7f3f4}
 .chip-v i{width:6px;height:6px;border-radius:50%;background:#5cc48a;box-shadow:0 0 0 3px rgba(92,196,138,.2)}
@@ -33,14 +33,14 @@
 .anel .mid span{font:500 11px var(--t);color:#c9b8be}
 /* barra de horas com marcador de faixa */
 .meta{position:relative;height:12px;border-radius:999px;background:var(--hach);margin:18px 0 6px}
-.meta i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--brasa),#f08a4b)}
+.meta i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--brasa),#ff7a1a)}
 .meta b{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--tinta);border-radius:2px}
 .meta b span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 10px var(--t);padding:3px 7px;border-radius:999px;background:var(--carvao);color:#fff;white-space:nowrap}
 /* barras hachuradas (equidade) */
 .hbars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:26px}
 .hbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
 .hbars u{width:100%;max-width:34px;border-radius:999px;background:var(--hach);border:1px solid var(--linha);position:relative;text-decoration:none}
-.hbars u.on{background:linear-gradient(180deg,#f08a4b,var(--brasa));border:0;box-shadow:var(--brilho)}
+.hbars u.on{background:linear-gradient(180deg,#ff7a1a,var(--brasa));border:0;box-shadow:var(--brilho)}
 .hbars u.on:before{content:attr(data-v);position:absolute;top:-28px;left:50%;transform:translateX(-50%);font:600 11px var(--m);padding:4px 8px;border-radius:999px;background:var(--carvao);color:#fff}
 .hbars u.on:after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--carvao);transform:translateX(-50%);border:2px solid #fff}
 .hbars span{font:600 10px var(--t);color:var(--suave)}
@@ -61,7 +61,7 @@
 .dots{display:grid;gap:7px 0;align-items:center}
 .dots .hh{font:500 11px var(--m);color:var(--suave)}
 .dots .d{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--linha);justify-self:center;display:grid;place-items:center;font:600 9px var(--t)}
-.dots .d.e{background:var(--brasa);border-color:var(--brasa);box-shadow:0 6px 14px rgba(232,85,61,.35)}
+.dots .d.e{background:var(--brasa);border-color:var(--brasa);box-shadow:0 6px 14px rgba(220,56,16,.35)}
 .dots .d.e:after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
 .dots .d.n{background:var(--noite-t);border-color:var(--noite-t);box-shadow:0 6px 14px rgba(75,63,107,.3)}
 .dots .d.n:after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
@@ -88,5 +88,5 @@
 .tabbar .lbl{position:absolute;bottom:7px;font:600 10px var(--t);color:var(--brasa)}
 /* anexo que enche com o progresso */
 .up{position:relative;overflow:hidden;border-radius:999px;padding:14px 18px;border:1px solid var(--linha);background:var(--cartao);display:flex;gap:10px;align-items:center;font:600 13px var(--t)}
-.up:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,var(--brasa-s),rgba(232,85,61,.28))}
+.up:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:linear-gradient(90deg,var(--brasa-s),rgba(220,56,16,.28))}
 .up>*{position:relative}
