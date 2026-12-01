@@ -157,11 +157,16 @@ ${k==0?`<div><div class="eyebrow">Terça, 01/12 · Ciclo 1</div><h1 style="font-
 <span class="btn br" style="justify-content:center;padding:14px">Lançar e avisar</span>`}
 </div><div class="tabbar">${['painel','escala','afast','militares','sino'].map((n,i)=>{const on=(k==0&&i==0)||(k==1&&i==2);return on?`<span style="width:48px;display:grid;place-items:center;position:relative;height:66px"><span class="curva">${ic(n)}</span><span class="lbl">${k==0?'Início':'Afastar'}</span></span>`:`<span class="ic" style="width:48px">${ic(n)}</span>`}).join('')}</div></div>`).join('')}</div>`};
 
+// estado da escala: rascunho → prévia → confirmações → publicada, com prazo
+const ESTADO=(claro)=>{const st=[['Rascunho','gerado 30/11',2],['Prévia','envio 09/12',1],['Confirmações','48h · até 11/12',0],['Publicada','16/12',0]];
+ const c1=claro?'var(--tinta)':'#fff',c2=claro?'var(--suave)':'#c9b8be',ln=claro?'var(--linha)':'rgba(255,255,255,.16)';
+ return `<div style="display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:4px 0 2px"><i style="position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:${ln}"></i><i style="position:absolute;left:12.5%;width:12%;top:9px;height:2px;background:var(--brasa)"></i>
+ ${st.map(x=>`<div style="text-align:center;position:relative"><span style="display:block;margin:0 auto 6px;width:20px;height:20px;border-radius:50%;${x[2]==2?'background:var(--brasa);box-shadow:0 0 0 5px rgba(240,68,40,.25)':x[2]==1?'background:'+(claro?'var(--cartao)':'#2a2226')+';border:2px dashed var(--brasa)':'background:'+(claro?'var(--cartao)':'#2a2226')+';border:2px solid '+ln}"></span><b style="display:block;font:600 12px var(--t);color:${x[2]?c1:c2}">${x[0]}</b><span style="font:500 10.5px var(--t);color:${c2}">${x[1]}</span></div>`).join('')}</div>`};
 /* v3 · painel do escalante: atenção primeiro, próximos 7 dias, guarnição de hoje, horas que escalam para 42 */
 const ATENCAO=[['s-crit','UR-03 sem condutor hoje','Cb BM Rocha afastado por atestado','Sugerir substituto','br'],
  ['s-crit','Guarita sem sentinela amanhã','02/12 · quarto de hora ainda não gerado','Gerar quarto','p'],
  ['s-br','Cb BM Rocha 48h abaixo do mínimo','96h de 144h no ciclo 1','Mover de ciclo',''],
- ['s-ne','11 não confirmaram a prévia','prazo hoje às 18:00','Lembrar no grupo','']];
+ ['s-ne','Rascunho do ciclo 2 tem 4 conflitos','prévia vai aos militares em 09/12','Revisar','']];
 const SETS7=[['ABT-12',4,[4,4,4,4,3,4,4]],['UR-03',3,[2,2,3,3,3,3,3]],['Guarita',1,[0,0,1,1,0,1,1]],['Sala de rádio',1,[1,1,1,1,1,1,1]],['Apoio operacional',1,[1,1,1,1,1,1,1]]];
 const PED7={'2|4':1,'0|4':0};// Guarita sáb: pedido pendente
 const GUARN=[['ABT-12','4/4','s-ok',[['LI','1º Sgt BM Lima','Chefe de guarnição · xerife',0],['SO','3º Sgt BM Souza','Condutor',1],['NU','Sd BM Nunes','Combatente',3],['RE','Sd BM Reis','Combatente',4]]],
@@ -170,12 +175,12 @@ const GUARN=[['ABT-12','4/4','s-ok',[['LI','1º Sgt BM Lima','Chefe de guarniç�
 ];
 S['03-painel-escalante-v3']={html:()=>shell('painel','Terça, 1 de dezembro · 1º GBM','Boa noite, Cap BM Ferreira',`
 <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px">
- <div class="faixa" style="padding:22px 26px">
-  <div class="col" style="gap:12px;flex:1;position:relative">
-   <div class="lin"><span class="chip-v"><i></i>Ciclo 1 · dia 1 de 15</span><span class="chip-v">Prévia · 31 de 42 confirmaram</span></div>
-   <h2 style="font:600 30px/1.1 var(--d);letter-spacing:-.02em;margin:0">O ciclo 1 está <span class="it" style="font-size:36px">quase fechado</span></h2>
-   <div class="lin" style="gap:30px">${[['1|4','no plantão de hoje'],['5|/|6','setores completos'],['3|8>9','militares na faixa']].map(k=>`<div><div style="font:600 28px var(--d)">${odo(k[0])}</div><span class="r" style="letter-spacing:.04em;text-transform:none;font-size:12px">${k[1]}</span></div>`).join('')}</div>
-   <div class="lin" style="margin-top:2px"><span class="btn cl">${ic('escala','s')}Abrir a escala do ciclo</span></div>
+ <div class="faixa" style="padding:20px 24px">
+  <div class="col" style="gap:10px;flex:1;position:relative">
+   <div class="lin esp"><span class="chip-v"><i></i>Ciclo 1 em andamento · dia 1 de 15</span><span class="r" style="color:#c9b8be;text-transform:none;letter-spacing:0;font-size:12px">14 no plantão · 5/6 setores · 39 na faixa</span></div>
+   <h2 style="font:600 26px/1.1 var(--d);letter-spacing:-.02em;margin:0">Ciclo 2 <span class="it" style="font-size:32px">em rascunho</span> · prévia em 8 dias</h2>
+   ${ESTADO()}
+   <div class="lin" style="margin-top:2px"><span class="btn cl">${ic('escala','s')}Revisar o rascunho do ciclo 2</span><span class="btn vd">Abrir o ciclo 1</span></div>
   </div>
  </div>
  <div class="c" style="gap:4px;padding:16px 18px">
@@ -217,3 +222,78 @@ S['03-painel-escalante-v3']={html:()=>shell('painel','Terça, 1 de dezembro · 1
   ${[['Quartos noturnos','diferença máx. 2','s-ok'],['Plantões em fim de semana','diferença máx. 1','s-ok'],['Feriado 08/12','4 escalados · rodízio ok','s-ne']].map(x=>`<div class="lin esp" style="font-size:12.5px"><span style="color:var(--suave)">${x[0]}</span><span class="selo ${x[2]}" style="padding:3px 8px">${x[1]}</span></div>`).join('')}
  </div>
 </div>`)};
+
+/* 19 · quem pode cobrir (gaveta lateral sobre o painel) */
+const CAND=[['ME','Cb BM Melo','Ciclo 2 · canga do Cb BM Rocha',2,24,['canga','condutor válido até 10/12','folga há 3 dias'],'Mais indicado'],
+ ['PR','3º Sgt BM Prado','Ciclo 2 · Chefe de guarnição',4,32,['condutor válido','sobreaviso hoje'],''],
+ ['PI','Sd BM Pires','Ciclo 2 · Socorrista',6,24,['condutor válido','folga há 2 dias'],'']];
+const NAOPODE=[['Sd BM Nunes','plantão ontem · descanso mínimo de 24h'],['Sd BM Reis','sem qualificação de condutor'],['Sd BM Lopes','férias até 30/12']];
+function cobrir(compacto){return `
+ <div class="lin" style="gap:6px;flex-wrap:wrap">${['qualificado','descanso mínimo','livre no dia','dentro da faixa'].map(f=>`<span class="selo s-ok" style="padding:4px 9px">${ic('check','s')}${f}</span>`).join('')}</div>
+ <span class="r" style="margin-top:4px">3 podem cobrir · ordem sugerida</span>
+ ${CAND.map((c,i)=>`<div style="border:1px solid ${i==0?'var(--brasa)':'var(--linha)'};background:${i==0?'var(--brasa-s)':'transparent'};border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+  <div class="lin" style="gap:10px"><span class="av-m" style="background:${COR[c[3]]};color:#fff;border:0;width:34px;height:34px">${c[0]}</span><div class="nm" style="flex:1"><b>${c[1]}</b><span>${c[2]}</span></div>${c[6]?`<span class="selo s-br" style="padding:4px 8px">${c[6]}</span>`:''}</div>
+  <div class="lin" style="gap:8px"><span class="mono" style="font-size:11.5px;width:96px">${c[4]}h no ciclo</span><div class="meta" style="flex:1;height:5px;margin:0"><i style="width:${c[4]/2.2}%"></i><b style="left:66%;top:-3px;bottom:-3px;width:1.5px"></b><b style="left:88%;top:-3px;bottom:-3px;width:1.5px"></b></div></div>
+  <div class="lin" style="gap:6px;flex-wrap:wrap">${c[5].map(t=>`<span class="selo ${/até|sobreaviso/.test(t)?'s-am':'s-ne'}" style="padding:3px 8px;font-size:11px">${t}</span>`).join('')}${i==0?'':`<span class="btn" style="margin-left:auto;padding:5px 11px;font-size:11.5px">Escolher</span>`}</div></div>`).join('')}
+ <details open style="font-size:12.5px"><summary class="r" style="list-style:none;margin:2px 0 6px">Não podem · 3</summary>${NAOPODE.map(n=>`<div class="lin esp" style="padding:4px 0;color:var(--suave)"><span>${n[0]}</span><span style="font-size:11.5px">${n[1]}</span></div>`).join('')}</details>`}
+S['19-quem-pode-cobrir']={html:()=>S['03-painel-escalante-v3'].html()+`<div class="veu" style="place-items:stretch end;padding:16px"><div class="modal" style="width:500px;height:100%;border-radius:28px;gap:12px;overflow:hidden">
+ <div class="lin esp"><div><div class="eyebrow">UR-03 · Condutor · Ter 01/12 · 08:00 → 08:00</div><h1 style="font-size:26px">Quem pode <span class="it" style="font-size:30px">cobrir?</span></h1></div><span class="bt">${ic('x','s')}</span></div>
+ <div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--crit-s);color:var(--crit);font-size:12.5px">${ic('afast','s')}<span>Vaga de <b>Cb BM Rocha</b>, afastado por atestado (01 e 02/12)</span></div>
+ ${cobrir()}
+ <div class="lin" style="margin-top:auto;gap:10px"><span class="lin" style="font-size:12.5px;gap:8px;flex:1"><i class="tg on"></i>Avisar no grupo da escala</span><span class="btn br" style="padding:13px 18px">Escalar Cb BM Melo</span></div></div></div>`};
+
+/* 20 · passagem de serviço às 08:00 (xerife confirma quem assumiu) */
+const PASS=[['ABT-12',[['LI','1º Sgt BM Lima','Chefe de guarnição','ok','07:41',0],['SO','3º Sgt BM Souza','Condutor','ok','07:52',1],['NU','Sd BM Nunes','Combatente','ok','07:48',3],['RE','Sd BM Reis','Combatente','at','08:25',4]]],
+ ['UR-03',[['AL','Sd BM Almeida','Socorrista · apoio','ok','07:39',5],['TE','Sd BM Teles','Socorrista','ok','07:55',6],['ME','Cb BM Melo','Condutor · substituto','ok','07:58',2]]],
+ ['Sala de rádio',[['VA','Sd BM Vaz','Rádio-operador','pend','—',7]]]];
+const stBtn=(st)=>['ok','at','fl'].map(k=>{const on=k===st;const lab={ok:'Presente',at:'Atrasado',fl:'Faltou'}[k],cls={ok:'s-ok',at:'s-am',fl:'s-crit'}[k];return `<span class="selo ${on?cls:'s-ne'}" style="padding:5px 10px;${on?'':'opacity:.75'}">${on&&k=='ok'?ic('check','s'):''}${lab}</span>`}).join('');
+S['20-passagem-servico']={html:()=>shell('escala','Terça, 01/12 · troca às 08:00 · xerife 1º Sgt BM Lima','Passagem de <span class="it" style="font-size:30px">serviço</span>',`
+<div style="display:grid;grid-template-columns:1fr 360px;gap:16px;flex:1;min-height:0">
+ <div class="c" style="gap:6px">
+  <div class="lin esp"><span class="r">Quem assumiu o plantão</span><span class="small">toque para marcar · hora real de chegada</span></div>
+  ${PASS.map(g=>`<b style="font:600 14px var(--d);margin-top:8px">${g[0]}</b>${g[1].map(m=>`<div class="lin" style="gap:12px;padding:7px 0;border-top:1px solid var(--linha)"><span class="av-m" style="background:${COR[m[5]]};color:#fff;border:0;width:32px;height:32px">${m[0]}</span><div class="nm" style="width:240px"><b>${m[1]}</b><span>${m[2]}</span></div><div class="lin" style="gap:6px">${stBtn(m[3])}</div><span class="mono" style="margin-left:auto;font-size:13px;${m[3]=='at'?'color:var(--ambar-t)':''}">${m[4]}</span>${m[3]=='at'?'<span class="selo s-am" style="padding:3px 8px">+25 min</span>':''}</div>`).join('')}`).join('')}
+  <div class="lin" style="gap:12px;padding:7px 0;border-top:1px solid var(--linha);color:var(--suave);font-size:12.5px">${ic('hist','s')}Guarita: quarto de hora com 9 militares, confirmado à parte pelo sentinela de cada turno</div>
+ </div>
+ <div class="col" style="gap:16px">
+  <div class="c"><span class="r">Resumo da passagem</span>
+   <div class="lin" style="align-items:baseline;gap:8px"><span class="n">${odo('6>7')}</span><span class="mono">de 8 confirmados</span></div>
+   <div class="meta" style="margin:10px 0 4px"><i style="width:88%"></i></div>
+   ${[['Presentes','7','s-ok'],['Atrasos','1 · 25 min','s-am'],['Faltas','0','s-ne'],['A confirmar','1','s-ne']].map(r=>`<div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">${r[0]}</span><span class="selo ${r[2]}" style="padding:3px 9px">${r[1]}</span></div>`).join('')}</div>
+  <div class="c"><span class="r">Viaturas e material</span>
+   ${[['ABT-12','pronta · 3/4 de água'],['UR-03','pronta · maca ok']].map(v=>`<div class="lin esp" style="font-size:13px"><b>${v[0]}</b><span class="selo s-ok" style="padding:3px 9px">${v[1]}</span></div>`).join('')}
+   <div class="in" style="font-size:13px"><span class="ph">Observações da passagem…</span></div></div>
+  <div class="c" style="gap:12px"><div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">Recebe de</span><b>2º Sgt BM Prado · xerife de 30/11</b></div>
+   <span class="btn br" style="justify-content:center;padding:14px">Confirmar e assinar a passagem</span>
+   <span class="small" style="text-align:center">Os horários reais ficam no histórico e alimentam as análises de pontualidade e cobertura.</span></div>
+ </div>
+</div>`)};
+
+/* 21 · mensagem pronta do plantão de amanhã */
+const MSG=`*Plantão de quarta, 02/12 · 08:00 → 08:00*
+Xerife do dia: 1º Sgt BM Lima
+
+*ABT-12*
+• 1º Sgt BM Lima (chefe)
+• 3º Sgt BM Souza (condutor)
+• Sd BM Costa · Sd BM Nunes
+
+*UR-03*
+• Cb BM Melo (condutor, substitui Cb BM Rocha)
+• Sd BM Almeida · Sd BM Teles
+
+*Sala de rádio:* Sd BM Vaz
+*Guarita:* quarto de hora no app
+*Sobreaviso:* Sd BM Pires, Sd BM Reis
+
+Mudanças desde ontem: Cb BM Rocha afastado (atestado) até 02/12.
+Escala completa: escalame.app/1gbm/02-12`;
+const bolha=(w)=>`<div style="background:var(--ok-s);color:var(--tinta);border-radius:18px 18px 4px 18px;padding:14px 16px;font:400 13px/1.5 var(--t);white-space:pre-wrap;max-width:${w}px;box-shadow:var(--sombra)">${MSG.replace(/\*([^*]+)\*/g,'<b>$1</b>')}<div style="text-align:right;font:500 10.5px var(--t);color:var(--suave);margin-top:4px">22:23 ✓✓</div></div>`;
+S['21-mensagem-plantao']={html:()=>S['03-painel-escalante-v3'].html()+`<div class="veu"><div class="modal" style="width:880px;flex-direction:row;gap:24px;padding:24px">
+ <div style="flex:1;background:var(--fundo);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="r" style="align-self:flex-start">Prévia no grupo · Escala 1º GBM</span>${bolha(400)}</div>
+ <div class="col" style="width:340px;gap:14px">
+  <div class="lin esp"><h1 style="font-size:24px">Mensagem do <span class="it" style="font-size:28px">plantão</span></h1><span class="bt">${ic('x','s')}</span></div>
+  <div class="campo"><label>Dia</label>${pil(['Hoje','Amanhã 02/12','Escolher'],1)}</div>
+  <div class="campo"><label>Incluir</label>${[['Guarnição por viatura',1],['Quarto de hora',0],['Sobreaviso',1],['Mudanças desde a última mensagem',1],['Link da escala completa',1]].map(o=>`<div class="lin esp" style="font-size:13px;padding:3px 0"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join('')}</div>
+  <div class="campo"><label>Envio automático</label><div class="in" style="font-size:13px">Todo dia às 20:00 · só se houver mudança<span class="ph">▾</span></div></div>
+  <div class="lin" style="gap:10px;margin-top:auto"><span class="btn" style="flex:1;justify-content:center">Copiar texto</span><span class="btn br" style="flex:1.4;justify-content:center">${ic('wa','s')}Abrir no WhatsApp</span></div>
+ </div></div></div>`};

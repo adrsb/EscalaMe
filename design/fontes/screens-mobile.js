@@ -39,10 +39,10 @@ M['03-painel-escalante']={html:()=>mshell({tab:'painel',eyebrow:'Terça, 01/12 �
 ${cart('',`<div class="lin esp"><div class="lin"><span class="r">Atenção agora</span><span class="selo s-crit" style="padding:3px 8px">2 críticos</span></div><span class="small">ver 4</span></div>
  ${[['crit','UR-03 sem condutor hoje','Cb BM Rocha afastado','Substituto','br'],['crit','Guarita sem sentinela amanhã','quarto de hora não gerado','Gerar','p'],['brasa','Cb BM Rocha 48h abaixo','96h de 144h','Mover','']].map(a=>`<div class="li" style="padding:9px 0;gap:10px"><i style="width:8px;height:8px;border-radius:50%;flex:none;background:var(--${a[0]})"></i><div class="nm"><b style="font-size:13px">${a[1]}</b><span>${a[2]}</span></div><span class="btn ${a[4]}" style="padding:6px 11px;font-size:11.5px">${a[3]}</span></div>`).join('')}`)}
 <div class="faixa"><div class="col" style="gap:12px;position:relative">
- <div class="lin" style="flex-wrap:wrap;gap:6px"><span class="chip-v"><i></i>Ciclo 1 · dia 1 de 15</span><span class="chip-v">31 de 42 confirmaram</span></div>
- <h2 style="font:600 24px/1.12 var(--d);letter-spacing:-.02em;margin:0">O ciclo 1 está <span class="it" style="font-size:28px">quase fechado</span></h2>
- <div class="kpis">${[['1|4','no plantão de hoje'],['5|/|6','setores completos'],['3|8>9','na faixa de horas']].map(k=>`<div><b>${odo(k[0])}</b><span>${k[1]}</span></div>`).join('')}</div>
- <span class="btn cl" style="justify-content:center">${ic('escala','s')}Abrir a escala do ciclo</span></div></div>
+ <div class="lin" style="flex-wrap:wrap;gap:6px"><span class="chip-v"><i></i>Ciclo 1 · dia 1 de 15</span><span class="chip-v">14 no plantão · 5/6 setores</span></div>
+ <h2 style="font:600 23px/1.12 var(--d);letter-spacing:-.02em;margin:0">Ciclo 2 <span class="it" style="font-size:27px">em rascunho</span><br>prévia em 8 dias</h2>
+ <div style="font-size:0">${ESTADO().replace(/font:600 12px/g,'font:600 10.5px').replace(/font:500 10.5px/g,'font:500 9.5px')}</div>
+ <span class="btn cl" style="justify-content:center">${ic('escala','s')}Revisar o rascunho do ciclo 2</span></div></div>
 ${cart('',`<div class="lin esp"><span class="r">Próximos 7 dias</span><span class="small">composição</span></div>
  <table class="mg" style="border-spacing:3px 4px"><colgroup><col style="width:70px">${'<col>'.repeat(7)}</colgroup>
  <tr><th></th>${['01','02','03','04','05','06','07'].map((d,i)=>`<th class="${i==0?'hj':''}">${d}</th>`).join('')}</tr>
@@ -200,3 +200,25 @@ M['18-paleta-comandos']={html:()=>`<div class="tela"><div class="sb"><b>22:23</b
 <div class="grp" style="border-top:1px solid var(--linha)"><span>Ações com Sd BM Costa</span>${[['afast','Lançar afastamento'],['volta','Trocar plantão de 04/12'],['escala','Ver plantões no ciclo'],['wa','Chamar no WhatsApp']].map(a=>`<div class="op">${ic(a[0],'s')}<span style="flex:1">${a[1]}</span></div>`).join('')}</div>
 <div class="grp" style="border-top:1px solid var(--linha)"><span>Ir para</span>${[['escala','Escala do ciclo 1'],['config','Parâmetros da unidade']].map(a=>`<div class="op">${ic(a[0],'s')}<span style="flex:1">${a[1]}</span></div>`).join('')}</div></div>
 <span class="small" style="text-align:center">Busque militar, setor, data ou o que você quer fazer.</span></div></div>`};
+
+/* 19 · quem pode cobrir */
+M['19-quem-pode-cobrir']={html:()=>mshell({tab:'painel',back:1,eyebrow:'UR-03 · Condutor · Ter 01/12',title:'Quem pode <span class="it" style="font-size:27px">cobrir?</span>',acts:'',body:`
+<div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--crit-s);color:var(--crit);font-size:12.5px">${ic('afast','s')}<span>Vaga de <b>Cb BM Rocha</b>, afastado por atestado</span></div>
+<div class="c" style="gap:10px">${cobrir()}</div>
+<div class="lin esp" style="font-size:13px"><span>Avisar no grupo da escala</span><i class="tg on"></i></div>
+<span class="btn br lg">Escalar Cb BM Melo</span>`})};
+
+/* 20 · passagem de serviço (feita pelo xerife no celular) */
+M['20-passagem-servico']={html:()=>mshell({tab:'escala',eyebrow:'Ter 01/12 · troca às 08:00 · xerife',title:'Passagem de <span class="it" style="font-size:27px">serviço</span>',acts:'',body:`
+<div class="c" style="flex-direction:row;align-items:center;gap:14px"><div><span class="r">Confirmados</span><div class="lin" style="align-items:baseline;gap:6px"><span class="n">7</span><span class="mono">de 8</span></div></div>
+ <div class="col" style="gap:4px;margin-left:auto;align-items:flex-end"><span class="selo s-ok" style="padding:3px 9px">7 presentes</span><span class="selo s-am" style="padding:3px 9px">1 atraso · 25 min</span></div></div>
+${PASS.map(g=>`<div class="c" style="padding:12px 16px;gap:2px"><span class="r">${g[0]}</span>${g[1].map(m=>`<div class="li" style="padding:9px 0;flex-wrap:wrap;gap:8px 10px"><span class="av-l" style="background:${COR[m[5]]};width:32px;height:32px;font-size:11px">${m[0]}</span><div class="nm"><b style="font-size:13px">${m[1]}</b><span>${m[2]}</span></div><span class="mono" style="font-size:12px;${m[3]=='at'?'color:var(--ambar-t)':''}">${m[4]}</span><div class="lin" style="gap:5px;width:100%;padding-left:42px">${stBtn(m[3])}</div></div>`).join('')}</div>`).join('')}
+<div class="in" style="font-size:13px"><span class="ph">Observações da passagem…</span></div>
+<span class="btn br lg">Confirmar e assinar</span>`})};
+
+/* 21 · mensagem do plantão */
+M['21-mensagem-plantao']={html:()=>mshell({tab:'painel',back:1,eyebrow:'Grupo · Escala 1º GBM',title:'Mensagem do <span class="it" style="font-size:27px">plantão</span>',acts:'',body:`
+<div class="rolar">${pil(['Hoje','Amanhã 02/12','Escolher'],1)}</div>
+<div style="background:var(--cartao);border-radius:22px;padding:14px;display:flex;justify-content:flex-end;border:1px solid var(--linha)">${bolha(320)}</div>
+${cart('Incluir',[['Guarnição por viatura',1],['Sobreaviso',1],['Mudanças desde ontem',1],['Link da escala',1]].map(o=>`<div class="lin esp" style="font-size:13px"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join(''))}
+<div class="acoes"><span class="btn">Copiar texto</span><span class="btn br">${ic('wa','s')}WhatsApp</span></div>`})};
