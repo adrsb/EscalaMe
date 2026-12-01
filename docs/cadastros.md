@@ -6,7 +6,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Identificação**: nome completo*, sigla*, nível* (Comando, Batalhão/Grupamento; lista editável), unidade superior, subunidades (pelotões e postos avançados, cada uma com nome, município e seus setores de serviço), município*, endereço, coordenadas, área de atuação (municípios/bairros), telefone, e-mail institucional, brasão (opcional), situação (ativa/arquivada).
 
-**Responsáveis**: comandante (militar; assina o PDF e dá o visto no relatório mensal), administradores da unidade, escalantes, delegações em vigor.
+**Responsáveis**: comandante (militar; assina o PDF e dá o visto no relatório mensal), escalantes (que também administram a unidade), delegações em vigor.
 
 **Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e não mexe em escalas.
 
@@ -47,7 +47,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Identificação**: matrícula*, nome completo*, nome de guerra*, posto ou graduação* (com histórico de promoções e datas), quadro (lista editável), nº de classificação no curso de formação, data de inclusão, foto (opcional).
 
-**Dados pessoais (só administradores)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
+**Dados pessoais (só escalantes da unidade e administrador geral)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
 
 **Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), cessão como militar de apoio (origem, destino, horas contam na origem).
 
@@ -61,7 +61,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 ## Feriados (pré-carga)
 
-Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), estaduais e municipais são pré-carregados a cada ano pelo município (código IBGE) de cada unidade, a partir de fontes abertas (ex.: conjunto de dados feriados-brasil, feriadosapi.com). O administrador confirma a lista do ano antes de valer, porque feriados municipais mudam por lei local; pode acrescentar, editar ou desativar qualquer data.
+Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), estaduais e municipais são pré-carregados a cada ano pelo município (código IBGE) de cada unidade, a partir de fontes abertas (ex.: conjunto de dados feriados-brasil, feriadosapi.com). O escalante confirma a lista do ano antes de valer, porque feriados municipais mudam por lei local; pode acrescentar, editar ou desativar qualquer data.
 
 ## Catálogo da corporação (fechado em 2026-12-01)
 

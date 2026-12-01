@@ -569,7 +569,7 @@ S['31-acessos']={html:()=>shell('config','Configurações › 1º GBM · só pes
    <span class="btn br" style="justify-content:center;padding:13px">Delegar e avisar</span>
    <span class="small" style="text-align:center">Termina sozinha em 04/01 às 23:59 e fica no histórico.</span></div>
   <div class="c" style="gap:8px;flex:1"><div class="lin esp"><span class="r">Verificação em duas etapas</span><span class="selo s-ok" style="padding:3px 8px">5 de 5 ativas</span></div>
-   <span class="small">Obrigatória para administradores, comandante e escalantes. Para militares é opcional.</span>
+   <span class="small">Obrigatória para administrador geral, comandante e escalantes. Para militares é opcional.</span>
    <div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--fundo);font-size:12.5px;margin-top:auto">${ic('relogio','s')}<span>Código de 6 dígitos num app autenticador, pedido a cada novo aparelho.</span></div></div>
  </div>
 </div>`)};

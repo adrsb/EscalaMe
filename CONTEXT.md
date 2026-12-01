@@ -68,17 +68,13 @@ _Avoid_: Pedido, restrição, disponibilidade
 Dia em que o militar pede para não ser escalado, com motivo, antes da geração do ciclo e dentro do prazo da unidade. Depois de aprovado pelo escalante, vira regra rígida para o gerador. Tem limite de dias por mês configurável por unidade.
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
-**Administrador**:
-Perfil de acesso que define os parâmetros da unidade e cadastra militares. Pode haver vários administradores.
-_Avoid_: Admin, gestor
-
 **Administrador geral**:
 Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Não mexe na escala de nenhuma unidade.
 _Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:
-Perfil de acesso que monta a escala de uma unidade e cadastra militares. Pode haver vários escalantes. Pode delegar o papel a outro militar da unidade por um período com data de fim.
-_Avoid_: Escalador, gestor de escala
+Perfil de acesso que administra uma unidade: define os parâmetros dela, cadastra militares e setores de serviço, e gera, ajusta, divulga a escala e aprova permutas e impedimentos. Pode haver vários escalantes. Pode delegar o papel a outro militar da unidade por um período com data de fim.
+_Avoid_: Escalador, gestor de escala, administrador da unidade (papel que foi unido ao de escalante)
 
 **Comandante**:
 Perfil de acesso do comandante da unidade: vê tudo dela, dá o visto no relatório mensal (na v2, também aprova pedidos de apoio de outras unidades).
@@ -183,7 +179,7 @@ Passagem de um plantão de um militar a outro, sem contrapartida: as horas mudam
 _Avoid_: Doação, cobertura
 
 **Plantão passado**:
-Plantão cujo período já terminou. Fica travado: só aceita substituição e lançamento de afastamento por atestado médico (ambos com documento anexável), feitos pelo escalante ou administrador, com justificativa obrigatória.
+Plantão cujo período já terminou. Fica travado: só aceita substituição e lançamento de afastamento por atestado médico (ambos com documento anexável), feitos pelo escalante, com justificativa obrigatória.
 _Avoid_: Escala fechada, plantão encerrado
 
 **Histórico de alterações**:
