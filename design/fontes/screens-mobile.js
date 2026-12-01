@@ -41,7 +41,7 @@ M['03-painel-escalante']={html:()=>mshell({tab:'painel',eyebrow:'Terça, 01/12 �
  <h2 style="font:600 26px/1.12 var(--d);letter-spacing:-.02em;margin:0">O ciclo 1 está <span class="it" style="font-size:30px">quase fechado</span></h2>
  <div class="kpis">${[['1|4','no plantão de hoje'],['5|/|6','setores completos'],['3|8>9','na faixa de horas']].map(k=>`<div><b>${odo(k[0])}</b><span>${k[1]}</span></div>`).join('')}</div>
  <div class="lin"><span class="btn cl" style="flex:1;justify-content:center">${ic('escala','s')}Abrir a escala</span><span class="btn vd">${ic('wa','s')}Lembrar</span></div></div></div>
-${cart('',`<div class="lin esp"><span class="r">Hoje · 07:30 → 07:30</span><span class="selo s-crit">${ic('alerta','s')}UR-03 sem condutor</span></div>
+${cart('',`<div class="lin esp"><span class="r">Hoje · 08:00 → 08:00</span><span class="selo s-crit">${ic('alerta','s')}UR-03 sem condutor</span></div>
  ${[['ABT-12','Lima, Souza, Costa, Nunes','s-ok','4/4'],['UR-03','Almeida, Barros','s-crit','2/3'],['Guarita','quarto de hora','s-am','0/1'],['Sala de rádio','Pires','s-ok','1/1']].map(s=>`<div class="li" style="padding:9px 0"><div class="nm"><b>${s[0]}</b><span>${s[1]}</span></div><span class="selo ${s[2]}">${s[3]}</span></div>`).join('')}
  <div class="lin esp" style="font-size:12.5px;margin-top:2px"><span style="color:var(--suave)">Xerife do dia</span><b>1º Sgt BM Lima</b></div>`)}
 ${cart('Pedidos para analisar · 3',`<div class="deck" style="height:118px;margin-top:20px">
@@ -54,7 +54,7 @@ ${cart('Alterações recentes',`<div class="feed">
 /* 04 · painel do militar */
 M['04-painel-militar']={html:()=>mshell({tab:'painel',role:'mil',eyebrow:'Terça, 01/12 · Ciclo 1',title:'Bom plantão, <span class="it" style="font-size:27px">Costa</span>',body:`
 <div class="faixa" style="gap:10px"><span class="r" style="color:#c9b8be;position:relative">Próximo plantão</span><span style="font:600 34px var(--d);position:relative">Sex, 04/12</span>
- <div class="lin" style="flex-wrap:wrap;gap:6px;position:relative"><span class="chip-v">07:30 → 07:30</span><span class="chip-v">ABT-12 · Socorrista</span><span class="chip-v"><i style="background:#c7bdf0;box-shadow:0 0 0 3px rgba(199,189,240,.2)"></i>Quarto 00:00–01:00</span></div></div>
+ <div class="lin" style="flex-wrap:wrap;gap:6px;position:relative"><span class="chip-v">08:00 → 08:00</span><span class="chip-v">ABT-12 · Socorrista</span><span class="chip-v"><i style="background:#c7bdf0;box-shadow:0 0 0 3px rgba(199,189,240,.2)"></i>Quarto 00:00–01:00</span></div></div>
 ${cart('',`<div class="lin esp"><span class="r">Minhas horas no ciclo</span><span class="selo s-br">faltam 72h</span></div>
  <div class="lin" style="align-items:baseline;gap:8px"><span class="n">${odo('7|1>2|h')}</span><span class="mono">faixa 144h–192h</span></div>${meta(38)}`)}
 ${cart('',`<div class="lin esp"><span class="r">Minha semana</span><span class="mono" style="font-size:11px">01–07/12</span></div>
@@ -152,7 +152,7 @@ ${cart('Lançados em dezembro',`${[['Sd BM Lopes','Férias · 01 a 30/12','s-br'
 M['13-config-setores']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Ajustes › 1º GBM',title:'Setores de serviço',acts:`<span class="bt">${ic('mais','s')}</span>`,body:`
 <div class="rolar">${[['ABT-12','s-ok'],['UR-03','s-crit'],['Guarita','s-am'],['Sala de rádio','s-ok'],['Apoio','s-ap']].map((s,i)=>`<span class="btn" style="${i==0?'background:var(--carvao);color:#fff;border-color:var(--carvao)':''}"><i style="width:7px;height:7px;border-radius:50%;background:var(--${s[1]=='s-ok'?'ok':s[1]=='s-crit'?'crit':s[1]=='s-am'?'ambar':'apoio'})"></i>${s[0]}</span>`).join('')}</div>
 <div class="c"><div class="lin esp"><div><span class="r">Viatura · ativo</span><h2 style="font-size:22px">ABT-12</h2></div><i class="tg on"></i></div>
-<div class="lin" style="gap:10px"><div class="campo" style="flex:1"><label>Mínimo total</label><div class="in">4 militares</div></div><div class="campo" style="flex:1"><label>Plantão</label><div class="in">24h · 07:30</div></div></div></div>
+<div class="lin" style="gap:10px"><div class="campo" style="flex:1"><label>Mínimo total</label><div class="in">4 militares</div></div><div class="campo" style="flex:1"><label>Plantão</label><div class="in">24h · 08:00</div></div></div></div>
 ${cart('Funções',`${[['Chefe de guarnição','exige Chefe de guarnição','1','obrig.'],['Condutor','exige Condutor (válida)','1','obrig.'],['Combatente','exige Combatente · quarto','2','obrig.'],['Socorrista','exige Socorrista · quarto','0','opcional']].map(f=>li(null,f[0],f[1],`<div style="text-align:right"><b style="font:600 18px var(--d)">${f[2]}</b><span class="mono" style="display:block;font-size:10px">${f[3]}</span></div>`)).join('')}
 <span class="lin" style="font:600 12.5px var(--t);color:var(--brasa-t)">${ic('mais','s')}Adicionar função</span>`)}
 ${cart('',`<div class="campo"><label>Militar de apoio pode ocupar</label><div class="in">Combatente<span class="ph">▾</span></div></div>`)}

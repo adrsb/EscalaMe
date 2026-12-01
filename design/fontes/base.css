@@ -1,12 +1,12 @@
 :root{--fundo:#f2eff0;--cartao:#ffffff;--vidro:rgba(255,255,255,.7);--linha:#e5e0e2;--tinta:#1b1719;--suave:#675d62;--fraco:#c9c1c4;--carvao:#1c191d;--sc:#f7f3f4;
---brasa:#dc3810;--brasa-t:#a52a0b;--brasa-s:#fde4d8;--sobre-brasa:#ffffff;--ambar:#d9961c;--ambar-s:#fbefd6;--ambar-t:#8a5a05;--apoio:#3d6fb6;--apoio-s:#e3ecf8;--apoio-t:#2a548f;
+--brasa:#cc200d;--brasa-t:#9e1208;--brasa-s:#fde0da;--sobre-brasa:#ffffff;--ambar:#d9961c;--ambar-s:#fbefd6;--ambar-t:#8a5a05;--apoio:#3d6fb6;--apoio-s:#e3ecf8;--apoio-t:#2a548f;
 --ok:#1f7345;--ok-s:#dff3e7;--crit:#9e1b14;--crit-s:#fbe1df;--noite-s:#ece8f3;--noite-t:#4b3f6b;--campo:#faf8f9;
---sombra:0 1px 2px rgba(28,25,29,.04),0 8px 24px rgba(28,25,29,.06);--sombra-el:0 2px 4px rgba(28,25,29,.06),0 18px 40px rgba(28,25,29,.14);--brilho:0 10px 30px rgba(220,56,16,.35);--halo:rgba(220,56,16,.10);
+--sombra:0 1px 2px rgba(28,25,29,.04),0 8px 24px rgba(28,25,29,.06);--sombra-el:0 2px 4px rgba(28,25,29,.06),0 18px 40px rgba(28,25,29,.14);--brilho:0 10px 30px rgba(204,32,13,.35);--halo:rgba(204,32,13,.10);
 --d:"Sora",sans-serif;--t:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",monospace;color-scheme:light}
 :root[data-theme=dark]{--fundo:#121013;--cartao:#1d1a1e;--vidro:rgba(36,32,37,.7);--linha:#2f2a30;--tinta:#f4eff1;--suave:#a89da3;--fraco:#4a4349;--carvao:#09080a;--sc:#f7f3f4;
---brasa:#ff5a1f;--brasa-t:#ff7a3d;--brasa-s:#3a1a0e;--sobre-brasa:#1b0a04;--ambar:#e8b04c;--ambar-s:#38290d;--ambar-t:#f0c06a;--apoio:#7ea6e3;--apoio-s:#18243a;--apoio-t:#a9c5ee;
+--brasa:#f04428;--brasa-t:#ff6a52;--brasa-s:#3a110c;--sobre-brasa:#1d0604;--ambar:#e8b04c;--ambar-s:#38290d;--ambar-t:#f0c06a;--apoio:#7ea6e3;--apoio-s:#18243a;--apoio-t:#a9c5ee;
 --ok:#5cc48a;--ok-s:#14301f;--crit:#ff8f87;--crit-s:#3d1513;--noite-s:#26213a;--noite-t:#c7bdf0;--campo:#171418;
---sombra:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--sombra-el:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.55);--brilho:0 10px 34px rgba(255,90,31,.3);--halo:rgba(255,90,31,.08);color-scheme:dark}
+--sombra:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--sombra-el:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.55);--brilho:0 10px 34px rgba(240,68,40,.3);--halo:rgba(240,68,40,.08);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;width:1440px;height:900px;background:var(--fundo);font-family:var(--t);color:var(--tinta);display:flex;gap:24px;padding:20px 24px;overflow:hidden;background-image:radial-gradient(600px 400px at 85% -10%,var(--halo),transparent 70%)}
 body.cheio{display:block;padding:0}

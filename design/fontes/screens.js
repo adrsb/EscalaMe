@@ -19,10 +19,11 @@ check:'<path d="M20 6 9 17l-5-5"/>',
 x:'<path d="M18 6 6 18M6 6l12 12"/>',
 seta:'<path d="m9 18 6-6-6-6"/>',
 };
+I.relogio='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5"/>';
 const ic=(k,c='i')=>`<svg class="i ${c}" viewBox="0 0 24 24">${I[k]}</svg>`;
 const NAV=['painel','escala','militares','setores','afast','hist'];
 function shell(nav,eyebrow,title,body,actions=''){
-  return `<nav><div class="logo">${ic('fogo')}</div>${NAV.map(k=>`<span class="ic ${k===nav?'on':''}">${ic(k)}</span>`).join('')}<span class="ic ${nav==='config'?'on':''}" style="margin-top:auto">${ic('config')}</span></nav>
+  return `<nav><div class="logo">${ic('relogio')}</div>${NAV.map(k=>`<span class="ic ${k===nav?'on':''}">${ic(k)}</span>`).join('')}<span class="ic ${nav==='config'?'on':''}" style="margin-top:auto">${ic('config')}</span></nav>
   <main><div class="top"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1></div><div class="busca">${actions}<div class="campo-b">Buscar militar, setor ou plantão…</div><span class="bt">${ic('sino')}<i class="dot"></i></span><span class="av"></span></div></div>${body}</main>`;
 }
 const dias=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,'0'));
@@ -45,7 +46,7 @@ const S={};
 S['01-login']={cheio:true,html:()=>document.getElementById('login').innerHTML};
 
 S['02-primeiro-acesso']={cheio:true,html:()=>`<div style="height:900px;display:grid;place-items:center;background:var(--fundo);background-image:radial-gradient(700px 500px at 50% 0%,var(--halo),transparent 70%)">
-<div class="c" style="width:480px;padding:36px;gap:16px"><div class="lin"><div class="logo" style="margin:0">${ic('fogo')}</div><b style="font:600 18px var(--d)">EscalaMe</b></div>
+<div class="c" style="width:480px;padding:36px;gap:16px"><div class="lin"><div class="logo" style="margin:0">${ic('relogio')}</div><b style="font:600 18px var(--d)">EscalaMe</b></div>
 <h1 style="font-size:28px">Crie sua senha</h1><p class="small" style="margin:0;font-size:14px">Você foi cadastrado no <b>1º GBM</b> por Cap BM Ferreira. Confirme seus dados e escolha uma senha para entrar com sua matrícula.</p>
 <div class="campo"><label>Matrícula</label><div class="in">123.456-7<span class="selo s-ok">${ic('check','s')}confirmada</span></div></div>
 <div class="campo"><label>Nome de guerra</label><div class="in">Sd BM Costa</div></div>
@@ -55,7 +56,7 @@ S['02-primeiro-acesso']={cheio:true,html:()=>`<div style="height:900px;display:g
 
 S['03-painel-escalante']={html:()=>shell('painel','Terça, 1 de dezembro · 1º GBM · Ciclo 1 de 2 (01 a 15/12)','Boa noite, Cap BM Ferreira',`
 <div style="display:grid;grid-template-columns:1.25fr 1fr 1fr 1.15fr;gap:16px">
-<div class="c dest"><span class="r">Plantão de hoje</span><span class="n">14 militares</span><span class="mono">07:30 → 07:30 · ABT-12, UR-03, Guarita</span><span class="mono">Xerife do dia: 1º Sgt BM Lima</span></div>
+<div class="c dest"><span class="r">Plantão de hoje</span><span class="n">14 militares</span><span class="mono">08:00 → 08:00 · ABT-12, UR-03, Guarita</span><span class="mono">Xerife do dia: 1º Sgt BM Lima</span></div>
 <div class="c"><span class="r">Composição mínima</span><span class="n">5 de 6</span><span class="mono">setores completos hoje</span><span class="selo s-crit">UR-03 sem condutor</span></div>
 <div class="c"><span class="r">Horas do ciclo</span><span class="n">38 de 42</span><span class="mono">militares dentro da faixa</span><div class="bar" style="margin-top:6px"><b style="left:55%;right:18%"></b><i style="width:90%"></i></div></div>
 <div class="c"><span class="r">Esta semana</span><div class="lin" style="gap:6px">${['Seg 30','Ter 01','Qua 02','Qui 03','Sex 04','Sáb 05'].map((d,i)=>`<div style="flex:1;text-align:center;padding:8px 0;border-radius:14px;background:${i==1?'var(--carvao)':'var(--fundo)'};color:${i==1?'var(--sc)':'var(--suave)'};font:500 11px var(--t)">${d.split(' ')[0]}<b style="display:block;font:600 16px var(--d);color:${i==1?'#fff':'var(--tinta)'}">${d.split(' ')[1]}</b></div>`).join('')}</div><span class="mono">Sobreaviso hoje: 4 (ciclo 2)</span></div></div>
@@ -68,7 +69,7 @@ ${[['06:00–08:00','LI','1º Sgt BM Lima','s-am','Diurno'],['10:00–12:00','SO
 
 S['04-painel-militar']={html:()=>shell('painel','Terça, 1 de dezembro · 1º GBM · Ciclo 1','Bom plantão, Sd BM Costa',`
 <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px">
-<div class="c dest"><span class="r">Próximo plantão</span><span class="n">Sex, 04/12</span><span class="mono">07:30 → 07:30 · ABT-12 · Socorrista</span><span class="mono">Quarto de hora: 00:00–01:00</span></div>
+<div class="c dest"><span class="r">Próximo plantão</span><span class="n">Sex, 04/12</span><span class="mono">08:00 → 08:00 · ABT-12 · Socorrista</span><span class="mono">Quarto de hora: 00:00–01:00</span></div>
 <div class="c"><span class="r">Minhas horas no ciclo</span><span class="n">72h</span><div class="bar" style="margin-top:6px"><b style="left:50%;right:17%"></b><i style="width:38%;background:var(--brasa)"></i></div><span class="mono">faixa 144h–192h · faltam 72h</span></div>
 <div class="c"><span class="r">Sobreaviso</span><span class="n">09/12</span><span class="mono">fração 1/3 · conta 8h se não acionado</span><span class="selo s-am">Escala de sobreaviso</span></div></div>
 <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
@@ -112,7 +113,7 @@ ${grade([['Sd BM Pires','Ciclo 2 · Socorrista',['sa:SA','.','.','sa:SA','.','.'
 <div class="c"><span class="r">Regras do sobreaviso</span>
 <div class="campo"><label>Militares vêm do</label><div class="tabs"><span class="tab">Mesmo ciclo</span><span class="tab">Ciclo anterior</span><span class="tab on">Ciclo seguinte</span></div></div>
 <div class="campo"><label>Fração que conta nas horas</label><div class="in">1/3 da duração<span class="ph">▾</span></div></div>
-<div class="campo"><label>Duração</label><div class="in">24h · 07:30 → 07:30</div></div>
+<div class="campo"><label>Duração</label><div class="in">24h · 08:00 → 08:00</div></div>
 <div class="campo"><label>Militares por dia</label><div class="in">4</div></div>
 <div class="lin esp" style="font-size:14px"><span>Horas de acionamento contam inteiras</span><i class="tg on"></i></div>
 <span class="btn" style="justify-content:center">Lançar acionamento</span></div></div>`)};
@@ -172,7 +173,7 @@ S['13-config-setores']={html:()=>shell('setores','Configurações › 1º GBM','
 <table class="lista"><colgroup><col><col style="width:220px"><col style="width:130px"><col style="width:140px"><col style="width:160px"></colgroup><tr><th>Função</th><th>Qualificação exigida</th><th>Mínimo</th><th>Obrigatória</th><th>Quarto de hora</th></tr>
 ${[['Chefe de guarnição','Chefe de guarnição','1',1,0],['Condutor','Condutor (válida)','1',1,0],['Combatente','Combatente','2',1,1],['Socorrista','Socorrista','0',0,1]].map(f=>`<tr><td><b>${f[0]}</b></td><td><span class="selo s-ne">${f[1]}</span></td><td><div class="in" style="width:70px;padding:6px 10px">${f[2]}</div></td><td><i class="tg ${f[3]?'on':''}"></i></td><td><i class="tg ${f[4]?'on':''}"></i></td></tr>`).join('')}</table>
 <span class="btn" style="align-self:flex-start">${ic('mais','s')}Adicionar função</span>
-<div class="sep"></div><div class="lin" style="gap:24px"><div class="campo" style="width:220px"><label>Composição mínima total</label><div class="in">4 militares</div></div><div class="campo" style="width:220px"><label>Tipo de plantão</label><div class="in">24h · 07:30</div></div><div class="campo" style="width:220px"><label>Militar de apoio pode ocupar</label><div class="in">Combatente</div></div></div></div></div>`)};
+<div class="sep"></div><div class="lin" style="gap:24px"><div class="campo" style="width:220px"><label>Composição mínima total</label><div class="in">4 militares</div></div><div class="campo" style="width:220px"><label>Tipo de plantão</label><div class="in">24h · 08:00</div></div><div class="campo" style="width:220px"><label>Militar de apoio pode ocupar</label><div class="in">Combatente</div></div></div></div></div>`)};
 
 S['14-config-unidade']={html:()=>shell('config','Configurações › 1º GBM','Parâmetros da unidade',`
 <div class="lin"><div class="tabs"><span class="tab on">Escala</span><span class="tab">Perfis de serviço</span><span class="tab">Qualificações</span><span class="tab">Tipos de plantão</span><span class="tab">Regimes</span><span class="tab">Feriados</span><span class="tab">Acessos</span><span class="tab">Avisos</span></div></div>
@@ -206,11 +207,11 @@ ${[0,1].map(k=>`<div style="width:390px;height:800px;border-radius:48px;backgrou
 <div style="padding:18px 20px 10px;display:flex;justify-content:space-between;font:600 13px var(--t)"><span>22:23</span><span>●●● ▮</span></div>
 <div style="padding:0 18px;flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden">
 ${k==0?`<div><div class="eyebrow">Terça, 01/12 · Ciclo 1</div><h1 style="font-size:22px">Bom plantão, Sd BM Costa</h1></div>
-<div class="c dest"><span class="r">Próximo plantão</span><span class="n" style="font-size:32px">Sex, 04/12</span><span class="mono">07:30 → 07:30 · ABT-12</span></div>
+<div class="c dest"><span class="r">Próximo plantão</span><span class="n" style="font-size:32px">Sex, 04/12</span><span class="mono">08:00 → 08:00 · ABT-12</span></div>
 <div class="c"><span class="r">Minhas horas</span><div class="lin esp"><span class="n" style="font-size:30px">72h</span><span class="mono">de 144h</span></div><div class="bar"><b style="left:50%;right:17%"></b><i style="width:38%;background:var(--brasa)"></i></div></div>
 <div class="c"><span class="r">Avisos</span><div class="lin" style="align-items:flex-start;font-size:13px"><i class="pt"></i><span>Seu quarto de hora mudou para 00:00–01:00 hoje.</span></div><div class="lin" style="align-items:flex-start;font-size:13px"><i class="pt" style="background:var(--suave)"></i><span>Preferências de janeiro até 20/12.</span></div></div>`:
 `<div><div class="eyebrow">Escala da unidade</div><h1 style="font-size:22px">Ciclo 1 · dezembro</h1></div>
 <div class="lin" style="gap:6px">${['01','02','03','04','05'].map((d,i)=>`<div style="flex:1;text-align:center;padding:8px 0;border-radius:14px;background:${i==3?'var(--carvao)':'var(--cartao)'};color:${i==3?'#fff':'var(--tinta)'};font:600 15px var(--d)">${d}</div>`).join('')}</div>
-<div class="c"><span class="r">Sexta, 04/12 · 07:30</span>${[['ABT-12','Lima, Souza, Costa, Nunes'],['UR-03','Rocha, Almeida'],['Guarita','quarto de hora'],['Apoio operacional','externo']].map(s=>`<div class="col" style="gap:2px;padding:6px 0;border-bottom:1px solid var(--linha)"><b style="font-size:13px">${s[0]}</b><span class="small">${s[1]}</span></div>`).join('')}</div>
+<div class="c"><span class="r">Sexta, 04/12 · 08:00</span>${[['ABT-12','Lima, Souza, Costa, Nunes'],['UR-03','Rocha, Almeida'],['Guarita','quarto de hora'],['Apoio operacional','externo']].map(s=>`<div class="col" style="gap:2px;padding:6px 0;border-bottom:1px solid var(--linha)"><b style="font-size:13px">${s[0]}</b><span class="small">${s[1]}</span></div>`).join('')}</div>
 <div class="c"><span class="r">Meu quarto de hora</span><div class="lin esp"><span class="mono">00:00–01:00</span><span class="selo s-nt">Noturno</span></div></div>`}
 </div><div style="margin:10px 14px 18px;background:var(--carvao);border-radius:999px;padding:10px 18px;display:flex;justify-content:space-between">${['painel','escala','afast','militares'].map((n,i)=>`<span class="ic ${i==k?'on':''}" style="width:40px;height:40px">${ic(n)}</span>`).join('')}</div></div>`).join('')}</div>`};

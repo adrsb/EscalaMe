@@ -10,7 +10,7 @@ function anel(pct){
   const ini=['LI','SO','CO','NU','AL','BA','RE'];
   const pos=ini.map((t,i)=>{const a=-Math.PI/2+i*(2*Math.PI/ini.length);return avA(t,i,cx+R*Math.cos(a),cy+R*Math.sin(a))}).join('');
   return `<div class="anel"><svg width="190" height="190"><circle cx="95" cy="95" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/>
-  <circle cx="95" cy="95" r="${R}" fill="none" stroke="#ff5a1f" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 95 95)"/></svg>
+  <circle cx="95" cy="95" r="${R}" fill="none" stroke="#f04428" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 95 95)"/></svg>
   ${pos}<div class="mid"><div><b>${Math.round(pct*100)}%</b><span>composição<br>coberta hoje</span></div></div></div>`;
 }
 function gauge(v,max){
@@ -18,7 +18,7 @@ function gauge(v,max){
   const x=cx-r*Math.cos(a),y=cy-r*Math.sin(a);
   return `<div class="gauge"><svg width="180" height="104"><path d="M12 92 A78 78 0 0 1 168 92" fill="none" stroke="var(--linha)" stroke-width="14" stroke-linecap="round"/>
   <path d="M12 92 A78 78 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="url(#gg)" stroke-width="14" stroke-linecap="round"/>
-  <defs><linearGradient id="gg"><stop offset="0" stop-color="#f6c39a"/><stop offset="1" stop-color="#dc3810"/></linearGradient></defs>
+  <defs><linearGradient id="gg"><stop offset="0" stop-color="#f5b3a8"/><stop offset="1" stop-color="#cc200d"/></linearGradient></defs>
   <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="var(--cartao)" stroke="var(--brasa)" stroke-width="3"/></svg>
   <div class="v"><b>${v} min</b><span class="mono" style="font-size:11px">meta ${max/2} min</span></div></div>`;
 }
@@ -35,7 +35,7 @@ S['03-painel-escalante-v2']={html:()=>shell('painel','Terça, 1 de dezembro · 1
  </div>
  ${anel(.83)}
  <div class="col" style="width:250px;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:14px;position:relative">
-  <div class="lin esp"><b style="font:600 15px var(--d)">Hoje</b><span class="r" style="font-size:10px">07:30 → 07:30</span></div>
+  <div class="lin esp"><b style="font:600 15px var(--d)">Hoje</b><span class="r" style="font-size:10px">08:00 → 08:00</span></div>
   <div class="lin" style="gap:4px">${['S|30','T|01','Q|02','Q|03','S|04','S|05'].map((d,i)=>`<div style="flex:1;text-align:center;padding:6px 0;border-radius:12px;background:${i==1?'#fff':'transparent'};color:${i==1?'#1b1719':'#c9b8be'};font:500 10px var(--t)">${d.split('|')[0]}<b style="display:block;font:600 14px var(--d);color:${i==1?'#1b1719':'#f7f3f4'}">${d.split('|')[1]}</b></div>`).join('')}</div>
   ${[['Xerife do dia','1º Sgt BM Lima'],['UR-03','sem condutor'],['Sobreaviso','4 do ciclo 2']].map((x,i)=>`<div class="lin esp" style="font-size:12px;padding:4px 0;border-top:1px solid rgba(255,255,255,.08)"><span style="color:#c9b8be">${x[0]}</span><b style="color:${i==1?'#ff8f87':'#f7f3f4'}">${x[1]}</b></div>`).join('')}
  </div>
@@ -88,7 +88,7 @@ S['05-escala-ciclo-v2']={html:()=>shell('escala','1º GBM · Escala ordinária �
 <div class="lin" style="gap:14px;margin-top:4px"><span class="selo s-br">Ordinária</span><span class="selo s-am">SA · Sobreaviso</span><span class="selo s-ap">Militar de apoio</span><span class="selo s-ne" style="border:1px dashed var(--fraco)">Afastamento</span><span class="small lin">contorno = ajuste manual · traços = mínimo e máximo da faixa</span></div>
 <div class="flut" style="right:22px;bottom:64px;width:330px"><div class="lin esp"><b style="font:600 14px var(--d)">Plantão movido</b><span class="kbd" style="background:transparent;color:#c9b8be;border-color:rgba(255,255,255,.2)">Ctrl Z</span></div>
 <span style="font-size:12.5px;color:#d9cfd3">Sd BM Costa · 03/12 → 04/12. Agora com 144h no ciclo, dentro da faixa.</span>
-<div class="lin"><span class="tg-p" style="background:rgba(255,90,31,.18);color:#ff7a3d">Ajuste manual</span><span class="tg-p" style="background:rgba(255,255,255,.08)">Motivo: preferência</span></div></div>
+<div class="lin"><span class="tg-p" style="background:rgba(240,68,40,.18);color:#ff6a52">Ajuste manual</span><span class="tg-p" style="background:rgba(255,255,255,.08)">Motivo: preferência</span></div></div>
 </div>
 <div class="col" style="gap:12px"><div class="c"><span class="r">Alertas do ciclo · 4</span>
 ${[['s-crit','UR-03 sem condutor em 01 e 02/12','Cb BM Rocha afastado. Sugestão: 3º Sgt BM Souza (canga do ciclo 2).'],['s-br','Cb BM Rocha abaixo do mínimo','96h de 144h. Mover para o ciclo 2 para completar?'],['s-am','Qualificação vencendo','Sd BM Nunes · Condutor vence em 10/12.'],['s-ne','Preferência não atendida','Sd BM Costa pediu folga mínima de 2 dias (04 → 07).']].map(a=>`<div class="col" style="gap:4px;padding:8px 0;border-bottom:1px solid var(--linha)"><span class="selo ${a[0]}">${ic('alerta','s')}${a[1]}</span><span class="small">${a[2]}</span></div>`).join('')}</div>
@@ -132,7 +132,7 @@ S['09-quarto-de-hora-v2']={html:()=>{
 <span class="small">Sd BM Costa tem mais quartos porque está de dobra (prioridade 2).</span></div>
 <div class="c"><span class="r">Regras</span>
 <div class="lin" style="gap:10px"><div class="campo" style="flex:1"><label>Diurno</label><div class="in">2h</div></div><div class="campo" style="flex:1"><label>Noturno</label><div class="in">1h</div></div><div class="campo" style="flex:1"><label>Início</label><div class="in">06:00</div></div></div>
-<div class="campo"><label>Prioridade (arraste)</label>${['1. Antiguidade','2. Dobra ou triplica','3. Menos quartos no ciclo'].map((p,i)=>`<div class="in" style="font-size:13px;${i==1?'border-color:var(--brasa);box-shadow:0 8px 20px rgba(220,56,16,.18);transform:rotate(-1deg)':''}">${p}<span class="ph">⋮⋮</span></div>`).join('')}</div>
+<div class="campo"><label>Prioridade (arraste)</label>${['1. Antiguidade','2. Dobra ou triplica','3. Menos quartos no ciclo'].map((p,i)=>`<div class="in" style="font-size:13px;${i==1?'border-color:var(--brasa);box-shadow:0 8px 20px rgba(204,32,13,.18);transform:rotate(-1deg)':''}">${p}<span class="ph">⋮⋮</span></div>`).join('')}</div>
 <div class="lin esp" style="font-size:13px"><span>Xerife só no turno 06–08</span><i class="tg on"></i></div>
 <div class="lin esp" style="font-size:13px"><span>Apoio externo no revezamento</span><i class="tg on"></i></div></div>
 <div class="flut" style="position:relative"><div class="lin esp"><b style="font:600 14px var(--d)">Troca de hoje</b><span class="bt" style="width:26px;height:26px;background:transparent;border-color:rgba(255,255,255,.2);color:#fff">${ic('x','s')}</span></div>
@@ -145,7 +145,7 @@ ${[0,1].map(k=>`<div style="width:390px;height:800px;border-radius:48px;backgrou
 <div style="padding:18px 20px 10px;display:flex;justify-content:space-between;font:600 13px var(--t)"><span>22:23</span><span>●●● ▮</span></div>
 <div style="padding:0 18px;flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden">
 ${k==0?`<div><div class="eyebrow">Terça, 01/12 · Ciclo 1</div><h1 style="font-size:24px">Bom plantão, <span class="it" style="font-size:28px">Sd BM Costa</span></h1></div>
-<div class="faixa" style="padding:18px;border-radius:24px;flex-direction:column;align-items:stretch;gap:8px"><span class="r" style="position:relative">Próximo plantão</span><span style="font:600 30px var(--d);position:relative">Sex, 04/12</span><span class="chip-v" style="align-self:flex-start">07:30 → 07:30 · ABT-12 · Socorrista</span></div>
+<div class="faixa" style="padding:18px;border-radius:24px;flex-direction:column;align-items:stretch;gap:8px"><span class="r" style="position:relative">Próximo plantão</span><span style="font:600 30px var(--d);position:relative">Sex, 04/12</span><span class="chip-v" style="align-self:flex-start">08:00 → 08:00 · ABT-12 · Socorrista</span></div>
 <div class="c"><div class="lin esp"><span class="r">Minhas horas no ciclo</span><span class="selo s-ok">na faixa</span></div><div class="lin" style="align-items:baseline;gap:8px"><span class="n" style="font-size:34px">${odo('1|2>4|4>4')}h</span><span class="mono">faixa 144h–192h</span></div><div class="meta" style="margin-top:22px"><i style="width:66%"></i><b style="left:66%"><span>mín</span></b><b style="left:88%"><span>máx</span></b></div></div>
 <div class="c feed"><span class="r">Avisos</span><div class="it-f"><span class="ico-f selo s-nt" style="padding:0">${ic('volta','s')}</span><span>Seu quarto de hora mudou para 00:00–01:00 hoje.</span></div><div class="it-f"><span class="ico-f selo s-br" style="padding:0">${ic('escala','s')}</span><span>Plantão movido para sexta, 04/12. Confirme até amanhã.</span></div></div>`:
 `<div><div class="eyebrow">Afastamento</div><h1 style="font-size:24px">Lançar <span class="it" style="font-size:28px">atestado</span></h1></div>
