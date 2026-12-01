@@ -18,7 +18,18 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Funcionalidades**: árvore de unidades com resumo (efetivo, setores, ciclo atual); copiar parâmetros de outra unidade; herdar parâmetros da unidade superior; histórico de parâmetros com data de início de validade (mudança não afeta escalas fechadas); arquivar em vez de excluir.
 
-## Setor de serviço e funções (em discussão)
+## Setor de serviço e funções (fechado em 2026-12-01)
+
+**Identificação**: nome*, prefixo*, tipo* (viatura, embarcação, posto fixo, apoio externo; lista editável), natureza operacional (combate a incêndio, resgate, APH, salvamento aquático, administrativo, guarda; lista editável), unidade*, situação (ativo/baixado/arquivado).
+
+**Viatura/embarcação**: placa, marca e modelo, ano de fabricação, nº de patrimônio, data de entrada em serviço, capacidade de tripulantes.
+
+**Funcionamento**: horário (24h ou janela e dias), tipo de plantão padrão, prioridade de preenchimento no gerador, se é posto de guarda (gera quarto de hora).
+
+**Indisponibilidades**: início, fim, motivo (lista: manutenção, sem efetivo, sinistro, cedida a operação), observação.
+
+**Funcionalidades**: modelos de setor, duplicar setor, painel da frota (disponível/baixado e motivo), histórico de composição com vigência, guarnição exibida como quadro de vagas na tela da escala.
+
 
 Cada setor tem uma **guarnição** formada por **funções individuais e ordenadas**, uma vaga por militar. Exemplo, ABT-05: 1. Comandante, 2. Auxiliar do comandante, 3. Condutor, 4. Chefe da 1ª linha, 5. Auxiliar da 1ª linha, 6. Chefe da 2ª linha, 7. Auxiliar da 2ª linha.
 
