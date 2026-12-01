@@ -8,7 +8,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Responsáveis**: comandante (militar; assina o PDF e dá o visto no relatório mensal), escalantes (que também administram a unidade), delegações em vigor.
 
-**Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e não mexe em escalas.
+**Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e pode agir em todas, com qualquer papel, para corrigir erros (tudo registrado no histórico).
 
 **Expediente**: dias e horários por dia da semana (padrão segunda a sexta, 08:00 às 14:00), feriados e pontos facultativos sem expediente, cota operacional por função (padrão 2 plantões de 24h por mês), folga pós-plantão (liga/desliga), chefe de seção como escalante delegado (opcional).
 

@@ -69,7 +69,7 @@ Dia em que o militar pede para não ser escalado, com motivo, antes da geração
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
 **Administrador geral**:
-Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Não mexe na escala de nenhuma unidade.
+Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, para corrigir erros pela própria conta; cada ação dele fica no histórico com o nome dele, como qualquer outra.
 _Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:

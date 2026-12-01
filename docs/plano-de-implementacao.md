@@ -7,7 +7,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 ## Fase 0 · Fundações
 - Next.js (App Router, TypeScript), Tailwind com os tokens da paleta vermelha (claro e escuro), Framer Motion.
 - Projeto Supabase (plano gratuito): Postgres, autenticação, armazenamento de anexos, RLS por unidade e perfil de acesso; cada unidade só enxerga a si mesma (ADR 0004).
-- Perfis de acesso: administrador geral, escalante (que também administra a unidade), comandante, militar; permissões do xerife do dia; delegação com data de fim.
+- Perfis de acesso: administrador geral (acesso total a todas as unidades, auditado), escalante (que também administra a unidade), comandante, militar; permissões do xerife do dia; delegação com data de fim.
 - Login por matrícula e senha com entrar e primeiro acesso na mesma página (painel que desliza); convite por e-mail; verificação em duas etapas obrigatória para administrador geral, comandante e escalante.
 - Registro de eventos imutável (gatilhos) e vigência desde a primeira tabela (ADR 0002); expurgo de anexos sensíveis após o prazo de guarda (ADR 0006).
 - App instalável (PWA), notificações web, leitura sem internet e fila de envio (ADR 0005).
