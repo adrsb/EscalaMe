@@ -34,22 +34,30 @@ const li=(av,b,s,dir='',cor=0)=>`<div class="li">${av!==null?`<span class="av-l"
 const ini=n=>n.replace(/^.*BM /,'').slice(0,2).toUpperCase();
 const meta=(pct,cor)=>`<div class="meta"><i style="width:${pct}%;${cor?`background:${cor}`:''}"></i><b style="left:66%"><span>mín</span></b><b style="left:88%"><span>máx</span></b></div>`;
 
-/* 03 · painel do escalante */
+/* 03 · painel do escalante (v3: atenção primeiro) */
 M['03-painel-escalante']={html:()=>mshell({tab:'painel',eyebrow:'Terça, 01/12 · 1º GBM',title:'Boa noite, <span class="it" style="font-size:27px">Cap Ferreira</span>',body:`
+${cart('',`<div class="lin esp"><div class="lin"><span class="r">Atenção agora</span><span class="selo s-crit" style="padding:3px 8px">2 críticos</span></div><span class="small">ver 4</span></div>
+ ${[['crit','UR-03 sem condutor hoje','Cb BM Rocha afastado','Substituto','br'],['crit','Guarita sem sentinela amanhã','quarto de hora não gerado','Gerar','p'],['brasa','Cb BM Rocha 48h abaixo','96h de 144h','Mover','']].map(a=>`<div class="li" style="padding:9px 0;gap:10px"><i style="width:8px;height:8px;border-radius:50%;flex:none;background:var(--${a[0]})"></i><div class="nm"><b style="font-size:13px">${a[1]}</b><span>${a[2]}</span></div><span class="btn ${a[4]}" style="padding:6px 11px;font-size:11.5px">${a[3]}</span></div>`).join('')}`)}
 <div class="faixa"><div class="col" style="gap:12px;position:relative">
  <div class="lin" style="flex-wrap:wrap;gap:6px"><span class="chip-v"><i></i>Ciclo 1 · dia 1 de 15</span><span class="chip-v">31 de 42 confirmaram</span></div>
- <h2 style="font:600 26px/1.12 var(--d);letter-spacing:-.02em;margin:0">O ciclo 1 está <span class="it" style="font-size:30px">quase fechado</span></h2>
+ <h2 style="font:600 24px/1.12 var(--d);letter-spacing:-.02em;margin:0">O ciclo 1 está <span class="it" style="font-size:28px">quase fechado</span></h2>
  <div class="kpis">${[['1|4','no plantão de hoje'],['5|/|6','setores completos'],['3|8>9','na faixa de horas']].map(k=>`<div><b>${odo(k[0])}</b><span>${k[1]}</span></div>`).join('')}</div>
- <div class="lin"><span class="btn cl" style="flex:1;justify-content:center">${ic('escala','s')}Abrir a escala</span><span class="btn vd">${ic('wa','s')}Lembrar</span></div></div></div>
-${cart('',`<div class="lin esp"><span class="r">Hoje · 08:00 → 08:00</span><span class="selo s-crit">${ic('alerta','s')}UR-03 sem condutor</span></div>
- ${[['ABT-12','Lima, Souza, Costa, Nunes','s-ok','4/4'],['UR-03','Almeida, Barros','s-crit','2/3'],['Guarita','quarto de hora','s-am','0/1'],['Sala de rádio','Pires','s-ok','1/1']].map(s=>`<div class="li" style="padding:9px 0"><div class="nm"><b>${s[0]}</b><span>${s[1]}</span></div><span class="selo ${s[2]}">${s[3]}</span></div>`).join('')}
- <div class="lin esp" style="font-size:12.5px;margin-top:2px"><span style="color:var(--suave)">Xerife do dia</span><b>1º Sgt BM Lima</b></div>`)}
-${cart('Pedidos para analisar · 3',`<div class="deck" style="height:118px;margin-top:20px">
+ <span class="btn cl" style="justify-content:center">${ic('escala','s')}Abrir a escala do ciclo</span></div></div>
+${cart('',`<div class="lin esp"><span class="r">Próximos 7 dias</span><span class="small">composição</span></div>
+ <table class="mg" style="border-spacing:3px 4px"><colgroup><col style="width:70px">${'<col>'.repeat(7)}</colgroup>
+ <tr><th></th>${['01','02','03','04','05','06','07'].map((d,i)=>`<th class="${i==0?'hj':''}">${d}</th>`).join('')}</tr>
+ ${SETS7.map((s,r)=>`<tr><td style="font:600 11.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s[0].replace('Apoio operacional','Apoio op.').replace('Sala de rádio','Rádio')}</td>${s[2].map((v,d)=>{const ped=PED7[r+'|'+d]!==undefined,ok=v>=s[1];return `<td><span class="ch-m" style="height:26px;font-size:9.5px;background:${ped?'var(--ambar-s)':ok?'var(--ok-s)':'var(--crit-s)'};color:${ped?'var(--ambar-t)':ok?'var(--ok)':'var(--crit)'}">${ped?'P':v+'/'+s[1]}</span></td>`}).join('')}</tr>`).join('')}</table>
+ <div class="leg"><span><i style="background:var(--ok-s)"></i>completo</span><span><i style="background:var(--crit-s)"></i>falta gente</span><span><i style="background:var(--ambar-s)"></i>P = pedido</span></div>`)}
+${cart('',`<div class="lin esp"><span class="r">Guarnição de hoje · 08:00</span>${pil(['Hoje','Amanhã'])}</div>
+ ${GUARN.map(g=>`<div class="li" style="padding:9px 0;align-items:flex-start"><div class="nm"><b>${g[0]}</b><span>${g[3].map(m=>m[0]?m[1].replace(/^.*BM /,''):'<b style="color:var(--crit);font-size:12px;display:inline">sem condutor</b>').join(', ')}</span></div><span class="selo ${g[2]}">${g[1]}</span></div>`).join('')}
+ <div class="lin esp" style="font-size:12.5px"><span style="color:var(--suave)">Xerife do dia</span><b>1º Sgt BM Lima</b></div>`)}
+${cart('',`<div class="lin esp"><span class="r">Horas no ciclo · 42 militares</span></div>
+ <div style="display:flex;height:12px;border-radius:999px;overflow:hidden;gap:3px"><i style="flex:3;background:var(--crit)"></i><i style="flex:38;background:linear-gradient(90deg,#ef3f20,var(--brasa))"></i><i style="flex:1;background:var(--ambar)"></i></div>
+ <div class="lin esp" style="font-size:12px"><span><b style="color:var(--crit)">3</b> abaixo</span><span><b>38</b> na faixa</span><span><b style="color:var(--ambar-t)">1</b> acima</span></div>
+ ${[['RO','Cb BM Rocha','96h de 144h','faltam 48h','s-crit',2],['LI','1º Sgt BM Lima','196h de 192h','4h acima','s-am',0]].map(o=>li(o[0],o[1],o[2],`<span class="selo ${o[4]}">${o[3]}</span>`,o[5])).join('')}`)}
+${cart('Pedidos de impedimento · 2',`<div class="deck" style="height:118px;margin-top:20px">
  <div class="cd b3" style="top:0">.</div><div class="cd b2" style="top:0">.</div>
- <div class="cd fr"><div class="lin esp"><b style="font-size:14px">Troca de plantão</b><span class="selo s-am">hoje</span></div><span class="small">Sd BM Costa ⇄ Sd BM Nunes · 04/12 → 07/12</span><div class="lin" style="margin-top:8px"><span class="btn" style="flex:1;justify-content:center">Recusar</span><span class="btn br" style="flex:1;justify-content:center">Aprovar</span></div></div></div>`)}
-${cart('Alterações recentes',`<div class="feed">
- <div class="it-f"><span class="ico-f" style="background:var(--crit-s);color:var(--crit)">${ic('afast','s')}</span><span><b>Cb BM Rocha</b> afastado por atestado (01 e 02/12).<br><span class="mono" style="font-size:11px">08:30 · com anexo</span></span></div>
- <div class="it-f"><span class="ico-f" style="background:var(--noite-s);color:var(--noite-t)">${ic('volta','s')}</span><span>Quarto 00:00 trocado por Sd BM Costa.<br><span class="mono" style="font-size:11px">19:12 · autorizado pelo xerife</span></span></div></div>`)}`})};
+ <div class="cd fr"><div class="lin esp"><b style="font-size:14px">Sd BM Nunes</b><span class="selo s-am">72h antes</span></div><span class="small">Sex 04/12 · ABT-12 · consulta médica</span><div class="lin" style="margin-top:8px"><span class="btn" style="flex:1;justify-content:center">Recusar</span><span class="btn br" style="flex:1.4;justify-content:center">Aceitar</span></div></div></div>`)}`})};
 
 /* 04 · painel do militar */
 M['04-painel-militar']={html:()=>mshell({tab:'painel',role:'mil',eyebrow:'Terça, 01/12 · Ciclo 1',title:'Bom plantão, <span class="it" style="font-size:27px">Costa</span>',body:`
