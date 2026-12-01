@@ -166,7 +166,7 @@ if(q.get('m')==='primeiro'){document.body.classList.add('prim');
 // chamas e faíscas no painel (variantes B e C)
 if(v!=='a'&&P==='relogio'){
  const S=200,c=100,R=84,ang=h=>(h/24)*2*Math.PI-Math.PI/2,pt=(h,r)=>[c+r*Math.cos(ang(h)),c+r*Math.sin(ang(h))];
- const ini=7.5,ag=22+23/60;let g='<defs><filter id="rg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ const ini=8,ag=22+23/60;let g='<defs><filter id="rg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
  for(let k=0;k<96;k++){const h=k/4,hr=k%4==0,big=k%24==0;const [x1,y1]=pt(h,big?94:hr?95:97),[x2,y2]=pt(h,100);g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,${big?.9:hr?.55:.28})" stroke-width="${big?2:hr?1.5:1}" stroke-linecap="round"/>`}
  [[0,'00'],[12,'12']].forEach(([h,t])=>{const [x,y]=pt(h,70);g+=`<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.6)">${t}</text>`});
  g+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/>`;
@@ -174,7 +174,7 @@ if(v!=='a'&&P==='relogio'){
  g+=`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${R} ${R} 0 ${(ag-ini)>12?1:0} 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" filter="url(#rg)"/>`;
  const [mx,my]=pt(ini,R);g+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6.5" fill="#9e1208" stroke="#fff" stroke-width="2.5"/>`;
  g+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="13" fill="rgba(255,255,255,.22)"/><circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="7" fill="#fff" filter="url(#rg)"/>`;
- const mid=q.get('m')==='primeiro'?'<small>plantão</small><b>07:30</b><span>troca de serviço</span>':'<small>desde 07:30</small><b>22:23</b><span>faltam 9h07</span>';
+ const mid=q.get('m')==='primeiro'?'<small>plantão</small><b>08:00</b><span>troca de serviço</span>':'<small>desde 08:00</small><b>22:23</b><span>faltam 9h37</span>';
  const em=document.querySelector('#lado .em');em.outerHTML=`<div class="relogio"><svg viewBox="0 0 ${S} ${S}">${g}</svg><div class="mid"><div>${mid}</div></div></div>`;
 }
 if(v!=='a'&&P==='faixas'){document.getElementById('lado').insertAdjacentHTML('afterbegin','<div class="faixas"><i></i><i></i></div>')}
