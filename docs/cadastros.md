@@ -79,3 +79,21 @@ Militar, tipo, início, fim, abate a carga (decisão do escalante), documento, j
 ## Antiguidade (fechado em 2026-12-01)
 
 Ordem padrão: posto ou graduação, depois data da promoção, depois número de classificação no curso de formação. A ordem dos critérios é configurável pelo administrador geral.
+
+# Registros da operação
+
+## Ciclo de vida da escala
+
+Rascunho (só o escalante vê) → **Prévia** (enviada aos militares para confirmação, com prazo) → **Divulgada** (oficial; dispara avisos) → em andamento → encerrada. Mudanças após a divulgação são alterações com motivo e contam nos indicadores de instabilidade.
+
+## Plantão
+
+Unidade, ciclo, data, início e fim, tipo de plantão, setor de serviço (opcional), natureza (ordinária, extra remunerada, extra não remunerada), origem (gerador, regime, avulso), xerife do dia, operação, situação. Calculados: dia da semana, fim de semana, feriado, horas noturnas.
+
+## Atribuição
+
+Plantão, função, militar, tipo de ocupante (unidade, apoio, apoio externo). Três momentos: previsto (geração), escalado (versão divulgada), cumprido (sim/não/parcial, horário real se diferente, quem confirmou, quando). Confirmação do militar na prévia (confirmado / impedimento com motivo / sem resposta, e quando respondeu). Origem (gerador, ajuste manual, substituição), motivo, justificativa, anexo. Calculados: horas totais, noturnas, fim de semana/feriado, que contam na carga, descanso antes do plantão, posição na sequência (dobra/triplica).
+
+## Substituição
+
+Atribuição original, substituto, motivo, quem lançou, quando, antecedência em horas até o início do plantão.

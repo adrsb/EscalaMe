@@ -74,6 +74,18 @@ _Avoid_: Grade, calendário, agenda
 Uma execução do gerador de escala, guardada no histórico com o resultado que produziu. Qualquer geração anterior pode ser restaurada.
 _Avoid_: Versão, rascunho
 
+**Prévia**:
+Versão da escala enviada aos militares (no app e no grupo da escala) com antecedência, para que cada um confirme seus plantões ou aponte impedimento antes da divulgação.
+_Avoid_: Rascunho (que ninguém além do escalante vê), pré-escala
+
+**Confirmação**:
+Resposta do militar a uma prévia, por plantão: confirmado, impedimento (com motivo) ou sem resposta.
+_Avoid_: Ciência, aceite
+
+**Divulgação**:
+Ato do escalante que torna oficial uma versão da escala e dispara os avisos. Toda mudança posterior é uma alteração com motivo.
+_Avoid_: Publicação, fechamento
+
 **Ajuste manual**:
 Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalante escolhe manter os ajustes manuais intactos ou refazer do início.
 _Avoid_: Edição, correção
