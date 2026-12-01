@@ -4,9 +4,9 @@
 <!-- Entrar e Primeiro acesso na mesma página: o painel vermelho desliza de um lado para o outro (efeito dos logins de referência).
      ?t=dark|light  ?m=primeiro (abre no primeiro acesso)  alterna() troca o estado -->
 <style>
-:root{--fundo:#0d0a0c;--tinta:#f7f3f4;--suave:#b8adb2;--fraco:#6f6469;--brasa:#e63b11;--brasa2:#ff5a1f;--vidro:rgba(30,24,27,.62);--borda:rgba(255,255,255,.10);--campo:rgba(0,0,0,.28);--linhaC:rgba(230,59,17,.75);--link:#ff5a1f;
+:root{--fundo:#0d0a0c;--tinta:#f7f3f4;--suave:#b8adb2;--fraco:#6f6469;--brasa:#cc200d;--brasa2:#f04428;--vidro:rgba(30,24,27,.62);--borda:rgba(255,255,255,.10);--campo:rgba(0,0,0,.28);--linhaC:rgba(220,42,20,.75);--link:#f25a40;
 --curva:cubic-bezier(.76,0,.22,1);--dur:.95s}
-:root[data-theme=light]{--fundo:#f2eff0;--tinta:#1b1719;--suave:#675d62;--fraco:#a99fa4;--vidro:rgba(255,255,255,.74);--borda:rgba(28,25,29,.10);--campo:#faf8f9;--linhaC:rgba(230,59,17,.5);--link:#b8300d}
+:root[data-theme=light]{--fundo:#f2eff0;--tinta:#1b1719;--suave:#675d62;--fraco:#a99fa4;--vidro:rgba(255,255,255,.74);--borda:rgba(28,25,29,.10);--campo:#faf8f9;--linhaC:rgba(204,32,13,.5);--link:#b3170a}
 *{box-sizing:border-box}
 body{margin:0;width:1440px;height:900px;background:var(--fundo);color:var(--tinta);font-family:Inter,sans-serif;overflow:hidden;position:relative;display:grid;place-items:center}
 .bg{position:absolute;inset:0}
@@ -15,8 +15,8 @@ body{margin:0;width:1440px;height:900px;background:var(--fundo);color:var(--tint
 .topo{position:absolute;right:48px;top:40px;z-index:3}
 .pill{padding:9px 16px;border-radius:999px;border:1px solid var(--borda);background:var(--vidro);backdrop-filter:blur(12px);font:600 13px Inter}
 .card{position:relative;z-index:2;width:920px;height:600px;border-radius:24px;overflow:hidden;border:1px solid var(--borda);background:var(--vidro);backdrop-filter:blur(22px);
- box-shadow:0 0 0 1px rgba(255,90,31,.3),0 0 60px rgba(230,59,17,.3),0 40px 100px rgba(0,0,0,.45)}
-:root[data-theme=light] .card{box-shadow:0 0 0 1px rgba(230,59,17,.22),0 0 50px rgba(230,59,17,.18),0 30px 80px rgba(28,25,29,.14)}
+ box-shadow:0 0 0 1px rgba(240,68,40,.3),0 0 60px rgba(204,32,13,.3),0 40px 100px rgba(0,0,0,.45)}
+:root[data-theme=light] .card{box-shadow:0 0 0 1px rgba(204,32,13,.22),0 0 50px rgba(204,32,13,.18),0 30px 80px rgba(28,25,29,.14)}
 /* formulários */
 .forms{position:absolute;inset:0}
 .fm{position:absolute;top:0;bottom:0;width:470px;padding:48px 64px;display:flex;flex-direction:column;justify-content:center;gap:14px}
@@ -25,13 +25,13 @@ h1{margin:0 0 4px;font:700 30px Sora;letter-spacing:-.01em}
 .sub{margin:-8px 0 6px;color:var(--suave);font-size:14px}
 label{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
 .in{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--borda);background:var(--campo);font-size:15px}
-.in.f{border-color:var(--brasa2);box-shadow:0 0 0 3px rgba(255,90,31,.16)}
+.in.f{border-color:var(--brasa2);box-shadow:0 0 0 3px rgba(240,68,40,.16)}
 .in svg{width:18px;height:18px;flex:none;stroke:var(--suave);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .in .ph{color:var(--fraco)}
-.btn{margin-top:4px;padding:15px;border-radius:999px;background:linear-gradient(180deg,#ff7a1a,#e63b11 60%,#c22a0c);color:#fff;font:600 15px Inter;text-align:center;box-shadow:0 12px 30px rgba(230,59,17,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn{margin-top:4px;padding:15px;border-radius:999px;background:linear-gradient(180deg,#ef3f20,#cc200d 60%,#9e1208);color:#fff;font:600 15px Inter;text-align:center;box-shadow:0 12px 30px rgba(204,32,13,.4),inset 0 1px 0 rgba(255,255,255,.35)}
 .links{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--suave);margin-top:2px}
 .links a{color:var(--link);font-weight:600;cursor:pointer}
-.forca{display:flex;gap:6px;margin-top:-6px}.forca i{flex:1;height:5px;border-radius:9px;background:var(--borda)}.forca i.on{background:linear-gradient(90deg,#ff7a1a,#e63b11)}
+.forca{display:flex;gap:6px;margin-top:-6px}.forca i{flex:1;height:5px;border-radius:9px;background:var(--borda)}.forca i.on{background:linear-gradient(90deg,#ef3f20,#a81509)}
 .dica{font-size:12.5px;color:var(--suave);margin-top:-8px}
 /* entrada e saída escalonadas (blur + deslize) */
 .fm>*{transition:opacity .4s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .4s ease;transition-delay:calc(var(--i)*30ms)}
@@ -58,7 +58,7 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .passos{display:flex;flex-direction:column;gap:11px}
 .passos div{display:flex;gap:12px;align-items:center;font:500 14px Inter;color:rgba(255,255,255,.88)}
 .passos i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font:700 11px Inter;font-style:normal}
-.passos .ok i{background:#fff;color:#c22a0c;border-color:#fff}
+.passos .ok i{background:#fff;color:#9e1208;border-color:#fff}
 .passos .at i{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 /* relógio do plantão (24h, troca às 08:00) */
 .relogio{position:relative;width:184px;height:184px;margin:0 0 2px -8px}
@@ -70,8 +70,8 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .ponteiro{transform-origin:100px 100px;transition:transform var(--dur) var(--curva)}
 /* celular */
 @media (max-width:600px){
- body{width:100%;height:auto;min-height:100vh;display:block;overflow-x:hidden;padding:64px 14px 24px;background-image:radial-gradient(360px 300px at 0 0,rgba(230,59,17,.30),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(194,42,12,.32),transparent 70%)}
- :root[data-theme=light] body{background-image:radial-gradient(360px 300px at 0 0,rgba(230,59,17,.16),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(194,42,12,.14),transparent 70%)}
+ body{width:100%;height:auto;min-height:100vh;display:block;overflow-x:hidden;padding:64px 14px 24px;background-image:radial-gradient(360px 300px at 0 0,rgba(204,32,13,.30),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(158,18,8,.32),transparent 70%)}
+ :root[data-theme=light] body{background-image:radial-gradient(360px 300px at 0 0,rgba(204,32,13,.16),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(158,18,8,.14),transparent 70%)}
  .bg,.topo{display:none}
  .marca{left:22px;top:20px;font-size:17px}
  .card{width:auto;height:auto;display:flex;flex-direction:column;border-radius:26px}
@@ -151,11 +151,11 @@ document.querySelectorAll('.fm').forEach(f=>[...f.children].forEach((c,i)=>c.sty
  document.getElementById('rel').innerHTML=`<svg viewBox="0 0 200 200">${g}</svg><div class="pilha"><div class="e"><small>desde 08:00</small><b>22:23</b><span>faltam 9h37</span></div><div class="p"><small>plantão</small><b>08:00</b><span>troca de serviço</span></div></div>`;
 })();
 // fundo com linhas acesas (computador)
-(function(){const dark=tema==='dark';let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(700)"><stop stop-color="#e63b11" stop-opacity="${dark?.35:.18}"/><stop offset="1" stop-color="#e63b11" stop-opacity="0"/></radialGradient>
-<radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="#c22a0c" stop-opacity="${dark?.4:.16}"/><stop offset="1" stop-color="#c22a0c" stop-opacity="0"/></radialGradient>
+(function(){const dark=tema==='dark';let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(700)"><stop stop-color="#cc200d" stop-opacity="${dark?.35:.18}"/><stop offset="1" stop-color="#cc200d" stop-opacity="0"/></radialGradient>
+<radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="#9e1208" stop-opacity="${dark?.4:.16}"/><stop offset="1" stop-color="#9e1208" stop-opacity="0"/></radialGradient>
 <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1440" height="900" fill="url(#r1)"/><rect width="1440" height="900" fill="url(#r2)"/>`;
  g+=['M230 0V300H330','M170 900V560H290','M1260 0V280H1130','M1440 520H1150','M1300 900V640H1160','M60 380H210','M0 470H120V700'].map(d=>`<path d="${d}" fill="none" stroke="var(--linhaC)" stroke-width="1.5" filter="url(#gl)"/>`).join('');
- g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#ff5a1f'}" stroke="#ff5a1f" stroke-width="1.5" filter="url(#gl)"/>`).join('');
+ g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#f04428'}" stroke="#f04428" stroke-width="1.5" filter="url(#gl)"/>`).join('');
  document.getElementById('bg').innerHTML=g;})();
 // alterna entre Entrar e Primeiro acesso; no celular a altura acompanha o formulário ativo
 function altura(){const m=innerWidth<600,fo=document.getElementById('forms');if(!m){fo.style.removeProperty('--h');return}
