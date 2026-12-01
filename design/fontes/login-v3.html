@@ -79,6 +79,36 @@ body:not(.prim) .passos{display:none}
 .passos{gap:9px;margin-top:4px}
 .ghost{margin-top:4px;padding:10px 16px;font-size:13px}
 }
+/* painel sem fogo: faixas refletivas (viatura + farda) */
+.fx.B .lado:before{background:radial-gradient(460px 260px at 88% -4%,rgba(255,255,255,.24),transparent 62%),radial-gradient(360px 240px at 18% 112%,rgba(50,0,0,.55),transparent 70%),linear-gradient(160deg,#ec3a1c 0%,#cc200d 42%,#9e1208 74%,#5c0904 100%)}
+.fx.B .lado h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25)}
+.fx.B .lado h2{text-shadow:0 6px 26px rgba(60,0,0,.45)}
+.fx .em{box-shadow:0 0 0 10px rgba(255,255,255,.10),0 0 0 22px rgba(255,255,255,.05),0 12px 36px rgba(60,0,0,.35)}
+.fx .em svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.75))}
+.fx .lado{padding-bottom:84px}
+.fx:not(.prim) .passos{display:none}
+.faixas{position:absolute!important;left:0;right:0;bottom:0;height:84px;clip-path:polygon(17px 0,100% 0,100% 100%,0 100%);z-index:0!important;overflow:hidden}
+.faixas i{position:absolute;top:12px;bottom:0;width:50%}
+.faixas i:first-child{left:0;background:repeating-linear-gradient(-45deg,#f6f3ef 0 20px,#c41c0b 20px 40px)}
+.faixas i:last-child{right:0;background:repeating-linear-gradient(45deg,#f6f3ef 0 20px,#c41c0b 20px 40px)}
+.faixas:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;z-index:1;background:linear-gradient(#e2f43c 0 3px,#eef0f2 3px 9px,#e2f43c 9px 12px);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.faixas:after{content:"";position:absolute;inset:12px 0 0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 40%),linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 45%,transparent 60%)}
+@media (max-width:600px){.fx .lado{padding-bottom:96px}.faixas{height:66px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 32px))}.faixas i:first-child,.faixas i:last-child{background-size:auto}}
+/* painel sem fogo: relógio do plantão (24h) */
+.rl.B .lado:before{background:radial-gradient(460px 280px at 85% -6%,rgba(255,255,255,.22),transparent 62%),radial-gradient(360px 240px at 18% 112%,rgba(50,0,0,.55),transparent 70%),linear-gradient(160deg,#ec3a1c 0%,#cc200d 42%,#9e1208 74%,#5c0904 100%)}
+.rl.B .lado h2{font-size:46px;text-shadow:0 6px 26px rgba(60,0,0,.45)}
+.rl.B .lado h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25)}
+.rl .lado{gap:12px}
+.rl:not(.prim) .passos{display:none}
+.relogio{position:relative;width:208px;height:208px;flex:none;align-self:flex-start;margin:-6px 0 2px -10px}
+.relogio svg{position:absolute;inset:0}
+.relogio .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.relogio .mid small{display:block;font:600 10px Inter;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.relogio .mid b{display:block;font:700 36px/1.05 Sora;letter-spacing:-.02em;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.35)}
+.relogio .mid span{display:block;font:500 11.5px Inter;color:rgba(255,255,255,.85);margin-top:2px}
+.prim .relogio{width:170px;height:170px}
+.prim .relogio .mid b{font-size:31px}
+@media (max-width:600px){.rl .lado{padding-bottom:58px}.relogio{width:176px;height:176px;margin:-4px 0 0 -4px}.relogio .mid b{font-size:31px}.rl.B .lado h2{font-size:40px}}
 </style></head><body>
 <svg class="bg" id="bg" width="1440" height="900"></svg>
 <span class="marca"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1.5-4 1-8z"/></svg></i>EscalaMe</span>
@@ -96,9 +126,10 @@ body:not(.prim) .passos{display:none}
  <div class="lado" id="lado"></div>
 </div>
 <script>
-const q=new URLSearchParams(location.search);const v=q.get('v')||'a';
+const q=new URLSearchParams(location.search);const v=q.get('v')||'a';const P=q.get('p')||'relogio';if(P==='faixas')document.body.classList.add('fx');if(P==='relogio')document.body.classList.add('rl');
 document.documentElement.dataset.theme=q.get('t')||'dark';document.body.classList.add(v==='c'?'B':v.toUpperCase());
-const fogo='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1.5-4 1-8z"/></svg>';
+const ESC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M4.6 10.5h14.8M4.9 14h14.2"/></svg>';
+const fogo0='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1.5-4 1-8z"/></svg>';const REL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5"/></svg>';const fogo=P==='faixas'?ESC:P==='relogio'?REL:fogo0;if(P==='relogio')document.querySelector('.marca i').innerHTML=REL.replace('width="22" height="22"','width="18" height="18"').replace('currentColor','#fff');if(P==='faixas')document.querySelector('.marca i').innerHTML=ESC.replace('width="22" height="22"','width="18" height="18"').replace('currentColor','#fff');
 document.getElementById('lado').innerHTML = v==='a'
  ? `<span class="giro" style="color:#ff6b52">${fogo}</span><h2>Bom<br>plantão!</h2><p>Sua escala, suas horas e seus avisos num só lugar.</p><span class="ghost">Primeiro acesso? Usar convite →</span>`
  : `<span class="em" style="color:#fff">${fogo}</span><h2>Bom<br><span>plantão!</span></h2><p>Sua escala, suas horas e seus avisos num só lugar.</p>
@@ -133,7 +164,21 @@ if(q.get('m')==='primeiro'){document.body.classList.add('prim');
 }
 
 // chamas e faíscas no painel (variantes B e C)
-if(v!=='a'){const l=document.getElementById('lado');
+if(v!=='a'&&P==='relogio'){
+ const S=200,c=100,R=84,ang=h=>(h/24)*2*Math.PI-Math.PI/2,pt=(h,r)=>[c+r*Math.cos(ang(h)),c+r*Math.sin(ang(h))];
+ const ini=7.5,ag=22+23/60;let g='<defs><filter id="rg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ for(let k=0;k<96;k++){const h=k/4,hr=k%4==0,big=k%24==0;const [x1,y1]=pt(h,big?94:hr?95:97),[x2,y2]=pt(h,100);g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(255,255,255,${big?.9:hr?.55:.28})" stroke-width="${big?2:hr?1.5:1}" stroke-linecap="round"/>`}
+ [[0,'00'],[12,'12']].forEach(([h,t])=>{const [x,y]=pt(h,70);g+=`<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.6)">${t}</text>`});
+ g+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/>`;
+ const [sx,sy]=pt(ini,R),[ex,ey]=pt(ag,R);
+ g+=`<path d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${R} ${R} 0 ${(ag-ini)>12?1:0} 1 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" filter="url(#rg)"/>`;
+ const [mx,my]=pt(ini,R);g+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6.5" fill="#9e1208" stroke="#fff" stroke-width="2.5"/>`;
+ g+=`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="13" fill="rgba(255,255,255,.22)"/><circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="7" fill="#fff" filter="url(#rg)"/>`;
+ const mid=q.get('m')==='primeiro'?'<small>plantão</small><b>07:30</b><span>troca de serviço</span>':'<small>desde 07:30</small><b>22:23</b><span>faltam 9h07</span>';
+ const em=document.querySelector('#lado .em');em.outerHTML=`<div class="relogio"><svg viewBox="0 0 ${S} ${S}">${g}</svg><div class="mid"><div>${mid}</div></div></div>`;
+}
+if(v!=='a'&&P==='faixas'){document.getElementById('lado').insertAdjacentHTML('afterbegin','<div class="faixas"><i></i><i></i></div>')}
+if(v!=='a'&&P==='chamas'){const l=document.getElementById('lado');
  l.insertAdjacentHTML('afterbegin',`<svg class="chamas" viewBox="0 0 450 150" preserveAspectRatio="none"><path d="M0 150 L0 110 C30 90 40 60 55 40 C60 75 80 85 95 70 C105 55 100 30 115 10 C125 50 150 60 160 90 C175 70 185 55 205 45 C200 80 220 95 240 85 C255 75 255 50 270 30 C280 60 300 80 315 75 C330 70 330 45 350 35 C350 70 370 85 390 80 C405 75 410 60 425 50 C430 80 440 95 450 100 L450 150Z" fill="rgba(255,196,70,.28)"/><path d="M0 150 L0 125 C40 115 50 95 70 80 C75 105 95 115 120 105 C140 95 140 80 160 65 C165 95 190 110 215 100 C235 92 240 75 260 60 C265 90 290 105 320 98 C345 92 350 80 370 70 C372 95 400 110 450 115 L450 150Z" fill="rgba(95,6,0,.55)"/></svg>`);
  const mob=innerWidth<600;let sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
  for(let k=0;k<18;k++){const z=1.5+R()*3;l.insertAdjacentHTML('afterbegin',`<i class="faisca" style="width:${z}px;height:${z}px;left:${mob?20+R()*320:130+R()*300}px;top:${mob?(q.get('m')?210:130)+R()*190:260+R()*230}px;opacity:${.35+R()*.6}"></i>`)}}
