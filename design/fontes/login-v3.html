@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--fundo:#0d0a0c;--tinta:#f7f3f4;--suave:#b8adb2;--fraco:#6f6469;--brasa:#e8553d;--brasa2:#ff6b52;--vidro:rgba(30,24,27,.62);--borda:rgba(255,255,255,.10);--campo:rgba(0,0,0,.28);--linhaC:rgba(232,85,61,.75)}
@@ -59,6 +59,26 @@ label{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:va
 .B .ghost{border:1.5px solid rgba(255,255,255,.75);color:#fff}
 .giro{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.16);display:grid;place-items:center;margin-bottom:6px}
 .A .giro{background:rgba(232,85,61,.16)}
+/* celular */
+@media (max-width:600px){
+body{width:100%;height:auto;min-height:844px;display:block;overflow:hidden;padding:70px 14px 28px;background-image:radial-gradient(360px 300px at 0 0,rgba(232,85,61,.30),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(200,67,44,.32),transparent 70%)}
+:root[data-theme=light] body{background-image:radial-gradient(360px 300px at 0 0,rgba(232,85,61,.16),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(200,67,44,.14),transparent 70%)}
+.bg,.topo{display:none}
+.marca{left:22px;top:22px;font-size:17px}
+.card{width:auto;height:auto!important;flex-direction:column;border-radius:26px}
+.form{width:auto;padding:24px 22px 28px!important;gap:12px}
+h1{font-size:26px}
+.lado{order:-1;flex:none;padding:24px 22px 92px;gap:10px}
+.B .lado:before{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 32px))}
+.chamas{height:110px;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 32px))}
+.B .lado h2{font-size:42px}
+.lado p{font-size:14px;max-width:none}
+.em{width:54px;height:54px;margin-bottom:4px;box-shadow:0 0 0 8px rgba(255,255,255,.10),0 0 0 16px rgba(255,255,255,.05),0 10px 30px rgba(255,200,80,.5)}
+.em svg{width:28px;height:28px}
+body:not(.prim) .passos{display:none}
+.passos{gap:9px;margin-top:4px}
+.ghost{margin-top:4px;padding:10px 16px;font-size:13px}
+}
 </style></head><body>
 <svg class="bg" id="bg" width="1440" height="900"></svg>
 <span class="marca"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2 2.5 2 4 1-1 1.5-4 1-8z"/></svg></i>EscalaMe</span>
@@ -97,7 +117,7 @@ if(v==='a'||v==='c'){
 }
 s.innerHTML=g;
 
-if(q.get('m')==='primeiro'){
+if(q.get('m')==='primeiro'){document.body.classList.add('prim');
  const ic=(d)=>`<svg viewBox="0 0 24 24">${d}</svg>`;
  document.querySelector('.form').innerHTML=`<h1>Criar sua senha</h1><p class="sub">Convite do 1º GBM para Sd BM Costa.</p>
   <label>Matrícula</label><div class="in" style="opacity:.75">${ic('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>')}123.456-7<span style="margin-left:auto;font:600 11px Inter;color:var(--suave)">do convite</span></div>
@@ -115,8 +135,8 @@ if(q.get('m')==='primeiro'){
 // chamas e faíscas no painel (variantes B e C)
 if(v!=='a'){const l=document.getElementById('lado');
  l.insertAdjacentHTML('afterbegin',`<svg class="chamas" viewBox="0 0 450 150" preserveAspectRatio="none"><path d="M0 150 L0 110 C30 90 40 60 55 40 C60 75 80 85 95 70 C105 55 100 30 115 10 C125 50 150 60 160 90 C175 70 185 55 205 45 C200 80 220 95 240 85 C255 75 255 50 270 30 C280 60 300 80 315 75 C330 70 330 45 350 35 C350 70 370 85 390 80 C405 75 410 60 425 50 C430 80 440 95 450 100 L450 150Z" fill="rgba(255,196,70,.28)"/><path d="M0 150 L0 125 C40 115 50 95 70 80 C75 105 95 115 120 105 C140 95 140 80 160 65 C165 95 190 110 215 100 C235 92 240 75 260 60 C265 90 290 105 320 98 C345 92 350 80 370 70 C372 95 400 110 450 115 L450 150Z" fill="rgba(95,6,0,.55)"/></svg>`);
- let sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
- for(let k=0;k<18;k++){const z=1.5+R()*3;l.insertAdjacentHTML('afterbegin',`<i class="faisca" style="width:${z}px;height:${z}px;left:${130+R()*300}px;top:${260+R()*230}px;opacity:${.35+R()*.6}"></i>`)}}
+ const mob=innerWidth<600;let sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ for(let k=0;k<18;k++){const z=1.5+R()*3;l.insertAdjacentHTML('afterbegin',`<i class="faisca" style="width:${z}px;height:${z}px;left:${mob?20+R()*320:130+R()*300}px;top:${mob?(q.get('m')?210:130)+R()*190:260+R()*230}px;opacity:${.35+R()*.6}"></i>`)}}
 // paleta alternativa: ?c=fogo | sangue
 const PAL={fogo:{'#e8553d':'#e63b11','#ff6b52':'#ff5a1f','#ff7a5e':'#ff7a1a','#c8432c':'#c22a0c','#a8321f':'#8f1d07','#bf3a24':'#b8300d','232,85,61':'230,59,17','255,107,82':'255,90,31'},
  sangue:{'#e8553d':'#d0121f','#ff6b52':'#ef2b3a','#ff7a5e':'#e8333f','#c8432c':'#a80d18','#a8321f':'#6e0710','#bf3a24':'#b00f1b','232,85,61':'208,18,31','255,107,82':'239,43,58'}}[q.get('c')||'fogo'];
