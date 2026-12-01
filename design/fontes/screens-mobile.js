@@ -4,7 +4,7 @@ I.busca='<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';
 I.filtro='<path d="M4 5h16M7 12h10M10 19h4"/>';
 const M={};
 const TABS={esc:[['painel','Início'],['escala','Escala'],['afast','Afastar'],['militares','Militares'],['menu','Mais']],
-            mil:[['painel','Início'],['escala','Escala'],['hist','Trocas'],['sino','Avisos'],['menu','Mais']]};
+            mil:[['painel','Início'],['escala','Escala'],['hist','Permutas'],['sino','Avisos'],['menu','Mais']]};
 function tabbar(on,role='esc'){
   return `<div class="tabbar">${TABS[role].map(([k,l])=>k===on?`<span class="tb-on"><span class="curva">${ic(k)}</span><span class="lbl">${l}</span></span>`:`<span class="ic">${ic(k)}</span>`).join('')}</div>`;
 }
@@ -224,7 +224,7 @@ ${cart('Incluir',[['Guarnição por viatura',1],['Sobreaviso',1],['Mudanças des
 <div class="acoes"><span class="btn">Copiar texto</span><span class="btn br">${ic('wa','s')}WhatsApp</span></div>`})};
 
 /* 22 · pedir troca de plantão (militar) */
-M['22-troca-plantao']={html:()=>mshell({tab:'hist',role:'mil',back:1,eyebrow:'Sd BM Costa · Ciclo 1',title:'Pedir <span class="it" style="font-size:27px">troca</span>',acts:'',body:`
+M['22-troca-plantao']={html:()=>mshell({tab:'hist',role:'mil',back:1,eyebrow:'Sd BM Costa · Ciclo 1',title:'Pedir <span class="it" style="font-size:27px">permuta</span>',acts:'',body:`
 ${cart('1 · Plantão que você entrega',`<div class="rolar">${[['Ter','01/12',0,1],['Sex','04/12',0,0],['Seg','07/12',0,0],['Sáb','12/12',1,0],['Dom','13/12',0,0]].map(d=>`<div class="dia ${d[2]?'on':''}" style="width:62px;${d[3]?'opacity:.45':''}">${d[0]}<b>${d[1].slice(0,2)}</b><span style="font-size:9.5px">${d[3]?'hoje':'dez'}</span></div>`).join('')}</div>
  <div class="lin esp" style="font-size:12.5px"><span style="color:var(--suave)">Sáb 12/12 · ABT-12 · Socorrista</span><span class="selo s-br" style="padding:3px 8px">dobra com 13/12</span></div>`)}
 ${cart('2 · Com quem',`<span class="small" style="margin-top:-2px">Só aparece quem pode trocar sem quebrar as regras da unidade.</span>
@@ -242,15 +242,113 @@ M['23-disponibilidade']={html:()=>mshell({tab:'escala',role:'mil',back:1,eyebrow
  <div class="lin esp"><span class="bt" style="transform:scaleX(-1);width:32px;height:32px">${ic('seta','s')}</span><h2>Janeiro <span class="it" style="font-size:20px">2027</span></h2><span class="bt" style="width:32px;height:32px">${ic('seta','s')}</span></div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font:600 10px var(--t);color:var(--suave)">${['D','S','T','Q','Q','S','S'].map(d=>`<span>${d}</span>`).join('')}</div>
  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">${mes(5,31,d=>celD(d,42))}</div>
- <div class="leg"><span><i style="background:var(--crit-s)"></i>Indisponível</span><span><i style="background:var(--ambar-s);border:1px dashed var(--ambar)"></i>Prefiro não</span><span><i style="background:var(--brasa);height:2px;width:10px;vertical-align:3px"></i>troca de ciclo</span></div>
+ <div class="leg"><span><i style="background:var(--crit-s)"></i>Impedimento</span><span><i style="background:var(--ambar-s);border:1px dashed var(--ambar)"></i>Prefiro não</span><span><i style="background:var(--brasa);height:2px;width:10px;vertical-align:3px"></i>troca de ciclo</span></div>
 </div>
-${cart('Marcados · 7 dias',[['05 e 06/01','Curso de APH','Indisponível','s-crit'],['12/01','Consulta','Indisponível','s-crit'],['19/01','Aniversário da filha','Prefiro não','s-am'],['24 e 25/01','Particular','Indisponível','s-crit'],['31/01','Viagem','Prefiro não','s-am']].map(x=>`<div class="li" style="padding:9px 0"><div class="nm"><b style="font-size:13px">${x[0]}</b><span>${x[1]}</span></div><span class="selo ${x[3]}" style="padding:3px 8px">${x[2]}</span></div>`).join(''))}
-<div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--cartao);border:1px solid var(--linha);font-size:12px;color:var(--suave)">${ic('escala','s')}<span>O gerador nunca escala você num dia indisponível e tenta evitar os de preferência. Limite: 6 e 4 dias.</span></div>
+${cart('Marcados · 7 dias',[['05 e 06/01','Curso de APH','Impedimento','s-crit'],['12/01','Consulta','Impedimento','s-crit'],['19/01','Aniversário da filha','Prefiro não','s-am'],['24 e 25/01','Particular','Impedimento','s-crit'],['31/01','Viagem','Prefiro não','s-am']].map(x=>`<div class="li" style="padding:9px 0"><div class="nm"><b style="font-size:13px">${x[0]}</b><span>${x[1]}</span></div><span class="selo ${x[3]}" style="padding:3px 8px">${x[2]}</span></div>`).join(''))}
+<div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--cartao);border:1px solid var(--linha);font-size:12px;color:var(--suave)">${ic('escala','s')}<span>O gerador nunca escala você num impedimento aprovado e tenta evitar os de preferência. Limite: 6 e 4 dias.</span></div>
 <span class="btn br lg">Enviar ao escalante</span>`})};
 
 /* 24 · relatório mensal (escalante) */
 M['24-relatorio-mensal']={html:()=>mshell({tab:'menu',back:1,eyebrow:'1º GBM · gerado em 01/12 às 08:00',title:'Relatório de <span class="it" style="font-size:27px">novembro</span>',acts:'',body:`
-<div class="kpis" style="grid-template-columns:1fr 1fr">${[['99,1%','cobertura · 424 de 428'],['1 · 6','faltas · atrasos'],['14','trocas · 2 recusadas'],['5','afastamentos cobertos']].map(k=>`<div style="background:var(--cartao);border-color:var(--linha)"><b style="color:var(--tinta)">${k[0]}</b><span style="color:var(--suave)">${k[1]}</span></div>`).join('')}</div>
+<div class="kpis" style="grid-template-columns:1fr 1fr">${[['99,1%','cobertura · 424 de 428'],['1 · 6','faltas · atrasos'],['14','permutas · 2 recusadas'],['5','afastamentos cobertos']].map(k=>`<div style="background:var(--cartao);border-color:var(--linha)"><b style="color:var(--tinta)">${k[0]}</b><span style="color:var(--suave)">${k[1]}</span></div>`).join('')}</div>
 <div class="c" style="background:var(--fundo);padding:14px;align-items:center;gap:8px"><div class="lin esp" style="width:100%"><span class="r">Prévia · 3 páginas</span><span class="small">toque para ampliar</span></div><div style="width:241px;height:341px;overflow:hidden;border-radius:6px"><div style="transform:scale(.43);transform-origin:0 0;width:560px">${papel()}</div></div></div>
-${cart('Seções',[['Resumo e cobertura',1],['Horas por militar',1],['Faltas, trocas e afastamentos',1],['Equidade',1],['Lista completa em anexo',1]].map(o=>`<div class="lin esp" style="font-size:13px"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join('')+`<span class="small">Atestados aparecem só como “atestado”, sem dados de saúde.</span>`)}
+${cart('Seções',[['Resumo e cobertura',1],['Horas por militar',1],['Faltas, permutas e afastamentos',1],['Equidade',1],['Lista completa em anexo',1]].map(o=>`<div class="lin esp" style="font-size:13px"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join('')+`<span class="small">Atestados aparecem só como “atestado”, sem dados de saúde.</span>`)}
 <div class="acoes"><span class="btn">${ic('down','s')}Baixar PDF</span><span class="btn br">Enviar ao comando</span></div>`})};
+
+/* ===== Lote 1 da v1 completa ===== */
+M['25-regras-escala']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Configurações · 1º GBM',title:'Regras de <span class="it" style="font-size:27px">escala</span>',acts:'',body:`
+<div class="c" style="gap:10px;border:1.5px solid var(--crit)"><div class="lin esp"><span class="r" style="color:var(--crit)">Bloqueio · liberar?</span><span class="selo s-crit" style="padding:3px 8px">dobra</span></div>
+ ${li('ME','Cb BM Melo','Ter 01 e Qua 02/12 · UR-03',`<span class="small">cobre atestado</span>`,2)}
+ <div class="in" style="font-size:13px">Cobertura de afastamento<span class="ph">▾</span></div>
+ <span class="btn br lg">Liberar e registrar</span></div>
+${cart('12 regras · toque para mudar',REGRAS.map(r=>`<div class="li" style="padding:10px 0;flex-wrap:wrap;gap:6px 10px"><div class="nm"><b style="font-size:13px">${r[0]}</b><span class="mono" style="font-size:11px">${r[1]}${r[3]?' · alterada':''}</span></div>${modo(r[2])}</div>`).join(''))}
+<div class="acoes"><span class="btn">Padrão da corporação</span><span class="btn p">Salvar</span></div>`})};
+
+M['26-simulacao']={html:()=>mshell({tab:'escala',back:1,eyebrow:'Ciclo 1 · Sex 04/12 · ABT-12',title:'Simular <span class="it" style="font-size:27px">mudança</span>',acts:'',body:`
+${cart('Mudança proposta',li('NU','Sd BM Nunes sai','pedido de impedimento','<span class="selo s-crit">sai</span>',3)+li('PI','Sd BM Pires entra','combatente','<span class="selo s-ok">entra</span>',6))}
+${cart('Antes → depois',SIMR.map(r=>`<div class="li" style="padding:9px 0"><div class="nm"><b style="font-size:12.5px">${r[0]}</b><span><span class="mono">${r[1]} → <b style="display:inline;font-size:12px">${r[2]}</b></span></span></div><span class="selo ${r[3]}" style="padding:3px 8px;font-size:10.5px">${r[4]}</span></div>`).join(''))}
+<div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--ok-s);color:var(--ok);font-size:12.5px">${ic('check','s')}<span><b>Sd BM Teles</b> resolve sem alerta novo.</span><span style="margin-left:auto;font-weight:600">Testar</span></div>
+<div class="acoes"><span class="btn">Descartar</span><span class="btn br">Aplicar com motivo</span></div>`})};
+
+M['27-expediente']={html:()=>mshell({tab:'escala',eyebrow:'Área administrativa · seg a sex, 08–14',title:'Escala de <span class="it" style="font-size:27px">expediente</span>',acts:`<span class="bt">${ic('config','s')}</span>`,body:`
+<div class="c" style="gap:8px"><div class="lin esp"><span class="r">Cota operacional · dezembro</span><span class="selo s-crit" style="padding:3px 8px">2 sem plantão</span></div>
+ <div class="lin" style="align-items:baseline;gap:8px"><span class="n">4</span><span class="mono">de 11 plantões</span></div><div class="meta" style="margin:4px 0"><i style="width:36%"></i></div>
+ <span class="small">O gerador do ciclo 2 coloca os 7 que faltam em rodízio.</span></div>
+<div class="rolar">${pil(['Semana 30/11','Mês'])}</div>
+${cart('',EXPD.map(m=>`<div class="li" style="padding:10px 0;flex-wrap:wrap;gap:8px 10px"><span class="av-l" style="background:${COR[m[5]%COR.length]};width:32px;height:32px;font-size:11px">${ini(m[0])}</span><div class="nm"><b style="font-size:13px">${m[0]}</b><span>${m[1]}</span></div><span class="selo ${m[3]>=m[4]?'s-ok':m[3]==0?'s-crit':'s-am'}" style="padding:3px 8px">${m[3]} de ${m[4]}</span>
+ <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%">${m[2].map((v,i)=>`<span class="ch-m" style="height:26px;font-size:9.5px;${v=='E'?'background:var(--apoio-s);color:var(--apoio-t)':v=='P'?'background:var(--brasa-s);color:var(--brasa-t)':v=='F'?'border:1px dashed var(--fraco);color:var(--suave)':'background:var(--fundo);color:var(--suave)'}">${['Seg','Ter','Qua','Qui','Sex'][i]} ${{E:'EXP',P:'24h',F:'folga',A:'férias'}[v]}</span>`).join('')}</div></div>`).join(''))}`})};
+
+M['28-escala-extra']={html:()=>mshell({tab:'escala',role:'mil',eyebrow:'Sd BM Costa · dezembro',title:'Escala <span class="it" style="font-size:27px">extra</span>',body:`
+<div class="c" style="flex-direction:row;align-items:center;gap:14px"><div><span class="r">Minhas horas extras</span><div class="lin" style="align-items:baseline;gap:6px"><span class="n">0h</span><span class="mono">de 48h no mês</span></div></div><span class="selo s-ok" style="margin-left:auto;padding:4px 9px">1º no rodízio</span></div>
+${VAGAS.map((v,i)=>`<div class="c" style="gap:8px;${i==0?'border:1px solid var(--brasa)':''}"><div class="lin esp"><b style="font:600 15px var(--d)">${v[0]}</b></div><span class="small" style="font-size:12px;margin-top:-4px">${v[1]}</span>
+ <div class="lin esp"><span class="selo ${v[3]}" style="padding:3px 8px">${v[2]}</span>${i==0?'<span class="selo s-crit" style="padding:3px 8px">você tem plantão no dia</span>':i==1?'<span class="btn br" style="padding:8px 14px;font-size:12.5px">Candidatar-me</span>':'<span class="selo s-ok" style="padding:4px 9px">'+ic('check','s')+'candidatado</span>'}</div></div>`).join('')}
+<span class="small" style="text-align:center">A escolha segue quem tem menos horas extras no mês. Você é avisado se for escolhido ou ficar na reserva.</span>`})};
+
+/* ===== Lote 2 ===== */
+M['29-pedido-apoio']={html:()=>mshell({tab:'militares',back:1,eyebrow:'Recebido do 3º GBM · responder até 03/12',title:'Pedido de <span class="it" style="font-size:27px">apoio</span>',acts:'',body:`
+<div class="c" style="gap:8px"><b style="font:600 18px var(--d)">1 condutor · Sáb 05 e Dom 06/12</b><span class="small">Maj BM Castro, comandante do 3º GBM · ABT-07 sem condutor no fim de semana</span></div>
+${cart('Quem do 1º GBM pode ir',CEDE.map((c,i)=>`<div class="li" style="${i==0?'margin:0 -10px;padding:10px;border:1px solid var(--brasa);background:var(--brasa-s);border-radius:16px':''}${c[5]=='s-crit'?';opacity:.6':''}"><span class="av-l" style="background:${COR[c[3]]}">${c[0]}</span><div class="nm"><b>${c[1]}</b><span>${c[2]}</span></div>${c[4]?`<span style="width:22px;height:22px;border-radius:50%;background:var(--brasa);color:#fff;display:grid;place-items:center">${ic('check','s')}</span>`:c[6]?`<span class="selo ${c[5]}" style="padding:3px 8px">${c[6]}</span>`:`<span style="width:22px;height:22px;border-radius:50%;border:1.5px solid var(--fraco)"></span>`}</div>`).join(''))}
+<div class="c" style="gap:8px"><span class="r">Horas no 3º GBM contam aqui?</span>${pil(['Sim, contam','Não contam'])}<span class="small">O 3º GBM verá só nome, função e qualificações do Sd BM Pires, de 05 a 06/12.</span></div>
+<div class="acoes"><span class="btn">Recusar</span><span class="btn br">Ceder e avisar</span></div>`})};
+
+M['30-banco-horas']={html:()=>mshell({tab:'painel',role:'mil',back:1,eyebrow:'Sd BM Costa · limite ±48h · 3 meses',title:'Banco de <span class="it" style="font-size:27px">horas</span>',acts:'',body:`
+<div class="faixa" style="gap:10px"><span class="r" style="color:#c9b8be;position:relative">Saldo hoje</span><span style="font:600 46px/1 var(--d);position:relative">+20h</span><span style="color:#c9b8be;font-size:12.5px;position:relative">8h vencem em 28/02</span><span class="btn cl" style="justify-content:center;position:relative">Pedir folga de compensação</span></div>
+${cart('Saldo de cada mês',`<svg viewBox="0 0 330 130" style="width:100%;height:130px;font:600 10.5px var(--t)"><line x1="0" x2="330" y1="62" y2="62" stroke="var(--linha)"/>${BANCO.map((b,i)=>{const x=28+i*55,h=Math.abs(b[1])*3.4,y=b[1]>=0?62-h:62;const c=b[1]>0?'var(--ok)':b[1]<0?'var(--crit)':'var(--fraco)';return `<rect x="${x-14}" y="${y}" width="28" height="${Math.max(h,2)}" rx="5" fill="${c}"/><text x="${x}" y="${b[1]>=0?y-5:y+h+13}" text-anchor="middle" fill="${b[1]?c:'var(--suave)'}">${b[1]>0?'+':''}${b[1]}h</text><text x="${x}" y="126" text-anchor="middle" fill="var(--suave)" style="font-weight:500">${b[0]}</text>`}).join('')}</svg>`)}
+${cart('Extrato',EXTR.map(e=>li(null,e[1],e[0]+' · '+e[4],`<b style="font:600 13px var(--m);color:var(--${e[3]=='s-ok'?'ok':'crit'})">${e[2]}</b>`)).join(''))}`})};
+
+M['31-acessos']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Configurações · só o 1º GBM',title:'Acessos e <span class="it" style="font-size:27px">delegação</span>',acts:'',body:`
+<div class="c" style="gap:10px"><span class="r">Delegar o papel de escalante</span>
+ ${li('AR','2º Ten BM Araújo','de 21/12 a 04/01 · férias do Cap Ferreira','',4)}
+ <span class="btn br lg">Delegar e avisar</span><span class="small" style="text-align:center">Termina sozinha e fica no histórico.</span></div>
+${cart('Gestão · duas etapas obrigatória',ACESSOS.map(a=>li(a[0],a[1],a[2]+(a[5]?' · '+a[5]:''),a[4]=='ativa'?`<span class="selo s-ok" style="padding:3px 8px">${ic('check','s')}2 etapas</span>`:'<span class="small">opcional</span>',a[6])).join(''))}
+<div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--cartao);border:1px solid var(--linha);font-size:12px;color:var(--suave)">${ic('afast','s')}<span>Ninguém do 1º GBM enxerga outras unidades.</span></div>`})};
+
+M['32-avisos-app']={html:()=>mshell({tab:'sino',role:'mil',eyebrow:'Sd BM Costa · preferências',title:'Avisos e <span class="it" style="font-size:27px">aplicativo</span>',acts:'',body:`
+<div class="faixa" style="gap:10px"><b style="font:600 19px/1.2 var(--d);position:relative">Instale o EscalaMe na tela inicial</b><span style="color:#c9b8be;font-size:12.5px;line-height:1.5;position:relative">Avisos com o app fechado e escala sem internet.</span><span class="btn cl" style="justify-content:center;position:relative">${ic('down','s')}Instalar</span></div>
+${cart('Receber no app',AVT.map((a,r)=>`<div class="lin esp" style="font-size:13px;padding:2px 0"><span>${a[0]}</span><i class="tg ${a[1][0]?'on':''}"></i></div>`).join('')+`<span class="small">E-mail, calendário e WhatsApp: escolha no computador ou em cada aviso.</span>`)}
+${cart('Horário de silêncio',`<div class="lin esp" style="font-size:13px"><span>22:00 até 06:00</span><i class="tg on"></i></div>`)}
+${cart('Calendário pessoal',`<div class="acoes"><span class="btn">${ic('cal','s')}Google</span><span class="btn">${ic('cal','s')}iPhone</span></div>`)}`})};
+
+/* ===== Lote 3 ===== */
+M['33-analises']={html:()=>mshell({tab:'painel',eyebrow:'1º GBM · jul a nov de 2026',title:'Painel de <span class="it" style="font-size:27px">análises</span>',body:`
+<div class="kpis" style="grid-template-columns:1fr 1fr">${[['99,1%','cobertura'],['96%','pontualidade'],['0,2%','absenteísmo'],['23','alterações após divulgar']].map(k=>`<div style="background:var(--cartao);border-color:var(--linha)"><b style="color:var(--tinta)">${k[0]}</b><span style="color:var(--suave)">${k[1]}</span></div>`).join('')}</div>
+<div class="c" style="gap:8px;border:1.5px solid var(--ambar)"><div class="lin esp"><span class="r">Previsão de déficit</span><span class="selo s-am" style="padding:3px 8px">janeiro</span></div><b style="font:600 16px/1.25 var(--d)">Faltam 2 condutores entre 05 e 20/01</b><span class="btn br" style="justify-content:center">Pedir apoio ao comando</span></div>
+${cart('Cobertura por mês',linhaSvg(AN_MES,340,150,95,100))}
+${cart('Equidade no ano',[['Quartos noturnos','diferença 5','s-ok'],['Fins de semana','diferença 5','s-ok'],['Feriados','diferença 3','s-am'],['Dobras','Lima com 6','s-crit']].map(e=>`<div class="lin esp" style="font-size:13px"><span>${e[0]}</span><span class="selo ${e[2]}" style="padding:3px 8px">${e[1]}</span></div>`).join(''))}`})};
+
+M['34-implantacao']={html:()=>`<div class="tela"><div class="sb"><b>22:23</b><span>●●● ▮</span></div>
+<header class="mtop"><div><div class="eyebrow">Implantação do 1º GBM · passo 4 de 5</div><h1>Importar <span class="it" style="font-size:27px">militares</span></h1></div></header>
+<div class="mc">
+<div class="lin" style="gap:6px">${PASSOS.map(p=>`<i style="flex:1;height:6px;border-radius:9px;background:${p[2]==2?'var(--brasa)':p[2]==1?'linear-gradient(90deg,var(--brasa) 50%,var(--fraco) 50%)':'var(--fraco)'}"></i>`).join('')}</div>
+<div class="c" style="gap:8px;border:1.5px dashed var(--brasa);align-items:center;text-align:center"><span style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--brasa-s);color:var(--brasa-t)">${ic('down','i')}</span><b style="font:600 15px var(--d)">efetivo-1gbm.xlsx</b><span class="small">47 linhas · colunas reconhecidas</span></div>
+${cart('Prévia da importação',IMP.map(x=>`<div class="li" style="padding:10px 0">${vIc(x[0]=='crit'?'am':x[0])}<div class="nm"><b style="font-size:13px">${x[1]}</b><span>${x[2]}</span></div></div>`).join(''))}
+<div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--cartao);border:1px solid var(--linha);font-size:12px;color:var(--suave)">${ic('painel','s')}<span>Quer treinar antes? <b style="color:var(--tinta)">Unidade de demonstração</b></span></div>
+<span class="btn br lg">Importar 42 e seguir</span></div></div>`};
+
+M['35-historico-pessoal']={html:()=>mshell({tab:'hist',role:'mil',eyebrow:'Sd BM Costa · desde 03/2024',title:'Meu <span class="it" style="font-size:27px">histórico</span>',acts:`<span class="bt">${ic('down','s')}</span>`,body:`
+<div class="kpis">${[['96','plantões em 2026'],['3','atrasos'],['5','permutas']].map(k=>`<div style="background:var(--cartao);border-color:var(--linha)"><b style="color:var(--tinta)">${k[0]}</b><span style="color:var(--suave)">${k[1]}</span></div>`).join('')}</div>
+<div class="rolar">${pil(['Tudo','Plantões','Permutas','Afastamentos'])}</div>
+${cart('',HISTP.map(h=>`<div class="li" style="padding:10px 0"><i style="width:9px;height:9px;border-radius:50%;flex:none;background:var(--${h[3]=='s-ok'?'ok':h[3]=='s-am'?'ambar':h[3]=='s-br'?'brasa':'fraco'})"></i><div class="nm"><b style="font-size:13px">${h[1]}</b><span>${h[2]}</span></div><span class="mono" style="font-size:11px;color:var(--suave)">${h[0]}</span></div>`).join(''))}`})};
+
+M['36-divulgacao-leitura']={html:()=>mshell({tab:'escala',back:1,eyebrow:'Ciclo 1 · divulgada em 24/11',title:'Quem já <span class="it" style="font-size:27px">leu</span>',acts:'',body:`
+<div class="c" style="gap:8px"><div class="lin" style="align-items:baseline;gap:8px"><span class="n">37</span><span class="mono">de 42 leram</span></div>
+ <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:3px"><i style="flex:37;background:var(--ok)"></i><i style="flex:4;background:var(--ambar)"></i><i style="flex:1;background:var(--crit)"></i></div>
+ <div class="leg"><span><i style="background:var(--ok)"></i>leram</span><span><i style="background:var(--ambar)"></i>sem ler</span><span><i style="background:var(--crit)"></i>sem app</span></div></div>
+${cart('Sem ler · 5',[['NU','Sd BM Nunes','avisado no app e e-mail',3],['RE','Sd BM Reis','lembrete 25/11 08:00',4],['VA','Sd BM Vaz','avisado no app',7],['BA','Sd BM Barros','avisado por e-mail',5],['PA','Sd BM Paiva','sem app · em férias',3]].map(m=>li(m[0],m[1],m[2],'',m[3])).join(''))}
+<span class="btn br lg">Lembrar 5 militares</span>`})};
+
+M['37-impedimentos']={html:()=>mshell({tab:'afast',eyebrow:'Janeiro de 2027 · prazo 20/12',title:'Impedimentos <span class="it" style="font-size:27px">antecipados</span>',acts:'',body:`
+<div class="rolar">${pil(['Aguardando · 5','Aprovados','Recusados'])}</div>
+${IMPS.map(p=>`<div class="c" style="gap:8px;padding:14px 16px">${li(p[0],p[1],p[2],p[4]=='s-crit'?'<span class="selo s-crit" style="padding:3px 8px">acima do limite</span>':'',p[5]).replace('class="li"','class="li" style="padding:0;border:0"')}<span class="small" style="margin-top:-4px;padding-left:50px">${p[3]}</span><div class="acoes"><span class="btn">Recusar</span><span class="btn br">Aprovar</span></div></div>`).join('')}`})};
+
+M['38-feriados']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Configurações · 1º GBM',title:'Feriados e <span class="it" style="font-size:27px">rodízio</span>',acts:`<span class="bt">${ic('mais','s')}</span>`,body:`
+<div class="c" style="gap:8px"><span class="r">Natal · 25/12 · rodízio</span><b style="font:600 15px/1.3 var(--d)">4 escalados, nenhum repetido de 2025</b><span class="small">Trabalharam em 2025: Lima, Nunes, Reis, Vaz.</span></div>
+${cart('Próximas datas',FER.map(f=>`<div class="li" style="padding:10px 0"><span style="width:50px;text-align:center;padding:6px 0;border-radius:12px;background:var(--fundo);font:600 13px var(--d);flex:none">${f[0]}</span><div class="nm"><b style="font-size:13px">${f[1]}</b><span>${f[2]}</span></div>${f[3]?'<span class="selo s-br" style="padding:3px 8px">rodízio</span>':''}</div>`).join(''))}`})};
+
+const msheet=(base,sheet)=>M[base].html().replace('<div class="tela ','<div class="tela fixa ').replace(/<\/div>$/,`<div class="veu"></div><div class="sheet">${sheet}</div></div>`);
+M['39-explicacao-gerador']={html:()=>msheet('05-escala-ciclo',`<div class="lin esp"><div><div class="eyebrow">Sd BM Costa · Sex 04/12 · ABT-12</div><h1>Por que <span class="it" style="font-size:25px">aqui?</span></h1></div><span class="bt" style="width:34px;height:34px">${ic('x','s')}</span></div>
+${[['ok','Regras rígidas','descanso de 48h'],['ok','Composição','faltava 1 combatente'],['ok','Faixa de horas','tinha 24h no ciclo'],['ok','Equilíbrio','2º com menos fins de semana'],['am','Preferência','folga às sextas: não atendida']].map(v=>`<div class="lin" style="gap:10px">${vIc(v[0])}<div class="nm" style="flex:1"><b style="font-size:13px;display:block">${v[1]}</b><span style="font-size:11.5px;color:var(--suave)">${v[2]}</span></div></div>`).join('')}
+<div class="acoes"><span class="btn">Simular troca</span><span class="btn br">Ajustar</span></div>`)};
+M['40-versoes-rascunho']={html:()=>msheet('05-escala-ciclo',`<div class="lin esp"><div><div class="eyebrow">Rascunho do ciclo 2</div><h1>Versões e <span class="it" style="font-size:25px">ajustes</span></h1></div><span class="bt" style="width:34px;height:34px">${ic('x','s')}</span></div>
+<div class="acoes"><span class="btn">${ic('volta','s')}Desfazer</span><span class="btn"><span style="display:inline-flex;transform:scaleX(-1)">${ic('volta','s')}</span>Refazer</span></div>
+${[['22:41','Moveu Sd BM Reis para 19/12','Você',1],['22:38','Liberou dobra do Cb BM Melo','Você',0],['21:40','Geração nº 4 · manteve 3 ajustes','Gerador · versão salva',0],['30/11','Geração nº 3 · refez do início','Gerador · versão salva',0]].map(v=>`<div class="lin" style="gap:10px"><span class="mono" style="width:40px;font-size:11px;color:var(--suave)">${v[0]}</span><div class="nm" style="flex:1"><b style="font-size:13px;display:block">${v[1]}</b><span style="font-size:11.5px;color:var(--suave)">${v[2]}</span></div>${/versão/.test(v[2])?'<span style="font:600 11.5px var(--t);color:var(--brasa-t)">Voltar</span>':''}</div>`).join('')}`)};
