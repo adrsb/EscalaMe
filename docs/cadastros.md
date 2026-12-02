@@ -6,7 +6,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Identificação**: nome completo*, sigla*, nível* (Comando, Batalhão/Grupamento; lista editável), unidade superior, subunidades (pelotões e postos avançados, cada uma com nome, município e seus setores de serviço), município*, endereço, coordenadas, área de atuação (municípios/bairros), telefone, e-mail institucional, brasão (opcional), situação (ativa/arquivada).
 
-**Responsáveis**: comandante (militar; assina o PDF e dá o visto no relatório mensal), escalantes (que também administram a unidade), delegações em vigor.
+**Responsáveis**: comandante (militar; dá o visto conforme a unidade: por dia de serviço, por documento da escala e/ou no relatório mensal), escalantes (que também administram a unidade), delegações em vigor.
 
 **Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e pode agir em todas, com qualquer papel, para corrigir erros (tudo registrado no histórico).
 
@@ -16,7 +16,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, impedimento antecipado, ciclos, expediente, escala extra, permuta, cessão de plantão, banco de horas (pedido de apoio entre unidades: v2).
 
-**Parâmetros da escala**: ciclos (quantidade e divisão dos dias), plantão (regime ou sem regime, tipo padrão, horário de troca, descanso mínimo), horas (fora da faixa, plantão que vira o mês, saldo entre meses), efeito padrão de afastamentos e feriados, sobreaviso (ciclo de origem, militares por dia, duração, fração), quarto de hora (durações, início do diurno, prioridade, xerife do dia, apoio externo), preferências (prazo, limites), gerador (ponto de corte, ordem de prioridade).
+**Parâmetros da escala**: ciclos (quantidade e divisão dos dias), plantão (regime ou sem regime, tipo padrão, horário de troca, descanso mínimo), horas (fora da faixa, plantão que vira o mês, saldo entre meses), efeito padrão de afastamentos e feriados, sobreaviso (ciclo de origem, militares por dia, duração, fração), quarto de hora (durações, início do diurno, prioridade, xerife do dia, apoio externo), preferências (prazo, limites), gerador (ponto de corte, ordem de prioridade), prazo de ajuste (padrão 10:00 do dia do serviço), funções acumuláveis, visto do comandante (por dia de serviço, por documento da escala, no relatório mensal), documento da escala (modelo, numeração do documento e do serviço, ativação, uniforme padrão, jornada, chefia do dia, determinações e orientações padrão).
 
 **Calendário**: marcadores de operação (ex.: Operação Verão) por período.
 
@@ -49,7 +49,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Dados pessoais (só escalantes da unidade e administrador geral)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
 
-**Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), cessão como militar de apoio (origem, destino, horas contam na origem).
+**Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
@@ -57,7 +57,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Histórico calculado**: horas por mês e ciclo, plantões noturnos, fins de semana e feriados, dobras, substituições feitas e recebidas, afastamentos, preferências atendidas.
 
-**Funcionalidades**: importação por planilha com prévia de erros, convite e reenvio por e-mail, transferência mantendo o cadastro, ficha em PDF, exportação pseudonimizada.
+**Funcionalidades**: importação por planilha com prévia de erros, convite e reenvio por e-mail, transferência mantendo o cadastro (o escalante de origem transfere e o de destino recebe), ficha em PDF, exportação pseudonimizada.
 
 ## Feriados (pré-carga)
 

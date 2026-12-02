@@ -209,12 +209,12 @@ M['19-quem-pode-cobrir']={html:()=>mshell({tab:'painel',back:1,eyebrow:'UR-03 ·
 <span class="btn br lg">Escalar Cb BM Melo</span>`})};
 
 /* 20 · passagem de serviço (feita pelo xerife no celular) */
-M['20-passagem-servico']={html:()=>mshell({tab:'escala',eyebrow:'Ter 01/12 · troca às 08:00 · xerife',title:'Passagem de <span class="it" style="font-size:27px">serviço</span>',acts:'',body:`
+M['20-passagem-servico']={html:()=>mshell({tab:'escala',eyebrow:'Ter 01/12 · gerada da escala · ajustes até 10:00',title:'Passagem de <span class="it" style="font-size:27px">serviço</span>',acts:'',body:`
 <div class="c" style="flex-direction:row;align-items:center;gap:14px"><div><span class="r">Confirmados</span><div class="lin" style="align-items:baseline;gap:6px"><span class="n">7</span><span class="mono">de 8</span></div></div>
  <div class="col" style="gap:4px;margin-left:auto;align-items:flex-end"><span class="selo s-ok" style="padding:3px 9px">7 presentes</span><span class="selo s-am" style="padding:3px 9px">1 atraso · 25 min</span></div></div>
 ${PASS.map(g=>`<div class="c" style="padding:12px 16px;gap:2px"><span class="r">${g[0]}</span>${g[1].map(m=>`<div class="li" style="padding:9px 0;flex-wrap:wrap;gap:8px 10px"><span class="av-l" style="background:${COR[m[5]]};width:32px;height:32px;font-size:11px">${m[0]}</span><div class="nm"><b style="font-size:13px">${m[1]}</b><span>${m[2]}</span></div><span class="mono" style="font-size:12px;${m[3]=='at'?'color:var(--ambar-t)':''}">${m[4]}</span><div class="lin" style="gap:5px;width:100%;padding-left:42px">${stBtn(m[3])}</div></div>`).join('')}</div>`).join('')}
 <div class="in" style="font-size:13px"><span class="ph">Observações da passagem…</span></div>
-<span class="btn br lg">Confirmar e assinar</span>`})};
+<span class="btn br lg">Salvar ajustes</span><span class="small" style="text-align:center">Sem assinatura. Depois das 10:00 o plantão fica travado.</span>`})};
 
 /* 21 · mensagem do plantão */
 M['21-mensagem-plantao']={html:()=>mshell({tab:'painel',back:1,eyebrow:'Grupo · Escala 1º GBM',title:'Mensagem do <span class="it" style="font-size:27px">plantão</span>',acts:'',body:`
@@ -352,3 +352,12 @@ ${[['ok','Regras rígidas','descanso de 48h'],['ok','Composição','faltava 1 co
 M['40-versoes-rascunho']={html:()=>msheet('05-escala-ciclo',`<div class="lin esp"><div><div class="eyebrow">Rascunho do ciclo 2</div><h1>Versões e <span class="it" style="font-size:25px">ajustes</span></h1></div><span class="bt" style="width:34px;height:34px">${ic('x','s')}</span></div>
 <div class="acoes"><span class="btn">${ic('volta','s')}Desfazer</span><span class="btn"><span style="display:inline-flex;transform:scaleX(-1)">${ic('volta','s')}</span>Refazer</span></div>
 ${[['22:41','Moveu Sd BM Reis para 19/12','Você',1],['22:38','Liberou dobra do Cb BM Melo','Você',0],['21:40','Geração nº 4 · manteve 3 ajustes','Gerador · versão salva',0],['30/11','Geração nº 3 · refez do início','Gerador · versão salva',0]].map(v=>`<div class="lin" style="gap:10px"><span class="mono" style="width:40px;font-size:11px;color:var(--suave)">${v[0]}</span><div class="nm" style="flex:1"><b style="font-size:13px;display:block">${v[1]}</b><span style="font-size:11.5px;color:var(--suave)">${v[2]}</span></div>${/versão/.test(v[2])?'<span style="font:600 11.5px var(--t);color:var(--brasa-t)">Voltar</span>':''}</div>`).join('')}`)};
+
+/* 41 · documento da escala no celular: o meu plantão primeiro */
+M['41-documento-escala']={html:()=>mshell({tab:'escala',back:1,eyebrow:'Escala nº 0077/2026 · Retificada 1',title:'Documento da <span class="it" style="font-size:27px">escala</span>',acts:`<span class="bt">${ic('down','s')}</span>`,body:`
+<div class="rolar">${pil(['Qua 02 · nº 336','Qui 03 · nº 337','Sex 04 · nº 338'],0)}</div>
+<div class="c" style="gap:8px;border:1.5px solid var(--brasa)"><div class="lin esp"><span class="r">Seu plantão</span><span class="selo s-br" style="padding:3px 8px">08h00 · 24h</span></div>
+ <b style="font:600 17px var(--d)">UR-03 · Socorrista</b><span class="small">Com Cb BM Melo (condutor) e Sd BM Almeida (socorrista, apoio). Uniforme 3º A ou 3º G.</span></div>
+${GU.map(g=>cart(g[0],g[1].map(f=>`<div class="li" style="padding:8px 0"><div class="nm"><b style="font-size:13px;${f[4]=='vaga'?'color:var(--ambar-t)':''}">${f[4]=='vaga'?'Vaga não preenchida':f[4]=='ref'?'<i>Reforço operacional</i>':f[1]}</b><span>${f[0]}${f[4]=='ac'?' · acumula':f[4]=='apoio'?' · apoio':f[4]=='ret'?' · retificado':''}</span></div>${f[2]?`<span class="mono" style="font-size:11px;color:var(--suave)">${f[2]}</span>`:''}</div>`).join(''),'padding:12px 16px;gap:0')).join('')}
+${cart('Permutas e alterações',`<span style="font-size:13px">Sd BM Reis ↔ Sd BM Teles · aprovada 30/11</span><span class="small" style="color:var(--brasa-t)">Retificada 1: ABT-12, auxiliar da 1ª linha</span>`)}
+<div class="lin" style="gap:10px;padding:12px 14px;border-radius:16px;background:var(--ambar-s);color:var(--ambar-t);font-size:12.5px">${ic('hist','s')}<span>Visto do Maj BM Andrade: aguardando</span></div>`})};

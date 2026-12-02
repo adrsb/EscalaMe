@@ -44,12 +44,16 @@ _Avoid_: Posto (que é o posto hierárquico), cargo, vaga
 Conjunto de militares que ocupam as funções de um setor de serviço num plantão.
 _Avoid_: Tripulação, equipe
 
+**Acúmulo de funções**:
+Um militar ocupar duas funções no mesmo plantão (ex.: Adjunto do oficial e Condutor do AR). Só é permitido entre funções que a unidade marcou como acumuláveis; as horas contam uma vez.
+_Avoid_: Dupla função, desvio de função
+
 **Composição mínima**:
 Conjunto das funções obrigatórias de um setor de serviço, opcionalmente com um número mínimo de funções preenchidas. A composição ideal é todas as funções preenchidas. Plantão abaixo da mínima gera alerta.
 _Avoid_: Efetivo mínimo, lotação
 
 **Militar de apoio**:
-Militar de outra unidade cadastrada (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele. Na v1 chega por uma cessão registrada pelo administrador geral na lotação; o pedido de apoio pelo app é da v2.
+Militar de outra unidade cadastrada (ex.: equipe Amapá Verde, apoio operacional) cedido para compor plantões de uma unidade. A unidade de origem decide se essas horas contam para a carga dele. O escalante da unidade que recebe o registra direto na escala, buscando pela matrícula (vê só posto, nome e matrícula); a unidade de origem é avisada e vê os plantões dele. O pedido de apoio com aprovação da unidade cedente é da v2.
 _Avoid_: Servidor de apoio, agregado, reforço
 
 **Pedido de apoio**:
@@ -57,7 +61,7 @@ Pedido do escalante de uma unidade a outra unidade por militares para um períod
 _Avoid_: Empréstimo, requisição
 
 **Apoio externo**:
-Função de um plantão preenchida por gente de fora do sistema (ex.: "Apoio operacional"), registrada só como função, sem identificar pessoas e sem carga horária. Entra no quarto de hora se o escalante definir.
+Função de um plantão preenchida por gente de fora do sistema, registrada pelo escalante só como função (no documento da escala aparece como "Reforço operacional"), sem identificar pessoas e sem carga horária. Entra no quarto de hora se o escalante definir.
 _Avoid_: Militar de apoio (que é cadastrado e pode contar horas)
 
 **Preferência**:
@@ -69,7 +73,7 @@ Dia em que o militar pede para não ser escalado, com motivo, antes da geração
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
 **Administrador geral**:
-Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, para corrigir erros pela própria conta; cada ação dele fica no histórico com o nome dele, como qualquer outra.
+Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, mas só atua em urgência ou emergência (ex.: corrigir um erro que o escalante não consegue); no dia a dia, o escalante faz tudo na unidade; cada ação dele fica no histórico com o nome dele, como qualquer outra.
 _Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:
@@ -77,8 +81,12 @@ Perfil de acesso que administra uma unidade: define os parâmetros dela, cadastr
 _Avoid_: Escalador, gestor de escala, administrador da unidade (papel que foi unido ao de escalante)
 
 **Comandante**:
-Perfil de acesso do comandante da unidade: vê tudo dela, dá o visto no relatório mensal (na v2, também aprova pedidos de apoio de outras unidades).
+Perfil de acesso do comandante da unidade: vê tudo dela e dá o visto (na v2, também aprova pedidos de apoio de outras unidades).
 _Avoid_: Chefe, gestor
+
+**Visto**:
+Aprovação do comandante, com assinatura eletrônica. Cada unidade escolhe quando ele é dado: por dia de serviço, por documento da escala (cada divulgação ou retificação) e/ou no relatório mensal.
+_Avoid_: Homologação, aprovação (sozinho)
 
 **Delegação**:
 Cessão temporária do papel de escalante a outro militar da unidade, com início, fim automático e registro no histórico.
@@ -106,6 +114,18 @@ _Avoid_: Ciência, aceite
 Ato do escalante que torna oficial uma versão da escala e dispara os avisos. Toda mudança posterior é uma alteração com motivo. Depois dela, gerar de novo só alcança plantões além do prazo mínimo da unidade (padrão 72h) e nunca os já confirmados.
 _Avoid_: Publicação, fechamento
 
+**Documento da escala**:
+Versão oficial e assinável da escala de um período (um ou mais dias), no modelo da unidade: número do documento e, para cada dia, número do serviço, ativação, uniforme, jornada, chefia do dia, guarnições por setor de serviço (função, militar e matrícula), determinações e orientações e permutas do dia. Recebe o visto do comandante quando a unidade o exige.
+_Avoid_: Boletim, ordem de serviço
+
+**Número do serviço**:
+Número de cada dia de serviço no documento da escala. Por padrão é o dia do ano (ex.: 02/12 é o serviço nº 336), configurável por unidade.
+_Avoid_: Número do plantão, sequência
+
+**Retificação**:
+Nova versão de um documento da escala já divulgado, numerada (Retificada 1, 2...), gerada quando uma alteração muda o documento. A versão anterior continua no histórico.
+_Avoid_: Errata, correção
+
 **Ajuste manual**:
 Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalante escolhe manter os ajustes manuais intactos ou refazer do início.
 _Avoid_: Edição, correção
@@ -127,7 +147,7 @@ Turno de vigilância dentro de um plantão, revezado entre os escalados quando n
 _Avoid_: Ronda, escala de quarto, turno de guarda
 
 **Xerife do dia**:
-Militar responsável pelo plantão do dia. Pode entrar ou não no quarto de hora, ou só num turno escolhido (ex.: 06h às 08h). Autoriza verbalmente as trocas de quarto de hora; o app registra a troca em nome de quem a fez. Não é perfil de acesso: no dia em que é xerife, o militar ganha as permissões do dia (passagem de serviço, cumprimento, livro do plantão).
+Militar responsável pelo plantão do dia. Pode entrar ou não no quarto de hora, ou só num turno escolhido (ex.: 06h às 08h). Autoriza verbalmente as trocas de quarto de hora; o app registra a troca em nome de quem a fez. Não é perfil de acesso e não assina nada: no dia em que é xerife, pode ajustar a passagem de serviço, o cumprimento e as trocas de quarto de hora do seu plantão até o prazo de ajuste.
 _Avoid_: Chefe do dia, comandante da guarda
 
 **Plantão**:
@@ -135,15 +155,19 @@ Um período de serviço com início e fim, ao qual militares são atribuídos.
 _Avoid_: Turno, serviço (no sentido de período)
 
 **Cumprimento**:
-Confirmação, pelo xerife do dia ou escalante, de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
+Registro de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. O app o gera a partir da escala e o monitora; o escalante ou o xerife do dia ajustam faltas, atrasos e trocas até o prazo de ajuste, sem assinatura. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
 _Avoid_: Ponto, frequência, presença
 
 **Passagem de serviço**:
-Momento da troca do plantão (padrão 08:00) em que o xerife do dia confirma quem assumiu, com horário real de chegada, e registra o estado das viaturas e do material.
+Troca do plantão (padrão 08:00). O app gera o registro de quem assume a partir da escala; o xerife do dia ou o escalante marcam atrasos, faltas e o estado das viaturas e do material até o prazo de ajuste, sem assinatura.
 _Avoid_: Rendição, troca de turno
 
+**Prazo de ajuste**:
+Horário limite, configurável por unidade, até o qual a passagem de serviço, o cumprimento e as trocas de quarto de hora de um plantão podem ser alterados (padrão: 10:00 do dia do serviço). Depois dele, o plantão vira plantão passado.
+_Avoid_: Fechamento do dia, prazo de assinatura
+
 **Registro de chegada**:
-Marcação do horário real em que o militar chegou ao plantão, feita lendo no celular um código que muda a cada 30 segundos na tela do xerife do dia. Alimenta o cumprimento, que o xerife confirma.
+Marcação do horário real em que o militar chegou ao plantão, feita lendo no celular um código que muda a cada 30 segundos na tela do xerife do dia. Alimenta o cumprimento.
 _Avoid_: Ponto eletrônico, check-in
 
 **Livro do plantão**:
@@ -223,7 +247,7 @@ Período em que o militar não pode ser escalado (férias, licença, dispensa, c
 _Avoid_: Ausência, falta, indisponibilidade
 
 **Relatório mensal**:
-Documento do mês de uma unidade para o comando (cobertura, horas por militar, faltas e atrasos, permutas, afastamentos, equidade), assinado pelo escalante e com visto do comandante. Atestados aparecem só como "atestado", sem dados de saúde.
+Documento do mês de uma unidade para o comando (cobertura, horas por militar, faltas e atrasos, permutas, afastamentos, equidade), assinado pelo escalante e com visto do comandante, se a unidade o exigir no relatório. Atestados aparecem só como "atestado", sem dados de saúde.
 _Avoid_: Boletim (que é a publicação oficial da corporação), resumo
 
 ## Natureza do serviço
