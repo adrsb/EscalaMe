@@ -134,6 +134,18 @@ _Avoid_: Edição, correção
 Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e deve cumprir nele pelo menos o mínimo da carga horária mensal; o escalante pode movê-lo de ciclo para completar ou compensar horas.
 _Avoid_: Período, quinzena, semana
 
+**Baixa do ciclo**:
+Interrupção do ciclo ordinário por emergência ou estado de emergência na localidade. Os plantões ordinários do período ficam suspensos (não apagados), a escala de emergência passa a valer e, no fim, a escala é retomada: do ponto em que parou ou recalculada para o resto do mês, com folga compensatória mínima configurável.
+_Avoid_: Cancelamento da escala, suspensão (sozinho)
+
+**Escala de emergência**:
+Escala que vale durante a baixa do ciclo, gerada na hora a partir de um modelo pronto da unidade (ex.: prontidão total, revezamento 12x12, duas turmas de 24h). As horas contam inteiras e ficam marcadas com a emergência; o que passar da faixa vai para o banco de horas ou para o relatório de horas extras, conforme a unidade.
+_Avoid_: Escala extra (que é voluntária), plano de chamada
+
+**Convocação**:
+Chamada urgente dos militares para a escala de emergência, inclusive de folga e, se o escalante decidir, de férias ou licença (o afastamento é suspenso e os dias voltam depois, com registro). Cada militar responde no app "ciente" e "me apresentei", e o escalante acompanha quem respondeu.
+_Avoid_: Recolhimento, aquartelamento (que é um dos modelos de escala de emergência)
+
 **Canga de ciclo**:
 Par de militares equivalentes (mesma função e qualificações) de ciclos diferentes, que o escalante pode trocar de ciclo entre si sem quebrar a composição mínima.
 _Avoid_: Par, dupla, espelho
@@ -239,7 +251,7 @@ Saldo que passa de um mês para o outro quando a unidade ativa, com limite (ex.:
 _Avoid_: Saldo acumulado, crédito de horas
 
 **Feriado**:
-Data do calendário da unidade (feriado ou ponto facultativo). Por padrão não altera a escala nem a carga; o efeito é configurável. A unidade pode marcar datas de rodízio (Natal, Ano-Novo, Carnaval), em que o gerador prioriza quem não trabalhou na mesma data no ano anterior.
+Data do calendário da unidade (feriado ou ponto facultativo). Por padrão não altera a escala nem a carga; o efeito é configurável. O escalante decide, em cada feriado, se haverá rodízio (ex.: Natal, Ano-Novo, Carnaval); não é obrigatório. Com rodízio, o gerador prioriza quem não trabalhou na mesma data no ano anterior, mas antes respeita a opção de cada militar para aquela data ("quero trabalhar" ou "prefiro folgar"), e o escalante pode ajustar.
 _Avoid_: Folga
 
 **Afastamento**:
