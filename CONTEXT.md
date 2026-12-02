@@ -147,7 +147,7 @@ Turno de vigilância dentro de um plantão, revezado entre os escalados quando n
 _Avoid_: Ronda, escala de quarto, turno de guarda
 
 **Xerife do dia**:
-Militar responsável pelo plantão do dia. Pode entrar ou não no quarto de hora, ou só num turno escolhido (ex.: 06h às 08h). Autoriza verbalmente as trocas de quarto de hora; o app registra a troca em nome de quem a fez. Não é perfil de acesso e não assina nada: no dia em que é xerife, pode ajustar a passagem de serviço, o cumprimento e as trocas de quarto de hora do seu plantão até o prazo de ajuste.
+Militar responsável pelo plantão do dia, indicado na escala. Pode entrar ou não no quarto de hora, ou só num turno escolhido (ex.: 06h às 08h). Não é perfil de acesso nem tem permissão especial no app: no app, é um militar como os outros.
 _Avoid_: Chefe do dia, comandante da guarda
 
 **Plantão**:
@@ -155,19 +155,19 @@ Um período de serviço com início e fim, ao qual militares são atribuídos.
 _Avoid_: Turno, serviço (no sentido de período)
 
 **Cumprimento**:
-Registro de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. O app o gera a partir da escala e o monitora; o escalante ou o xerife do dia ajustam faltas, atrasos e trocas até o prazo de ajuste, sem assinatura. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
+Registro de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. O app o gera a partir da escala e o monitora; só o escalante ajusta faltas e atrasos, até o prazo de ajuste, sem assinatura. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
 _Avoid_: Ponto, frequência, presença
 
 **Passagem de serviço**:
-Troca do plantão (padrão 08:00). O app gera o registro de quem assume a partir da escala; o xerife do dia ou o escalante marcam atrasos, faltas e o estado das viaturas e do material até o prazo de ajuste, sem assinatura.
+Troca do plantão (padrão 08:00). O app registra quem assume a partir da escala; o escalante lança atrasos, faltas e observações sobre viaturas e material até o prazo de ajuste, sem assinatura.
 _Avoid_: Rendição, troca de turno
 
 **Prazo de ajuste**:
-Horário limite, configurável por unidade, até o qual a passagem de serviço, o cumprimento e as trocas de quarto de hora de um plantão podem ser alterados (padrão: 10:00 do dia do serviço). Depois dele, o plantão vira plantão passado.
+Horário limite, configurável por unidade, até o qual o escalante ajusta a passagem de serviço e o cumprimento de um plantão, e qualquer militar daquele dia de serviço troca o quarto de hora, sem autorização de ninguém (padrão: 10:00 do dia do serviço). Depois dele, o plantão vira plantão passado.
 _Avoid_: Fechamento do dia, prazo de assinatura
 
 **Registro de chegada**:
-Marcação do horário real em que o militar chegou ao plantão, feita lendo no celular um código que muda a cada 30 segundos na tela do xerife do dia. Alimenta o cumprimento.
+Marcação do horário real em que o militar chegou ao plantão, feita lendo no celular um código que muda a cada 30 segundos num aparelho fixo do quartel. Alimenta o cumprimento.
 _Avoid_: Ponto eletrônico, check-in
 
 **Livro do plantão**:

@@ -122,7 +122,7 @@ Dia, militar, ciclo de origem, duração, fração, confirmação na prévia. Ac
 
 ## Quarto de hora
 
-Plantão, faixa horária, diurno/noturno, militar ou apoio externo, critério que definiu a vaga, origem (gerado/troca). Troca: de quem, para quem, quem registrou, quando, xerife do dia que autorizou.
+Plantão, faixa horária, diurno/noturno, militar ou apoio externo, critério que definiu a vaga, origem (gerado/troca). Troca: de quem, para quem, quem registrou (qualquer militar do dia de serviço), quando.
 
 ## Preferência
 

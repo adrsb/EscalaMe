@@ -63,7 +63,7 @@ S['03-painel-escalante-v2']={html:()=>shell('painel','Terça, 1 de dezembro · 1
  <div class="c feed">
   <div class="lin esp"><span class="r">Atividade</span>${pil(['Tudo','Escala','Avisos'])}</div>
   ${[['s-crit','alerta','<b>Cb BM Rocha</b> afastado por atestado (01 e 02/12). Documento anexado.','há 12 min · Cap BM Ferreira'],
-     ['s-nt','volta','Quarto 00:00–01:00 trocado: Sd BM Nunes → Sd BM Costa, autorizado pelo xerife.','há 40 min · Sd BM Costa'],
+     ['s-nt','volta','Quarto 00:00–01:00 trocado: Sd BM Nunes → Sd BM Costa, feito pelo próprio Costa.','há 40 min · Sd BM Costa'],
      ['s-ok','check','<b>31 militares</b> confirmaram a prévia do ciclo 1.','há 2 h'],
      ['s-am','alerta','Qualificação de condutor do <b>Sd BM Nunes</b> vence em 10/12.','hoje · sistema'],
      ['s-ap','wa','Aviso da alteração enviado ao grupo da escala.','ontem · 3º Sgt BM Souza']].map(f=>`<div class="it-f"><span class="ico-f selo ${f[0]}" style="padding:0">${ic(f[1],'s')}</span><div class="col" style="gap:2px"><span>${f[2]}</span><span class="small" style="font-size:11px">${f[3]}</span></div></div>`).join('')}
@@ -137,7 +137,7 @@ S['09-quarto-de-hora-v2']={html:()=>{
 <div class="lin esp" style="font-size:13px"><span>Apoio externo no revezamento</span><i class="tg on"></i></div></div>
 <div class="flut" style="position:relative"><div class="lin esp"><b style="font:600 14px var(--d)">Troca de hoje</b><span class="bt" style="width:26px;height:26px;background:transparent;border-color:rgba(255,255,255,.2);color:#fff">${ic('x','s')}</span></div>
  <div class="lin"><span class="tg-p" style="background:var(--brasa);color:var(--sobre-brasa)">00:00–01:00</span><span class="tg-p" style="background:rgba(255,255,255,.08)">Nunes → Costa</span></div>
- <span style="font-size:12px;color:#d9cfd3;line-height:1.45">Registrada por Sd BM Costa às 19:12, com autorização verbal do xerife do dia (1º Sgt BM Lima).</span>
+ <span style="font-size:12px;color:#d9cfd3;line-height:1.45">Registrada por Sd BM Costa às 19:12. Qualquer militar do dia troca até as 10:00, sem autorização.</span>
 </div></div>`)}};
 
 S['17-celular-v2']={cheio:true,html:()=>`<div style="height:900px;display:flex;gap:48px;align-items:center;justify-content:center;background:var(--fundo)">
@@ -247,7 +247,7 @@ const PASS=[['ABT-12',[['LI','1º Sgt BM Lima','Chefe de guarnição','ok','07:4
  ['UR-03',[['AL','Sd BM Almeida','Socorrista · apoio','ok','07:39',5],['TE','Sd BM Teles','Socorrista','ok','07:55',6],['ME','Cb BM Melo','Condutor · substituto','ok','07:58',2]]],
  ['Sala de rádio',[['VA','Sd BM Vaz','Rádio-operador','pend','—',7]]]];
 const stBtn=(st)=>['ok','at','fl'].map(k=>{const on=k===st;const lab={ok:'Presente',at:'Atrasado',fl:'Faltou'}[k],cls={ok:'s-ok',at:'s-am',fl:'s-crit'}[k];return `<span class="selo ${on?cls:'s-ne'}" style="padding:5px 10px;${on?'':'opacity:.75'}">${on&&k=='ok'?ic('check','s'):''}${lab}</span>`}).join('');
-S['20-passagem-servico']={html:()=>shell('escala','Terça, 01/12 · troca às 08:00 · xerife 1º Sgt BM Lima','Passagem de <span class="it" style="font-size:30px">serviço</span>',`
+S['20-passagem-servico']={html:()=>shell('escala','Terça, 01/12 · troca às 08:00 · gerada da escala','Passagem de <span class="it" style="font-size:30px">serviço</span>',`
 <div style="display:grid;grid-template-columns:1fr 360px;gap:16px;flex:1;min-height:0">
  <div class="c" style="gap:6px">
   <div class="lin esp"><span class="r">Quem assumiu o plantão</span><span class="small">gerada da escala · marque só atrasos e faltas</span></div>
@@ -265,7 +265,7 @@ S['20-passagem-servico']={html:()=>shell('escala','Terça, 01/12 · troca às 08
   <div class="c" style="gap:12px"><div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">Recebe de</span><b>2º Sgt BM Prado · xerife de 30/11</b></div>
    <div class="lin" style="gap:10px;padding:10px 12px;border-radius:12px;background:var(--ambar-s);color:var(--ambar-t);font-size:12.5px">${ic('hist','s')}<span>Ajustes abertos até <b>10:00</b> · depois o plantão fica travado</span></div>
    <span class="btn br" style="justify-content:center;padding:14px">Salvar ajustes</span>
-   <span class="small" style="text-align:center">Sem assinatura: o xerife do dia ou o escalante ajustam até o prazo, e tudo fica no histórico.</span></div>
+   <span class="small" style="text-align:center">Sem assinatura: o escalante ajusta até o prazo, e tudo fica no histórico.</span></div>
  </div>
 </div>`)};
 

@@ -7,7 +7,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 ## Fase 0 · Fundações
 - Next.js (App Router, TypeScript), Tailwind com os tokens da paleta vermelha (claro e escuro), Framer Motion.
 - Projeto Supabase (plano gratuito): Postgres, autenticação, armazenamento de anexos, RLS por unidade e perfil de acesso; cada unidade só enxerga a si mesma (ADR 0004).
-- Perfis de acesso: administrador geral (acesso total a todas as unidades, só para urgência e emergência, auditado), escalante (que também administra a unidade), comandante, militar; permissões do xerife do dia; delegação com data de fim.
+- Perfis de acesso: administrador geral (acesso total a todas as unidades, só para urgência e emergência, auditado), escalante (que também administra a unidade), comandante, militar; delegação com data de fim.
 - Login por matrícula e senha com entrar e primeiro acesso na mesma página (painel que desliza); convite por e-mail; verificação em duas etapas obrigatória para administrador geral, comandante e escalante.
 - Registro de eventos imutável (gatilhos) e vigência desde a primeira tabela (ADR 0002); expurgo de anexos sensíveis após o prazo de guarda (ADR 0006).
 - App instalável (PWA), notificações web, leitura sem internet e fila de envio (ADR 0005).
@@ -45,12 +45,12 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Quem pode cobrir, afastamentos e atestados (inclusive retroativos) com anexo e substituto; acesso restrito ao arquivo e ao CID.
 - Substituições, pedidos de impedimento, plantões passados travados.
 - Permuta e cessão de plantão: pedido do militar, aceite do colega, aprovação do escalante com checagem das regras.
-- Passagem de serviço e cumprimento gerados pelo app a partir da escala e monitorados, sem assinatura; o xerife do dia ou o escalante ajustam atrasos, faltas, trocas, viaturas e material até o prazo de ajuste (padrão 10:00 do dia do serviço).
+- Passagem de serviço e cumprimento gerados pelo app a partir da escala e monitorados, sem assinatura; o escalante ajusta atrasos, faltas, viaturas e material até o prazo de ajuste (padrão 10:00 do dia do serviço).
 - Banco de horas com extrato para o militar; histórico pessoal do militar.
 
 ## Fase 6 · Sobreaviso, quarto de hora e escala extra
 - Sobreaviso por ciclo (mesmo, anterior ou seguinte), fração de horas, acionamentos com tempo de resposta.
-- Quarto de hora diurno e noturno, prioridades configuráveis, xerife do dia, trocas autorizadas.
+- Quarto de hora diurno e noturno, prioridades configuráveis, xerife do dia no revezamento, trocas feitas por qualquer militar do dia de serviço até o prazo de ajuste, sem autorização.
 - Escala extra remunerada e não remunerada: vagas, candidaturas, rodízio, limite mensal, relatório de horas para pagamento.
 - Militar de apoio registrado na escala pelo escalante que recebe (busca por matrícula, só posto, nome e matrícula), com aviso à unidade de origem; apoio externo como "Reforço operacional".
 

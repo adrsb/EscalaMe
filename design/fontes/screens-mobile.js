@@ -123,7 +123,7 @@ M['09-quarto-de-hora']={html:()=>mshell({tab:'escala',eyebrow:'Plantão de terç
 ${cart('Distribuição de hoje · 9 no revezamento',`<div class="seg"><span class="selo s-am">Diurno · 2h</span><span class="selo s-nt">Noturno · 1h</span></div>
  ${QH.slice(6,13).map((q,i)=>`<div class="li" style="padding:8px 0;${q[0]==='22–23'?'background:var(--brasa-s);margin:0 -10px;padding:8px 10px;border-radius:12px;border:0':''}"><span class="mono" style="width:52px;font-size:12px">${q[0]}</span><span class="av-m">${q[1]}</span><div class="nm"><b style="font-size:13px">${q[2]}</b></div>${q[3]?`<span class="selo ${q[3]=='troca'?'s-br':'s-ne'}" style="padding:4px 8px">${q[3]}</span>`:''}<span class="selo ${q[4]=='d'?'s-am':'s-nt'}" style="padding:4px 8px">${q[4]=='d'?'D':'N'}</span></div>`).join('')}
  <span class="lin" style="font:600 12.5px var(--t);color:var(--brasa-t)">Ver as 24 horas ${ic('seta','s')}</span>`)}
-${cart('Trocas de hoje',li(null,'00:00–01:00 · Nunes → Costa','registrada às 19:12 · autorizada pelo xerife do dia','<span class="selo s-ok">ok</span>'))}
+${cart('Trocas de hoje',li(null,'00:00–01:00 · Nunes → Costa','feita por Sd BM Costa às 19:12 · abertas até 10:00','<span class="selo s-ok">ok</span>'))}
 <div class="acoes"><span class="btn">${ic('volta','s')}Redistribuir</span><span class="btn p">Salvar</span></div>`})};
 
 /* 10 · militares */
@@ -208,7 +208,7 @@ M['19-quem-pode-cobrir']={html:()=>mshell({tab:'painel',back:1,eyebrow:'UR-03 ·
 <div class="lin esp" style="font-size:13px"><span>Avisar no grupo da escala</span><i class="tg on"></i></div>
 <span class="btn br lg">Escalar Cb BM Melo</span>`})};
 
-/* 20 · passagem de serviço (feita pelo xerife no celular) */
+/* 20 · passagem de serviço (gerada da escala, ajustada pelo escalante) */
 M['20-passagem-servico']={html:()=>mshell({tab:'escala',eyebrow:'Ter 01/12 · gerada da escala · ajustes até 10:00',title:'Passagem de <span class="it" style="font-size:27px">serviço</span>',acts:'',body:`
 <div class="c" style="flex-direction:row;align-items:center;gap:14px"><div><span class="r">Confirmados</span><div class="lin" style="align-items:baseline;gap:6px"><span class="n">7</span><span class="mono">de 8</span></div></div>
  <div class="col" style="gap:4px;margin-left:auto;align-items:flex-end"><span class="selo s-ok" style="padding:3px 9px">7 presentes</span><span class="selo s-am" style="padding:3px 9px">1 atraso · 25 min</span></div></div>
