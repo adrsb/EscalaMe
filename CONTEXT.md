@@ -123,7 +123,7 @@ Número de cada dia de serviço no documento da escala. Por padrão é o dia do 
 _Avoid_: Número do plantão, sequência
 
 **Retificação**:
-Nova versão de um documento da escala já divulgado, numerada (Retificada 1, 2...), gerada quando uma alteração muda o documento. A versão anterior continua no histórico.
+Nova versão de um documento da escala já divulgado, numerada (Retificada 1, 2...), gerada quando uma alteração muda o documento. A versão anterior continua no histórico. Também é retificação a correção do cumprimento ou da passagem de serviço feita pelo escalante depois do prazo de ajuste, com justificativa.
 _Avoid_: Errata, correção
 
 **Ajuste manual**:
@@ -175,15 +175,15 @@ Um período de serviço com início e fim, ao qual militares são atribuídos.
 _Avoid_: Turno, serviço (no sentido de período)
 
 **Cumprimento**:
-Registro de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. O app o gera a partir da escala e o monitora; só o escalante ajusta faltas e atrasos, até o prazo de ajuste, sem assinatura. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
+Registro de que o militar cumpriu o plantão (sim, não ou parcial), com horário real quando diferente do previsto. O app o gera a partir da escala e o monitora; só o escalante corrige faltas e atrasos, a qualquer momento e sem assinatura. Depois do prazo de ajuste, cada correção exige justificativa e vira uma retificação no histórico; se o relatório do mês já tinha visto, ele volta para novo visto. Distingue o plantão previsto (gerado), o escalado (divulgado) e o cumprido.
 _Avoid_: Ponto, frequência, presença
 
 **Passagem de serviço**:
-Troca do plantão (padrão 08:00). O app registra quem assume a partir da escala; o escalante lança atrasos, faltas e observações sobre viaturas e material até o prazo de ajuste, sem assinatura.
+Troca do plantão (padrão 08:00). O app registra quem assume a partir da escala; o escalante lança atrasos, faltas e observações sobre viaturas e material a qualquer momento, sem assinatura (depois do prazo de ajuste, com justificativa e como retificação).
 _Avoid_: Rendição, troca de turno
 
 **Prazo de ajuste**:
-Horário limite, configurável por unidade, até o qual o escalante ajusta a passagem de serviço e o cumprimento de um plantão, e qualquer militar daquele dia de serviço troca o quarto de hora, sem autorização de ninguém (padrão: 10:00 do dia do serviço). Depois dele, o plantão vira plantão passado.
+Horário limite, configurável por unidade, até o qual qualquer militar daquele dia de serviço troca o quarto de hora, sem autorização de ninguém (padrão: 10:00 do dia do serviço). Depois dele, o plantão vira plantão passado: o escalante ainda corrige passagem de serviço e cumprimento, mas cada correção exige justificativa e fica registrada como retificação.
 _Avoid_: Fechamento do dia, prazo de assinatura
 
 **Registro de chegada**:

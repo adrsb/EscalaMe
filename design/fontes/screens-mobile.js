@@ -210,12 +210,12 @@ M['19-quem-pode-cobrir']={html:()=>mshell({tab:'painel',back:1,eyebrow:'UR-03 ·
 <span class="btn br lg">Escalar Cb BM Melo</span>`})};
 
 /* 20 · passagem de serviço (gerada da escala, ajustada pelo escalante) */
-M['20-passagem-servico']={html:()=>mshell({tab:'escala',eyebrow:'Ter 01/12 · gerada da escala · ajustes até 10:00',title:'Passagem de <span class="it" style="font-size:27px">serviço</span>',acts:'',body:`
+M['20-passagem-servico']={html:()=>mshell({tab:'escala',eyebrow:'Ter 01/12 · gerada da escala',title:'Passagem de <span class="it" style="font-size:27px">serviço</span>',acts:'',body:`
 <div class="c" style="flex-direction:row;align-items:center;gap:14px"><div><span class="r">Confirmados</span><div class="lin" style="align-items:baseline;gap:6px"><span class="n">7</span><span class="mono">de 8</span></div></div>
  <div class="col" style="gap:4px;margin-left:auto;align-items:flex-end"><span class="selo s-ok" style="padding:3px 9px">7 presentes</span><span class="selo s-am" style="padding:3px 9px">1 atraso · 25 min</span></div></div>
 ${PASS.map(g=>`<div class="c" style="padding:12px 16px;gap:2px"><span class="r">${g[0]}</span>${g[1].map(m=>`<div class="li" style="padding:9px 0;flex-wrap:wrap;gap:8px 10px"><span class="av-l" style="background:${COR[m[5]]};width:32px;height:32px;font-size:11px">${m[0]}</span><div class="nm"><b style="font-size:13px">${m[1]}</b><span>${m[2]}</span></div><span class="mono" style="font-size:12px;${m[3]=='at'?'color:var(--ambar-t)':''}">${m[4]}</span><div class="lin" style="gap:5px;width:100%;padding-left:42px">${stBtn(m[3])}</div></div>`).join('')}</div>`).join('')}
 <div class="in" style="font-size:13px"><span class="ph">Observações da passagem…</span></div>
-<span class="btn br lg">Salvar ajustes</span><span class="small" style="text-align:center">Sem assinatura. Depois das 10:00 o plantão fica travado.</span>`})};
+<span class="btn br lg">Salvar ajustes</span><span class="small" style="text-align:center">Sem assinatura. Depois das 10:00, toda correção pede justificativa.</span>`})};
 
 /* 21 · mensagem do plantão */
 M['21-mensagem-plantao']={html:()=>mshell({tab:'painel',back:1,eyebrow:'Grupo · Escala 1º GBM',title:'Mensagem do <span class="it" style="font-size:27px">plantão</span>',acts:'',body:`
