@@ -65,7 +65,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Painel de análises: cobertura por setor, pontualidade, faltas, permutas, equidade no ano (noturnos, fins de semana, feriados), dobras, absenteísmo, antecedência das alterações, preferências atendidas, tempo de resposta do sobreaviso, previsão de déficit a partir de férias, cursos e afastamentos.
 
 ## Escopo
-Tudo acima é v1 (ADR 0003). Ficam para a v2, por decisão de Adrian: livro do plantão, registro de chegada por QR code, aplicativo nativo e pedido de apoio entre unidades.
+Tudo acima é v1 (ADR 0003). Ficam para a v2, por decisão de Adrian: aplicativo nativo e pedido de apoio entre unidades. Livro do plantão e registro de chegada por QR code saíram do projeto (03/12/2026).
 
 ## Riscos
 - **Tamanho da v1**: sem MVP, o primeiro uso real numa unidade vem só no fim. As fases 0 a 3 podem ser testadas com a unidade de demonstração antes disso.

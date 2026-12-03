@@ -190,14 +190,6 @@ _Avoid_: Rendição, troca de turno
 Horário limite, configurável por unidade, até o qual qualquer militar daquele dia de serviço troca o quarto de hora, sem autorização de ninguém (padrão: 10:00 do dia do serviço). Depois dele, o plantão vira plantão passado: o escalante ainda corrige passagem de serviço e cumprimento, mas cada correção exige justificativa e fica registrada como retificação.
 _Avoid_: Fechamento do dia, prazo de assinatura
 
-**Registro de chegada**:
-Marcação do horário real em que o militar chegou ao plantão, feita lendo no celular um código que muda a cada 30 segundos num aparelho fixo do quartel. Alimenta o cumprimento.
-_Avoid_: Ponto eletrônico, check-in
-
-**Livro do plantão**:
-Registro das alterações do serviço num plantão: passagem, viaturas, material, faltas e observações. Atendimentos (ocorrências) ficam no sistema próprio da corporação; aqui fica só o código da ocorrência quando um sobreaviso é acionado.
-_Avoid_: Livro de ocorrências, ocorrência
-
 **Motivo**:
 Razão padronizada, escolhida de uma lista configurável, que acompanha toda substituição, troca, ajuste manual e preferência não atendida.
 _Avoid_: Justificativa (que é o texto livre complementar)
