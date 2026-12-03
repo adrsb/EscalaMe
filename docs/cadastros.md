@@ -12,7 +12,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 **Expediente**: dias e horários por dia da semana (padrão segunda a sexta, 08:00 às 14:00), feriados e pontos facultativos sem expediente, cota operacional por função (padrão 2 plantões de 24h por mês), folga pós-plantão (liga/desliga, quantidade de dias, padrão 1, e se conta só dias úteis), chefe de seção como escalante delegado (opcional).
 
-**Comunicação**: link do grupo de WhatsApp da escala, e-mail de cópia dos avisos, fuso horário, mensagem do plantão (período coberto: próximo plantão, próximos N dias, semana ou ciclo; hora do lembrete, padrão 20:00; frequência; o que incluir).
+**Comunicação**: link do grupo de WhatsApp da escala, e-mail de cópia dos avisos, fuso horário, mensagem do plantão (período coberto: ciclo inteiro por padrão, semana, próximos N dias ou próximo plantão; antecedência do envio em dias; hora do lembrete, padrão 20:00; o que incluir).
 
 **Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, impedimento antecipado, ciclos, expediente, escala extra, permuta, cessão de plantão, banco de horas (pedido de apoio entre unidades: v2).
 

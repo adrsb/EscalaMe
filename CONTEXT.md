@@ -235,7 +235,7 @@ Registro de toda mudança na escala: quem mudou, quando, o quê e, em plantão p
 _Avoid_: Log, auditoria (na interface)
 
 **Aviso de alteração**:
-Notificação ao militar quando um plantão dele muda: no app (também com o app fechado), por e-mail, no calendário pessoal e por WhatsApp (mensagem pronta para o grupo da escala, com lembrete ao escalante na hora configurada; o período que a mensagem cobre é configurável: o próximo plantão, os próximos N dias, a semana ou o ciclo inteiro). O militar escolhe quais avisos recebe e o horário de silêncio. A divulgação registra quem já leu.
+Notificação ao militar quando um plantão dele muda: no app (também com o app fechado), por e-mail, no calendário pessoal e por WhatsApp (mensagem pronta para o grupo da escala, com lembrete ao escalante na hora configurada; o período que a mensagem cobre é configurável: o ciclo inteiro (padrão), a semana, os próximos N dias ou o próximo plantão, e o escalante escolhe com quantos dias de antecedência ela sai). O militar escolhe quais avisos recebe e o horário de silêncio. A divulgação registra quem já leu.
 _Avoid_: Notificação genérica, alerta (que é sobre regra violada)
 
 **Regra de escala**:
