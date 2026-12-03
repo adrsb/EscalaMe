@@ -251,7 +251,7 @@ Padrão cíclico de trabalho e folga, montado pelo escalante como uma sequência
 _Avoid_: Escala (no sentido de 24x72), jornada
 
 **Carga horária mensal**:
-Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pela função principal dele (faixa configurada em cada função, por unidade), com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês.
+Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pela função principal dele (faixa configurada em cada função, por unidade), com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês. Um plantão que vira o mês conta, por padrão, inteiro no mês em que começou (ex.: entra em 31/08 e sai em 01/09, todas as horas contam em agosto); a unidade pode configurar para dividir pelas horas reais de cada mês.
 _Avoid_: Meta, jornada mensal, horas devidas
 
 **Saldo**:

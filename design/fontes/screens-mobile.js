@@ -178,7 +178,7 @@ ${cart('Ciclos no mês',`<div class="rolar" style="margin:0;padding:0">${pil(['M
  <div class="lin esp" style="font-size:13px"><span>Mínimo cumprido dentro do ciclo</span><i class="tg on"></i></div>`)}
 ${cart('Regras',`<div class="campo"><label>Regime</label><div class="in">Sem regime fixo<span class="ph">▾</span></div></div><div class="campo"><label>Descanso mínimo entre plantões</label><div class="in">24h</div></div>`)}
 ${cart('Faixa de horas por função',`${[['Condutor','168h – 192h'],['Chefe de guarnição','144h – 192h'],['Socorrista','144h – 192h'],['Aux. administrativo','160h – 176h']].map(p=>`<div class="lin esp" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--linha)"><b>${p[0]}</b><span class="mono">${p[1]}</span></div>`).join('')}`)}
-${cart('Horas e saldo',`${[['Alertar horas fora da faixa',1],['Saldo passa para o mês seguinte',0],['Dividir plantão que vira o mês',1]].map(t=>`<div class="lin esp" style="font-size:13px"><span>${t[0]}</span><i class="tg ${t[1]?'on':''}"></i></div>`).join('')}`)}`})};
+${cart('Horas e saldo',`${[['Alertar horas fora da faixa',1],['Saldo passa para o mês seguinte',0],['Dividir plantão que vira o mês',0]].map(t=>`<div class="lin esp" style="font-size:13px"><span>${t[0]}</span><i class="tg ${t[1]?'on':''}"></i></div>`).join('')}`)}`})};
 
 /* 15 · histórico de alterações */
 M['15-historico']={html:()=>mshell({tab:'menu',eyebrow:'1º GBM · tudo fica registrado',title:'Histórico',acts:`<span class="bt">${ic('down','s')}</span>`,body:`
