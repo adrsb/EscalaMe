@@ -50,7 +50,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 
 ## Fase 6 · Sobreaviso, quarto de hora e escala extra
 - Sobreaviso por ciclo (mesmo, anterior ou seguinte), fração de horas, acionamentos com tempo de resposta.
-- Quarto de hora diurno e noturno, prioridades configuráveis, xerife do dia no revezamento, trocas feitas por qualquer militar do dia de serviço até o prazo de ajuste, sem autorização.
+- Quarto de hora diurno e noturno, melhores horários definidos pela unidade e prioridade configurável (dobra ou triplica, antiguidade, pior quarto no plantão anterior, alternar entre viaturas, menos quartos no ciclo; ordem e liga/desliga), xerife do dia no revezamento, trocas feitas por qualquer militar do dia de serviço até o prazo de ajuste, sem autorização.
 - Baixa do ciclo em emergência (ADR 0007): acionamento rápido, escala de emergência por modelo, convocação com "ciente" e "me apresentei", regras como alerta, retomada do ciclo com folga compensatória, relatório da emergência.
 - Escala extra remunerada e não remunerada: vagas, candidaturas, rodízio, limite mensal, relatório de horas para pagamento.
 - Militar de apoio registrado na escala pelo escalante que recebe (busca por matrícula, só posto, nome e matrícula), com aviso à unidade de origem; apoio externo como "Reforço operacional".

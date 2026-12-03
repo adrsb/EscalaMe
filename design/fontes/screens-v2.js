@@ -125,20 +125,20 @@ S['09-quarto-de-hora-v2']={html:()=>{
   ${no.map((h,k)=>linha(h,nQ[k],true,k)).join('')}
  </div>
 </div>
-</div>
 <div class="col" style="gap:16px">
 <div class="c"><span class="r">Quartos no ciclo</span>
 <div class="hbars" style="height:120px">${[['LI',.3],['SO',.75],['NU',.8],['AL',.7],['BA',.6],['CO',.9,'9'],['RE',.7],['PI',.65],['AP',.3]].map(b=>`<div><u class="${b[2]?'on':''}" data-v="${b[2]||''}" style="height:${b[1]*100}%"></u><span>${b[0]}</span></div>`).join('')}</div>
-<span class="small">Sd BM Costa tem mais quartos porque está de dobra (prioridade 2).</span></div>
+<span class="small">3º Sgt BM Souza ficou com 08–10 e 22–23 porque está de dobra (critério 1).</span></div>
 <div class="c"><span class="r">Regras</span>
 <div class="lin" style="gap:10px"><div class="campo" style="flex:1"><label>Diurno</label><div class="in">2h</div></div><div class="campo" style="flex:1"><label>Noturno</label><div class="in">1h</div></div><div class="campo" style="flex:1"><label>Início</label><div class="in">06:00</div></div></div>
-<div class="campo"><label>Prioridade (arraste)</label>${['1. Antiguidade','2. Dobra ou triplica','3. Menos quartos no ciclo'].map((p,i)=>`<div class="in" style="font-size:13px;${i==1?'border-color:var(--brasa);box-shadow:0 8px 20px rgba(204,32,13,.18);transform:rotate(-1deg)':''}">${p}<span class="ph">⋮⋮</span></div>`).join('')}</div>
+<div class="campo"><label>Melhores horários</label><div class="lin" style="gap:5px;flex-wrap:wrap">${['06–08','05–06','22–23','08–10'].map(h=>`<span class="selo s-ok" style="padding:3px 8px">${h}</span>`).join('')}<span class="small">… piores: 02–03, 03–04</span></div></div>
+<div class="campo"><label>Quem fica com eles (arraste · liga/desliga)</label>${[['Dobra ou triplica',1],['Pior quarto no plantão anterior',1],['Alternar entre viaturas',1],['Antiguidade',1],['Menos quartos no ciclo',0]].map((p,i)=>`<div class="in" style="font-size:12.5px;padding:7px 10px;${i==1?'border-color:var(--brasa);box-shadow:0 8px 20px rgba(204,32,13,.18);transform:rotate(-1deg)':''}"><span class="ph" style="margin:0 6px 0 0">⋮⋮</span>${i+1}. ${p[0]}<i class="tg ${p[1]?'on':''}" style="margin-left:auto;transform:scale(.8)"></i></div>`).join('')}</div>
 <div class="lin esp" style="font-size:13px"><span>Xerife só no turno 06–08</span><i class="tg on"></i></div>
 <div class="lin esp" style="font-size:13px"><span>Apoio externo no revezamento</span><i class="tg on"></i></div></div>
 <div class="flut" style="position:relative"><div class="lin esp"><b style="font:600 14px var(--d)">Troca de hoje</b><span class="bt" style="width:26px;height:26px;background:transparent;border-color:rgba(255,255,255,.2);color:#fff">${ic('x','s')}</span></div>
  <div class="lin"><span class="tg-p" style="background:var(--brasa);color:var(--sobre-brasa)">00:00–01:00</span><span class="tg-p" style="background:rgba(255,255,255,.08)">Nunes → Costa</span></div>
  <span style="font-size:12px;color:#d9cfd3;line-height:1.45">Registrada por Sd BM Costa às 19:12. Qualquer militar do dia troca até as 10:00, sem autorização.</span>
-</div></div>`)}};
+</div></div></div>`)}};
 
 S['17-celular-v2']={cheio:true,html:()=>`<div style="height:900px;display:flex;gap:48px;align-items:center;justify-content:center;background:var(--fundo)">
 ${[0,1].map(k=>`<div style="width:390px;height:800px;border-radius:48px;background:var(--fundo);border:10px solid var(--carvao);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sombra-el)">

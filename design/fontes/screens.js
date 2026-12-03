@@ -132,7 +132,7 @@ ${[['00:00–01:00','Sd BM Nunes → Sd BM Costa','registrado por Sd BM Costa à
 <div class="c"><span class="r">Regras do quarto de hora</span>
 <div class="lin" style="gap:10px"><div class="campo" style="flex:1"><label>Quarto diurno</label><div class="in">2h</div></div><div class="campo" style="flex:1"><label>Quarto noturno</label><div class="in">1h</div></div></div>
 <div class="campo"><label>Início do diurno</label><div class="in">06:00</div></div>
-<div class="campo"><label>Prioridade de distribuição</label>${['1. Antiguidade (mais moderno no noturno)','2. Quem está de dobra ou triplica','3. Menos quartos no ciclo'].map(p=>`<div class="in" style="font-size:13px">${p}<span class="ph">⋮⋮</span></div>`).join('')}</div>
+<div class="campo"><label>Prioridade de distribuição</label>${['1. Quem está de dobra ou triplica','2. Pior quarto no plantão anterior','3. Alternar entre viaturas','4. Antiguidade'].map(p=>`<div class="in" style="font-size:13px">${p}<span class="ph">⋮⋮</span></div>`).join('')}</div>
 <div class="campo"><label>Xerife do dia</label><div class="in" style="font-size:13px">Só no turno 06:00–08:00<span class="ph">▾</span></div></div>
 <div class="lin esp" style="font-size:13px"><span>Apoio externo entra no revezamento</span><i class="tg on"></i></div>
 <div class="lin esp" style="font-size:13px"><span>Condutores entram no revezamento</span><i class="tg"></i></div></div></div>`)};

@@ -124,6 +124,7 @@ ${cart('Distribuição de hoje · 9 no revezamento',`<div class="seg"><span clas
  ${QH.slice(6,13).map((q,i)=>`<div class="li" style="padding:8px 0;${q[0]==='22–23'?'background:var(--brasa-s);margin:0 -10px;padding:8px 10px;border-radius:12px;border:0':''}"><span class="mono" style="width:52px;font-size:12px">${q[0]}</span><span class="av-m">${q[1]}</span><div class="nm"><b style="font-size:13px">${q[2]}</b></div>${q[3]?`<span class="selo ${q[3]=='troca'?'s-br':'s-ne'}" style="padding:4px 8px">${q[3]}</span>`:''}<span class="selo ${q[4]=='d'?'s-am':'s-nt'}" style="padding:4px 8px">${q[4]=='d'?'D':'N'}</span></div>`).join('')}
  <span class="lin" style="font:600 12.5px var(--t);color:var(--brasa-t)">Ver as 24 horas ${ic('seta','s')}</span>`)}
 ${cart('Trocas de hoje',li(null,'00:00–01:00 · Nunes → Costa','feita por Sd BM Costa às 19:12 · abertas até 10:00','<span class="selo s-ok">ok</span>'))}
+${cart('Quem fica com os melhores horários',[['Dobra ou triplica',1],['Pior quarto no plantão anterior',1],['Alternar entre viaturas',1],['Antiguidade',1],['Menos quartos no ciclo',0]].map((p,i)=>`<div class="lin esp" style="font-size:13px"><span><span class="ph" style="color:var(--suave);margin-right:6px">⋮⋮</span>${i+1}. ${p[0]}</span><i class="tg ${p[1]?'on':''}"></i></div>`).join('')+'<span class="small">Melhores: 06–08, 05–06, 22–23. Piores: 02–04.</span>')}
 <div class="acoes"><span class="btn">${ic('volta','s')}Redistribuir</span><span class="btn p">Salvar</span></div>`})};
 
 /* 10 · militares */

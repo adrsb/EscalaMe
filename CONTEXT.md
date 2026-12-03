@@ -155,8 +155,16 @@ Escala de militares que ficam à disposição fora do quartel. Por padrão vêm 
 _Avoid_: Prontidão, reserva
 
 **Quarto de hora**:
-Turno de vigilância dentro de um plantão, revezado entre os escalados quando não há sentinela. Quartos diurnos e noturnos têm durações próprias (ex.: 10h às 12h e 00h à 1h), e a distribuição segue a ordem de prioridade definida pelo escalante (antiguidade, dobra, etc.). Não soma à carga horária mensal.
+Turno de vigilância dentro de um plantão, revezado entre os escalados quando não há sentinela. Quartos diurnos e noturnos têm durações próprias (ex.: 10h às 12h e 00h à 1h), e a distribuição segue a prioridade do quarto de hora. Não soma à carga horária mensal.
 _Avoid_: Ronda, escala de quarto, turno de guarda
+
+**Melhores horários**:
+Ordem dos quartos do melhor para o pior, definida pela unidade (padrão: o primeiro diurno e os quartos da ponta da noite são os melhores; os da madrugada, 02h às 04h, os piores). É o que a prioridade do quarto de hora distribui.
+_Avoid_: Horário nobre, quarto bom
+
+**Prioridade do quarto de hora**:
+Lista ordenada de critérios, que o escalante liga, desliga e reordena, para decidir quem fica com os melhores horários. Critérios disponíveis: quem está de dobra ou triplica, antiguidade, quem pegou o pior quarto no plantão anterior, alternar entre viaturas (militares da mesma viatura não ficam em quartos seguidos), menos quartos no ciclo e o turno fixo do xerife do dia. O app mostra o critério que definiu cada quarto.
+_Avoid_: Ordem de antiguidade (que é só um dos critérios)
 
 **Xerife do dia**:
 Militar responsável pelo plantão do dia, indicado na escala. Pode entrar ou não no quarto de hora, ou só num turno escolhido (ex.: 06h às 08h). Não é perfil de acesso nem tem permissão especial no app: no app, é um militar como os outros.
