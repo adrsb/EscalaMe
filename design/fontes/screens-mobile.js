@@ -159,8 +159,9 @@ ${cart('Lançados em dezembro',`${[['Sd BM Lopes','Férias · 01 a 30/12','s-br'
 
 /* 13 · setores */
 M['13-config-setores']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Ajustes › 1º GBM',title:'Setores de serviço',acts:`<span class="bt">${ic('mais','s')}</span>`,body:`
-<div class="rolar">${[['ABT-12','s-ok'],['UR-03','s-crit'],['Guarita','s-am'],['Sala de rádio','s-ok'],['Apoio','s-ap']].map((s,i)=>`<span class="btn" style="${i==0?'background:var(--carvao);color:#fff;border-color:var(--carvao)':''}"><i style="width:7px;height:7px;border-radius:50%;background:var(--${s[1]=='s-ok'?'ok':s[1]=='s-crit'?'crit':s[1]=='s-am'?'ambar':'apoio'})"></i>${s[0]}</span>`).join('')}</div>
-<div class="c"><div class="lin esp"><div><span class="r">Viatura · ativo</span><h2 style="font-size:22px">ABT-12</h2></div><i class="tg on"></i></div>
+<div class="rolar">${[['ABT-12','s-ok'],['UR-03','s-crit'],['Guarita','s-am'],['Sala de rádio','s-ok'],['Seção de pessoal','s-ok'],['Apoio','s-ap']].map((s,i)=>`<span class="btn" style="${i==0?'background:var(--carvao);color:#fff;border-color:var(--carvao)':''}"><i style="width:7px;height:7px;border-radius:50%;background:var(--${s[1]=='s-ok'?'ok':s[1]=='s-crit'?'crit':s[1]=='s-am'?'ambar':'apoio'})"></i>${s[0]}</span>`).join('')}</div>
+<div class="c"><div class="lin esp"><div><span class="r">Guarnição móvel · ativo</span><h2 style="font-size:22px">ABT-12</h2></div><i class="tg on"></i></div>
+<div class="rolar" style="margin:0;padding:0">${pil(['Guarnição móvel','Não móvel','Administrativo'])}</div>
 <div class="lin" style="gap:10px"><div class="campo" style="flex:1"><label>Mínimo total</label><div class="in">4 militares</div></div><div class="campo" style="flex:1"><label>Plantão</label><div class="in">24h · 08:00</div></div></div></div>
 ${cart('Funções',`${[['Chefe de guarnição','exige Chefe de guarnição','1','obrig.'],['Condutor','exige Condutor (válida)','1','obrig.'],['Combatente','exige Combatente · quarto','2','obrig.'],['Socorrista','exige Socorrista · quarto','0','opcional']].map(f=>li(null,f[0],f[1],`<div style="text-align:right"><b style="font:600 18px var(--d)">${f[2]}</b><span class="mono" style="display:block;font-size:10px">${f[3]}</span></div>`)).join('')}
 <span class="lin" style="font:600 12.5px var(--t);color:var(--brasa-t)">${ic('mais','s')}Adicionar função</span>`)}

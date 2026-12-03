@@ -29,11 +29,11 @@ Formação (curso ou especialização) lançada avulsa no perfil de um militar, 
 _Avoid_: Capacitação, treinamento
 
 **Setor de serviço**:
-Lugar ou meio onde militares cumprem o plantão: uma viatura (ABT-12), a guarita, a sala de rádio. Cadastrável por unidade, com suas funções e sua composição mínima.
-_Avoid_: Posto (que é o posto hierárquico), viatura (como termo geral), guarnição
+Lugar ou meio onde militares cumprem o serviço, em três categorias: **guarnição móvel** (viaturas e embarcações, ex.: ABT-12), **guarnição não móvel** (guarita, sala de rádio) e **administrativo** (seções que funcionam no expediente). Cadastrável por unidade, com suas funções e sua composição mínima.
+_Avoid_: Posto (que é o posto hierárquico), viatura (como termo geral), guarnição (sozinha, como nome do setor)
 
 **Viatura**:
-Tipo de setor de serviço que é um veículo.
+Setor de serviço da categoria guarnição móvel que é um veículo.
 _Avoid_: Carro, VTR (na interface)
 
 **Função**:

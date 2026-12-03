@@ -24,7 +24,7 @@ Especificação dos cadastros, definida com Adrian. Regras gerais (ver ADR 0002)
 
 ## Setor de serviço e funções (fechado em 2026-12-01)
 
-**Identificação**: nome*, prefixo*, tipo* (viatura, embarcação, posto fixo, apoio externo; lista editável), natureza operacional (combate a incêndio, resgate, APH, salvamento aquático, administrativo, guarda; lista editável), unidade*, situação (ativo/baixado/arquivado).
+**Identificação**: nome*, prefixo*, categoria* (guarnição móvel, guarnição não móvel, administrativo), tipo* (viatura, embarcação, guarita, sala de rádio, seção administrativa, apoio externo; lista editável), natureza operacional (combate a incêndio, resgate, APH, salvamento aquático, administrativo, guarda; lista editável), unidade*, situação (ativo/baixado/arquivado).
 
 **Viatura/embarcação**: placa, marca e modelo, ano de fabricação, nº de patrimônio, data de entrada em serviço, capacidade de tripulantes.
 
