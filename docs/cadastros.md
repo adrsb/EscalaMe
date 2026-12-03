@@ -75,7 +75,7 @@ Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), esta
 
 - **Faixas de horas**: ficam em cada função do catálogo (ver Setores de serviço); não há mais perfil de serviço.
 - **Tipos de plantão**: nome, sigla, início, duração, faixa considerada noturna, cor.
-- **Regimes**: nome, sequência trabalho/folga, data de início.
+- **Regimes**: nome, sequência livre de blocos trabalho/folga em horas que se repete (ex.: 24x24, 24x72, 12x36, 12x12x12x72), horário de início do primeiro bloco, data de início. Nenhum regime vem fixo no app; os comuns vêm só como modelo editável.
 - **Operações**: nome, período, unidades, observação.
 
 ## Lançamento de afastamento (fechado em 2026-12-01)

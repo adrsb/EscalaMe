@@ -247,7 +247,7 @@ Modelo configurável de plantão (duração, horário de início), usado para cr
 _Avoid_: Modelo, template
 
 **Regime**:
-Padrão cíclico de trabalho e folga (ex.: 24x72, 12x36, expediente). É opcional por unidade: uma unidade pode trabalhar sem regime fixo.
+Padrão cíclico de trabalho e folga, montado pelo escalante como uma sequência livre de blocos em horas que se repete (ex.: 24x24, 24x48, 24x72, 12x36, 12x12x12x72, expediente). Não há lista fixa de regimes: cada unidade cadastra os seus. É opcional por unidade: uma unidade pode trabalhar sem regime fixo.
 _Avoid_: Escala (no sentido de 24x72), jornada
 
 **Carga horária mensal**:
