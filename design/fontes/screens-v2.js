@@ -290,7 +290,7 @@ S['21-mensagem-plantao']={html:()=>S['03-painel-escalante-v3'].html()+`<div clas
  <div style="flex:1;background:var(--fundo);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="r" style="align-self:flex-start">Prévia no grupo · Escala 1º GBM</span>${bolha(400)}</div>
  <div class="col" style="width:340px;gap:14px">
   <div class="lin esp"><h1 style="font-size:24px">Mensagem do <span class="it" style="font-size:28px">plantão</span></h1><span class="bt">${ic('x','s')}</span></div>
-  <div class="campo"><label>Dia</label>${pil(['Hoje','Amanhã 02/12','Escolher'],1)}</div>
+  <div class="campo"><label>Período</label>${pil(['Amanhã','3 dias','Semana','Ciclo'],0)}</div>
   <div class="campo"><label>Incluir</label>${[['Guarnição por viatura',1],['Quarto de hora',0],['Sobreaviso',1],['Mudanças desde a última mensagem',1],['Link da escala completa',1]].map(o=>`<div class="lin esp" style="font-size:13px;padding:3px 0"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join('')}</div>
   <div class="campo"><label>Envio automático</label><div class="in" style="font-size:13px">Todo dia às 20:00 · só se houver mudança<span class="ph">▾</span></div></div>
   <div class="lin" style="gap:10px;margin-top:auto"><span class="btn" style="flex:1;justify-content:center">Copiar texto</span><span class="btn br" style="flex:1.4;justify-content:center">${ic('wa','s')}Abrir no WhatsApp</span></div>

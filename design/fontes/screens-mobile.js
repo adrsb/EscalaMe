@@ -220,7 +220,7 @@ ${PASS.map(g=>`<div class="c" style="padding:12px 16px;gap:2px"><span class="r">
 
 /* 21 · mensagem do plantão */
 M['21-mensagem-plantao']={html:()=>mshell({tab:'painel',back:1,eyebrow:'Grupo · Escala 1º GBM',title:'Mensagem do <span class="it" style="font-size:27px">plantão</span>',acts:'',body:`
-<div class="rolar">${pil(['Hoje','Amanhã 02/12','Escolher'],1)}</div>
+<div class="rolar">${pil(['Amanhã','3 dias','Semana','Ciclo'],0)}</div>
 <div style="background:var(--cartao);border-radius:22px;padding:14px;display:flex;justify-content:flex-end;border:1px solid var(--linha)">${bolha(320)}</div>
 ${cart('Incluir',[['Guarnição por viatura',1],['Sobreaviso',1],['Mudanças desde ontem',1],['Link da escala',1]].map(o=>`<div class="lin esp" style="font-size:13px"><span>${o[0]}</span><i class="tg ${o[1]?'on':''}"></i></div>`).join(''))}
 <div class="acoes"><span class="btn">Copiar texto</span><span class="btn br">${ic('wa','s')}WhatsApp</span></div>`})};
