@@ -476,7 +476,7 @@ S['27-expediente']={html:()=>shell('escala','1º GBM · área administrativa · 
    <span class="small">O gerador do ciclo 2 coloca os 7 que faltam em rodízio, evitando a véspera de dia útil.</span>
    <span class="btn" style="justify-content:center;padding:9px;font-size:12.5px">Ver no rascunho do ciclo 2</span></div>
   <div class="c" style="gap:6px;flex:1"><div class="lin esp"><span class="r">Configuração</span><span style="font:600 12px var(--t);color:var(--brasa-t)">Editar →</span></div>
-   ${[['Dias e horário','seg a sex · 08:00–14:00'],['Feriado e ponto facultativo','sem expediente'],['Cota operacional','2 plantões de 24h / mês'],['Folga pós-plantão','ligada'],['Horas do expediente','contam inteiras'],['Organiza','2º Sgt BM Dias (delegado)']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+   ${[['Dias e horário','seg a sex · 08:00–14:00'],['Feriado e ponto facultativo','sem expediente'],['Cota operacional','2 plantões de 24h / mês'],['Folga pós-plantão','1 dia após o plantão'],['Horas do expediente','contam inteiras'],['Organiza','2º Sgt BM Dias (delegado)']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
  </div>
 </div>`)};
 

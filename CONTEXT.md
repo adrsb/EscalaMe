@@ -289,7 +289,7 @@ Número mínimo de plantões operacionais por mês que os militares do expedient
 _Avoid_: Escala obrigatória, plantão administrativo
 
 **Folga pós-plantão**:
-Dia seguinte a um plantão operacional em que o militar do expediente não vai ao expediente e não tem essas horas cobradas. Configurável por unidade.
+Dias de expediente, logo depois de um plantão operacional, em que o militar do expediente não vai ao expediente e não tem essas horas cobradas. Configurável por unidade: liga/desliga e quantidade de dias (padrão 1, podendo ser mais), e se conta só dias úteis.
 _Avoid_: Dispensa, folga compensatória
 
 **Escala extra**:
