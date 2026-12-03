@@ -263,7 +263,7 @@ Saldo que passa de um mês para o outro quando a unidade ativa, com limite (ex.:
 _Avoid_: Saldo acumulado, crédito de horas
 
 **Feriado**:
-Data do calendário da unidade (feriado ou ponto facultativo). Por padrão não altera a escala nem a carga; o efeito é configurável. O escalante decide, em cada feriado, se haverá rodízio (ex.: Natal, Ano-Novo, Carnaval); não é obrigatório. Com rodízio, o gerador prioriza quem não trabalhou na mesma data no ano anterior, mas antes respeita a opção de cada militar para aquela data ("quero trabalhar" ou "prefiro folgar"), e o escalante pode ajustar.
+Data do calendário da unidade que pode gerar folga: feriado nacional, estadual ou municipal, ponto facultativo ou data da corporação (ex.: aniversário da corporação). Todos vêm pré-carregados. Por padrão não altera a escala nem a carga; o efeito é configurável. O escalante decide, em cada feriado, se haverá rodízio (ex.: Natal, Ano-Novo, Carnaval); não é obrigatório. Com rodízio, o gerador prioriza quem não trabalhou na mesma data no ano anterior, mas antes respeita a opção de cada militar para aquela data ("quero trabalhar" ou "prefiro folgar"), e o escalante pode ajustar.
 _Avoid_: Folga
 
 **Afastamento**:

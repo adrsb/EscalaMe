@@ -706,7 +706,7 @@ S['37-impedimentos']={html:()=>shell('afast','Janeiro de 2027 · prazo dos milit
 </div>`)};
 
 /* 38 · feriados e datas de rodízio */
-const FER=[['25/12','Natal','nacional','rod','Trabalharam em 2025: Lima, Nunes, Reis, Vaz'],['01/01','Confraternização Universal','nacional','rod','Trabalharam em 2026: Souza, Costa, Melo, Teles'],['08/12','Nossa Senhora da Conceição','municipal · Macapá','','confirmado pelo administrador'],['15/02','Carnaval','ponto facultativo','rod','sem expediente · rodízio ativo'],['19/03','São José','estadual · Amapá','','sem expediente'],['03/04','Sexta-feira Santa','nacional · móvel','rod','rodízio ativo'],['21/04','Tiradentes','nacional','','sem expediente']];
+const FER=[['25/12','Natal','nacional','rod','Trabalharam em 2025: Lima, Nunes, Reis, Vaz'],['01/01','Confraternização Universal','nacional','rod','Trabalharam em 2026: Souza, Costa, Melo, Teles'],['08/12','Nossa Senhora da Conceição','municipal · Macapá','','confirmado pelo escalante'],['15/02','Carnaval','ponto facultativo','rod','sem expediente · rodízio ativo'],['19/03','São José','estadual · Amapá','','sem expediente'],['03/04','Sexta-feira Santa','nacional · móvel','rod','rodízio ativo'],['21/04','Tiradentes','nacional','','sem expediente'],['02/07','Dia do Bombeiro','data da corporação','','pré-carregada pelo catálogo']];
 S['38-feriados']={html:()=>shell('config','Configurações › 1º GBM · calendário de 2026 e 2027','Feriados e <span class="it" style="font-size:30px">rodízio</span>',`
 <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
  <div class="c" style="gap:4px"><div class="lin esp" style="margin-bottom:6px"><span class="r">Próximas datas</span><div class="lin" style="gap:8px">${pil(['2026','2027'])}<span class="btn" style="padding:7px 12px;font-size:12px">${ic('mais','s')}Data</span></div></div>
@@ -717,7 +717,7 @@ S['38-feriados']={html:()=>shell('config','Configurações › 1º GBM · calend
    <span class="small">O gerador prioriza quem não trabalhou no Natal de 2025.</span>
    ${[['Trabalharam em 2025','4','s-ne'],['Escalados em 2026','4 · nenhum repetido','s-ok'],['Repetiriam por falta de gente','0','s-ok']].map(r=>`<div class="lin esp" style="font-size:12.5px"><span style="color:var(--suave)">${r[0]}</span><span class="selo ${r[2]}" style="padding:3px 9px">${r[1]}</span></div>`).join('')}</div>
   <div class="c" style="gap:6px;flex:1"><span class="r">Efeito padrão de feriado</span>
-   ${[['Na escala operacional','sem mudança'],['No expediente','sem expediente'],['Na carga horária','não abate'],['Fonte','feriados-brasil + confirmação']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+   ${[['Na escala operacional','sem mudança'],['No expediente','sem expediente'],['Na carga horária','não abate'],['Fontes','calendário oficial, decretos e corporação']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
  </div>
 </div>`)};
 
