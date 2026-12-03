@@ -73,19 +73,23 @@ Dia em que o militar pede para não ser escalado, com motivo, antes da geração
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
 **Perfil de acesso**:
-Conjunto de permissões no app, não uma pessoa nem um cargo único. São quatro: administrador geral, escalante, comandante e militar. Cada perfil pode ter quantas pessoas forem necessárias (vários escalantes, comandante e subcomandante no perfil de comandante, mais de um administrador geral), e quem tem outro perfil continua sendo militar, com os próprios plantões e a mesma visão de horas dos colegas da sua escala.
+Pacote de permissões, não uma pessoa nem um cargo único (ADR 0008). Há quatro perfis padrão, que não podem ser apagados: administrador geral, escalante, comandante e militar. A unidade pode criar perfis próprios a partir de um padrão (ex.: auxiliar de escala). Cada perfil pode ter quantas pessoas forem necessárias (vários escalantes, comandante e subcomandante no perfil de comandante, mais de um administrador geral), e todo cadastrado tem o perfil militar, com os próprios plantões e a mesma visão de horas dos colegas da sua escala.
 _Avoid_: Usuário, cargo, papel individual
+
+**Permissão**:
+Uma ação do app que alguém pode fazer (gerar escala, divulgar, aprovar permuta, corrigir cumprimento, dar visto, cadastrar militar, ver horas…). Chega à pessoa por um perfil de acesso ou como permissão avulsa, com prazo opcional. Ninguém concede permissão que não tem, ninguém aprova o próprio pedido, e toda concessão fica no histórico.
+_Avoid_: Direito, privilégio, acesso (sozinho)
 
 **Administrador geral**:
 Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, mas só atua em urgência ou emergência (ex.: corrigir um erro que o escalante não consegue); no dia a dia, o escalante faz tudo na unidade; cada ação dele fica no histórico com o nome dele, como qualquer outra. Pode haver mais de um administrador geral.
 _Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:
-Perfil de acesso que administra uma unidade: define os parâmetros dela, cadastra militares e setores de serviço, e gera, ajusta, divulga a escala e aprova permutas e impedimentos. Pode haver vários escalantes. Pode delegar o papel a outro militar da unidade por um período com data de fim.
+Perfil de acesso que administra uma unidade: define os parâmetros dela, cadastra militares e setores de serviço, e gera, ajusta, divulga a escala e aprova permutas e impedimentos. Pode haver vários escalantes, e cada unidade tem pelo menos um. Os pedidos do próprio escalante (permuta, impedimento, recesso, escala extra) vão para o comandante aprovar. Pode delegar o papel a outro militar da unidade por um período com data de fim.
 _Avoid_: Escalador, gestor de escala, administrador da unidade (papel que foi unido ao de escalante)
 
 **Comandante**:
-Perfil de acesso de quem comanda a unidade, normalmente o comandante e o subcomandante (a unidade pode incluir outros). Vê tudo dela e dá o visto; o visto de qualquer um deles vale (na v2, também aprovam pedidos de apoio de outras unidades).
+Perfil de acesso de quem comanda a unidade, normalmente o comandante e o subcomandante (a unidade pode incluir outros). Vê tudo dela, dá o visto e aprova os pedidos do próprio escalante; o visto de qualquer um deles vale (na v2, também aprovam pedidos de apoio de outras unidades).
 _Avoid_: Chefe, gestor
 
 **Visto**:

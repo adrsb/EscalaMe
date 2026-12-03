@@ -49,7 +49,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Dados pessoais (só escalantes da unidade e administrador geral)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
 
-**Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfil de acesso*, situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
+**Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfis de acesso* (o militar sempre; os demais se somam), permissões avulsas (com prazo opcional), situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
@@ -72,6 +72,16 @@ Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), esta
 - **Qualificações**: nome, sigla, categoria, se tem validade, prazo padrão, se exige documento.
 - **Tipos de afastamento**: nome, categoria, se exige documento, se abate por padrão, se aceita lançamento retroativo.
 - **Motivos**: por tipo de alteração (substituição, troca, ajuste manual, preferência não atendida, baixa de viatura).
+
+## Perfis e permissões (03/12/2026, ADR 0008)
+
+**Permissão (lista do sistema)**: código, nome, grupo (escala, pessoas, aprovações, configurações, relatórios), se é de gestão (exige verificação em duas etapas), descrição.
+
+**Perfil de acesso**: nome*, descrição, origem (padrão da corporação ou criado pela unidade, com o perfil de onde foi copiado), unidade (vazio nos padrões), permissões*, situação (ativo/arquivado), quem criou e quando. Os quatro padrões (administrador geral, escalante, comandante, militar) não podem ser apagados; o administrador geral ajusta as permissões deles.
+
+**Concessão**: pessoa*, unidade*, perfil ou permissão avulsa*, início*, fim (opcional; termina sozinha), motivo, quem concedeu. Ninguém concede o que não tem; a retirada também fica no histórico.
+
+**Travas**: ninguém aprova o próprio pedido (os do escalante vão para o comandante); pelo menos um administrador geral na corporação e um escalante por unidade.
 
 ## Por unidade (fechado em 2026-12-01)
 

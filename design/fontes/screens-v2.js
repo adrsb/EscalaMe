@@ -549,14 +549,14 @@ S['30-banco-horas']={html:()=>shell('painel','Sd BM Costa · 1º GBM · limite d
 </div>`)};
 
 /* 31 · acessos, delegação e verificação em duas etapas */
-const ACESSOS=[['FE','Cap BM Ferreira','Escalante','s-br','ativa','',0],['AN','Maj BM Andrade','Comandante','s-ne','ativa','',5],['AR','2º Ten BM Araújo','Escalante','s-br','ativa','',4],['DI','2º Sgt BM Dias','Escalante delegado · expediente','s-am','ativa','até 31/12',8],['LI','1º Sgt BM Lima','Militar · xerife hoje','s-ok','opcional','permissões do dia',0],['CO','Sd BM Costa','Militar','s-ok','opcional','',2],['SI','Sd BM Silva','Administrador','s-ne','ativa','',7]];
-S['31-acessos']={html:()=>shell('config','Configurações › 1º GBM · só pessoas desta unidade','Acessos e <span class="it" style="font-size:30px">delegação</span>',`
+const ACESSOS=[['FE','Cap BM Ferreira','Escalante','s-br','ativa','',0],['AN','Maj BM Andrade','Comandante','s-ne','ativa','',5],['AR','2º Ten BM Araújo','Escalante','s-br','ativa','',4],['DI','2º Sgt BM Dias','Escalante delegado · expediente','s-am','ativa','até 31/12',8],['LI','1º Sgt BM Lima','Militar + lançar atrasos','s-ok','opcional','avulsa até 15/12',0],['CO','Sd BM Costa','Militar','s-ok','opcional','',2],['SI','Sd BM Silva','Auxiliar de escala','s-am','ativa','perfil da unidade',7]];
+S['31-acessos']={html:()=>shell('config','Configurações › 1º GBM · só pessoas desta unidade','Acessos e <span class="it" style="font-size:30px">permissões</span>',`
 <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
  <div class="c" style="gap:4px">
   <div class="lin esp" style="margin-bottom:6px"><span class="r">46 pessoas no 1º GBM</span><div class="lin" style="gap:8px">${pil(['Todos','Gestão','Militares'],1)}<span class="btn" style="padding:7px 12px;font-size:12px">${ic('busca','s')}Buscar</span></div></div>
   <div class="lin" style="padding:6px 0;font:600 10.5px var(--t);letter-spacing:.08em;color:var(--suave);text-transform:uppercase"><span style="flex:1">Militar</span><span style="width:240px">Perfil de acesso</span><span style="width:150px">Duas etapas</span><span style="width:120px;text-align:right">Validade</span></div>
   ${ACESSOS.map(a=>`<div class="lin" style="padding:9px 0;border-top:1px solid var(--linha);font-size:13px"><div class="lin" style="flex:1;gap:10px"><span class="av-m" style="background:${COR[a[6]]};color:#fff;border:0;width:30px;height:30px">${a[0]}</span><b style="font-weight:600">${a[1]}</b></div><span style="width:240px"><span class="selo ${a[3]}" style="padding:3px 9px">${a[2]}</span></span><span style="width:150px">${a[4]=='ativa'?`<span class="lin" style="gap:6px;color:var(--ok);font-weight:600">${ic('check','s')}ativa</span>`:'<span style="color:var(--suave)">opcional</span>'}</span><span class="small" style="width:120px;text-align:right">${a[5]||'—'}</span></div>`).join('')}
-  <div style="margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--fundo);font-size:12.5px;color:var(--suave)" class="lin">${ic('afast','s')}<span>Ninguém do 1º GBM enxerga outras unidades. O administrador geral da corporação vê todas, mas só age em urgência ou emergência, com registro no histórico.</span></div>
+  <div style="margin-top:auto;padding:12px 14px;border-radius:14px;background:var(--fundo);font-size:12.5px;color:var(--suave)" class="lin">${ic('afast','s')}<span>Ninguém do 1º GBM enxerga outras unidades, ninguém concede o que não tem e ninguém aprova o próprio pedido. Duas etapas é obrigatória para quem tem permissão de gestão.</span></div>
  </div>
  <div class="col" style="gap:16px">
   <div class="c" style="gap:12px"><span class="r">Delegar o papel de escalante</span>
@@ -566,9 +566,9 @@ S['31-acessos']={html:()=>shell('config','Configurações › 1º GBM · só pes
    <div class="lin esp" style="font-size:12.5px"><span>Só o expediente</span><i class="tg"></i></div>
    <span class="btn br" style="justify-content:center;padding:13px">Delegar e avisar</span>
    <span class="small" style="text-align:center">Termina sozinha em 04/01 às 23:59 e fica no histórico.</span></div>
-  <div class="c" style="gap:8px;flex:1"><div class="lin esp"><span class="r">Verificação em duas etapas</span><span class="selo s-ok" style="padding:3px 8px">5 de 5 ativas</span></div>
-   <span class="small">Obrigatória para administrador geral, comandante e escalantes. Para militares é opcional.</span>
-   <div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--fundo);font-size:12.5px;margin-top:auto">${ic('relogio','s')}<span>Código de 6 dígitos num app autenticador, pedido a cada novo aparelho.</span></div></div>
+  <div class="c" style="gap:6px;flex:1"><div class="lin esp"><span class="r">Perfis</span><span class="btn" style="padding:6px 11px;font-size:12px">${ic('mais','s')}Novo a partir de um padrão</span></div>
+   ${[['Escalante','padrão','24 permissões','s-br'],['Comandante','padrão','11 permissões','s-ne'],['Militar','padrão','12 permissões','s-ok'],['Auxiliar de escala','da unidade · cópia do escalante','3 permissões','s-am']].map(p=>`<div class="lin esp" style="padding:8px 0;border-top:1px solid var(--linha);font-size:13px"><div class="col" style="gap:2px"><span class="selo ${p[3]}" style="padding:3px 9px;align-self:flex-start">${p[0]}</span><span class="small">${p[1]}</span></div><b style="font-weight:600">${p[2]}</b></div>`).join('')}
+   <div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--fundo);font-size:12.5px;margin-top:auto">${ic('alerta','s')}<span>Pedidos do escalante (permuta, impedimento, recesso) vão para o comandante aprovar.</span></div></div>
  </div>
 </div>`)};
 
