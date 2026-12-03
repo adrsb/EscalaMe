@@ -72,8 +72,12 @@ _Avoid_: Pedido, restrição, disponibilidade
 Dia em que o militar pede para não ser escalado, com motivo, antes da geração do ciclo e dentro do prazo da unidade. Depois de aprovado pelo escalante, vira regra rígida para o gerador. Tem limite de dias por mês configurável por unidade.
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
+**Perfil de acesso**:
+Conjunto de permissões no app, não uma pessoa nem um cargo único. São quatro: administrador geral, escalante, comandante e militar. Cada perfil pode ter quantas pessoas forem necessárias (vários escalantes, comandante e subcomandante no perfil de comandante, mais de um administrador geral), e quem tem outro perfil continua sendo militar, com as próprias horas e plantões.
+_Avoid_: Usuário, cargo, papel individual
+
 **Administrador geral**:
-Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, mas só atua em urgência ou emergência (ex.: corrigir um erro que o escalante não consegue); no dia a dia, o escalante faz tudo na unidade; cada ação dele fica no histórico com o nome dele, como qualquer outra.
+Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, mas só atua em urgência ou emergência (ex.: corrigir um erro que o escalante não consegue); no dia a dia, o escalante faz tudo na unidade; cada ação dele fica no histórico com o nome dele, como qualquer outra. Pode haver mais de um administrador geral.
 _Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:
@@ -81,7 +85,7 @@ Perfil de acesso que administra uma unidade: define os parâmetros dela, cadastr
 _Avoid_: Escalador, gestor de escala, administrador da unidade (papel que foi unido ao de escalante)
 
 **Comandante**:
-Perfil de acesso do comandante da unidade: vê tudo dela e dá o visto (na v2, também aprova pedidos de apoio de outras unidades).
+Perfil de acesso de quem comanda a unidade, normalmente o comandante e o subcomandante (a unidade pode incluir outros). Vê tudo dela e dá o visto; o visto de qualquer um deles vale (na v2, também aprovam pedidos de apoio de outras unidades).
 _Avoid_: Chefe, gestor
 
 **Visto**:
