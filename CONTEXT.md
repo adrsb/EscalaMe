@@ -210,6 +210,10 @@ _Avoid_: Plantão extra (que é outra coisa: escala extra)
 Dois ou três plantões consecutivos cumpridos pelo mesmo militar.
 _Avoid_: Plantão duplo, emenda
 
+**Descanso após dobra ou triplica**:
+Opção da unidade, que o escalante liga ou não: quem fez dobra ou triplica descansa, antes do próximo plantão, o equivalente às folgas dos plantões que emendou (ex.: em 24x72, uma dobra de 48h dá 144h de descanso). O escalante escolhe se o descanso é proporcional ao regime ou um mínimo em horas. Desligada, vale só o descanso mínimo entre plantões.
+_Avoid_: Folga compensatória (que é a da escala de emergência), descanso dobrado
+
 **Substituição**:
 Troca do militar atribuído a um plantão por outro, com documento anexável. É uma das poucas alterações permitidas num plantão já passado.
 _Avoid_: Permuta e cessão (que são propostas pelos militares)
@@ -245,6 +249,18 @@ _Avoid_: Modelo, template
 **Regime**:
 Padrão cíclico de trabalho e folga, montado pelo escalante como uma sequência livre de blocos em horas que se repete (ex.: 24x24, 24x48, 24x72, 12x36, 12x12x12x72, expediente). Não há lista fixa de regimes: cada unidade cadastra os seus. É opcional por unidade: uma unidade pode trabalhar sem regime fixo.
 _Avoid_: Escala (no sentido de 24x72), jornada
+
+**Distribuição dos plantões**:
+Como o gerador reparte os plantões entre os militares, escolhida pelo escalante por unidade e por ciclo. **Fixa**: cada militar segue o seu regime nos mesmos dias, ciclo após ciclo. **Rotativa**: os dias mudam de um ciclo para outro, e o gerador distribui respeitando as regras, a faixa de horas e as preferências. Padrão: fixa.
+_Avoid_: Escala corrida, plantão fixo (sozinho)
+
+**Rodízio de fim de semana**:
+Opção, ligada ou não pelo escalante, em que o gerador reparte sábados e domingos (e, se quiser, feriados) de forma equilibrada, com um máximo de fins de semana seguidos por militar. Faz mais diferença na distribuição rotativa.
+_Avoid_: Escala de fim de semana
+
+**Rodízio de setor**:
+Opção, ligada ou não pelo escalante, em que o militar alterna entre setores de serviço (ex.: ABT-12, UR-03, sala de rádio) a cada plantão, ciclo ou mês, sempre em funções para as quais é qualificado e mantendo a composição mínima. O escalante escolhe quais setores entram e a frequência.
+_Avoid_: Alternar viaturas (que é um critério do quarto de hora)
 
 **Carga horária mensal**:
 Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pela função principal dele (faixa configurada em cada função, por unidade), com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês. Um plantão que vira o mês conta, por padrão, inteiro no mês em que começou (ex.: entra em 31/08 e sai em 01/09, todas as horas contam em agosto); a unidade pode configurar para dividir pelas horas reais de cada mês.

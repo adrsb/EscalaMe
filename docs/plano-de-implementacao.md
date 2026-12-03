@@ -30,6 +30,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 
 ## Fase 3 · Gerador
 - Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › impedimentos antecipados › composição › faixa › cota operacional › recessos escolhidos › equilíbrio e rodízio de feriados › preferências); entrega com alertas quando não fecha.
+- Modos de distribuição configuráveis pelo escalante (ADR 0009): plantões fixos pelo regime ou rotativos, rodízio de setores, rodízio de fins de semana e descanso após dobra ou triplica, todos desligáveis e com simulação antes de valer.
 - Gerar de novo mantendo ajustes ou refazendo, a partir do ponto de corte; depois da divulgação, só além do prazo mínimo (padrão 72h) e nunca sobre plantões confirmados.
 - Histórico de gerações com comparação e restauração; métricas de cada geração; explicação de por que cada militar ficou em cada plantão.
 - Decisão técnica do algoritmo (heurística própria x biblioteca de otimização) registrada em ADR no início da fase.
