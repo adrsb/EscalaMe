@@ -358,20 +358,20 @@ S['23-disponibilidade']={html:()=>shell('escala','Sd BM Costa · Janeiro de 2027
 <div style="display:grid;grid-template-columns:1fr 380px;gap:16px;flex:1;min-height:0">
  <div class="c" style="gap:12px">
   <div class="lin esp"><div class="lin" style="gap:10px"><span class="bt" style="transform:scaleX(-1)">${ic('seta','s')}</span><h2 style="font-size:22px">Janeiro <span class="it" style="font-size:26px">2027</span></h2><span class="bt">${ic('seta','s')}</span></div>
-   <div class="lin" style="gap:14px;font:500 11.5px var(--t);color:var(--suave)"><span class="lin" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--crit-s)"></i>Impedimento</span><span class="lin" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--ambar-s);border:1.5px dashed var(--ambar)"></i>Prefiro não</span><span class="lin" style="gap:6px"><i style="width:12px;height:2px;background:var(--brasa)"></i>Ciclo 1 | Ciclo 2</span></div></div>
+   <div class="lin" style="gap:14px;font:500 11.5px var(--t);color:var(--suave)"><span class="lin" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--crit-s)"></i>Impedimento</span><span class="lin" style="gap:6px"><i style="width:12px;height:12px;border-radius:4px;background:var(--ambar-s);border:1.5px dashed var(--ambar)"></i>Preferência de folga</span><span class="lin" style="gap:6px"><i style="width:12px;height:2px;background:var(--brasa)"></i>Ciclo 1 | Ciclo 2</span></div></div>
   <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font:600 11px var(--t);color:var(--suave);letter-spacing:.06em">${['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].map(d=>`<span>${d}</span>`).join('')}</div>
   <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">${mes(5,31,d=>celD(d,92))}</div>
   <div class="lin" style="gap:10px;padding:10px 14px;border-radius:14px;background:var(--fundo);font-size:12.5px;color:var(--suave)">${ic('escala','s')}<span>Toque num dia ou arraste para marcar vários. Impedimento aprovado pelo escalante: o gerador <b style="color:var(--tinta)">nunca</b> escala você no dia e <b style="color:var(--tinta)">tenta</b> evitar os dias de preferência.</span></div>
  </div>
  <div class="col" style="gap:16px">
   <div class="c" style="gap:12px"><div class="lin esp"><span class="r">Marcando · 24 e 25/01</span><span class="bt">${ic('x','s')}</span></div>
-   <div class="campo"><label>Tipo</label>${pil(['Impedimento','Prefiro não'])}</div>
+   <div class="campo"><label>Tipo</label>${pil(['Impedimento','Preferência de folga'])}</div>
    <div class="campo"><label>Motivo</label><div class="lin" style="gap:6px;flex-wrap:wrap">${['Curso','Consulta','Particular','Estudo','Família','Outro'].map((m,i)=>`<span class="selo ${i==2?'s-br':'s-ne'}" style="padding:6px 11px;font-size:12px">${m}</span>`).join('')}</div></div>
    <div class="campo"><label>Detalhe (só o escalante vê)</label><div class="in" style="font-size:13px">Casamento do irmão em Macapá</div></div>
    <div class="lin esp" style="font-size:12.5px"><span class="lin" style="gap:8px;color:var(--suave)">${ic('clip','s')}Anexar comprovante</span><span class="small">opcional</span></div>
    <span class="btn p" style="justify-content:center">Pedir impedimento dos 2 dias</span></div>
   <div class="c" style="gap:8px"><span class="r">Seu mês</span>
-   ${[['Impedimentos','5 de 6 dias','s-crit'],['Prefiro não','2 de 4 dias','s-am'],['Enviado ao escalante','ainda não','s-ne']].map(r=>`<div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">${r[0]}</span><span class="selo ${r[2]}" style="padding:3px 9px">${r[1]}</span></div>`).join('')}
+   ${[['Impedimentos','5 de 6 dias','s-crit'],['Preferência de folga','2 de 4 dias','s-am'],['Enviado ao escalante','ainda não','s-ne']].map(r=>`<div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">${r[0]}</span><span class="selo ${r[2]}" style="padding:3px 9px">${r[1]}</span></div>`).join('')}
    <div class="meta" style="margin:6px 0 2px"><i style="width:63%"></i></div><span class="small">Faltam 19 dias para o prazo. Depois de 20/12, só por pedido de impedimento.</span>
    <span class="btn br" style="justify-content:center;padding:13px;margin-top:6px">Enviar ao escalante</span></div>
   <div class="c" style="gap:6px;padding:14px 18px"><div class="lin esp"><span class="r">Na unidade</span><b style="font:600 13px var(--t)">31 de 42 já enviaram</b></div><div class="meta" style="margin:4px 0 0"><i style="width:74%;background:var(--ok)"></i></div></div>
@@ -701,7 +701,7 @@ S['37-impedimentos']={html:()=>shell('afast','Janeiro de 2027 · prazo dos milit
    ${[['Dias com impedimento','31'],['Dia mais pedido','02/01 · 6 militares'],['Composição em risco','UR-03 em 05 e 06/01']].map(r=>`<div class="lin esp" style="font-size:12.5px;padding:3px 0"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}
    <span class="btn" style="justify-content:center;padding:9px;font-size:12.5px;margin-top:4px">Simular antes de aprovar</span></div>
   <div class="c" style="gap:6px;flex:1"><div class="lin esp"><span class="r">Regras do 1º GBM</span><span style="font:600 12px var(--t);color:var(--brasa-t)">Editar →</span></div>
-   ${[['Prazo do militar','dia 20 do mês anterior'],['Limite por militar','6 dias por mês'],['"Prefiro não"','4 dias por mês'],['Aprovado vira','regra rígida do gerador'],['Depois do prazo','só pedido de impedimento']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
+   ${[['Prazo do militar','dia 20 do mês anterior'],['Limite por militar','6 dias por mês'],['Preferências de folga','4 dias por mês'],['Aprovado vira','regra rígida do gerador'],['Depois do prazo','só pedido de impedimento']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
  </div>
 </div>`)};
 

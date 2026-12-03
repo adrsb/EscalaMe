@@ -65,8 +65,8 @@ Função de um plantão preenchida por gente de fora do sistema, registrada pelo
 _Avoid_: Militar de apoio (que é cadastrado e pode contar horas)
 
 **Preferência**:
-Pedido registrado pelo militar no próprio perfil sobre como gostaria de ser escalado: dias, dobra, triplica, função e dias mínimos de folga entre plantões (1 a 4). Vale até o prazo da unidade. É uma sugestão ao escalante e ao gerador, que tentam atendê-la e a marcam como atendida ou não; nunca uma regra. Na tela do militar aparece como "Prefiro não" (ou "prefiro") num dia.
-_Avoid_: Pedido, restrição, disponibilidade
+Pedido registrado pelo militar no próprio perfil sobre como gostaria de ser escalado: dias, dobra, triplica, função e dias mínimos de folga entre plantões (1 a 4). Vale até o prazo da unidade. É uma sugestão ao escalante e ao gerador, que tentam atendê-la e a marcam como atendida ou não; nunca uma regra. O dia em que o militar prefere folgar se chama **preferência de folga**: não precisa de motivo nem de aprovação, e o gerador tenta atendê-la mas pode escalá-lo se faltar gente (diferente do impedimento antecipado, que bloqueia).
+_Avoid_: Pedido, restrição, disponibilidade, "prefiro não"
 
 **Impedimento antecipado**:
 Dia em que o militar pede para não ser escalado, com motivo, antes da geração do ciclo e dentro do prazo da unidade. Depois de aprovado pelo escalante, vira regra rígida para o gerador. Tem limite de dias por mês configurável por unidade.
