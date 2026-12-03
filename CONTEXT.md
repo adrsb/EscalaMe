@@ -183,7 +183,7 @@ Registro de que o militar cumpriu o plantão (sim, não ou parcial), com horári
 _Avoid_: Ponto, frequência, presença
 
 **Passagem de serviço**:
-Troca do plantão (padrão 08:00). O app registra quem assume a partir da escala; o escalante lança atrasos, faltas e observações sobre viaturas e material a qualquer momento, sem assinatura (depois do prazo de ajuste, com justificativa e como retificação).
+Troca do plantão (padrão 08:00). O app registra quem assume a partir da escala; o escalante lança só o que afeta a escala (atrasos e faltas) a qualquer momento; estado de viaturas e equipamentos não entra, sem assinatura (depois do prazo de ajuste, com justificativa e como retificação).
 _Avoid_: Rendição, troca de turno
 
 **Prazo de ajuste**:

@@ -259,9 +259,6 @@ S['20-passagem-servico']={html:()=>shell('escala','Terça, 01/12 · troca às 08
    <div class="lin" style="align-items:baseline;gap:8px"><span class="n">${odo('6>7')}</span><span class="mono">de 8 confirmados</span></div>
    <div class="meta" style="margin:10px 0 4px"><i style="width:88%"></i></div>
    ${[['Presentes','7','s-ok'],['Atrasos','1 · 25 min','s-am'],['Faltas','0','s-ne'],['A confirmar','1','s-ne']].map(r=>`<div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">${r[0]}</span><span class="selo ${r[2]}" style="padding:3px 9px">${r[1]}</span></div>`).join('')}</div>
-  <div class="c"><span class="r">Viaturas e material</span>
-   ${[['ABT-12','pronta · 3/4 de água'],['UR-03','pronta · maca ok']].map(v=>`<div class="lin esp" style="font-size:13px"><b>${v[0]}</b><span class="selo s-ok" style="padding:3px 9px">${v[1]}</span></div>`).join('')}
-   <div class="in" style="font-size:13px"><span class="ph">Observações da passagem…</span></div></div>
   <div class="c" style="gap:12px"><div class="lin esp" style="font-size:13px"><span style="color:var(--suave)">Recebe de</span><b>2º Sgt BM Prado · xerife de 30/11</b></div>
    <div class="lin" style="gap:10px;padding:10px 12px;border-radius:12px;background:var(--ambar-s);color:var(--ambar-t);font-size:12.5px">${ic('hist','s')}<span>Até <b>10:00</b> sem justificativa · depois, com justificativa e como retificação</span></div>
    <span class="btn br" style="justify-content:center;padding:14px">Salvar ajustes</span>

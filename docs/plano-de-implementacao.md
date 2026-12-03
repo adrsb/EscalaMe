@@ -45,7 +45,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Quem pode cobrir, afastamentos e atestados (inclusive retroativos) com anexo e substituto; acesso restrito ao arquivo e ao CID.
 - Substituições, pedidos de impedimento, plantões passados travados.
 - Permuta e cessão de plantão: pedido do militar, aceite do colega, aprovação do escalante com checagem das regras.
-- Passagem de serviço e cumprimento gerados pelo app a partir da escala e monitorados, sem assinatura; o escalante corrige atrasos, faltas, viaturas e material a qualquer momento; depois do prazo de ajuste (padrão 10:00 do dia do serviço) cada correção exige justificativa, vira retificação no histórico e devolve o relatório mensal para novo visto quando ele já tinha visto.
+- Passagem de serviço e cumprimento gerados pelo app a partir da escala e monitorados, sem assinatura; o escalante corrige atrasos e faltas a qualquer momento (viaturas e equipamentos não entram); depois do prazo de ajuste (padrão 10:00 do dia do serviço) cada correção exige justificativa, vira retificação no histórico e devolve o relatório mensal para novo visto quando ele já tinha visto.
 - Banco de horas com extrato para o militar; histórico pessoal do militar.
 
 ## Fase 6 · Sobreaviso, quarto de hora e escala extra
