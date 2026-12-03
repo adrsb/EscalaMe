@@ -13,7 +13,7 @@ Parte de uma unidade em outro lugar ou com efetivo próprio (pelotão, posto ava
 _Avoid_: Unidade (que é quem gerencia), destacamento
 
 **Militar**:
-Integrante da corporação que é escalado e cujas horas são contadas.
+Integrante da corporação que é escalado e cujas horas são contadas. Vê a escala inteira da unidade e as horas de todos da sua escala; o saldo do banco de horas e os motivos de impedimento continuam pessoais.
 _Avoid_: Servidor, funcionário, bombeiro, usuário
 
 **Função principal**:
@@ -73,7 +73,7 @@ Dia em que o militar pede para não ser escalado, com motivo, antes da geração
 _Avoid_: Indisponibilidade, folga, afastamento (que é lançado pelo escalante e abate carga)
 
 **Perfil de acesso**:
-Conjunto de permissões no app, não uma pessoa nem um cargo único. São quatro: administrador geral, escalante, comandante e militar. Cada perfil pode ter quantas pessoas forem necessárias (vários escalantes, comandante e subcomandante no perfil de comandante, mais de um administrador geral), e quem tem outro perfil continua sendo militar, com as próprias horas e plantões.
+Conjunto de permissões no app, não uma pessoa nem um cargo único. São quatro: administrador geral, escalante, comandante e militar. Cada perfil pode ter quantas pessoas forem necessárias (vários escalantes, comandante e subcomandante no perfil de comandante, mais de um administrador geral), e quem tem outro perfil continua sendo militar, com os próprios plantões e a mesma visão de horas dos colegas da sua escala.
 _Avoid_: Usuário, cargo, papel individual
 
 **Administrador geral**:
