@@ -18,7 +18,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Catálogo da corporação (administrador geral): postos e graduações, quadros, qualificações, tipos de afastamento, motivos, unidades.
 - Unidade: subunidades, parâmetros versionados com padrão da corporação, cópia entre unidades, módulos liga/desliga, regras de troca, expediente e cota operacional.
 - Setores de serviço com guarnição (funções ordenadas), modelos de setor, indisponibilidades.
-- Catálogo de funções com faixa de horas mensal, tipos de plantão, regimes, modelos de regras prontos (24x72, 24x48, expediente), feriados (pré-carga por IBGE + confirmação) com rodízio opcional por feriado e opção do militar, operações, modelos de escala de emergência.
+- Catálogo de funções com faixa de horas mensal, tipos de plantão, regimes, modelos de regras prontos (24x72, 24x48, expediente), feriados (pré-carga por IBGE + confirmação) com rodízio opcional por feriado e opção do militar, recessos (Natal, Ano-Novo...) com escolha do militar em ordem de preferência, operações, modelos de escala de emergência.
 - Militares: cadastro completo, importação de militares e da escala atual por planilha com prévia de erros, qualificações, cursos, transferência.
 - Assistente de implantação em 5 passos e unidade de demonstração com dados fictícios.
 
@@ -29,7 +29,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Simulação "e se" antes de aplicar uma mudança.
 
 ## Fase 3 · Gerador
-- Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › impedimentos antecipados › composição › faixa › cota operacional › equilíbrio e rodízio de feriados › preferências); entrega com alertas quando não fecha.
+- Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › impedimentos antecipados › composição › faixa › cota operacional › recessos escolhidos › equilíbrio e rodízio de feriados › preferências); entrega com alertas quando não fecha.
 - Gerar de novo mantendo ajustes ou refazendo, a partir do ponto de corte; depois da divulgação, só além do prazo mínimo (padrão 72h) e nunca sobre plantões confirmados.
 - Histórico de gerações com comparação e restauração; métricas de cada geração; explicação de por que cada militar ficou em cada plantão.
 - Decisão técnica do algoritmo (heurística própria x biblioteca de otimização) registrada em ADR no início da fase.

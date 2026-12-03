@@ -266,6 +266,10 @@ _Avoid_: Saldo acumulado, crédito de horas
 Data do calendário da unidade que pode gerar folga: feriado nacional, estadual ou municipal, ponto facultativo ou data da corporação (ex.: aniversário da corporação). Todos vêm pré-carregados. Por padrão não altera a escala nem a carga; o efeito é configurável. O escalante decide, em cada feriado, se haverá rodízio (ex.: Natal, Ano-Novo, Carnaval); não é obrigatório. Com rodízio, o gerador prioriza quem não trabalhou na mesma data no ano anterior, mas antes respeita a opção de cada militar para aquela data ("quero trabalhar" ou "prefiro folgar"), e o escalante pode ajustar.
 _Avoid_: Folga
 
+**Recesso**:
+Período de folga em torno de datas festivas, cadastrado pelo escalante (ex.: recesso de Natal, 24 a 26/12, e recesso de Ano-Novo, 31/12 a 02/01), com quantos militares podem estar de recesso ao mesmo tempo. Cada militar escolhe o recesso que prefere, em ordem, até o prazo; o gerador monta a escala daquele mês respeitando a escolha, e quando um recesso lota, desempata pelo rodízio (quem não teve aquele recesso no ano anterior). Se os dias de recesso abatem a carga é configurável.
+_Avoid_: Férias, dispensa
+
 **Afastamento**:
 Período em que o militar não pode ser escalado (férias, licença, dispensa, curso, missão). Abate proporcionalmente a carga horária mensal somente se o escalante decidir, em cada afastamento.
 _Avoid_: Ausência, falta, indisponibilidade
