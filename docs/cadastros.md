@@ -4,6 +4,8 @@ Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão 
 
 ## Unidade (fechado em 2026-12-01)
 
+O administrador geral só cria a unidade (nome, sigla, nível, unidade superior e o primeiro escalante). Todo o resto, inclusive a identificação completa, o organograma e os parâmetros, é preenchido e modificado pelo escalante, a quem cabe a execução e o gerenciamento do serviço (04/12/2026).
+
 **Identificação**: nome completo*, sigla*, nível* (Comando, Batalhão/Grupamento; lista editável), unidade superior, subunidades (pelotões e postos avançados, cada uma com nome, município e seus setores de serviço), município*, endereço, coordenadas, área de atuação (municípios/bairros), telefone, e-mail institucional, brasão (opcional), situação (ativa/arquivada).
 
 **Organograma (04/12/2026)**: montado no cadastro da unidade, com quantos níveis ela quiser. Cada nó: nome*, tipo* (subcomando, subunidade, seção, setor de serviço; lista editável), subordinado a*, responsável (militar), município e endereço (para subunidades em outro lugar), situação, vigência. Efetivo calculado pela lotação. Visões em árvore e em lista, exportação em PDF; mudar a quem um nó responde vale a partir de uma data e fica no histórico.

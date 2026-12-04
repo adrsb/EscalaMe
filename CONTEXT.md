@@ -85,7 +85,7 @@ Uma ação do app que alguém pode fazer (gerar escala, divulgar, aprovar permut
 _Avoid_: Direito, privilégio, acesso (sozinho)
 
 **Administrador geral**:
-Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, mas só atua em urgência ou emergência (ex.: corrigir um erro que o escalante não consegue); no dia a dia, o escalante faz tudo na unidade; cada ação dele fica no histórico com o nome dele, como qualquer outra. Pode haver mais de um administrador geral.
+Perfil de acesso da corporação, o único que enxerga mais de uma unidade: cria unidades (só nome, sigla, unidade superior e primeiro escalante; o resto, inclusive o organograma, fica com o escalante) e mantém o catálogo comum (postos e graduações, qualificações, tipos de afastamento). Tem acesso e permissão de todos os papéis em todas as unidades, mas só atua em urgência ou emergência (ex.: corrigir um erro que o escalante não consegue); no dia a dia, o escalante faz tudo na unidade; cada ação dele fica no histórico com o nome dele, como qualquer outra. Pode haver mais de um administrador geral.
 _Avoid_: Superadmin, administrador da corporação
 
 **Escalante**:
