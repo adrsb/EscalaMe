@@ -70,7 +70,8 @@ Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), esta
 - **Postos e graduações**: nome, sigla, ordem hierárquica, círculo, se é oficial.
 - **Quadros**: nome, sigla.
 - **Qualificações**: nome, sigla, categoria, se tem validade, prazo padrão, se exige documento.
-- **Tipos de afastamento**: nome, categoria, se exige documento, se abate por padrão, se aceita lançamento retroativo.
+- **Tipos de afastamento** (04/12/2026: qualquer tipo, inclusive curso): nome*, sigla, categoria (saúde, férias e licenças, capacitação, serviço, outros), motivos* (lista própria de cada tipo, ex.: curso › formação, especialização, instrução; atestado › doença do militar, acompanhamento de familiar), se exige documento, se abate por padrão, se aceita lançamento retroativo, situação (ativo/arquivado).
+- **Sem duplicação** (vale para todo o catálogo): nome único por cadastro, comparado sem maiúsculas, acentos e espaços; ao digitar, o app mostra os parecidos antes de criar; nada é apagado, só arquivado; dois itens repetidos podem ser unidos, e os lançamentos antigos passam para o que fica, com registro no histórico. As unidades usam o catálogo e não criam cópias locais; se faltar um tipo ou motivo, pedem a quem tem a permissão de manter o catálogo.
 - **Motivos**: por tipo de alteração (substituição, troca, ajuste manual, preferência não atendida, baixa de viatura).
 
 ## Perfis e permissões (03/12/2026, ADR 0008)

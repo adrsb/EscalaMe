@@ -283,7 +283,7 @@ Período de folga em torno de datas festivas, cadastrado pelo escalante (ex.: re
 _Avoid_: Férias, dispensa
 
 **Afastamento**:
-Período em que o militar não pode ser escalado (férias, licença, dispensa, curso, missão). Abate proporcionalmente a carga horária mensal somente se o escalante decidir, em cada afastamento.
+Período em que o militar não pode ser escalado. Qualquer tipo é cadastrável (férias, licenças, atestado, dispensa, curso, missão, apoio operacional…), cada um com os seus motivos, num catálogo único da corporação: não há tipo nem motivo repetido, para que os dados possam ser comparados entre unidades. Abate proporcionalmente a carga horária mensal somente se o escalante decidir, em cada afastamento.
 _Avoid_: Ausência, falta, indisponibilidade
 
 **Relatório mensal**:
