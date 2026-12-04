@@ -21,7 +21,7 @@ Integrante da corporação que é escalado e cujas horas são contadas. Vê a es
 _Avoid_: Servidor, funcionário, bombeiro, usuário
 
 **Função principal**:
-Função de referência do militar, registrada na lotação (ex.: Condutor), que define a sua carga horária mensal. Ele pode ocupar outras funções para as quais esteja qualificado, mas a faixa de horas continua a da função principal.
+Função de referência do militar, registrada na lotação (ex.: Condutor), que define a sua meta de horas. Ele pode ocupar outras funções para as quais esteja qualificado, mas a meta continua a da função principal.
 _Avoid_: Perfil de serviço (termo antigo), categoria
 
 **Qualificação**:
@@ -41,7 +41,7 @@ Setor de serviço da categoria guarnição móvel que é um veículo.
 _Avoid_: Carro, VTR (na interface)
 
 **Função**:
-Papel exercido por um militar num plantão, cadastrado por unidade (ex.: Comandante, Condutor, Chefe de linha, Socorrista, Auxiliar administrativo). Tem qualificações exigidas, posto ou graduação mínimo e a faixa de horas mensal de quem a tem como função principal (ex.: Condutor 168h a 192h), tudo configurável. A guarnição de um setor de serviço é uma lista ordenada de vagas, cada uma de uma função, ocupada por um militar por plantão, e cada vaga pode ser obrigatória (ex.: na ABT-05: Comandante, Auxiliar do comandante, Condutor, Chefe da 1ª linha, Auxiliar da 1ª linha, Chefe da 2ª linha, Auxiliar da 2ª linha).
+Papel exercido por um militar num plantão, cadastrado por unidade (ex.: Comandante, Condutor, Chefe de linha, Socorrista, Auxiliar administrativo). Tem qualificações exigidas, posto ou graduação mínimo e a meta de horas mensal de quem a tem como função principal (ex.: Condutor, habilitação A a D, 180h), tudo configurável. A guarnição de um setor de serviço é uma lista ordenada de vagas, cada uma de uma função, ocupada por um militar por plantão, e cada vaga pode ser obrigatória (ex.: na ABT-05: Comandante, Auxiliar do comandante, Condutor, Chefe da 1ª linha, Auxiliar da 1ª linha, Chefe da 2ª linha, Auxiliar da 2ª linha).
 _Avoid_: Posto (que é o posto hierárquico), cargo, vaga
 
 **Guarnição**:
@@ -267,7 +267,7 @@ Opção, ligada ou não pelo escalante, em que o militar alterna entre setores d
 _Avoid_: Alternar viaturas (que é um critério do quarto de hora)
 
 **Carga horária mensal**:
-Faixa de horas (mínimo e máximo) que um militar deve cumprir no mês, definida pela função principal dele (faixa configurada em cada função, por unidade), com exceção possível por militar. Dividida proporcionalmente quando o militar muda de unidade no mês. Um plantão que vira o mês conta, por padrão, inteiro no mês em que começou (ex.: entra em 31/08 e sai em 01/09, todas as horas contam em agosto); a unidade pode configurar para dividir pelas horas reais de cada mês.
+Faixa de horas (mínimo e máximo) que todo militar da unidade deve cumprir no mês, a mesma para todos por padrão (ex.: 140h a 160h), com exceção possível por militar. Acima do máximo, as horas contam como hora extra e o app avisa. Cada função tem ainda uma **meta de horas**, o alvo de atendimento de quem a tem como função principal, que pode ficar acima do máximo (ex.: condutor, meta de 180h, ou seja, 20h extras por mês como objetivo); passar da meta gera alerta ou bloqueio, conforme a unidade (padrão: alerta). Dividida proporcionalmente quando o militar muda de unidade no mês. Um plantão que vira o mês conta, por padrão, inteiro no mês em que começou (ex.: entra em 31/08 e sai em 01/09, todas as horas contam em agosto); a unidade pode configurar para dividir pelas horas reais de cada mês.
 _Avoid_: Meta, jornada mensal, horas devidas
 
 **Saldo**:

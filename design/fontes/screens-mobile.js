@@ -184,7 +184,7 @@ ${cart('Ciclos no mês',`<div class="rolar" style="margin:0;padding:0">${pil(['M
  <div class="lin esp" style="font-size:13px"><span>Revezamento recomeça a cada ciclo</span><i class="tg on"></i></div>
  <div class="lin esp" style="font-size:13px"><span>Mínimo cumprido dentro do ciclo</span><i class="tg on"></i></div>`)}
 ${cart('Regras',`<div class="campo"><label>Regime</label><div class="in">Sem regime fixo<span class="ph">▾</span></div></div><div class="campo"><label>Descanso mínimo entre plantões</label><div class="in">24h</div></div>`)}
-${cart('Faixa de horas por função',`${[['Condutor','168h – 192h'],['Chefe de guarnição','144h – 192h'],['Socorrista','144h – 192h'],['Aux. administrativo','160h – 176h']].map(p=>`<div class="lin esp" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--linha)"><b>${p[0]}</b><span class="mono">${p[1]}</span></div>`).join('')}`)}
+${cart('Faixa de todos: 140h – 160h · meta por função',`${[['Condutor (A a D)','meta 180h'],['Chefe de guarnição','meta 170h'],['Socorrista','meta 160h'],['Aux. administrativo','meta 150h']].map(p=>`<div class="lin esp" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--linha)"><b>${p[0]}</b><span class="mono">${p[1]}</span></div>`).join('')}`)}
 ${cart('Horas e saldo',`${[['Alertar horas fora da faixa',1],['Saldo passa para o mês seguinte',0],['Dividir plantão que vira o mês',0]].map(t=>`<div class="lin esp" style="font-size:13px"><span>${t[0]}</span><i class="tg ${t[1]?'on':''}"></i></div>`).join('')}`)}`})};
 
 /* 15 · histórico de alterações */
@@ -271,7 +271,7 @@ M['25-regras-escala']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Configuraçõ
  ${li('ME','Cb BM Melo','Ter 01 e Qua 02/12 · UR-03',`<span class="small">cobre atestado</span>`,2)}
  <div class="in" style="font-size:13px">Cobertura de afastamento<span class="ph">▾</span></div>
  <span class="btn br lg">Liberar e registrar</span></div>
-${cart('14 regras · toque para mudar',REGRAS.map(r=>`<div class="li" style="padding:10px 0;flex-wrap:wrap;gap:6px 10px"><div class="nm"><b style="font-size:13px">${r[0]}</b><span class="mono" style="font-size:11px">${r[1]}${r[3]?' · alterada':''}</span></div>${modo(r[2])}</div>`).join(''))}
+${cart('15 regras · toque para mudar',REGRAS.map(r=>`<div class="li" style="padding:10px 0;flex-wrap:wrap;gap:6px 10px"><div class="nm"><b style="font-size:13px">${r[0]}</b><span class="mono" style="font-size:11px">${r[1]}${r[3]?' · alterada':''}</span></div>${modo(r[2])}</div>`).join(''))}
 <div class="acoes"><span class="btn">Padrão da corporação</span><span class="btn p">Salvar</span></div>`})};
 
 M['26-simulacao']={html:()=>mshell({tab:'escala',back:1,eyebrow:'Ciclo 1 · Sex 04/12 · ABT-12',title:'Simular <span class="it" style="font-size:27px">mudança</span>',acts:'',body:`
