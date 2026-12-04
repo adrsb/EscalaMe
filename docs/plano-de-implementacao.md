@@ -15,6 +15,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Deploy na Vercel (Hobby) e CI com testes no GitHub.
 
 ## Fase 1 · Cadastros e implantação
+- Organograma completo da unidade no cadastro (níveis configuráveis, responsável e efetivo por nó, árvore e lista, tela 43).
 - Catálogo da corporação (administrador geral): postos e graduações, quadros, qualificações, tipos de afastamento, motivos, unidades.
 - Unidade: subunidades, parâmetros versionados com padrão da corporação, cópia entre unidades, módulos liga/desliga, regras de troca, expediente e cota operacional.
 - Setores de serviço com guarnição (funções ordenadas), modelos de setor, indisponibilidades.

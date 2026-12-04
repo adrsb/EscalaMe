@@ -766,3 +766,33 @@ S['41-documento-escala']={html:()=>shell('escala','1º GBM · documento oficial 
    <div class="lin" style="gap:10px;margin-top:4px"><span class="btn" style="flex:1;justify-content:center">${ic('down','s')}Baixar PDF</span><span class="btn br" style="flex:1.3;justify-content:center">Enviar para visto</span></div></div>
  </div>
 </div>`)};
+
+/* 43 · organograma da unidade (04/12/2026) */
+const ORG={n:'1º GBM',s:'Grupamento · Cmt Maj BM Andrade',e:'46',k:'s-br',f:[
+ {n:'Subcomando',s:'Cap BM Ferreira · escalante',e:'4',k:'s-ne',f:[
+  {n:'Seção de pessoal',s:'Administrativo',e:'3',k:'s-am'},{n:'Seção de operações',s:'Administrativo',e:'2',k:'s-am'}]},
+ {n:'1º Pelotão · sede',s:'2º Ten BM Araújo',e:'28',k:'s-ne',f:[
+  {n:'ABT-12',s:'Guarnição móvel',e:'12',k:'s-br'},{n:'UR-03',s:'Guarnição móvel',e:'8',k:'s-br'},{n:'Sala de rádio',s:'Guarnição não móvel',e:'4',k:'s-ok'},{n:'Guarita',s:'Guarnição não móvel',e:'4',k:'s-ok'}]},
+ {n:'Posto avançado · Amapá Verde',s:'1º Sgt BM Lima',e:'10',k:'s-ne',f:[
+  {n:'ABT-21',s:'Guarnição móvel',e:'10',k:'s-br'}]}]};
+const noOrg=(o,big)=>`<div class="c" style="gap:3px;padding:${big?'14px 18px':'10px 12px'};min-width:${big?230:140}px;box-shadow:none;border:1px solid var(--linha);border-radius:14px;align-items:flex-start"><b style="font:600 ${big?15:13}px var(--t)">${o.n}</b><span class="small" style="font-size:11.5px">${o.s}</span><span class="selo ${o.k}" style="padding:2px 8px;font-size:10.5px">${o.e} militares</span></div>`;
+S['43-organograma']={html:()=>shell('config','Configurações › 1º GBM · montado no cadastro da unidade','Organograma',`
+<div class="lin esp"><div class="lin" style="gap:8px">${pil(['Árvore','Lista'],0)}<span class="small">3 níveis · 11 nós · 46 militares</span></div><div class="lin" style="gap:8px"><span class="btn">${ic('down','s')}Exportar PDF</span><span class="btn">${ic('mais','s')}Acrescentar nó</span><span class="btn p">Salvar</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 330px;gap:16px;flex:1;min-height:0">
+<div class="c" style="align-items:center;gap:0;overflow:hidden">
+ ${noOrg(ORG,1)}
+ <i style="width:2px;height:22px;background:var(--linha)"></i>
+ <div style="display:flex;gap:18px;align-items:flex-start;border-top:2px solid var(--linha);padding-top:20px;position:relative">
+ ${ORG.f.map(b=>`<div class="col" style="gap:12px;align-items:center">${noOrg(b,0)}<div class="col" style="gap:8px;border-left:2px solid var(--linha);padding-left:12px;margin-left:24px;align-self:stretch">${b.f.map(x=>noOrg(x,0)).join('')}</div></div>`).join('')}
+ </div></div>
+<div class="col" style="gap:16px">
+ <div class="c" style="gap:10px;border:1.5px solid var(--brasa)"><span class="r">Nó selecionado</span><b style="font:600 18px var(--d)">1º Pelotão · sede</b>
+  <div class="campo"><label>Tipo</label><div class="in" style="font-size:13px">Subunidade · pelotão<span class="ph">▾</span></div></div>
+  <div class="campo"><label>Subordinado a</label><div class="in" style="font-size:13px">1º GBM<span class="ph">▾</span></div></div>
+  <div class="campo"><label>Responsável</label><div class="in" style="font-size:13px">2º Ten BM Araújo<span class="ph">▾</span></div></div>
+  <div class="campo"><label>Município e endereço</label><div class="in" style="font-size:13px">Macapá · Av. Padre Júlio</div></div>
+  <span class="small">Arraste um nó para mudar a quem ele responde. Vale a partir da data que você escolher e fica no histórico.</span></div>
+ <div class="c" style="gap:6px;flex:1"><span class="r">Níveis desta unidade</span>
+  ${[['Unidade','1'],['Subcomando e subunidades','3'],['Seções e setores de serviço','7']].map(l=>`<div class="lin esp" style="font-size:13px;padding:6px 0;border-top:1px solid var(--linha)"><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}
+  <span class="small" style="margin-top:auto">Os níveis e os nomes são configuráveis. O administrador geral vê o organograma de todas as unidades.</span></div>
+</div></div>`)};

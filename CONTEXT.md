@@ -8,6 +8,10 @@ Sistema de escala de serviço de militares do Corpo de Bombeiros Militar, organi
 Uma organização bombeiro militar (ex.: 6º GBM) que tem sua própria escala, seus próprios parâmetros e sua própria gestão. O sistema comporta várias, isoladas entre si: escalantes, comandantes e militares de uma unidade só acessam a própria.
 _Avoid_: Quartel (como termo genérico), OBM, setor
 
+**Organograma**:
+Estrutura completa da unidade, montada no cadastro dela: a unidade, os seus níveis (subcomando, subunidades como pelotões e postos avançados, seções) e, nas pontas, os setores de serviço. Cada nó tem tipo, a quem responde, responsável e efetivo, e o app o mostra em árvore. Os níveis e os nomes são configuráveis; mudanças valem a partir de uma data e ficam no histórico. Cada unidade vê o próprio; o administrador geral vê o de todas.
+_Avoid_: Árvore (sozinho), estrutura, hierarquia (que é a de postos)
+
 **Subunidade**:
 Parte de uma unidade em outro lugar ou com efetivo próprio (pelotão, posto avançado), gerida pelos escalantes e pelo comandante da unidade. Na escala, aparece como um grupo de setores de serviço.
 _Avoid_: Unidade (que é quem gerencia), destacamento

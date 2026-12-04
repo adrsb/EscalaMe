@@ -6,6 +6,8 @@ Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão 
 
 **Identificação**: nome completo*, sigla*, nível* (Comando, Batalhão/Grupamento; lista editável), unidade superior, subunidades (pelotões e postos avançados, cada uma com nome, município e seus setores de serviço), município*, endereço, coordenadas, área de atuação (municípios/bairros), telefone, e-mail institucional, brasão (opcional), situação (ativa/arquivada).
 
+**Organograma (04/12/2026)**: montado no cadastro da unidade, com quantos níveis ela quiser. Cada nó: nome*, tipo* (subcomando, subunidade, seção, setor de serviço; lista editável), subordinado a*, responsável (militar), município e endereço (para subunidades em outro lugar), situação, vigência. Efetivo calculado pela lotação. Visões em árvore e em lista, exportação em PDF; mudar a quem um nó responde vale a partir de uma data e fica no histórico.
+
 **Responsáveis**: comandante (militar; dá o visto conforme a unidade: por dia de serviço, por documento da escala e/ou no relatório mensal), escalantes (que também administram a unidade), delegações em vigor.
 
 **Acesso**: cada unidade só enxerga a si mesma (ADR 0004). Só o administrador geral da corporação vê mais de uma unidade, e pode agir em todas, com qualquer papel, para corrigir erros (tudo registrado no histórico).
