@@ -97,7 +97,7 @@ M['06-gerar-escala']={html:()=>M['05-escala-ciclo'].html().replace('<div class="
 <div class="rolar">${pil(['Fixos pelo regime','Rotativos'],1)}</div>
 <div class="lin esp" style="font-size:13px"><span>Rodízio de fins de semana</span><i class="tg on"></i></div>
 <div class="lin esp" style="font-size:13px"><span>Rodízio entre setores</span><i class="tg"></i></div>
-<div class="lin esp" style="font-size:13px"><span>Descanso após dobra</span><i class="tg on"></i></div>
+<div class="lin esp" style="font-size:13px"><span>Alocação flexível (dobra e folga)</span><i class="tg on"></i></div>
 <div class="lin esp" style="font-size:13px"><span>Também gerar sobreaviso (ciclo 2)</span><i class="tg on"></i></div>
 <div class="lin esp" style="font-size:13px"><span>Também gerar quarto de hora</span><i class="tg on"></i></div>
 <span class="btn br lg">Gerar escala</span></div></div>`)};
@@ -148,7 +148,7 @@ M['11-perfil-militar']={html:()=>mshell({tab:'militares',back:1,eyebrow:'Militar
 ${cart('',`<div class="lin esp"><span class="r">Horas em dezembro</span><span class="mono" style="font-size:11px">144h–192h</span></div><div class="lin" style="align-items:baseline;gap:8px"><span class="n">72h</span><span class="mono">de 144h mínimas</span></div>
  <div class="hbars" style="height:120px">${[150,168,160,192,144,72].map((v,i)=>`<div><u class="${i==5?'on':''}" data-v="${v}h" style="height:${v/2.1}%"></u><span>${['jul','ago','set','out','nov','dez'][i]}</span></div>`).join('')}</div>`)}
 ${cart('Qualificações',`${[['Socorrista','válida até 03/2027','s-ok','válida'],['Combatente','sem validade','s-ok','válida'],['Condutor','vencida em 11/2026','s-crit','vencida']].map(q=>li(null,q[0],q[1],`<span class="selo ${q[2]}">${q[3]}</span>`)).join('')}`)}
-${cart('Preferências · janeiro',`${[['Dias preferidos','Ter, Sex'],['Dobra ou triplica','Aceito dobra'],['Folga mínima','2 dias'],['Atendidas em dezembro','3 de 4']].map(p=>`<div class="lin esp" style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--linha)"><span style="color:var(--suave)">${p[0]}</span><b>${p[1]}</b></div>`).join('')}`)}
+${cart('Preferências · janeiro',`${[['Dias preferidos','Ter, Sex'],['Sequência','2 e 2 de folga'],['Folga mínima','2 dias'],['Atendidas em dezembro','3 de 4']].map(p=>`<div class="lin esp" style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--linha)"><span style="color:var(--suave)">${p[0]}</span><b>${p[1]}</b></div>`).join('')}`)}
 ${cart('Afastamentos',`${li(null,'Férias','02 a 31/01/2027','<span class="selo s-br">abate</span>')}${li(null,'Atestado','12/11/2026','<span class="selo s-ne">não abate</span>')}`)}`})};
 
 /* 12 · afastamento (lançar atestado) */

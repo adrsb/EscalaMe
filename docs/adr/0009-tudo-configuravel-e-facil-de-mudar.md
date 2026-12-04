@@ -1,12 +1,12 @@
 # 0009 - Tudo configurável, com padrão pronto e fácil de mudar
 
-Adrian reforçou em 03/12/2026 que tudo no EscalaMe deve ser maleável, de fácil adaptação ou alteração, e que o escalante decide se adota cada forma de trabalhar (descanso após dobra ou triplica, rodízio entre setores, plantões fixos ou rotativos, rodízio de fins de semana).
+Adrian reforçou em 03/12/2026 que tudo no EscalaMe deve ser maleável, de fácil adaptação ou alteração, e que o escalante decide se adota cada forma de trabalhar (alocação no ciclo padrão ou flexível, com dobra ou triplica e folga equivalente, rodízio entre setores, plantões fixos ou rotativos, rodízio de fins de semana).
 
 ## Decisão
 
 - Toda regra ou modo de trabalhar é um parâmetro da unidade, com um padrão da corporação já preenchido. Nada exige configuração para começar.
 - Cada parâmetro pode ser ligado, desligado ou alterado pelo escalante a qualquer momento, com "vale a partir de" (data ou ciclo). A mudança nunca reescreve plantões passados nem a escala já divulgada sem uma nova divulgação.
-- Opções novas que mudam o jeito de distribuir (rodízios, descanso após dobra) vêm desligadas, porque mudam a rotina da tropa. O escalante as liga quando quiser.
+- Opções novas que mudam o jeito de distribuir (rodízios, alocação flexível) vêm desligadas, porque mudam a rotina da tropa. O escalante as liga quando quiser.
 - Antes de salvar, o escalante pode simular o efeito no próximo ciclo (tela 26) e sempre pode voltar ao padrão da corporação.
 - Toda mudança de parâmetro fica no histórico, com quem mudou, quando, valor anterior e novo (ADR 0002).
 

@@ -16,7 +16,7 @@ Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão 
 
 **Módulos (liga/desliga)**: distribuição por setor de serviço, sobreaviso, quarto de hora, preferências, impedimento antecipado, ciclos, expediente, escala extra, permuta, cessão de plantão, banco de horas (pedido de apoio entre unidades: v2).
 
-**Parâmetros da escala**: ciclos (quantidade e divisão dos dias), plantão (regime ou sem regime, tipo padrão, horário de troca, descanso mínimo), horas (fora da faixa, plantão que vira o mês (padrão: conta inteiro no mês do início; opção: dividir pelas horas reais), saldo entre meses), efeito padrão de afastamentos e feriados, distribuição dos plantões (fixa pelo regime ou rotativa; padrão fixa; pode mudar a cada ciclo), rodízio de setores (liga/desliga, padrão desligado; setores participantes; frequência: plantão, ciclo ou mês), rodízio de fins de semana (liga/desliga, padrão desligado; incluir feriados; máximo de fins de semana seguidos), descanso após dobra ou triplica (liga/desliga, padrão desligado; proporcional às folgas do regime ou mínimo em horas), sobreaviso (ciclo de origem, militares por dia, duração, fração), quarto de hora (durações, início do diurno, melhores horários, prioridade do quarto de hora com critérios ordenáveis e liga/desliga, xerife do dia, apoio externo), preferências (prazo, limites), gerador (ponto de corte, ordem de prioridade), prazo de ajuste (padrão 10:00 do dia do serviço; limite das trocas de quarto de hora pelos militares, depois do qual as correções do escalante exigem justificativa), funções acumuláveis, visto do comandante (por dia de serviço, por documento da escala, no relatório mensal), emergência (modelos de escala de emergência, regras que viram alerta durante a baixa, folga compensatória após a retomada, destino das horas excedentes, se afastamentos podem ser suspensos na convocação), documento da escala (modelo, numeração do documento e do serviço, ativação, uniforme padrão, jornada, chefia do dia, determinações e orientações padrão).
+**Parâmetros da escala**: ciclos (quantidade e divisão dos dias), plantão (regime ou sem regime, tipo padrão, horário de troca, descanso mínimo), horas (fora da faixa, plantão que vira o mês (padrão: conta inteiro no mês do início; opção: dividir pelas horas reais), saldo entre meses), efeito padrão de afastamentos e feriados, distribuição dos plantões (fixa pelo regime ou rotativa; padrão fixa; pode mudar a cada ciclo), rodízio de setores (liga/desliga, padrão desligado; setores participantes; frequência: plantão, ciclo ou mês), rodízio de fins de semana (liga/desliga, padrão desligado; incluir feriados; máximo de fins de semana seguidos), alocação no ciclo (padrão pelo regime ou flexível, por ciclo ou por militar; na flexível, dobra ou triplica com folga equivalente ou a sequência pedida pelo militar, sempre dentro da faixa e do descanso mínimo), compensação de horas em outro ciclo do mês (liga/desliga), sobreaviso (ciclo de origem, militares por dia, duração, fração), quarto de hora (durações, início do diurno, melhores horários, prioridade do quarto de hora com critérios ordenáveis e liga/desliga, xerife do dia, apoio externo), preferências (prazo, limites), gerador (ponto de corte, ordem de prioridade), prazo de ajuste (padrão 10:00 do dia do serviço; limite das trocas de quarto de hora pelos militares, depois do qual as correções do escalante exigem justificativa), funções acumuláveis, visto do comandante (por dia de serviço, por documento da escala, no relatório mensal), emergência (modelos de escala de emergência, regras que viram alerta durante a baixa, folga compensatória após a retomada, destino das horas excedentes, se afastamentos podem ser suspensos na convocação), documento da escala (modelo, numeração do documento e do serviço, ativação, uniforme padrão, jornada, chefia do dia, determinações e orientações padrão).
 
 **Calendário**: marcadores de operação (ex.: Operação Verão) por período.
 
@@ -53,7 +53,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
-**Preferências (por mês)**: dias, dobra/triplica, função preferida, folga mínima (1 a 4 dias), observação; registro de atendida ou não.
+**Preferências (por mês)**: dias, dobra/triplica, sequência de serviço e folga (ex.: 2 e 2, 3 e 2), função preferida, folga mínima (1 a 4 dias), observação; registro de atendida ou não.
 
 **Histórico calculado**: horas por mês e ciclo, plantões noturnos, fins de semana e feriados, dobras, substituições feitas e recebidas, afastamentos, preferências atendidas.
 
@@ -138,7 +138,7 @@ Plantão, faixa horária, diurno/noturno, militar ou apoio externo, critério qu
 
 ## Preferência
 
-Militar, mês, itens pedidos (dias, dobra/triplica, função, folga mínima, observação), quando pediu; por item: atendida ou não e motivo.
+Militar, mês, itens pedidos (dias, dobra/triplica, sequência de serviço e folga, função, folga mínima, observação), quando pediu; por item: atendida ou não e motivo.
 
 ## Aviso
 

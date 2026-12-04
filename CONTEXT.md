@@ -65,7 +65,7 @@ Função de um plantão preenchida por gente de fora do sistema, registrada pelo
 _Avoid_: Militar de apoio (que é cadastrado e pode contar horas)
 
 **Preferência**:
-Pedido registrado pelo militar no próprio perfil sobre como gostaria de ser escalado: dias, dobra, triplica, função e dias mínimos de folga entre plantões (1 a 4). Vale até o prazo da unidade. É uma sugestão ao escalante e ao gerador, que tentam atendê-la e a marcam como atendida ou não; nunca uma regra. O dia em que o militar prefere folgar se chama **preferência de folga**: não precisa de motivo nem de aprovação, e o gerador tenta atendê-la mas pode escalá-lo se faltar gente (diferente do impedimento antecipado, que bloqueia).
+Pedido registrado pelo militar no próprio perfil sobre como gostaria de ser escalado: dias, dobra, triplica, sequência de serviço e folga (ex.: 2 e 2, 3 e 2), função e dias mínimos de folga entre plantões (1 a 4). Vale até o prazo da unidade. É uma sugestão ao escalante e ao gerador, que tentam atendê-la e a marcam como atendida ou não; nunca uma regra. O dia em que o militar prefere folgar se chama **preferência de folga**: não precisa de motivo nem de aprovação, e o gerador tenta atendê-la mas pode escalá-lo se faltar gente (diferente do impedimento antecipado, que bloqueia).
 _Avoid_: Pedido, restrição, disponibilidade, "prefiro não"
 
 **Impedimento antecipado**:
@@ -139,7 +139,7 @@ Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalan
 _Avoid_: Edição, correção
 
 **Ciclo**:
-Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e deve cumprir nele pelo menos o mínimo da carga horária mensal; o escalante pode movê-lo de ciclo para completar ou compensar horas.
+Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e deve cumprir nele pelo menos o mínimo da carga horária mensal; o escalante pode movê-lo de ciclo para completar ou compensar horas, por exemplo quando ele passou dias fora em escala extra, apoio operacional em outra localidade ou afastamento.
 _Avoid_: Período, quinzena, semana
 
 **Baixa do ciclo**:
@@ -210,9 +210,9 @@ _Avoid_: Plantão extra (que é outra coisa: escala extra)
 Dois ou três plantões consecutivos cumpridos pelo mesmo militar.
 _Avoid_: Plantão duplo, emenda
 
-**Descanso após dobra ou triplica**:
-Opção da unidade, que o escalante liga ou não: quem fez dobra ou triplica descansa, antes do próximo plantão, o equivalente às folgas dos plantões que emendou (ex.: em 24x72, uma dobra de 48h dá 144h de descanso). O escalante escolhe se o descanso é proporcional ao regime ou um mínimo em horas. Desligada, vale só o descanso mínimo entre plantões.
-_Avoid_: Folga compensatória (que é a da escala de emergência), descanso dobrado
+**Alocação no ciclo**:
+Como o escalante encaixa as horas do mês de um militar dentro do ciclo dele, escolhida por ciclo ou por militar. **Padrão**: segue o regime da unidade (ex.: 24x96, 12x12x12x72). **Flexível**: o escalante junta plantões em dobra ou triplica e dá a **folga equivalente** depois (ex.: 2 dias de serviço e 2 de folga), ou outra sequência que o militar pediu como preferência (ex.: 3 e 2). Vale enquanto o mês fechar dentro da faixa de horas e o descanso mínimo for respeitado. Com 1 ciclo sobra espaço para folgas longas; com 2 ou 3 ciclos o militar cumpre as horas nos dias do seu ciclo (ex.: 15 ou 16 dias), por isso a alocação flexível ajuda. Nunca é obrigatória.
+_Avoid_: Descanso proporcional, escala corrida
 
 **Substituição**:
 Troca do militar atribuído a um plantão por outro, com documento anexável. É uma das poucas alterações permitidas num plantão já passado.
