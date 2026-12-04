@@ -30,6 +30,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Simulação "e se" antes de aplicar uma mudança.
 
 ## Fase 3 · Gerador
+- Equilíbrio entre ciclos: mesma quantidade de militares por função em cada ciclo (diferença máxima configurável), checado na lotação, nas transferências, nos afastamentos e nas mudanças de ciclo, com sugestão de canga.
 - Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › impedimentos antecipados › composição › faixa › cota operacional › recessos (preferência + antiguidade) › equilíbrio e rodízio de feriados › preferências); entrega com alertas quando não fecha.
 - Modos de distribuição configuráveis pelo escalante (ADR 0009): plantões fixos pelo regime ou rotativos, rodízio de setores, rodízio de fins de semana e alocação no ciclo (padrão pelo regime ou flexível, com dobra ou triplica e folga equivalente), compensação de horas em outro ciclo, todos desligáveis e com simulação antes de valer.
 - Gerar de novo mantendo ajustes ou refazendo, a partir do ponto de corte; depois da divulgação, só além do prazo mínimo (padrão 72h) e nunca sobre plantões confirmados.

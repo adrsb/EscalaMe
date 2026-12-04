@@ -143,7 +143,7 @@ Alteração feita pelo escalante numa escala gerada. Ao gerar de novo, o escalan
 _Avoid_: Edição, correção
 
 **Ciclo**:
-Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e deve cumprir nele pelo menos o mínimo da carga horária mensal; o escalante pode movê-lo de ciclo para completar ou compensar horas, por exemplo quando ele passou dias fora em escala extra, apoio operacional em outra localidade ou afastamento.
+Subdivisão do mês usada pela unidade para gerar e divulgar a escala: 1 ciclo mensal, ou 2, 3 ou 4 ciclos de tamanhos quase iguais (ex.: 15 e 16 dias num mês de 31). Cada militar pertence a um ciclo e deve cumprir nele pelo menos o mínimo da carga horária mensal. Os ciclos têm quantidades equivalentes de militares, função por função (ex.: o mesmo número de condutores em cada ciclo), para que nenhum dia fique sem a composição mínima; o app avisa ou bloqueia, conforme a unidade, quando uma lotação, transferência, afastamento ou mudança de ciclo desequilibra os ciclos, e sugere a canga que corrige; o escalante pode movê-lo de ciclo para completar ou compensar horas, por exemplo quando ele passou dias fora em escala extra, apoio operacional em outra localidade ou afastamento.
 _Avoid_: Período, quinzena, semana
 
 **Baixa do ciclo**:

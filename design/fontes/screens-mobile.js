@@ -271,7 +271,7 @@ M['25-regras-escala']={html:()=>mshell({tab:'menu',back:1,eyebrow:'Configuraçõ
  ${li('ME','Cb BM Melo','Ter 01 e Qua 02/12 · UR-03',`<span class="small">cobre atestado</span>`,2)}
  <div class="in" style="font-size:13px">Cobertura de afastamento<span class="ph">▾</span></div>
  <span class="btn br lg">Liberar e registrar</span></div>
-${cart('13 regras · toque para mudar',REGRAS.map(r=>`<div class="li" style="padding:10px 0;flex-wrap:wrap;gap:6px 10px"><div class="nm"><b style="font-size:13px">${r[0]}</b><span class="mono" style="font-size:11px">${r[1]}${r[3]?' · alterada':''}</span></div>${modo(r[2])}</div>`).join(''))}
+${cart('14 regras · toque para mudar',REGRAS.map(r=>`<div class="li" style="padding:10px 0;flex-wrap:wrap;gap:6px 10px"><div class="nm"><b style="font-size:13px">${r[0]}</b><span class="mono" style="font-size:11px">${r[1]}${r[3]?' · alterada':''}</span></div>${modo(r[2])}</div>`).join(''))}
 <div class="acoes"><span class="btn">Padrão da corporação</span><span class="btn p">Salvar</span></div>`})};
 
 M['26-simulacao']={html:()=>mshell({tab:'escala',back:1,eyebrow:'Ciclo 1 · Sex 04/12 · ABT-12',title:'Simular <span class="it" style="font-size:27px">mudança</span>',acts:'',body:`
