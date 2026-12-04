@@ -619,7 +619,7 @@ S['33-analises']={html:()=>shell('painel','1º GBM · julho a novembro de 2026 �
 </div>`)};
 
 /* 34 · implantação: assistente em 5 passos e importação por planilha */
-const PASSOS=[['Unidade','1º GBM · Macapá',2],['Setores e funções','5 setores · 23 funções',2],['Regras','modelo 24x72 ajustado',2],['Militares','importando planilha',1],['Escala atual','opcional',0]];
+const PASSOS=[['Unidade','1º GBM · Macapá',2],['Setores e funções','5 setores · 23 funções',2],['Regras','modelo 24x96 ajustado',2],['Militares','importando planilha',1],['Escala atual','opcional',0]];
 const IMP=[['ok','42 militares','prontos para importar'],['am','3 qualificações sem validade','Condutor: Melo, Prado, Pires'],['crit','2 linhas com erro','matrícula repetida (linha 18) · posto "Sd BM" sem quadro (linha 33)']];
 S['34-implantacao']={cheio:true,html:()=>`<div style="height:900px;display:grid;grid-template-columns:340px 1fr;background:var(--fundo);background-image:radial-gradient(700px 500px at 80% 0%,var(--halo),transparent 70%)">
  <div style="background:var(--carvao);color:#fff;padding:36px 30px;display:flex;flex-direction:column;gap:26px">

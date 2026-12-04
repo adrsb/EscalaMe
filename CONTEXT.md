@@ -215,7 +215,7 @@ Dois ou três plantões consecutivos cumpridos pelo mesmo militar.
 _Avoid_: Plantão duplo, emenda
 
 **Alocação no ciclo**:
-Como o escalante encaixa as horas do mês de um militar dentro do ciclo dele, escolhida por ciclo ou por militar. **Padrão**: segue o regime da unidade (ex.: 24x96, 12x12x12x72). **Flexível**: o escalante junta plantões em dobra ou triplica e dá a **folga equivalente** depois (ex.: 2 dias de serviço e 2 de folga), ou outra sequência que o militar pediu como preferência (ex.: 3 e 2). Vale enquanto o mês fechar dentro da faixa de horas e o descanso mínimo for respeitado. Com 1 ciclo sobra espaço para folgas longas; com 2 ou 3 ciclos o militar cumpre as horas nos dias do seu ciclo (ex.: 15 ou 16 dias), por isso a alocação flexível ajuda. Nunca é obrigatória.
+Como o escalante encaixa as horas do mês de um militar dentro do ciclo dele, escolhida por ciclo ou por militar. **Padrão**: segue o regime da unidade (24x96 por padrão com 1 ciclo; ou outro, como 12x12x12x72). **Flexível**: o escalante junta plantões em dobra ou triplica e dá a **folga equivalente** depois (ex.: 2 dias de serviço e 2 de folga), ou outra sequência que o militar pediu como preferência (ex.: 3 e 2). Vale enquanto o mês fechar dentro da faixa de horas e o descanso mínimo for respeitado. Com 1 ciclo sobra espaço para folgas longas; com 2 ou 3 ciclos o militar cumpre as horas nos dias do seu ciclo (ex.: 15 ou 16 dias), por isso a alocação flexível ajuda. Nunca é obrigatória.
 _Avoid_: Descanso proporcional, escala corrida
 
 **Substituição**:
@@ -251,7 +251,7 @@ Modelo configurável de plantão (duração, horário de início), usado para cr
 _Avoid_: Modelo, template
 
 **Regime**:
-Padrão cíclico de trabalho e folga, montado pelo escalante como uma sequência livre de blocos em horas que se repete (ex.: 24x24, 24x48, 24x72, 12x36, 12x12x12x72, expediente). Não há lista fixa de regimes: cada unidade cadastra os seus. É opcional por unidade: uma unidade pode trabalhar sem regime fixo.
+Padrão cíclico de trabalho e folga, montado pelo escalante como uma sequência livre de blocos em horas que se repete (ex.: 24x24, 24x48, 24x72, 12x36, 12x12x12x72, expediente). Não há lista fixa de regimes: cada unidade cadastra os seus. Padrão quando a unidade usa 1 ciclo no mês: 24x96 (04/12/2026). É opcional por unidade: uma unidade pode trabalhar sem regime fixo.
 _Avoid_: Escala (no sentido de 24x72), jornada
 
 **Distribuição dos plantões**:
