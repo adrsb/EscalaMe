@@ -63,7 +63,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), estaduais e municipais são pré-carregados a cada ano pelo município (código IBGE) de cada unidade, a partir de fontes abertas (ex.: conjunto de dados feriados-brasil, feriadosapi.com). Também entram as demais datas que geram folga: pontos facultativos dos decretos federal, estadual e municipal e as datas da corporação, que o administrador geral mantém no catálogo e valem para todas as unidades. O escalante confirma a lista do ano antes de valer, porque feriados municipais mudam por lei local; pode acrescentar, editar ou desativar qualquer data. Em cada feriado, liga ou não o rodízio, e cada militar registra a sua opção para a data (quero trabalhar / prefiro folgar / sem preferência).
 
-**Recessos**: nome* (ex.: Natal, Ano-Novo), início* e fim*, militares de recesso ao mesmo tempo (número ou % do efetivo, por setor ou função), prazo de escolha, se abate a carga, desempate (rodízio do ano anterior, antiguidade). Escolha do militar: recessos em ordem de preferência, data da escolha, recesso concedido.
+**Recessos**: nome* (ex.: Natal, Ano-Novo), início* e fim*, militares de recesso ao mesmo tempo (número ou % do efetivo, por setor ou função), prazo de escolha, se abate a carga, critérios de prioridade quando lota (ordenáveis e liga/desliga; padrão: antiguidade, depois rodízio do ano anterior). Escolha do militar (preferência, não garantia): recessos em ordem de preferência, data da escolha, recesso concedido e critério que decidiu.
 
 ## Catálogo da corporação (fechado em 2026-12-01)
 

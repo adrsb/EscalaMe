@@ -279,7 +279,7 @@ Data do calendário da unidade que pode gerar folga: feriado nacional, estadual 
 _Avoid_: Folga
 
 **Recesso**:
-Período de folga em torno de datas festivas, cadastrado pelo escalante (ex.: recesso de Natal, 24 a 26/12, e recesso de Ano-Novo, 31/12 a 02/01), com quantos militares podem estar de recesso ao mesmo tempo. Cada militar escolhe o recesso que prefere, em ordem, até o prazo; o gerador monta a escala daquele mês respeitando a escolha, e quando um recesso lota, desempata pelo rodízio (quem não teve aquele recesso no ano anterior). Se os dias de recesso abatem a carga é configurável.
+Período de folga em torno de datas festivas, cadastrado pelo escalante (ex.: recesso de Natal, 24 a 26/12, e recesso de Ano-Novo, 31/12 a 02/01), com quantos militares podem estar de recesso ao mesmo tempo. Cada militar indica o recesso que prefere, em ordem, até o prazo. A escolha é uma preferência, não uma garantia: quando um recesso lota, quem fica com ele é decidido pelos critérios de prioridade que o escalante ordena, liga e desliga (padrão: antiguidade, depois rodízio, isto é, quem não teve aquele recesso no ano anterior). Quem fica de fora recebe o próximo recesso da sua lista, e o app mostra o critério que decidiu. Se os dias de recesso abatem a carga é configurável.
 _Avoid_: Férias, dispensa
 
 **Afastamento**:
