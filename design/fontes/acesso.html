@@ -4,9 +4,9 @@
 <!-- Entrar e Primeiro acesso na mesma página: o painel vermelho desliza de um lado para o outro (efeito dos logins de referência).
      ?t=dark|light  ?m=primeiro (abre no primeiro acesso)  alterna() troca o estado -->
 <style>
-:root{--fundo:#0d0a0c;--tinta:#f7f3f4;--suave:#b8adb2;--fraco:#6f6469;--brasa:#cc200d;--brasa2:#f04428;--vidro:rgba(30,24,27,.62);--borda:rgba(255,255,255,.10);--campo:rgba(0,0,0,.28);--linhaC:rgba(220,42,20,.75);--link:#f25a40;
+:root{--fundo:#0d0a0c;--tinta:#f7f3f4;--suave:#b8adb2;--fraco:#6f6469;--brasa:#cc500d;--brasa2:#f06e28;--vidro:rgba(30,24,27,.62);--borda:rgba(255,255,255,.10);--campo:rgba(0,0,0,.28);--linhaC:rgba(220,90,20,.75);--link:#f27e40;
 --curva:cubic-bezier(.76,0,.22,1);--dur:.95s}
-:root[data-theme=light]{--fundo:#f2eff0;--tinta:#1b1719;--suave:#675d62;--fraco:#a99fa4;--vidro:rgba(255,255,255,.74);--borda:rgba(28,25,29,.10);--campo:#faf8f9;--linhaC:rgba(204,32,13,.5);--link:#b3170a}
+:root[data-theme=light]{--fundo:#f2eff0;--tinta:#1b1719;--suave:#675d62;--fraco:#a99fa4;--vidro:rgba(255,255,255,.74);--borda:rgba(28,25,29,.10);--campo:#faf8f9;--linhaC:rgba(204,80,13,.5);--link:#b3450a}
 *{box-sizing:border-box}
 body{margin:0;width:1440px;height:900px;background:var(--fundo);color:var(--tinta);font-family:Inter,sans-serif;overflow:hidden;position:relative;display:grid;place-items:center}
 .bg{position:absolute;inset:0}
@@ -15,8 +15,8 @@ body{margin:0;width:1440px;height:900px;background:var(--fundo);color:var(--tint
 .topo{position:absolute;right:48px;top:40px;z-index:3}
 .pill{padding:9px 16px;border-radius:999px;border:1px solid var(--borda);background:var(--vidro);backdrop-filter:blur(12px);font:600 13px Inter}
 .card{position:relative;z-index:2;width:920px;height:600px;border-radius:24px;overflow:hidden;border:1px solid var(--borda);background:var(--vidro);backdrop-filter:blur(22px);
- box-shadow:0 0 0 1px rgba(240,68,40,.3),0 0 60px rgba(204,32,13,.3),0 40px 100px rgba(0,0,0,.45)}
-:root[data-theme=light] .card{box-shadow:0 0 0 1px rgba(204,32,13,.22),0 0 50px rgba(204,32,13,.18),0 30px 80px rgba(28,25,29,.14)}
+ box-shadow:0 0 0 1px rgba(240,110,40,.3),0 0 60px rgba(204,80,13,.3),0 40px 100px rgba(0,0,0,.45)}
+:root[data-theme=light] .card{box-shadow:0 0 0 1px rgba(204,80,13,.22),0 0 50px rgba(204,80,13,.18),0 30px 80px rgba(28,25,29,.14)}
 /* formulários */
 .forms{position:absolute;inset:0}
 .fm{position:absolute;top:0;bottom:0;width:470px;padding:48px 64px;display:flex;flex-direction:column;justify-content:center;gap:14px}
@@ -25,13 +25,13 @@ h1{margin:0 0 4px;font:700 30px Sora;letter-spacing:-.01em}
 .sub{margin:-8px 0 6px;color:var(--suave);font-size:14px}
 label{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
 .in{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--borda);background:var(--campo);font-size:15px}
-.in.f{border-color:var(--brasa2);box-shadow:0 0 0 3px rgba(240,68,40,.16)}
+.in.f{border-color:var(--brasa2);box-shadow:0 0 0 3px rgba(240,110,40,.16)}
 .in svg{width:18px;height:18px;flex:none;stroke:var(--suave);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .in .ph{color:var(--fraco)}
-.btn{margin-top:4px;padding:15px;border-radius:999px;background:linear-gradient(180deg,#ef3f20,#cc200d 60%,#9e1208);color:#fff;font:600 15px Inter;text-align:center;box-shadow:0 12px 30px rgba(204,32,13,.4),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn{margin-top:4px;padding:15px;border-radius:999px;background:linear-gradient(180deg,#ef6820,#cc500d 60%,#9e3d08);color:#fff;font:600 15px Inter;text-align:center;box-shadow:0 12px 30px rgba(204,80,13,.4),inset 0 1px 0 rgba(255,255,255,.35)}
 .links{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--suave);margin-top:2px}
 .links a{color:var(--link);font-weight:600;cursor:pointer}
-.forca{display:flex;gap:6px;margin-top:-6px}.forca i{flex:1;height:5px;border-radius:9px;background:var(--borda)}.forca i.on{background:linear-gradient(90deg,#ef3f20,#a81509)}
+.forca{display:flex;gap:6px;margin-top:-6px}.forca i{flex:1;height:5px;border-radius:9px;background:var(--borda)}.forca i.on{background:linear-gradient(90deg,#ef6820,#a84109)}
 .dica{font-size:12.5px;color:var(--suave);margin-top:-8px}
 /* entrada e saída escalonadas (blur + deslize) */
 .fm>*{transition:opacity .4s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .4s ease;transition-delay:calc(var(--i)*30ms)}
@@ -42,7 +42,7 @@ body:not(.prim) .f-ent>*,.prim .f-pri>*{transition-delay:calc(440ms + var(--i)*5
 /* painel vermelho que desliza */
 .lado{position:absolute;inset:0;pointer-events:none;z-index:3;color:#fff}
 .pano{position:absolute;inset:0;clip-path:polygon(580px 0,920px 0,920px 600px,470px 600px);transition:clip-path var(--dur) var(--curva),background-position var(--dur) var(--curva);
- background:radial-gradient(460px 280px at 50% -6%,rgba(255,255,255,.22),transparent 62%),radial-gradient(420px 260px at 50% 112%,rgba(50,0,0,.55),transparent 70%),linear-gradient(160deg,#ec3a1c 0%,#cc200d 42%,#9e1208 74%,#5c0904 100%);
+ background:radial-gradient(460px 280px at 50% -6%,rgba(255,255,255,.22),transparent 62%),radial-gradient(420px 260px at 50% 112%,rgba(50,17,0,.55),transparent 70%),linear-gradient(160deg,#ec651c 0%,#cc500d 42%,#9e3d08 74%,#5c2304 100%);
  background-size:160% 100%;background-position:100% 0}
 .prim .pano{clip-path:polygon(0 0,340px 0,450px 600px,0 600px);background-position:0 0}
 .cont{position:absolute;top:0;bottom:0;left:612px;width:280px;display:grid;grid-template-columns:1fr;align-content:center;gap:12px;transition:left var(--dur) var(--curva);pointer-events:auto}
@@ -50,7 +50,7 @@ body:not(.prim) .f-ent>*,.prim .f-pri>*{transition-delay:calc(440ms + var(--i)*5
 .pilha{display:grid}.pilha>*{grid-area:1/1;transition:opacity .45s ease,filter .45s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .prim .pilha>.e,body:not(.prim) .pilha>.p{opacity:0;filter:blur(6px);transform:translateY(10px);pointer-events:none;transition-delay:0s}
 .pilha>.e,.pilha>.p{transition-delay:.5s}
-h2{margin:0;font:800 46px/.98 Sora;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 6px 26px rgba(60,0,0,.45)}
+h2{margin:0;font:800 46px/.98 Sora;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 6px 26px rgba(60,21,0,.45)}
 h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25)}
 .corpo{display:flex;flex-direction:column;gap:12px}
 .corpo p{margin:0;font-size:15px;line-height:1.55;color:rgba(255,255,255,.9)}
@@ -58,7 +58,7 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .passos{display:flex;flex-direction:column;gap:11px}
 .passos div{display:flex;gap:12px;align-items:center;font:500 14px Inter;color:rgba(255,255,255,.88)}
 .passos i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font:700 11px Inter;font-style:normal}
-.passos .ok i{background:#fff;color:#9e1208;border-color:#fff}
+.passos .ok i{background:#fff;color:#9e3d08;border-color:#fff}
 .passos .at i{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 /* relógio do plantão (24h, troca às 08:00) */
 .relogio{position:relative;width:184px;height:184px;margin:0 0 2px -8px}
@@ -68,10 +68,31 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .relogio b{display:block;font:700 34px/1.05 Sora;letter-spacing:-.02em;text-shadow:0 0 18px rgba(255,255,255,.35)}
 .relogio .pilha span{display:block;font:500 11.5px Inter;color:rgba(255,255,255,.85);margin-top:2px}
 .ponteiro{transform-origin:100px 100px;transition:transform var(--dur) var(--curva)}
+/* motion: entrada da página, foco, digitação, botão (vídeo da tela) */
+.card{transition:opacity .7s ease,transform 1s var(--curva)}
+.pre .card{opacity:0;transform:translateY(28px) scale(.97)}
+.pre .fm>*{opacity:0;filter:blur(6px);transform:translateY(14px)}
+.pre .pano{clip-path:polygon(920px 0,920px 0,920px 600px,920px 600px)}
+.pre .cont{opacity:0;transform:translateX(30px)}
+.cont{transition:left var(--dur) var(--curva),opacity .8s ease .55s,transform .9s var(--curva) .45s}
+.pre .marca,.pre .topo{opacity:0;transform:translateY(-10px)}
+.marca,.topo{transition:opacity .6s ease .2s,transform .8s var(--curva) .2s}
+.arco{transition:stroke-dashoffset 1.6s var(--curva) .7s}
+.in{transition:border-color .25s ease,box-shadow .3s ease,background .25s ease}
+.car{display:none;width:1.5px;height:18px;margin-left:-9px;background:var(--brasa2);animation:pisca 1s steps(1) infinite}
+.in.f .car{display:block}
+@keyframes pisca{50%{opacity:0}}
+.btn{transition:transform .18s ease,filter .25s ease,box-shadow .3s ease;display:flex;justify-content:center;align-items:center;gap:10px}
+.btn.ap{transform:scale(.97);filter:brightness(1.12);box-shadow:0 6px 18px rgba(204,80,13,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn .gira{display:none;width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:gira .8s linear infinite}
+.btn.vai .gira{display:block}
+@keyframes gira{to{transform:rotate(360deg)}}
+.forca i{transition:background .3s ease}
+.olho{cursor:pointer;transition:stroke .2s}.olho.on{stroke:var(--brasa2)!important}
 /* celular */
 @media (max-width:600px){
- body{width:100%;height:auto;min-height:100vh;display:block;overflow-x:hidden;padding:64px 14px 24px;background-image:radial-gradient(360px 300px at 0 0,rgba(204,32,13,.30),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(158,18,8,.32),transparent 70%)}
- :root[data-theme=light] body{background-image:radial-gradient(360px 300px at 0 0,rgba(204,32,13,.16),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(158,18,8,.14),transparent 70%)}
+ body{width:100%;height:auto;min-height:100vh;display:block;overflow-x:hidden;padding:64px 14px 24px;background-image:radial-gradient(360px 300px at 0 0,rgba(204,80,13,.30),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(158,61,8,.32),transparent 70%)}
+ :root[data-theme=light] body{background-image:radial-gradient(360px 300px at 0 0,rgba(204,80,13,.16),transparent 70%),radial-gradient(380px 320px at 100% 100%,rgba(158,61,8,.14),transparent 70%)}
  .bg,.topo{display:none}
  .marca{left:22px;top:20px;font-size:17px}
  .card{width:auto;height:auto;display:flex;flex-direction:column;border-radius:26px}
@@ -89,6 +110,8 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
  .forms{position:relative;inset:auto;height:var(--h,auto);transition:height .7s var(--curva)}
  .fm{width:100%;bottom:auto;padding:22px 22px 26px;gap:12px}
  .f-pri{right:auto;left:0}
+ .pre .pano{clip-path:polygon(0 0,100% 0,100% 0,0 0)}
+ .pre .cont{transform:translateY(-16px)}
  h1{font-size:26px}
 }
 </style></head><body>
@@ -100,10 +123,10 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
   <div class="fm f-ent" id="fEnt">
    <h1>Entrar</h1><p class="sub">Use sua matrícula e senha.</p>
    <label>Matrícula</label>
-   <div class="in f"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>123.456-7</div>
+   <div class="in f" id="mat"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span class="tx">123.456-7</span><i class="car"></i></div>
    <label>Senha</label>
-   <div class="in"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="ph">••••••••••</span><svg viewBox="0 0 24 24" style="margin-left:auto"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-   <div class="btn">Entrar</div>
+   <div class="in" id="sen"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="tx ph">••••••••••</span><i class="car"></i><svg class="olho" viewBox="0 0 24 24" style="margin-left:auto"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+   <div class="btn" id="bEnt"><i class="gira"></i><span>Entrar</span></div>
    <div class="links"><a>Esqueci a senha</a><span>Recebeu um convite? <a onclick="alterna()">Primeiro acesso</a></span></div>
   </div>
   <div class="fm f-pri" id="fPri">
@@ -111,12 +134,12 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
    <label>Matrícula</label>
    <div class="in" style="color:var(--suave)"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>123.456-7<span style="margin-left:auto;font:600 11px Inter;color:var(--suave)">do convite</span></div>
    <label>Nova senha</label>
-   <div class="in f"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>••••••••••••</div>
-   <div class="forca"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-   <span class="dica">Senha forte · 12 caracteres, número e símbolo</span>
+   <div class="in f" id="nsen"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="tx">••••••••••••</span><i class="car"></i></div>
+   <div class="forca" id="forca"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+   <span class="dica" id="dica">Senha forte · 12 caracteres, número e símbolo</span>
    <label>Confirmar senha</label>
-   <div class="in"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="ph">••••••••••••</span></div>
-   <div class="btn">Criar senha e continuar</div>
+   <div class="in" id="csen"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="tx ph">••••••••••••</span><i class="car"></i></div>
+   <div class="btn" id="bPri"><i class="gira"></i><span>Criar senha e continuar</span></div>
    <div class="links"><span>Já tem senha? <a onclick="alterna()">Entrar</a></span></div>
   </div>
  </div>
@@ -145,21 +168,39 @@ document.querySelectorAll('.fm').forEach(f=>[...f.children].forEach((c,i)=>c.sty
  [[0,'00'],[12,'12']].forEach(([h,t])=>{const [x,y]=pt(h,70);g+=`<text x="${f(x)}" y="${f(y+3.5)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.6)">${t}</text>`});
  g+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/>`;
  const [sx,sy]=pt(ini,R),[ex,ey]=pt(ag,R);
- g+=`<path d="M${f(sx)} ${f(sy)} A${R} ${R} 0 ${(ag-ini)>12?1:0} 1 ${f(ex)} ${f(ey)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" filter="url(#rg)"/>`;
- g+=`<circle cx="${f(sx)}" cy="${f(sy)}" r="6.5" fill="#9e1208" stroke="#fff" stroke-width="2.5"/>`;
+ g+=`<path d="M${f(sx)} ${f(sy)} A${R} ${R} 0 ${(ag-ini)>12?1:0} 1 ${f(ex)} ${f(ey)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" filter="url(#rg)" class="arco"/>`;
+ g+=`<circle cx="${f(sx)}" cy="${f(sy)}" r="6.5" fill="#9e3d08" stroke="#fff" stroke-width="2.5"/>`;
  g+=`<g><circle cx="${f(ex)}" cy="${f(ey)}" r="13" fill="rgba(255,255,255,.22)"/><circle cx="${f(ex)}" cy="${f(ey)}" r="7" fill="#fff" filter="url(#rg)"/></g>`;
  document.getElementById('rel').innerHTML=`<svg viewBox="0 0 200 200">${g}</svg><div class="pilha"><div class="e"><small>desde 08:00</small><b>22:23</b><span>faltam 9h37</span></div><div class="p"><small>plantão</small><b>08:00</b><span>troca de serviço</span></div></div>`;
 })();
 // fundo com linhas acesas (computador)
-(function(){const dark=tema==='dark';let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(700)"><stop stop-color="#cc200d" stop-opacity="${dark?.35:.18}"/><stop offset="1" stop-color="#cc200d" stop-opacity="0"/></radialGradient>
-<radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="#9e1208" stop-opacity="${dark?.4:.16}"/><stop offset="1" stop-color="#9e1208" stop-opacity="0"/></radialGradient>
+(function(){const dark=tema==='dark';let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(700)"><stop stop-color="#cc500d" stop-opacity="${dark?.35:.18}"/><stop offset="1" stop-color="#cc500d" stop-opacity="0"/></radialGradient>
+<radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="#9e3d08" stop-opacity="${dark?.4:.16}"/><stop offset="1" stop-color="#9e3d08" stop-opacity="0"/></radialGradient>
 <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1440" height="900" fill="url(#r1)"/><rect width="1440" height="900" fill="url(#r2)"/>`;
  g+=['M230 0V300H330','M170 900V560H290','M1260 0V280H1130','M1440 520H1150','M1300 900V640H1160','M60 380H210','M0 470H120V700'].map(d=>`<path d="${d}" fill="none" stroke="var(--linhaC)" stroke-width="1.5" filter="url(#gl)"/>`).join('');
- g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#f04428'}" stroke="#f04428" stroke-width="1.5" filter="url(#gl)"/>`).join('');
+ g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#f06e28'}" stroke="#f06e28" stroke-width="1.5" filter="url(#gl)"/>`).join('');
  document.getElementById('bg').innerHTML=g;})();
 // alterna entre Entrar e Primeiro acesso; no celular a altura acompanha o formulário ativo
 function altura(){const m=innerWidth<600,fo=document.getElementById('forms');if(!m){fo.style.removeProperty('--h');return}
  const a=document.body.classList.contains('prim')?fPri:fEnt;fo.style.setProperty('--h',a.offsetHeight+'px')}
 function alterna(){document.body.classList.toggle('prim');altura()}
-if(q.get('m')==='primeiro')document.body.classList.add('prim');altura();
+if(q.get('m')==='primeiro')document.body.classList.add('prim');
+if(q.get('demo'))document.body.classList.add('pre');altura();
+// arco do relógio desenhado na entrada
+(function(){const a=document.querySelector('.arco');if(!a)return;const L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=document.body.classList.contains('pre')?L:0;window.__L=L})();
+// demonstração para o vídeo da tela (?demo=1 começa sem nada, como ao abrir)
+const tx=id=>document.querySelector('#'+id+' .tx');
+window.demo={
+ entra(){document.body.classList.remove('pre');const a=document.querySelector('.arco');if(a)a.style.strokeDashoffset=0},
+ foco(id){document.querySelectorAll('.in').forEach(e=>e.classList.remove('f'));if(id)document.getElementById(id).classList.add('f')},
+ limpa(...ids){ids.forEach(id=>{const t=tx(id);t.textContent='';t.classList.remove('ph')});this.forca(0)},
+ tecla(id,c){const t=tx(id);t.textContent+=c;if(id==='nsen')this.forca(t.textContent.length)},
+ forca(n){const on=n>=12?3:n>=8?2:n>=4?1:0;document.querySelectorAll('#forca i').forEach((i,k)=>i.classList.toggle('on',k<on));
+  const d=document.getElementById('dica');if(d)d.textContent=n===0?'Mínimo de 12 caracteres, com número e símbolo':on<3?'Continue: '+n+' de 12 caracteres':'Senha forte · 12 caracteres, número e símbolo'},
+ olho(v){const o=document.querySelector('.olho');o.classList.toggle('on',v);tx('sen').textContent=v?'Plantao#2026':'••••••••••••'},
+ aperta(id){document.getElementById(id).classList.add('ap')},
+ solta(id){const b=document.getElementById(id);b.classList.remove('ap');b.classList.add('vai');b.querySelector('span').dataset.t=b.querySelector('span').textContent;b.querySelector('span').textContent=id==='bEnt'?'Entrando…':'Criando…'},
+ volta(id){const b=document.getElementById(id),s=b.querySelector('span');b.classList.remove('vai');if(s.dataset.t)s.textContent=s.dataset.t}
+};
+
 </script></body></html>

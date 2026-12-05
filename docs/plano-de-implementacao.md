@@ -1,11 +1,11 @@
 # Plano de implementação do EscalaMe
 
-Base: [CONTEXT.md](../CONTEXT.md) (glossário), [docs/cadastros.md](cadastros.md) (modelo de dados), ADRs em `docs/adr/` e telas de referência em `design/telas/{desktop,mobile}/{claro,escuro}` (paleta vermelha "viatura", logo relógio, troca do plantão às 08:00).
+Base: [CONTEXT.md](../CONTEXT.md) (glossário), [docs/cadastros.md](cadastros.md) (modelo de dados), ADRs em `docs/adr/` e telas de referência em `design/telas/{desktop,mobile}/{claro,escuro}` (paleta laranja, tema escuro como principal, logo relógio, troca do plantão às 08:00; vídeo de motion de cada tela em `design/videos/`).
 
 Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina com um PR revisado por Adrian. Regras de negócio (horas, regras de escala, gerador, quarto de hora, permuta, cota operacional) vivem em módulos TypeScript puros, escritos com testes primeiro (Vitest). Fluxos principais têm testes de ponta a ponta (Playwright). Não há MVP: todas as fases compõem a v1 (ADR 0003). Tudo que puder ser configurado é configurado por unidade, a partir de um padrão da corporação.
 
 ## Fase 0 · Fundações
-- Next.js (App Router, TypeScript), Tailwind com os tokens da paleta vermelha (claro e escuro), Framer Motion.
+- Next.js (App Router, TypeScript), Tailwind com os tokens da paleta laranja (escuro como tema principal, e claro), Framer Motion.
 - Projeto Supabase (plano gratuito): Postgres, autenticação, armazenamento de anexos, RLS por unidade e perfil de acesso; cada unidade só enxerga a si mesma (ADR 0004).
 - Acesso por permissões (ADR 0008): quatro perfis padrão (administrador geral, com acesso total a todas as unidades, só para urgência e emergência, auditado; escalante, que também administra a unidade; comandante; militar), perfis próprios da unidade, permissão avulsa com prazo, delegação com data de fim; pedidos do escalante aprovados pelo comandante.
 - Login por matrícula e senha com entrar e primeiro acesso na mesma página (painel que desliza); convite por e-mail; verificação em duas etapas obrigatória para quem tem permissão de gestão (ADR 0008).
