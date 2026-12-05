@@ -442,6 +442,28 @@ button.pto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .tv-sair{align-self:center;font:600 12px var(--t);color:var(--suave);padding:8px 14px;border-radius:999px;border:1px solid var(--linha)}
 @media (max-width:1100px){.tv-g{grid-template-columns:1fr 1fr}.tv-q{grid-column:span 2}.tv-qg{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:760px){.tv{padding:18px 16px}.tv-g{grid-template-columns:1fr}.tv-q{grid-column:auto}.tv h1{font-size:24px}.tv-rel{font-size:40px}.tv-f{font-size:14px}.cmp-l{grid-template-columns:minmax(0,1fr) 120px 40px;gap:10px}.conv-b{flex-direction:column;align-items:stretch}}
+
+/* ciclos do mês na faixa */
+.faixa h2.h-cic{font-size:20px}
+.mesl{display:flex;gap:8px;flex-wrap:wrap}
+.mseg{flex-basis:0;min-width:150px;text-align:left;padding:10px 12px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:5px;position:relative;color:#f7f3f4;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.mseg:hover{background:rgba(255,255,255,.08)}
+.mseg.sel{border-color:#f06e28;background:rgba(240,110,40,.12);box-shadow:0 0 0 3px rgba(240,110,40,.15)}
+.mseg b{font:600 13px var(--t);white-space:nowrap}
+.mseg small{font:500 11px var(--t);color:#c9b8be}
+.mseg.ms-enc{opacity:.8}.mseg.ms-nger{background:transparent;border-style:dashed}
+.mst{font:600 10.5px var(--t);padding:2px 8px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.1);color:#d9ccd1}
+.mst.st-and{background:rgba(92,196,138,.18);color:#7fd8a5}.mst.st-rasc{background:rgba(232,170,60,.2);color:#f2c26b}.mst.st-prev,.mst.st-conf{background:rgba(240,110,40,.2);color:#ffa372}.mst.st-div{background:rgba(120,160,240,.2);color:#a9c2f5}.mst.st-nger{background:transparent;border:1px dashed rgba(255,255,255,.25);color:#c9b8be}
+.mbar{position:relative;height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:3px}
+.mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#5cc48a;transition:width .6s}
+.mbar u{position:absolute;top:-4px;width:2px;height:13px;background:#f7f3f4;border-radius:2px}
+.mbar.resp i{background:#f06e28}.mbar.fim i{background:rgba(255,255,255,.32)}
+.mfim{display:flex;align-items:center;gap:6px;margin-top:3px}.mfim .mbar{flex:1;margin:0}.mfim svg{width:14px;height:14px;color:#c9b8be}
+.mpts{display:flex;gap:4px;margin-top:3px}.mpts i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.12)}.mpts i.f{background:#f06e28}.mpts i.a{background:repeating-linear-gradient(90deg,#f06e28 0 4px,transparent 4px 7px)}
+.mpend{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e5534b;color:#fff;font:700 11px/20px var(--t);text-align:center;border:2px solid #241c1f;box-sizing:content-box}
+.mkey{font:600 12px var(--t)}.mkey.k-crit{color:#ff8a80}.mkey.k-am{color:#f2c26b}.mkey.k-ok{color:#7fd8a5}.mkey.k-ne{color:#d9ccd1}
+.mef{display:inline-flex;gap:5px;align-items:center;font:500 11px var(--t);color:#c9b8be;margin-top:1px}.mef svg{width:13px;height:13px;opacity:.8}.mef.warn{color:#f2c26b}
+@media (max-width:760px){.mesl{display:grid;grid-template-columns:1fr 1fr}.mseg{min-width:0;padding:9px 10px 10px}.mst{font-size:9.5px;padding:2px 6px}.mseg small{font-size:10.5px}}
 @media (max-width:760px){.tudo-ok{grid-template-columns:1fr;gap:12px}}
 </style>
 
@@ -541,7 +563,7 @@ function novoEstado(){
   hist:{}};
 }
 let E=novoEstado();
-const UI={conv:null,cmpTab:false,per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
+const UI={cicSel:2,conv:null,cmpTab:false,per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
 
 /* ---------- configuração do painel ---------- */
 const BL={ciclo:['Faixa do ciclo',[8,12]],agora:['Agora no plantão',[4,6]],caixas:['O que precisa de você (caixas e atenção agora)',[12]],
@@ -648,18 +670,35 @@ function lote(tipo){const l=itens(tipo).filter(i=>UI.sel[i.id]);if(!l.length)ret
  l.forEach(i=>{const s=snap;acao(i.pa);snap=s});snap=antes;UI.sel={};render();toast(`${l.length} ${l.length>1?'itens resolvidos':'item resolvido'} de uma vez.`)}
 
 /* ---------- blocos do painel ---------- */
+
+const STC={enc:'encerrado',and:'em andamento',rasc:'rascunho',prev:'em prévia',conf:'em confirmações',div:'divulgado',nger:'não gerado'};
+function ciclosMes(){const v=UI.vazio,fu=itens('furos').length,pe=itens('permutas').length,im=itens('impedimentos').length;
+ const c1={id:1,n:'Ciclo 1',i:1,f:15,st:'and',sub:'dia 1 de 15',dia:1,pend:fu+im+pe,key:v?'sem pendências':`${fu} ${fu===1?'furo':'furos'} · ${pe+im} ${pe+im===1?'pedido pendente':'pedidos pendentes'}`,sev:v?'ok':fu?'crit':'am',ef:'21 militares · equilibrado'};
+ const C2={rascunho:{st:'rasc',sub:'geração nº 4 · prévia em 09/12',et:0,pend:v?0:10,key:v?'pronto para a prévia':'4 furos · 6 fora da faixa',sev:v?'ok':'crit'},
+  previa:{st:'prev',sub:'prévia fecha em 11/12',resp:[14,21],pend:7,key:'14 de 21 confirmaram · 7 sem resposta',sev:'am'},
+  confirmacoes:{st:'conf',sub:'fecha em 48h',resp:[14,21],pend:9,key:'2 impedimentos · 7 sem resposta',sev:'am'},
+  divulgada:{st:'div',sub:'começa em 16/12',et:4,pend:5,key:'5 ainda não leram a escala',sev:'am'}}[UI.fase];
+ return [c1,{id:2,n:'Ciclo 2',i:16,f:31,ef:'21 militares · equilibrado',...C2}]}
+function rCartoesCic(){return `<div class="mesl" role="tablist" aria-label="Ciclos do mês">${ciclosMes().map(c=>{const d=c.f-c.i+1;
+ const barra=c.st==='and'?`<span class="mbar"><i style="width:${c.dia/d*100}%"></i><u style="left:${(c.dia-.5)/d*100}%"></u></span>`:c.st==='enc'?`<span class="mfim"><span class="mbar fim"><i style="width:100%"></i></span>${ic('check','s')}</span>`:c.resp?`<span class="mbar resp"><i style="width:${c.resp[0]/c.resp[1]*100}%"></i></span>`:`<span class="mpts">${[0,1,2,3].map(k=>`<i class="${k<c.et?'f':k===c.et?'a':''}"></i>`).join('')}</span>`;
+ return `<button class="mseg ${UI.cicSel===c.id?'sel':''} ms-${c.st}" style="flex-grow:${d}" data-cicsel="${c.id}" role="tab" aria-selected="${UI.cicSel===c.id}"><span class="lin esp" style="gap:6px"><b>${c.n}</b><span class="mst st-${c.st}">${STC[c.st]}</span></span>${c.pend?`<span class="mpend" title="${c.pend} pendências neste ciclo">${c.pend}</span>`:''}<small>${String(c.i).padStart(2,'0')} a ${c.f}/12 · ${c.sub}</small><span class="mkey k-${c.sev}">${c.key}</span>${barra}<span class="mef">${ic('militares','s')}${c.ef}</span></button>`}).join('')}</div>`}
+function detCic1(){const c=ciclosMes()[0];const ET=[['Rascunho','gerado 13/11'],['Prévia','envio 18/11'],['Confirmações','até 20/11'],['Divulgada','26/11']];
+ return `<div class="lin esp" style="flex-wrap:wrap;gap:10px"><h2>Ciclo 1 <span class="it">em andamento</span> · dia 1 de 15</h2><button class="btn cl" data-a="dia:${HOJE}">${ic('escala','s')}Abrir o dia de hoje</button></div>
+ <div class="etapas"><i class="fill" style="width:75%"></i>${ET.map(e=>`<div class="etapa feita"><span class="bol"></span><b>${e[0]}</b><small>${e[1]}</small></div>`).join('')}</div>
+ <span class="dica-f">Escala divulgada em 26/11 e em execução até 15/12. ${UI.vazio?'Nada pendente neste ciclo.':`Agora: ${c.key}.`}</span>`}
 function rCiclo(){const F={rascunho:['Ciclo 2 <span class="it">em rascunho</span> · prévia em 8 dias','Revisar o rascunho do ciclo 2','O rascunho tem 4 furos e 6 militares fora da faixa. Corrija antes de enviar a prévia.',1],
  previa:['Ciclo 2 <span class="it">em prévia</span> · enviada aos militares','Cobrar quem não respondeu','7 militares ainda não confirmaram. A prévia fecha em 11/12, às 08:00.',2],
- confirmacoes:['Ciclo 2 <span class="it">em confirmações</span> · fecha em 48h','Analisar os impedimentos','Respostas chegando: 35 confirmados, 2 impedimentos, 7 sem resposta.',3],
+ confirmacoes:['Ciclo 2 <span class="it">em confirmações</span> · fecha em 48h','Analisar os impedimentos','Respostas chegando: 12 confirmados, 2 impedimentos, 7 sem resposta.',3],
  divulgada:['Ciclo 2 <span class="it">divulgado</span> · começa em 16/12','Ver quem não leu','A escala oficial foi divulgada no app e no grupo. 5 militares ainda não leram.',4]}[UI.fase];
  const ET=[['rascunho','Rascunho','gerado 30/11'],['previa','Prévia','envio 09/12'],['confirmacoes','Confirmações','48h · até 11/12'],['divulgada','Divulgada','16/12']];
  const n=F[3],dest={rascunho:'pend:furos',previa:'pend:previa',confirmacoes:'pend:impedimentos',divulgada:'pend:leitura'}[UI.fase];
  const hj=escalados(HOJE),comp=SET.filter(s=>estadoSet(HOJE,s.id).ok).length,naF=42-(UI.vazio?0:E.horas.length);
  return `<div class="faixa">
- <div class="lin esp" style="flex-wrap:wrap"><span class="chip-v"><i></i>Ciclo 1 em andamento · dia 1 de 15</span><span style="font:500 12px var(--t);color:#c9b8be">${hj} no plantão · ${comp}/5 setores completos · ${naF} de 42 fecham na faixa</span></div>
- <div class="lin esp" style="flex-wrap:wrap;gap:10px"><h2>${F[0]}</h2><button class="btn cl" data-a="${dest}">${ic('escala','s')}${F[1]}</button></div>
+ <div class="lin esp" style="flex-wrap:wrap"><h2 class="h-cic">Ciclos de <span class="it">dezembro</span></h2><span style="font:500 12px var(--t);color:#c9b8be">hoje: ${hj} no plantão · ${comp}/5 setores completos · ${naF} de 42 fecham na faixa</span></div>
+ ${rCartoesCic()}
+ ${UI.cicSel===1?detCic1():`<div class="lin esp" style="flex-wrap:wrap;gap:10px"><h2>${F[0]}</h2><button class="btn cl" data-a="${dest}">${ic('escala','s')}${F[1]}</button></div>
  <div class="etapas" title="Toque nas etapas para ver como o painel muda em cada fase"><i class="fill" style="width:${(n-1)*25}%"></i>${ET.map((e,i)=>`<button class="etapa ${i<n-1?'feita':i===n-1?'atual':''}" data-fase="${e[0]}" title="Ver o painel nesta fase"><span class="bol"></span><b>${e[1]}</b><small>${e[2]}</small></button>`).join('')}</div>
- <span class="dica-f">${UI.vazio?'Nada pendente no rascunho. Já dá para enviar a prévia.':F[2]}</span></div>`}
+ <span class="dica-f">${UI.vazio?'Nada pendente no rascunho. Já dá para enviar a prévia.':F[2]}</span>`}</div>`}
 function rAgora(){const [D,N]=quarto(HOJE);const now=N[0],prox=N[1];const g=E.esc[HOJE];const pres=slots(HOJE).filter(x=>x.m).length;
  return `<div class="c agora"><div class="lin esp"><span class="r">Agora no plantão · ${AGORA}</span><span class="lin" style="gap:6px"><button class="lk" data-go="tv" title="Tela cheia para a TV do quartel">modo TV</button><span class="selo s-ok">${ic('check','s')}em serviço</span></span></div>
  <div class="li-a"><span class="ico-q s-ok">${ic('check','s')}</span><div><b>Passagem das 08:00 · xerife ${g.abt[0].m.replace(' BM ',' ')}</b><span>${pres-1} presentes · 1 atraso (Sd BM Reis, 08:25) · 0 faltas</span></div></div>
@@ -964,8 +1003,9 @@ addEventListener('scroll',escondePrev,{passive:true});
 
 /* ---------- eventos ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r;scrollTo({top:0})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim],[data-per],[data-cic],[data-mesn],[data-hdia],[data-mdia],[data-vercic],[data-conv],[data-convx],[data-cmptab]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim],[data-per],[data-cic],[data-mesn],[data-hdia],[data-mdia],[data-vercic],[data-conv],[data-convx],[data-cmptab],[data-cicsel]');if(!t)return;const D=t.dataset;
  if(D.palA!==undefined){execPal(D.palA);return}
+ if(D.cicsel){UI.cicSel=+D.cicsel;render();return}
  if(D.conv){const [d,s2,k]=D.conv.split(':');convoca(d,s2,k);return}
  if(D.convx){fecha();toast('Convocação cancelada. Ninguém mais será chamado.',false);return}
  if(D.cmptab){UI.cmpTab=!UI.cmpTab;render();return}
@@ -986,7 +1026,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-g
  if(D.horas){UI.horasTodas=!UI.horasTodas;render();return}
  if(D.go){escondePrev();go(D.go);return}
  if(D.a){if(D.a.startsWith('soon:')){toast(`${D.a.slice(5)}: esta tela entra no protótipo nas próximas revisões.`,false);return}escondePrev();if(D.fx)fecha();acao(D.a);return}
- if(D.fase){UI.fase=D.fase;render();return}
+ if(D.fase){UI.fase=D.fase;UI.cicSel=2;render();return}
  if(D.pq){UI.porque[D.pq]=!UI.porque[D.pq];render();return}
  if(D.abre){UI.aberto[D.abre]=!UI.aberto[D.abre];render();return}
  if(D.perso){abrePerso();return}
