@@ -636,7 +636,7 @@ function abrePal(){const p=$('#pal');p.classList.add('on');$('#veu').classList.a
  const inp=$('#palIn');inp.oninput=()=>{UI.palI=0;palDes()};palDes();setTimeout(()=>inp.focus(),30)}
 function palDes(){const r=resultados($('#palIn').value);let k=0;$('#palR').innerHTML=r.length?r.map(([g,l])=>`<div class="pal-g"><span class="r">${g}</span>${l.map(x=>`<button class="pal-op ${k===UI.palI?'on':''}" data-k="${k++}" data-pal-a="${x[1]}">${ic(x[2],'s')}<span>${x[0]}</span></button>`).join('')}</div>`).join(''):'<div class="vazio" style="padding:24px">Nada encontrado. Tente o nome de guerra, uma data como 05/12 ou uma ação.</div>'}
 function fechaPal(){$('#pal').classList.remove('on');if(!$('#gav').classList.contains('on'))$('#veu').classList.remove('on')}
-function execPal(a){fechaPal();if(a==='perso')abrePerso();else if(a==='tema')document.querySelector('[data-tema]')?.click();else acao(a)}
+function execPal(a){fechaPal();if(a==='perso')abrePerso();else if(a==='tema')document.querySelector('button[data-tema]')?.click();else acao(a)}
 
 /* ---------- telas ---------- */
 const NAV=[['painel','Painel','painel'],['escala','Escala','dia-01'],['militares','Militares',''],['setores','Setores',''],['afast','Afastamentos','pendencias-afastamentos'],['hist','Histórico','']];
@@ -717,7 +717,7 @@ addEventListener('scroll',escondePrev,{passive:true});
 
 /* ---------- eventos ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r;scrollTo({top:0})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas]');if(!t)return;const D=t.dataset;
  if(D.palA!==undefined){execPal(D.palA);return}
  if(D.filtra!==undefined){UI.filtro=UI.filtro===D.filtra?'':D.filtra;render();return}
  if(D.ndias){UI.ndias=+D.ndias;render();return}
