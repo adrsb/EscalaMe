@@ -499,6 +499,18 @@ button.auto-v{border:0;cursor:pointer}
 .teste-b .tb-c{font:600 14px var(--m)}
 .teste-b .btn{background:transparent;color:var(--fundo);border-color:color-mix(in srgb,var(--fundo) 30%,transparent)}.teste-b .btn.br{background:var(--brasa);color:var(--sobre);border-color:transparent}
 @media (max-width:760px){.teste-b{bottom:calc(88px + env(safe-area-inset-bottom,0px));flex-wrap:wrap;gap:8px 10px;width:calc(100% - 24px)}.acoes-top{flex-wrap:nowrap;gap:6px}.top h1{font-size:22px}.sk-carga{top:auto;bottom:96px;width:max-content;max-width:calc(100% - 32px);font-size:12px}}
+.lede{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 22px;border-radius:24px;background:var(--cartao);border:1px solid var(--linha);box-shadow:var(--sombra)}
+.lede-t{display:flex;flex-direction:column;gap:6px}.lede p{margin:0;font:500 19px/1.45 var(--d);letter-spacing:-.01em;max-width:860px}
+.lede mark{background:none;color:var(--crit);font-weight:600}.lede b{color:var(--tinta);font-weight:600}
+.lede-a{display:flex;flex-direction:column;gap:8px}.lede .lk{font-size:12.5px}
+.hl{color:var(--suave);font-weight:500}
+.arco{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:var(--cartao2);border:1px solid var(--linha)}
+.arco-t{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--suave)}.arco-t b{color:var(--tinta)}.arco-n{font:600 12.5px var(--m);color:var(--tinta);white-space:nowrap}
+.arco-b{position:relative;height:6px;border-radius:6px;background:var(--linha)}.arco-b i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--ok);transition:width .6s cubic-bezier(.2,.8,.2,1)}.arco-b u{position:absolute;top:-4px;width:2px;height:14px;background:var(--tinta);border-radius:2px}
+.at .dep{display:flex;gap:4px;align-items:flex-start;font-size:12.5px;color:var(--ok);margin-top:2px}.at .dep svg{margin-top:1px;flex:none}
+.anota{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px var(--t);font-style:normal;color:var(--tinta);background:var(--cartao2);border:1px solid var(--linha);padding:1px 6px;border-radius:6px}
+.cmp-l:first-child{margin-top:16px}
+@media (max-width:760px){.lede{grid-template-columns:1fr;padding:16px}.lede p{font-size:17px}.lede-a{flex-direction:row;flex-wrap:wrap}}
 </style>
 
 <div id="app"></div>
@@ -597,7 +609,7 @@ function novoEstado(){
   hist:{}};
 }
 let E=novoEstado();
-const UI={menos:{},sk:false,teste:null,cicSel:2,conv:null,cmpTab:false,per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
+const UI={feitos:3,menos:{},sk:false,teste:null,cicSel:2,conv:null,cmpTab:false,per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
 
 /* ---------- configuração do painel ---------- */
 const BL={ciclo:['Faixa do ciclo',[8,12]],agora:['Agora no plantão',[4,6]],caixas:['O que precisa de você (caixas e atenção agora)',[12]],
@@ -672,7 +684,7 @@ const PORQUE={previstos:'O app cruza a escala com validades de qualificação, a
 let tTimer,snap=null;
 let tModo='';function toast(msg,undo=true){tModo='';const t=$('#toast');$('#tTx').textContent=msg;const b=$('#tDes');b.hidden=!undo;b.innerHTML=ic('volta','s')+' Desfazer';t.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('on'),7000)}
 function toastErro(){toast('Não foi possível salvar a última ação. Tentando de novo em 5 s.',true);tModo='erro';$('#tDes').innerHTML=ic('volta','s')+' Tentar agora';clearTimeout(tTimer)}
-$('#tDes').onclick=()=>{if(tModo==='erro'){toast('Salvo. A ação foi enviada.',false);return}if(!snap)return;E=JSON.parse(snap);snap=null;render();toast('Desfeito. Tudo voltou como estava.',false)};
+$('#tDes').onclick=()=>{if(tModo==='erro'){toast('Salvo. A ação foi enviada.',false);return}if(!snap)return;UI.feitos=Math.max(3,UI.feitos-1);E=JSON.parse(snap);snap=null;render();toast('Desfeito. Tudo voltou como estava.',false)};
 function cobrir(d,s,k,nome){const x=E.esc[d][s][k];Object.assign(x,{m:nome,sub:true});return `${nome} escalado no ${SETN[s].n} (${x.f.toLowerCase()}), ${quando(d)}. Aviso enviado ao militar e ao grupo da escala.`}
 function acao(a){const [k,...p]=a.split(':');
  if(k==='dia'){go('dia-'+p[0]);return}if(k==='pend'){go('pendencias-'+p[0]);return}
@@ -700,7 +712,7 @@ function acao(a){const [k,...p]=a.split(':');
  if(k==='impA'||k==='impR'){dia=(JSON.parse(antes).imp.find(x=>x.id===p[0])||{}).dia||dia}
  if(['permA','permR'].includes(k))dia='03';
  if(dia){(E.hist[dia]=E.hist[dia]||[]).push([`01/12 ${AGORA}`,'Cap BM Ferreira',msg])}
- snap=antes;const c1=contaTipos();UI.menos={};TIPOS.forEach(([t])=>{if(c0[t]>c1[t])UI.menos[t]=c0[t]-c1[t]});clearTimeout(menosT);menosT=setTimeout(()=>{UI.menos={};document.querySelectorAll('.menos').forEach(e=>e.remove())},2200);fecha();render();toast(msg)}
+ snap=antes;const c1=contaTipos();UI.menos={};{const d0=Object.values(c0).reduce((a,b)=>a+b,0)-Object.values(c1).reduce((a,b)=>a+b,0);if(d0>0)UI.feitos+=d0}TIPOS.forEach(([t])=>{if(c0[t]>c1[t])UI.menos[t]=c0[t]-c1[t]});clearTimeout(menosT);menosT=setTimeout(()=>{UI.menos={};document.querySelectorAll('.menos').forEach(e=>e.remove())},2200);fecha();render();toast(msg)}
 let menosT;function contaTipos(){const o={};TIPOS.forEach(([t])=>o[t]=itens(t).length);return o}
 function lote(tipo){const l=itens(tipo).filter(i=>UI.sel[i.id]);if(!l.length)return;const antes=JSON.stringify(E);
  l.forEach(i=>{const s=snap;acao(i.pa);snap=s});snap=antes;UI.sel={};render();toast(`${l.length} ${l.length>1?'itens resolvidos':'item resolvido'} de uma vez.`)}
@@ -722,8 +734,8 @@ function detCic1(){const c=ciclosMes()[0];const ET=[['Rascunho','gerado 13/11'],
  return `<div class="lin esp" style="flex-wrap:wrap;gap:10px"><h2>Ciclo 1 <span class="it">em andamento</span> · dia 1 de 15</h2><button class="btn cl" data-a="dia:${HOJE}">${ic('escala','s')}Abrir o dia de hoje</button></div>
  <div class="etapas"><i class="fill" style="width:75%"></i>${ET.map(e=>`<div class="etapa feita"><span class="bol"></span><b>${e[0]}</b><small>${e[1]}</small></div>`).join('')}</div>
  <span class="dica-f">Escala divulgada em 26/11 e em execução até 15/12. ${UI.vazio?'Nada pendente neste ciclo.':`Agora: ${c.key}.`}</span>`}
-function rCiclo(){const F={rascunho:['Ciclo 2 <span class="it">em rascunho</span> · prévia em 8 dias','Revisar o rascunho do ciclo 2','O rascunho tem 4 furos e 6 militares fora da faixa. Corrija antes de enviar a prévia.',1],
- previa:['Ciclo 2 <span class="it">em prévia</span> · enviada aos militares','Cobrar quem não respondeu','7 militares ainda não confirmaram. A prévia fecha em 11/12, às 08:00.',2],
+function rCiclo(){const F={rascunho:['Ciclo 2 <span class="it">em rascunho</span> · prévia em 8 dias','Revisar o rascunho do ciclo 2','Para enviar a prévia em 09/12 faltam duas coisas: cobrir 4 furos e ajustar 6 militares fora da faixa. Depois, os militares têm 48h para confirmar.',1],
+ previa:['Ciclo 2 <span class="it">em prévia</span> · enviada aos militares','Cobrar quem não respondeu','7 militares ainda não confirmaram. Quando a prévia fechar, em 11/12 às 08:00, quem não respondeu entra como sem resposta e você decide.',2],
  confirmacoes:['Ciclo 2 <span class="it">em confirmações</span> · fecha em 48h','Analisar os impedimentos','Respostas chegando: 12 confirmados, 2 impedimentos, 7 sem resposta.',3],
  divulgada:['Ciclo 2 <span class="it">divulgado</span> · começa em 16/12','Ver quem não leu','A escala oficial foi divulgada no app e no grupo. 5 militares ainda não leram.',4]}[UI.fase];
  const ET=[['rascunho','Rascunho','gerado 30/11'],['previa','Prévia','envio 09/12'],['confirmacoes','Confirmações','48h · até 11/12'],['divulgada','Divulgada','16/12']];
@@ -744,7 +756,17 @@ function rAgora(){const [D,N]=quarto(HOJE);const now=N[0],prox=N[1];const g=E.es
 const RESOLVER=['furos','impedimentos','permutas'],ACOMP=['previstos','previa','horas','qualificacoes','afastamentos','extra','leitura'];
 const GCOR={crit:['var(--crit)','var(--crit)'],br:['var(--ambar)','var(--ambar-t)'],am:['var(--ambar)','var(--ambar-t)'],ne:['var(--fraco)','var(--suave)']};
 const gravT=(t,l)=>(t==='furos'||t==='impedimentos')&&l.some(i=>i.g==='crit')?'crit':TIPON[t][2];
-function itemAt(i,tp){return `<div class="at"><i class="pt g-${i.g}" style="margin-top:6px"></i><div class="tx"><b>${i.t}</b><span class="sb">${i.s} ${PORQUE[tp]?`<button class="lk" data-pq="${i.id}">por quê?</button>`:''}</span>${i.sug?`<span class="sug">${i.sug}</span>`:''}${UI.porque[i.id]?`<div class="pq-exp">${PORQUE[tp]||''}</div>`:''}<div class="lin" style="gap:6px;margin-top:8px;flex-wrap:wrap">${i.acs}</div></div></div>`}
+function DEP(i,tp){const nome=(i.sug||'').match(/^Sugestão: ([^,]+),/),set=i.t.split(' ')[0];
+ if(/quarto de hora/.test(i.t))return 'Depois: os turnos da Guarita ficam distribuídos e cada um recebe o seu horário no app.';
+ if(tp==='furos'||tp==='previstos')return `Depois: a ${set} fica completa${nome?` e o ${nome[1]} é avisado`:''} no app e no WhatsApp.`;
+ if(tp==='impedimentos')return 'Depois: o pedido é respondido, o substituto é avisado e o setor continua completo.';
+ if(tp==='permutas')return 'Depois: a escala dos dois dias é atualizada e os dois militares são avisados.';
+ if(tp==='horas')return 'Depois: o militar fecha o mês dentro da faixa.';
+ return 'Depois: a pendência sai da lista e fica registrada no histórico do dia.'}
+function itemAt(i,tp){return `<div class="at"><i class="pt g-${i.g}" style="margin-top:6px"></i><div class="tx"><b>${i.t}</b><span class="sb">${i.s} ${PORQUE[tp]?`<button class="lk" data-pq="${i.id}">por quê?</button>`:''}</span>${i.sug?`<span class="sug">${i.sug}</span><span class="dep">${ic('seta','s')}${DEP(i,tp)}</span>`:''}${UI.porque[i.id]?`<div class="pq-exp">${PORQUE[tp]||''}</div>`:''}<div class="lin" style="gap:6px;margin-top:8px;flex-wrap:wrap">${i.acs}</div></div></div>`}
+function rArco(tot){const feito=UI.feitos,total=feito+tot,dias=Math.ceil(tot/5),pronto=1+dias,folga=9-pronto;
+ const fr=folga>0?`fica pronto em ${String(pronto).padStart(2,'0')}/12, ${folga>1?folga+' dias':'um dia'} antes da prévia.`:folga===0?'fica pronto em cima da hora, no dia da prévia.':`só fica pronto em ${String(pronto).padStart(2,'0')}/12, depois da prévia. Vale pedir ajuda.`;
+ return `<div class="arco"><div class="arco-t"><span><b>Hoje você já resolveu ${feito}.</b> No seu ritmo dos últimos dias (5 por dia), o rascunho ${fr}</span><span class="arco-n">${feito} de ${total}</span></div><div class="arco-b" role="img" aria-label="${feito} de ${total} pendências resolvidas"><i style="width:${Math.round(feito/total*100)}%"></i><u style="left:88%" title="prévia em 09/12"></u></div></div>`}
 function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=>CFG.caixas[t]!==false;
  const f=UI.filtro&&L[UI.filtro]?UI.filtro:'';const tot=TIPOS.reduce((a,t)=>a+(vis(t[0])?L[t[0]].length:0),0);
  const grandes=RESOLVER.filter(vis).map(t=>{const l=L[t],g=GCOR[l.length?gravT(t,l):'ne'],fc=FOCO[UI.fase].includes(t);
@@ -755,7 +777,8 @@ function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=
  const tpDe=i=>f||(i.ver||'-').split('-')[1];
  if(!tot)return `<div class="c tudo-ok"><span class="ok-ic">${ic('check')}</span><div><span class="r">O que precisa de você</span><h2>Tudo em dia</h2><p class="small" style="margin-top:4px">Nenhuma pendência na unidade agora. Quando surgir um furo, um pedido ou uma permuta, ele aparece aqui com a solução sugerida.</p></div><div><span class="r">Próximos marcos</span><div class="kv"><span>Envio da prévia do ciclo 2</span><span>09/12</span></div><div class="kv"><span>Fim das confirmações</span><span>11/12, 08:00</span></div><div class="kv"><span>Divulgação</span><span>16/12</span></div></div></div>`;
  return `<div class="c"><div class="pq-grid"><div class="col" style="display:flex;flex-direction:column;gap:12px">
- <div class="lin esp" style="flex-wrap:wrap"><div><span class="r">O que precisa de você</span><h2>${tot} pendências</h2></div><button class="btn" data-go="pendencias-${f||'furos'}">Abrir Pendências ${ic('seta','s')}</button></div>
+ <div class="lin esp" style="flex-wrap:wrap"><div><span class="r">O que precisa de você</span><h2>${tot} pendências${L.furos.length?` · <span class="hl">comece pelos ${L.furos.length} ${L.furos.length>1?'furos':'furo'}</span>`:''}</h2></div><button class="btn" data-go="pendencias-${f||'furos'}">Abrir Pendências ${ic('seta','s')}</button></div>
+ ${rArco(tot)}
  <span class="r" style="font-size:11px">Resolver agora</span><div class="grandes">${grandes}</div>
  <span class="r" style="font-size:11px">Acompanhar</span><div class="chips">${chips}</div>
  <span class="small">Toque numa caixa para filtrar a lista ao lado. Toque de novo para voltar a ver tudo.</span></div>
@@ -764,9 +787,12 @@ function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=
  ${resto>0?`<button class="btn" style="margin-top:auto" data-go="pendencias-${f||'furos'}">Ver mais ${resto} em Pendências ${ic('seta','s')}</button>`:''}</div></div></div>`}
 function chip(d,s){const e=estadoSet(d,s);return `<span class="ch ${e.c}">${e.t}</span>`}
 function chipSob(d){const n=SOBR[d]||[];return `<span class="ch c-sb" title="${n.join(', ')}">${n.map(ini).join(' · ')}</span>`}
+function fragil(DD){const r=DD.filter(d=>d[0]!==HOJE).map(d=>{const ps=SET.map(s=>[s,estadoSet(d[0],s.id)]).filter(([s,e])=>!e.ok||e.ped);return {d,ps,peso:ps.reduce((a,[s,e])=>a+(e.ok?1:2),0)}}).sort((a,b)=>b.peso-a.peso)[0];
+ if(!r||!r.peso)return `<h2>Os próximos 6 dias estão completos</h2><span class="small">Nenhum setor com falta de gente ou pedido de impedimento.</span>`;
+ const ds=`${r.d[2]} ${r.d[0]}`;return `<h2>${ds} é o dia mais frágil</h2><span class="small">${r.ps.map(([s,e])=>`${s.n}: ${e.ok?'pedido de impedimento':e.t==='sem quarto'?'sem quarto de hora':e.t+' na guarnição'}`).join(' · ')}.</span>`}
 function rSemana(){if(UI.per==='mes')return rMes();if(UI.per==='ciclo'&&UI.cic!==CIC_ATUAL)return rCicHist(CICLOS[UI.cic]);UI.ndias=UI.per==='7'?7:15;const estreito=innerWidth<=760,DD=DIAS.slice(0,UI.ndias);if(!DD.some(x=>x[0]===UI.semDia))UI.semDia=HOJE;const SD=UI.semDia;
  const tog=togSem();
- const tit=`<div><span class="r">${UI.ndias===7?'Hoje e próximos 6 dias':'Ciclo 1 de dezembro · em andamento'}</span><h2>Composição por setor</h2></div>`;
+ const tit=`<div><span class="r">${UI.ndias===7?'Hoje e próximos 6 dias':'Ciclo 1 de dezembro · em andamento'}</span>${UI.ndias===7?fragil(DD):'<h2>Composição por setor</h2>'}</div>`;
  if(estreito)return `<div class="c"><div class="lin esp" style="flex-wrap:wrap">${tit}${tog}</div>
  <div class="col" style="display:flex;flex-direction:column;gap:8px">${DD.map(([d,s])=>{const ab=UI.aberto[d],al=furos().some(f=>f.d===d)||E.imp.some(p=>p.dia===d);
   return `<div class="dia-m ${d===HOJE?'hoje':''} ${ab?'aberto':''} ${FDS(d)||FERIADO[d]?'fds':''}"><button data-abre="${d}" aria-expanded="${!!ab}"><span class="dd">${d===HOJE?'Hoje':s}<b>${d}</b>${FERIADO[d]?'<small>feriado</small>':''}</span><span class="chs">${SET.map(x=>chip(d,x.id).replace('class="ch ',`title="${x.n}" class="ch `).replace(/>([^<]*)</,`>${x.n.split(' ')[0]} · $1<`)).join('')}</span>${al?'<i class="pt g-crit"></i>':''}<span class="seta">${ic('seta','s')}</span></button>
@@ -793,12 +819,15 @@ function previa(d,inline){const g=E.esc[d],[D,N]=quarto(d),qhOk=!(g.gua[0].qh===
 const HBASE=JSON.parse(JSON.stringify(novoEstado().horas));
 const POOL=(()=>{const n=new Set();Object.values(G).forEach(g=>['abt','ur','gua','rad'].forEach(k=>Array.isArray(g[k])&&g[k].forEach(x=>n.add(x))));SBP.forEach(x=>n.add(x));['Sd BM Viana','Sd BM Galvão','Cb BM Dias','Sd BM Moura'].forEach(x=>n.add(x));HBASE.forEach(h=>n.delete(h.quem));return [...n].slice(0,36)})();
 const HIN=POOL.map((n,i)=>[n,141+((i*7919)%19)]);
+function horasPior(EH){return EH.filter(h=>h.cat==='abaixo').sort((a,b)=>a.h-b.h)[0]||EH[0]}
+function horasTit(EH){if(!EH.length)return `<h2>Todos fecham o mês dentro da faixa</h2>`;const w=horasPior(EH);
+ return `<h2>${EH.length} ${EH.length>1?'vão':'vai'} fechar o mês fora da faixa</h2><span class="small">O caso mais sério é o ${w.quem}: ${w.txt.replace(' · ',', ')}. ${w.sug.charAt(0).toUpperCase()+w.sug.slice(1)} resolve${/plantões/.test(w.sug)?'m':''}.</span>`}
 function rHoras(){const EH=UI.vazio?[]:E.horas;const c={abaixo:0,extra:0,meta:0};EH.forEach(h=>c[h.cat]++);const fx=42-EH.length;
  const pos=h=>Math.max(0,Math.min(100,(h-100)));
  const pontos=[...HIN.map(([n,h])=>({n,h,cl:'in'})),...HBASE.map((b,k)=>{const at=EH.find(x=>x.id===b.id);return at?{n:b.quem,h:b.h,cl:b.cat}:{n:b.quem,h:146+k*2,cl:'in ok'}})];
  const pilha={};pontos.forEach(p=>{const b=Math.round(p.h/1.6);p.y=(pilha[b]=(pilha[b]||0)+1)-1});
  const lista=UI.horasTodas?EH:[...EH].sort((a,b)=>Math.abs(b.h-150)-Math.abs(a.h-150)).slice(0,3);
- return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Horas do mês · faixa 140h–160h · meta por função</span><h2>Projeção para 31/12 com a escala atual</h2></div><button class="btn" data-go="pendencias-horas">Ver em Pendências ${ic('seta','s')}</button></div>
+ return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Horas do mês · faixa 140h–160h · meta por função</span>${horasTit(EH)}</div><button class="btn" data-go="pendencias-horas">Ver em Pendências ${ic('seta','s')}</button></div>
  <div class="horas-in"><div style="display:flex;flex-direction:column;gap:12px">
  <div class="regua" role="img" aria-label="Cada ponto é um militar, de 100h a 200h no mês"><div class="faixa-h" style="left:40%;width:20%"><span>faixa</span></div><div class="meta-h" style="left:80%"><span>meta 180h</span></div>
   ${pontos.map(p=>`<button class="pto ${p.cl}" style="left:${pos(p.h)}%;bottom:${10+p.y*11}px" title="${p.n} · ${p.h}h" aria-label="${p.n}, ${p.h}h" data-mil="${p.n}" data-mh="${p.h}"></button>`).join('')}
@@ -885,17 +914,18 @@ function abreDiaHist(k){const [,mm,dd]=k.split('-').map(Number),x=diaGen(mm-1,dd
  ${x.passado?`<span class="small">Correções em ciclo encerrado exigem justificativa e geram uma retificação. Se o relatório já teve visto, volta para novo visto.</span><button class="btn" data-a="soon:Corrigir com justificativa">Corrigir com justificativa</button>`:`<button class="btn br" data-a="soon:Rascunho do ciclo 2">Abrir no rascunho ${ic('seta','s')}</button>`}`)}
 
 function rFadiga(){const L=UI.vazio?[]:E.fad;
- return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Risco de fadiga · próximos 7 dias</span><h2>${L.length?`${L.length} ${L.length>1?'militares':'militar'} em atenção`:'Ninguém em risco'}</h2></div><button class="lk" data-a="soon:Regras de fadiga">regras da unidade</button></div>
+ return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Risco de fadiga · próximos 7 dias</span><h2>${L.length?`${L[0].quem.replace(/^.*?BM /,'')} pode entrar cansado no plantão`:'Ninguém em risco'}</h2>${L.length>1?`<span class="small">E mais ${L.length-1} ${L.length>2?'militares':'militar'} em atenção nos próximos 7 dias.</span>`:''}</div><button class="lk" data-a="soon:Regras de fadiga">regras da unidade</button></div>
  <span class="small">Regras configuráveis: no máximo 3 plantões de 24h seguidos, 24h de folga depois e 12h de descanso mínimo entre serviços.</span>
  ${L.length?L.map(x=>`<div class="at fz"><i class="pt g-${x.g}" style="margin-top:6px"></i><div class="tx"><b>${x.quem} · ${x.t}</b><span class="sb">${x.s}</span><span class="sug">Sugestão: ${x.sug}</span><div class="lin" style="gap:6px;margin-top:8px">${btn('Aplicar',`fad:${x.id}`,'br')}${btn('Ver o militar',`soon:Ficha do militar`)}</div></div></div>`).join(''):`<div class="vazio" style="padding:18px">${ic('check')}<b>Descanso em dia</b>Ninguém passa das regras de fadiga com a escala atual.</div>`}</div>`}
 const CMPC=['out 1','out 2','nov 1','nov 2','dez 1'],CMPN=['Ciclo 1 de outubro','Ciclo 2 de outubro','Ciclo 1 de novembro','Ciclo 2 de novembro','Ciclo 1 de dezembro (até hoje)'];
 const CMP=[['Furos na escala','',[9,7,6,4,1]],['Permutas','',[12,9,11,7,1]],['Tempo médio para cobrir um furo','h',[6.5,4.2,3.1,2.4,1.1]],['Militares com hora extra','',[5,4,4,2,2]],['Diferença de noturnos entre militares','',[4,3,3,2,2]]];
+function cmpTit(){const v=CMP[0][2],d=Math.round((v[3]-v[2])/v[2]*100);return d<0?`Sim: novembro teve ${-d}% menos furos`:d>0?`Atenção: novembro teve ${d}% mais furos`:'Novembro ficou igual a outubro em furos'}
 function rComparar(){const fmt=(v,u)=>String(v).replace('.',',')+(u?u:'');
  const lin=([n,u,v])=>{const mx=Math.max(...v),a=v[2],b=v[3],dif=a?Math.round((b-a)/a*100):0;
   return `<div class="cmp-l"><div class="cmp-n"><b>${n}</b><span class="small">${dif<0?`caiu ${-dif}%`:dif>0?`subiu ${dif}%`:'igual'} do ciclo 1 para o 2 de novembro</span></div>
-  <div class="cmp-b" role="img" aria-label="${n}: ${v.map((x,i)=>CMPC[i]+' '+fmt(x,u)).join(', ')}">${v.map((x,i)=>`<span class="cb ${i===3?'ult':''} ${i===4?'parc':''}" style="height:${Math.max(6,x/mx*100)}%" data-tip="${CMPN[i]}: ${fmt(x,u)}"></span>`).join('')}</div>
+  <div class="cmp-b" role="img" aria-label="${n}: ${v.map((x,i)=>CMPC[i]+' '+fmt(x,u)).join(', ')}">${v.map((x,i)=>`<span class="cb ${i===3?'ult':''} ${i===4?'parc':''}" style="height:${Math.max(6,x/mx*100)}%" data-tip="${CMPN[i]}: ${fmt(x,u)}">${i===3&&n===CMP[0][0]&&x===Math.min(...v.slice(0,4))?'<em class="anota">menor do ano</em>':''}</span>`).join('')}</div>
   <b class="cmp-v">${fmt(b,u)}</b></div>`};
- return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Comparar ciclos · os últimos 5</span><h2>A escala está melhorando?</h2></div><button class="btn" data-cmptab="1">${UI.cmpTab?'Ver gráfico':'Ver em tabela'}</button></div>
+ return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Comparar ciclos · os últimos 5</span><h2>${cmpTit()}</h2></div><button class="btn" data-cmptab="1">${UI.cmpTab?'Ver gráfico':'Ver em tabela'}</button></div>
  ${UI.cmpTab?`<div class="sem-w"><table class="cmp-t"><thead><tr><th></th>${CMPC.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CMP.map(([n,u,v])=>`<tr><th>${n}</th>${v.map(x=>`<td>${fmt(x,u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
  :`<div class="cmp">${CMP.map(lin).join('')}<div class="cmp-l cmp-x"><span></span><div class="cmp-b">${CMPC.map(c=>`<span>${c}</span>`).join('')}</div><span></span></div></div>`}
  <span class="small">Valor em destaque: ciclo 2 de novembro, o último encerrado. O ciclo 1 de dezembro ainda está no dia 1, e a barra dele aparece tracejada. Em todos os números, menor é melhor.</span></div>`}
@@ -904,7 +934,18 @@ const RB={fadiga:rFadiga,comparar:rComparar,ciclo:rCiclo,agora:rAgora,caixas:rCa
 /* ---------- novidades, avisos e paleta de comandos ---------- */
 const NOV=[['18:52','Sd BM Nunes pediu impedimento para sex 04/12 (consulta médica)','pend:impedimentos','afast'],['19:10','Sd BM Gomes e Sd BM Braga fecharam uma permuta (03 ⇄ 04/12)','pend:permutas','troca'],['19:40','Sobreaviso acionado: Sd BM Assis, ocorrência 2026-12031','dia:01','sino'],['21:02','Atestado do Cb BM Rocha lançado (01 e 02/12)','dia:01','afast'],['21:30','Sd BM Ventura pediu impedimento para sáb 05/12 (curso)','pend:impedimentos','afast']];
 const ANTIGOS=[['ontem 17:20','5 militares leram a escala divulgada do ciclo 1','pend:leitura','olho'],['ontem 14:05','Rascunho do ciclo 2 gerado (geração nº 4)','soon:Rascunho do ciclo 2','escala'],['ontem 09:12','Operação Verão: 7 candidatos para 3 vagas','pend:extra','mais']];
-function rNovidades(){if(UI.novOk)return '';return `<div class="nov entra"><span class="pt g-br"></span><span class="tx"><b>Desde a sua última visita</b> (ontem, 18:40): 2 pedidos de impedimento · 1 permuta fechada · 1 atestado · 1 sobreaviso acionado</span><button class="btn pq" data-avisos="1">Ver o que mudou</button><button class="mv" data-novx="1" aria-label="Dispensar">${ic('x','s')}</button></div>`}
+const NOV_TX='2 pedidos de impedimento, 1 permuta fechada, 1 atestado e 1 sobreaviso acionado';
+function frase(t,tp){if(tp==='impedimentos'){const [q,d,st]=t.split(' · ');return `o ${q} pede impedimento para ${d.toLowerCase()} na ${st}`}if(tp==='permutas')return `há uma permuta para aprovar: ${t}`;if(tp==='horas')return `${t.charAt(0).toLowerCase()+t.slice(1)}`;const m=t.match(/^(.+?) sem (.+?) · (.+)$/);return m?`${/^(UR|ABT|Guarita|Sala)/.test(m[1])?'a ':''}${m[1]} está sem ${m[2]} ${m[3]}`:t.charAt(0).toLowerCase()+t.slice(1)}
+function rLede(){const at=atencao(),nf=itens('furos').length,i=at[0];
+ let txt,cta='';
+ if(!i)txt=`Tudo em dia. Nenhum furo, pedido ou permuta esperando por você até a prévia de 09/12.`;
+ else{const nome=(i.sug||'').match(/^Sugestão: ([^,]+),/);const resto=nf-(i.ver==='pendencias-furos'?1:0);
+  txt=`A noite está coberta, mas <mark>${frase(i.t,(i.ver||'').split('-')[1])}</mark>. ${i.ver==='pendencias-furos'?`${nome?`Escalando o ${nome[1]} agora, `:'Resolvendo isso agora, '}${resto?`restam <b>${resto} ${resto>1?'furos':'furo'}</b> até a prévia de 09/12.`:'não sobra nenhum furo até a prévia de 09/12.'}`:resto?`Depois disso, ainda há <b>${resto} ${resto>1?'furos':'furo'}</b> até a prévia de 09/12.`:'Depois disso, não sobra nenhum furo até a prévia de 09/12.'}`;
+  const b=(i.acs.match(/<button[^>]*class="btn[^"]*br[^"]*"[^>]*>[\s\S]*?<\/button>/)||[''])[0];
+  cta=b.replace(/<\/span>/,'').replace(/(<button[^>]*>)/,`$1${ic('check','s')}`).replace(/ pq\b/,'');}
+ return `<div class="lede entra"><div class="lede-t"><span class="r">Resumo da noite · ${AGORA}</span><p>${txt}</p>${UI.novOk?'':`<span class="small">Desde ontem às 18:40: ${NOV_TX}. <button class="lk" data-novx="1">dispensar</button></span>`}</div><div class="lede-a">${cta}<button class="btn" data-avisos="1">Ver o que mudou</button></div></div>`}
+function rNovidades(){return rLede()}
+function rNovidadesV(){if(UI.novOk)return '';return `<div class="nov entra"><span class="pt g-br"></span><span class="tx"><b>Desde a sua última visita</b> (ontem, 18:40): 2 pedidos de impedimento · 1 permuta fechada · 1 atestado · 1 sobreaviso acionado</span><button class="btn pq" data-avisos="1">Ver o que mudou</button><button class="mv" data-novx="1" aria-label="Dispensar">${ic('x','s')}</button></div>`}
 function abreAvisos(){UI.lido=true;render();const li=(x,novo)=>`<button class="av-li" data-a="${x[2]}">${ic(x[3],'s')}<span class="tx"><b>${x[1]}</b><span class="small">${x[0]}${novo?' · novo':''}</span></span>${ic('seta','s')}</button>`;
  abreGav(`<div class="lin esp"><div><div class="eyebrow">1º GBM · últimas 24 horas</div><h1 style="font-size:24px">Avisos</h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
  <span class="r">Desde a sua última visita</span>${NOV.slice().reverse().map(x=>li(x,1)).join('')}<span class="r" style="margin-top:6px">Antes</span>${ANTIGOS.map(x=>li(x,0)).join('')}
@@ -945,8 +986,8 @@ const RECOLHIVEIS=new Set(['horas','comparar','fadiga','equidade','banco','feria
 function autoVis(){const [h,m]=AGORA.split(':').map(Number),x=h*60+m;if(x>=450&&x<480)return{n:'Passagem',prox:'08:00',ic:'sol',v:'dia'};if(x>=480&&x<1320)return{n:'Pendências',prox:'22:00',ic:'sol',v:'padrao'};return{n:'Noite',prox:'07:30',ic:'lua',v:'padrao'}}
 const TAREFAS=['descubra quem está no plantão agora na UR-03','aprove a permuta entre o Sd BM Gomes e o Sd BM Braga','cubra o furo da UR-03 de hoje com a sugestão do app','veja como ficou o ciclo 1 de outubro','deixe o bloco Horas aberto no painel'];
 const mmss=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};let testeInt;
-function rRecolhido(k){let sum='';if(k==='horas'){const EH=UI.vazio?[]:E.horas,c={abaixo:0,extra:0,meta:0};EH.forEach(h=>c[h.cat]++);sum=`${EH.length} fora da faixa <span>· ${c.abaixo} abaixo do mínimo · ${c.extra} com hora extra · ${c.meta} acima da meta</span>`}
- if(k==='comparar')sum=`Novembro melhorou <span>· furos −33% · permutas −36% · tempo para cobrir furo −23%</span>`;
+function rRecolhido(k){let sum='';if(k==='horas'){const EH=UI.vazio?[]:E.horas,c={abaixo:0,extra:0,meta:0};EH.forEach(h=>c[h.cat]++);const w=horasPior(EH);sum=EH.length?`${EH.length} ${EH.length>1?'vão':'vai'} fechar o mês fora da faixa <span>· o mais sério é o ${w.quem}, ${w.txt.split(' · ')[0]}</span>`:'Todos fecham o mês dentro da faixa'}
+ if(k==='comparar')sum=`${cmpTit()} <span>· e os furos foram cobertos 23% mais rápido</span>`;
  return `<div class="c rec"><div><span class="r">${BL[k][0]}</span><b class="rec-s">${sum}</b></div><button class="btn" data-abrebl="${k}">Mostrar ${ic('seta','s')}</button></div>`}
 
 const QS=location.search;let AV=autoVis();
