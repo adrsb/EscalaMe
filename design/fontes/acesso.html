@@ -68,6 +68,11 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .relogio b{display:block;font:700 34px/1.05 Sora;letter-spacing:-.02em;text-shadow:0 0 18px rgba(255,255,255,.35)}
 .relogio .pilha span{display:block;font:500 11.5px Inter;color:rgba(255,255,255,.85);margin-top:2px}
 .ponteiro{transform-origin:100px 100px;transition:transform var(--dur) var(--curva)}
+.lembra{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--suave);margin:-2px 0 0}
+.lembra .tg{position:relative;width:34px;height:20px;border-radius:999px;background:var(--borda);transition:background .25s ease;flex:none}
+.lembra .tg::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.lembra.on .tg{background:var(--brasa2)}.lembra.on .tg::after{transform:translateX(14px)}
+.mini{font-size:12px;color:var(--fraco);text-align:center;max-width:340px;line-height:1.4}
 /* motion: entrada da página, foco, digitação, botão (vídeo da tela) */
 .card{transition:opacity .7s ease,transform 1s var(--curva)}
 .pre .card{opacity:0;transform:translateY(28px) scale(.97)}
@@ -117,7 +122,7 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 </style></head><body>
 <svg class="bg" id="bg" width="1440" height="900"></svg>
 <span class="marca"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5"/></svg></i>EscalaMe</span>
-<div class="topo"><span class="pill">1º GBM · Corpo de Bombeiros Militar</span></div>
+<div class="topo"><span class="pill">Corpo de Bombeiros Militar</span></div>
 <div class="card">
  <div class="forms" id="forms">
   <div class="fm f-ent" id="fEnt">
@@ -126,8 +131,9 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
    <div class="in f" id="mat"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span class="tx">123.456-7</span><i class="car"></i></div>
    <label>Senha</label>
    <div class="in" id="sen"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="tx ph">••••••••••</span><i class="car"></i><svg class="olho" viewBox="0 0 24 24" style="margin-left:auto"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+   <div class="lembra" id="lembra"><i class="tg"></i><span>Manter conectado neste aparelho</span></div>
    <div class="btn" id="bEnt"><i class="gira"></i><span>Entrar</span></div>
-   <div class="links"><a>Esqueci a senha</a><span>Recebeu um convite? <a onclick="alterna()">Primeiro acesso</a></span></div>
+   <div class="links"><a>Esqueci a senha</a><span class="mini">O link para criar uma nova senha vai para o seu e&#8209;mail cadastrado.</span></div>
   </div>
   <div class="fm f-pri" id="fPri">
    <h1>Criar sua senha</h1><p class="sub">Convite do 1º GBM para Sd BM Costa.</p>
@@ -197,6 +203,7 @@ window.demo={
  tecla(id,c){const t=tx(id);t.textContent+=c;if(id==='nsen')this.forca(t.textContent.length)},
  forca(n){const on=n>=12?3:n>=8?2:n>=4?1:0;document.querySelectorAll('#forca i').forEach((i,k)=>i.classList.toggle('on',k<on));
   const d=document.getElementById('dica');if(d)d.textContent=n===0?'Mínimo de 12 caracteres, com número e símbolo':on<3?'Continue: '+n+' de 12 caracteres':'Senha forte · 12 caracteres, número e símbolo'},
+ lembra(v){document.getElementById('lembra').classList.toggle('on',v)},
  olho(v){const o=document.querySelector('.olho');o.classList.toggle('on',v);tx('sen').textContent=v?'Plantao#2026':'••••••••••••'},
  aperta(id){document.getElementById(id).classList.add('ap')},
  solta(id){const b=document.getElementById(id);b.classList.remove('ap');b.classList.add('vai');b.querySelector('span').dataset.t=b.querySelector('span').textContent;b.querySelector('span').textContent=id==='bEnt'?'Entrando…':'Criando…'},
