@@ -363,6 +363,43 @@ button.pto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .amostra .lk{font-size:11.5px}
 .toast button[hidden]{display:none}
 .sem th.rot,.sem .rot-h{box-shadow:-8px 0 0 4px var(--cartao),10px 0 10px -10px rgba(0,0,0,.55)}
+
+/* histórico e mês */
+.navp{display:inline-flex;gap:6px;align-items:center}
+.navp .bt{width:30px;height:30px;font:600 16px/1 var(--t);color:var(--tinta)}
+.navp .bt:disabled{opacity:.35;cursor:default}
+.navp select{appearance:none;-webkit-appearance:none;background:var(--cartao2);border:1px solid var(--linha);border-radius:999px;padding:6px 14px;font:600 12px var(--t);color:var(--tinta);cursor:pointer;max-width:240px}
+.c-pm{background:var(--brasa-s);color:var(--brasa-t)}
+.c-cob{background:var(--ok-s);color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ambar)}
+.hist-b{display:flex;gap:10px;align-items:center;padding:9px 14px;border-radius:14px;background:var(--cartao2);border:1px solid var(--linha);font-size:12.5px;color:var(--suave)}
+.hist-b b{color:var(--tinta)}
+.hist-b.rasc{background:var(--ambar-s);color:var(--ambar-t);border-color:transparent}.hist-b.rasc b{color:inherit}
+.sem.hist td{cursor:pointer}.sem.hist td:hover .ch{filter:brightness(1.2)}
+.mcics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.mcic-b{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;text-align:left;padding:10px 14px;border-radius:14px;background:var(--cartao2);border:1px solid var(--linha);border-left:4px solid var(--noite-t)}
+.mcic-b.cic2{border-left-color:var(--brasa)}
+.mcic-b b{font:600 13px var(--t)}.mcic-b .small{grid-column:1/-1}.mcic-b svg{grid-row:1;grid-column:3;color:var(--suave)}
+.mes{display:flex;flex-direction:column;gap:6px}
+.msem,.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.msem span{font:600 10.5px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.06em;padding-left:4px}
+.mc{position:relative;min-height:92px;display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:left;padding:8px 9px 9px;border-radius:14px;background:var(--cartao2);border:1px solid var(--linha);border-top:3px solid var(--noite-t);transition:transform .15s,border-color .15s}
+.mc.cic2{border-top-color:var(--brasa)}
+.mc:hover{transform:translateY(-2px);border-color:var(--suave)}
+.mc.pas{opacity:.82}
+.mc.fds,.mc.fer{background-image:var(--listra)}
+.mc.hj{outline:2px solid var(--brasa);outline-offset:1px}
+.mtop{display:flex;align-items:center;gap:6px}
+.mn{font:600 16px var(--d)}
+.mhj{font:700 9px var(--t);text-transform:uppercase;color:var(--brasa-t)}
+.mg{margin-left:auto;font:600 10px var(--t);color:var(--suave);background:var(--cartao);border:1px solid var(--linha);border-radius:6px;padding:1px 5px}
+.mcic{font:600 9.5px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.mf{font:600 10px var(--t);color:var(--brasa-t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdots{display:flex;gap:3px;margin-top:auto}
+.mdots i{width:8px;height:8px;border-radius:50%}
+.mdots i.c-ok,.mdots i.c-cob{background:var(--ok)}.mdots i.c-crit{background:var(--crit)}.mdots i.c-am{background:var(--ambar)}.mdots i.c-qh{background:var(--noite-t)}.mdots i.c-ap{background:var(--apoio-t)}.mdots i.c-pm{background:var(--brasa-t)}
+.mal{font:600 10px var(--t);color:var(--crit)}.mev{font:500 10px var(--t);color:var(--suave)}
+.leg i{display:inline-block;vertical-align:-1px}
+@media (max-width:760px){.msem,.mgrid{gap:3px}.mc{min-height:58px;padding:5px 4px;border-radius:10px;gap:2px}.mn{font-size:13px}.mg,.mcic,.mf,.mev,.mal,.mhj{display:none}.mdots{gap:2px;flex-wrap:wrap}.mdots i{width:5px;height:5px}.msem span{font-size:9px;padding:0;text-align:center}.navp select{max-width:170px}}
 @media (max-width:760px){.tudo-ok{grid-template-columns:1fr;gap:12px}}
 </style>
 
@@ -455,7 +492,7 @@ function novoEstado(){
   leit:['Cb BM Farias','Sd BM Paiva','Sd BM Sales','Sd BM Xavier','Sd BM Rangel']};
 }
 let E=novoEstado();
-const UI={semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
+const UI={per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
 
 /* ---------- configuração do painel ---------- */
 const BL={ciclo:['Faixa do ciclo',[8,12]],agora:['Agora no plantão',[4,6]],caixas:['O que precisa de você (caixas e atenção agora)',[12]],
@@ -595,9 +632,9 @@ function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=
  ${resto>0?`<button class="btn" style="margin-top:auto" data-go="pendencias-${f||'furos'}">Ver mais ${resto} em Pendências ${ic('seta','s')}</button>`:''}</div></div></div>`}
 function chip(d,s){const e=estadoSet(d,s);return `<span class="ch ${e.c}">${e.t}</span>`}
 function chipSob(d){const n=SOBR[d]||[];return `<span class="ch c-sb" title="${n.join(', ')}">${n.map(ini).join(' · ')}</span>`}
-function rSemana(){const estreito=innerWidth<=760,DD=DIAS.slice(0,UI.ndias);if(!DD.some(x=>x[0]===UI.semDia))UI.semDia=HOJE;const SD=UI.semDia;
- const tog=`<div class="seg" role="group" aria-label="Período">${[[7,'7 dias'],[15,'Ciclo 1 inteiro']].map(([n,t])=>`<button class="${UI.ndias===n?'on':''}" data-ndias="${n}">${t}</button>`).join('')}</div>`;
- const tit=`<div><span class="r">${UI.ndias===7?'Hoje e próximos 6 dias':'Ciclo 1 · 01 a 15/12'}</span><h2>Composição por setor</h2></div>`;
+function rSemana(){if(UI.per==='mes')return rMes();if(UI.per==='ciclo'&&UI.cic!==CIC_ATUAL)return rCicHist(CICLOS[UI.cic]);UI.ndias=UI.per==='7'?7:15;const estreito=innerWidth<=760,DD=DIAS.slice(0,UI.ndias);if(!DD.some(x=>x[0]===UI.semDia))UI.semDia=HOJE;const SD=UI.semDia;
+ const tog=togSem();
+ const tit=`<div><span class="r">${UI.ndias===7?'Hoje e próximos 6 dias':'Ciclo 1 de dezembro · em andamento'}</span><h2>Composição por setor</h2></div>`;
  if(estreito)return `<div class="c"><div class="lin esp" style="flex-wrap:wrap">${tit}${tog}</div>
  <div class="col" style="display:flex;flex-direction:column;gap:8px">${DD.map(([d,s])=>{const ab=UI.aberto[d],al=furos().some(f=>f.d===d)||E.imp.some(p=>p.dia===d);
   return `<div class="dia-m ${d===HOJE?'hoje':''} ${ab?'aberto':''} ${FDS(d)||FERIADO[d]?'fds':''}"><button data-abre="${d}" aria-expanded="${!!ab}"><span class="dd">${d===HOJE?'Hoje':s}<b>${d}</b>${FERIADO[d]?'<small>feriado</small>':''}</span><span class="chs">${SET.map(x=>chip(d,x.id).replace('class="ch ',`title="${x.n}" class="ch `).replace(/>([^<]*)</,`>${x.n.split(' ')[0]} · $1<`)).join('')}</span>${al?'<i class="pt g-crit"></i>':''}<span class="seta">${ic('seta','s')}</span></button>
@@ -646,6 +683,74 @@ const OPC={equidade:()=>`<div class="c"><span class="r">Equidade do ciclo</span>
  sobreaviso:()=>`<div class="c"><span class="r">Sobreaviso do ciclo</span><h3>6 militares do ciclo 2</h3>${DIAS.slice(0,4).map(([d,s])=>`<div class="kv"><span>${s} ${d}</span><b>${SOBR[d].map(sob).join(', ')}</b></div>`).join('')}<span class="small">1 acionamento no ciclo (01/12, 19:40)</span></div>`,
  mensagem:()=>`<div class="c"><div class="lin esp"><span class="r">Mensagem do plantão</span><button class="btn pq" data-copia="1">${ic('wa','s')}Copiar</button></div><div class="msg-p" id="msgp">${msgPlantao('02')}</div></div>`};
 function msgPlantao(d){const g=E.esc[d];return `*Plantão de ${NOMED[d][2].toLowerCase()}, ${d}/12 · 08:00 → 08:00*\n${SET.filter(s=>s.id!=='apo').map(s=>`${s.n}: ${g[s.id].map(x=>x.m?sob(x.m):x.qh?'quarto de hora':x.qh===false?'quarto a gerar':'(vaga)').join(', ')}`).join('\n')}\nXerife: ${g.abt[0].m}\nSobreaviso: ${SOBR[d].join(', ')}`}
+
+/* ---------- ciclos anteriores e mês inteiro ---------- */
+const MESN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEMC=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],SEMCL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const FER_ANO={'2026-10-12':'N. Sra. Aparecida','2026-11-02':'Finados','2026-11-15':'Proclamação da República','2026-11-20':'Consciência Negra','2026-12-08':'feriado municipal','2026-12-25':'Natal'};
+const CICLOS=[['out1',9,1,15,'enc'],['out2',9,16,31,'enc'],['nov1',10,1,15,'enc'],['nov2',10,16,30,'enc'],['dez1',11,1,15,'atual'],['dez2',11,16,31,'rasc']].map(([id,m,i,f,st])=>({id,a:2026,m,i,f,st,n:`Ciclo ${i===1?1:2} de ${MESN[m]}`}));
+const CIC_ATUAL=4,MESES=[9,10,11];
+const STN={enc:'encerrado',atual:'em andamento',rasc:'rascunho'};
+const dkey=(m,d)=>`2026-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const hsh=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const RASC_FURO={'2026-12-18':'ur','2026-12-22':'abt','2026-12-24':'rad','2026-12-31':'abt'};
+const nomesSet=(gr,sid)=>{const v=G[gr][sid];return v==='QH'?null:v};
+function diaGen(m,d){const t=Date.UTC(2026,m,d),off=Math.round((t-Date.UTC(2026,11,1))/864e5),gr='ABCDE'[((off%5)+5)%5],k=dkey(m,d),h=hsh(k),wd=new Date(t).getUTCDay();
+ const passado=off<0,cur=off>=0&&off<15,rasc=off>=15,dd=String(d).padStart(2,'0');const st={},ev=[],mud={};
+ SET.forEach((x,i)=>{if(cur){st[x.id]=estadoSet(dd,x.id);return}
+  const v=G[gr][x.id];let c='c-ok',tx;
+  if(x.id==='apo'){c='c-ap';tx='apoio'}else if(v==='QH'){c='c-qh';tx='quarto'}else tx=`${v.length}/${v.length}`;
+  if(passado&&v!=='QH'&&x.id!=='apo'){if(x.id==='ur'&&hsh(k+'cob')%11===0){c='c-cob';tx='coberto';mud[x.id]='cob';ev.push('Furo na UR-03 coberto por substituto')}else if(hsh(k+x.id+'pm')%10===0){c='c-pm';tx='permuta';mud[x.id]='pm';ev.push(`Permuta no ${x.n}`)}}
+  if(rasc&&RASC_FURO[k]===x.id){c='c-crit';tx=`${v.length-1}/${v.length}`;mud[x.id]='furo';ev.push(`Furo no ${x.n}`)}
+  st[x.id]={c,t:tx}});
+ const sobr=cur&&SOBR[dd]?SOBR[dd]:[SBP[h%8],SBP[(h>>5)%8===h%8?(h%8+3)%8:(h>>5)%8]];
+ return {k,m,d,dd,off,gr,wd,st,ev,mud,sobr,fer:FER_ANO[k],fds:wd===0||wd===6,passado,cur,rasc}}
+const diasCic=c=>Array.from({length:c.f-c.i+1},(_,j)=>diaGen(c.m,c.i+j));
+function resumoCic(c){const L=diasCic(c),pm=L.reduce((a,x)=>a+Object.values(x.mud).filter(v=>v==='pm').length,0),cob=L.reduce((a,x)=>a+Object.values(x.mud).filter(v=>v==='cob').length,0),fu=L.reduce((a,x)=>a+Object.values(x.mud).filter(v=>v==='furo').length,0);
+ if(c.st==='rasc')return [`Rascunho · geração nº 4 · ${fu} furos · prévia em 09/12`,'s-am'];
+ if(c.st==='atual')return ['Em andamento · dia 1 de 15','s-ok'];
+ const fx=42-(hsh(c.id)%3);return [`Encerrado · ${pm} permutas · ${cob} ${cob===1?'furo coberto':'furos cobertos'} · ${fx} de 42 fecharam na faixa · visto do comandante em ${String(c.f===15?16:1).padStart(2,'0')}/${String((c.f===15?c.m:c.m+1)%12+1).padStart(2,'0')}`,'s-ne']}
+function togSem(){const per=UI.per;let nav='';
+ if(per==='ciclo')nav=`<div class="navp"><button class="bt" data-cic="-1" ${UI.cic===0?'disabled':''} aria-label="Ciclo anterior">‹</button><select data-selcic="1" aria-label="Escolher o ciclo">${CICLOS.map((c,i)=>`<option value="${i}" ${i===UI.cic?'selected':''}>${c.n} · ${STN[c.st]}</option>`).join('')}</select><button class="bt" data-cic="1" ${UI.cic===CICLOS.length-1?'disabled':''} aria-label="Próximo ciclo">›</button></div>`;
+ if(per==='mes')nav=`<div class="navp"><button class="bt" data-mesn="-1" ${UI.mes===0?'disabled':''} aria-label="Mês anterior">‹</button><select data-selmes="1" aria-label="Escolher o mês">${MESES.map((m,i)=>`<option value="${i}" ${i===UI.mes?'selected':''}>${MESN[m][0].toUpperCase()+MESN[m].slice(1)} de 2026</option>`).join('')}</select><button class="bt" data-mesn="1" ${UI.mes===MESES.length-1?'disabled':''} aria-label="Próximo mês">›</button></div>`;
+ return `<div class="lin" style="flex-wrap:wrap;gap:8px">${nav}<div class="seg" role="group" aria-label="Período">${[['7','7 dias'],['ciclo','Ciclo'],['mes','Mês']].map(([k,t])=>`<button class="${per===k?'on':''}" data-per="${k}">${t}</button>`).join('')}</div></div>`}
+const legH=()=>`<div class="leg"><span><i style="background:var(--ok-s)"></i>completo</span><span><i style="background:var(--brasa-s)"></i>teve permuta</span><span><i style="background:var(--ok-s);box-shadow:inset 0 0 0 1.5px var(--ambar)"></i>furo coberto</span><span><i style="background:var(--crit-s)"></i>falta gente</span><span><i style="background:var(--noite-s)"></i>quarto de hora</span><span><i style="background:var(--apoio-s)"></i>apoio externo</span></div>`;
+function rCicHist(c){const L=diasCic(c),[rs,sc]=resumoCic(c),estreito=innerWidth<=760;
+ const tit=`<div><span class="r">${c.n} · ${String(c.i).padStart(2,'0')} a ${c.f}/${String(c.m+1).padStart(2,'0')}</span><h2>Composição por setor</h2></div>`;
+ const faixa=`<div class="hist-b ${c.st}">${ic(c.st==='rasc'?'escala':'hist','s')}<span><b>${c.st==='rasc'?'Rascunho, ainda não enviado aos militares.':'Ciclo encerrado, somente leitura.'}</b> ${rs.split(' · ').slice(1).join(' · ')}</span></div>`;
+ if(estreito)return `<div class="c semc"><div class="lin esp" style="flex-wrap:wrap">${tit}${togSem()}</div>${faixa}<div class="col" style="display:flex;flex-direction:column;gap:8px">${L.map(x=>`<div class="dia-m ${x.fds||x.fer?'fds':''}"><button data-hdia="${x.k}"><span class="dd">${SEMC[x.wd]}<b>${x.dd}</b>${x.fer?'<small>feriado</small>':''}</span><span class="chs">${SET.map(z=>`<span class="ch ${x.st[z.id].c}" title="${z.n}">${z.n.split(' ')[0]} · ${x.st[z.id].t}</span>`).join('')}</span><span class="seta">${ic('seta','s')}</span></button></div>`).join('')}</div>${legH()}</div>`;
+ const cls=x=>[x.fds?'fds':'',x.fer?'fer':''].join(' ');
+ return `<div class="c semc"><div class="lin esp" style="flex-wrap:wrap">${tit}<div class="lin" style="flex-wrap:wrap"><span class="small so-pc">clique num dia para ver quem trabalhou</span>${togSem()}</div></div>${faixa}
+ <div class="sem-w"><table class="sem d15 hist"><colgroup><col style="width:118px">${'<col>'.repeat(L.length)}</colgroup>
+ <thead><tr><th class="rot-h"></th>${L.map(x=>`<th class="${cls(x)}"><button data-hdia="${x.k}" aria-label="Ver ${SEMCL[x.wd]}, ${x.dd}/${String(x.m+1).padStart(2,'0')}">${SEMC[x.wd]}<b>${x.dd}</b>${x.fer?'<small class="fer-t">feriado</small>':''}</button></th>`).join('')}</tr></thead>
+ <tbody>${SET.map(z=>`<tr><th class="rot">${z.n}<small>${z.t}</small></th>${L.map(x=>`<td class="${cls(x)}" data-hdia="${x.k}"><span class="ch ${x.st[z.id].c}">${x.st[z.id].t}</span></td>`).join('')}</tr>`).join('')}
+ <tr><th class="rot">Sobreaviso<small>de cada dia</small></th>${L.map(x=>`<td class="${cls(x)}" data-hdia="${x.k}"><span class="ch c-sb" title="${x.sobr.join(', ')}">${x.sobr.map(ini).join(' · ')}</span></td>`).join('')}</tr></tbody></table></div>${legH()}</div>`}
+function rMes(){const m=MESES[UI.mes],n=new Date(Date.UTC(2026,m+1,0)).getUTCDate(),lead=(new Date(Date.UTC(2026,m,1)).getUTCDay()+6)%7;
+ const L=Array.from({length:n},(_,j)=>diaGen(m,j+1)),cics=CICLOS.filter(c=>c.m===m);
+ const cel=x=>{const al=Object.values(x.st).some(z=>z.c==='c-crit');const nev=x.cur?0:x.ev.length;
+  return `<button class="mc ${x.d<=15?'cic1':'cic2'} ${x.fds?'fds':''} ${x.fer?'fer':''} ${x.cur&&x.dd===HOJE?'hj':''} ${x.passado?'pas':''}" data-mdia="${x.k}" aria-label="${SEMCL[x.wd]}, ${x.dd}/${String(m+1).padStart(2,'0')}${x.fer?', '+x.fer:''}">
+  <span class="mtop"><span class="mn">${x.d}</span>${x.cur&&x.dd===HOJE?'<span class="mhj">hoje</span>':''}<span class="mg" title="Grupo do plantão">${x.gr}</span></span>
+  ${x.d===1||x.d===16?`<span class="mcic">Ciclo ${x.d===1?1:2}</span>`:''}${x.fer?`<span class="mf">${x.fer}</span>`:''}
+  <span class="mdots">${SET.map(z=>`<i class="${x.st[z.id].c}" title="${z.n}: ${x.st[z.id].t}"></i>`).join('')}</span>${al?'<span class="mal">furo</span>':nev?`<span class="mev">${nev} ${nev>1?'mudanças':'mudança'}</span>`:''}</button>`};
+ return `<div class="c semc"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">${MESN[m]} de 2026 · ${cics.length} ciclos</span><h2>Mês inteiro</h2></div><div class="lin" style="flex-wrap:wrap"><span class="small so-pc">clique num dia para abrir</span>${togSem()}</div></div>
+ <div class="mcics">${cics.map(c=>{const [rs,sc]=resumoCic(c);return `<button class="mcic-b ${c.i===1?'cic1':'cic2'}" data-vercic="${CICLOS.indexOf(c)}"><b>${c.n}</b><span class="selo ${sc}">${STN[c.st]}</span><span class="small">${rs.split(' · ').slice(1).join(' · ')||String(c.i).padStart(2,'0')+' a '+c.f}</span>${ic('seta','s')}</button>`}).join('')}</div>
+ <div class="mes"><div class="msem">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}</div><div class="mgrid">${'<span></span>'.repeat(lead)}${L.map(cel).join('')}</div></div>
+ <div class="leg"><span><i style="background:var(--noite-t)"></i>ciclo 1</span><span><i style="background:var(--brasa)"></i>ciclo 2</span><span>cada ponto é um setor: <i style="background:var(--ok)"></i>completo <i style="background:var(--crit)"></i>falta gente <i style="background:var(--brasa-t)"></i>permuta <i style="background:var(--noite-t)"></i>quarto de hora <i style="background:var(--apoio-t)"></i>apoio</span><span><b style="font:600 11px var(--t);color:var(--tinta)">A–E</b> grupo do plantão</span></div></div>`}
+function abreDiaHist(k){const [,mm,dd]=k.split('-').map(Number),x=diaGen(mm-1,dd);if(x.cur){go('dia-'+x.dd);return}
+ const c=CICLOS.find(c=>c.m===x.m&&x.d>=c.i&&x.d<=c.f),alt=G['ABCDE'[('ABCDE'.indexOf(x.gr)+2)%5]];
+ const linha=(z)=>{const v=nomesSet(x.gr,z.id);if(z.id==='apo')return `<div class="kv"><span>Apoio externo</span><span>${x.rasc?'a definir':'Sd PM Andrade (matrícula 31.207)'}</span></div>`;
+  if(!v)return `<div class="kv"><span>Sentinela</span><span>quarto de hora · 16 turnos</span></div>`;
+  return z.f.map((fn,i)=>{let n=v[i],nota='';const md=x.mud[z.id];
+   if(md==='pm'&&i===z.f.length-1){nota=` <span class="selo s-br">permuta com ${sob(n)}</span>`;n=alt[z.id]&&alt[z.id]!=='QH'?alt[z.id][Math.min(i,alt[z.id].length-1)]:n}
+   if(md==='cob'&&i===0){nota=` <span class="selo s-ok">cobriu ${sob(n)}</span>`;n='Cb BM Melo'}
+   if(md==='furo'&&i===z.f.length-1)return `<div class="kv"><span>${fn}</span><span style="color:var(--crit);font-weight:600">sem ${fn.toLowerCase()}</span></div>`;
+   return `<div class="kv"><span>${fn}</span><span class="lin" style="gap:6px">${av(n,'mini-av')}${n}${nota}</span></div>`}).join('')};
+ abreGav(`<div class="lin esp"><div><div class="eyebrow">${c.n} · ${STN[c.st]} · grupo ${x.gr}</div><h1 style="font-size:24px">${SEMCL[x.wd]}, ${x.dd}/${String(x.m+1).padStart(2,'0')}</h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
+ <div class="lin" style="gap:6px;flex-wrap:wrap">${x.passado?`<span class="selo s-ne">${ic('hist','s')}somente leitura</span>`:`<span class="selo s-am">rascunho</span>`}${x.fer?`<span class="selo s-br">${x.fer}</span>`:''}</div>
+ ${SET.map(z=>`<div><span class="r">${z.n} · ${z.t}</span>${linha(z)}</div>`).join('')}
+ <div><span class="r">Sobreaviso</span>${x.sobr.map(n=>`<div class="kv"><span class="lin" style="gap:6px">${av(n,'mini-av')}${n}</span><span class="small">${x.passado&&hsh(k+n)%7===0?'acionado':'não acionado'}</span></div>`).join('')}</div>
+ ${x.ev.length?`<div><span class="r">O que mudou neste dia</span>${x.ev.map(e=>`<div class="kv"><span>${e}</span><span class="small">${x.passado?'registrado':'no rascunho'}</span></div>`).join('')}</div>`:''}
+ ${x.passado?`<span class="small">Correções em ciclo encerrado exigem justificativa e geram uma retificação. Se o relatório já teve visto, volta para novo visto.</span><button class="btn" data-a="soon:Corrigir com justificativa">Corrigir com justificativa</button>`:`<button class="btn br" data-a="soon:Rascunho do ciclo 2">Abrir no rascunho ${ic('seta','s')}</button>`}`)}
 const RB={ciclo:rCiclo,agora:rAgora,caixas:rCaixas,semana:rSemana,horas:rHoras,...OPC};
 
 /* ---------- novidades, avisos e paleta de comandos ---------- */
@@ -662,12 +767,13 @@ function resultados(q){const Q=semAc(q.trim());const r=[];
  const dias=DIAS.map(([d,s,n])=>[`${n}, ${d}/12${FERIADO[d]?' · feriado':''}`,'dia:'+d,'escala',`${d} ${d}/12 ${s} ${n}`]);
  const mil=[...new Set(DIAS.flatMap(([d])=>slots(d).filter(x=>x.m).map(x=>x.m)).concat(SBP))].map(n=>{const d=DIAS.find(([d])=>slots(d).some(x=>x.m===n));return [`${n}${d?` · escalado em ${d[0]}/12`:' · sobreaviso, ciclo 2'}`,d?'dia:'+d[0]:'dia:01','militares',n]});
  const add=(g,l)=>{const m=l.filter(x=>!Q||semAc(x[3]||x[0]).includes(Q)).slice(0,Q?6:3);if(m.length)r.push([g,m])};
- add('Militares',mil);add('Dias',dias);add('Ações',acoes);return r}
+ const cic=[...CICLOS.map((c,i)=>[`${c.n} · ${STN[c.st]}`,'cic:'+i,'hist',`${c.n} ciclo ${MESN[c.m]} ${STN[c.st]}`]),...MESES.map((m,i)=>[`Mês inteiro: ${MESN[m]} de 2026`,'mes:'+i,'escala',`mes ${MESN[m]} calendario`])];
+ add('Militares',mil);add('Dias',dias);add('Ciclos e meses',cic);add('Ações',acoes);return r}
 function abrePal(){const p=$('#pal');p.classList.add('on');$('#veu').classList.add('on');UI.palI=0;p.innerHTML=`<div class="pal-q">${ic('busca','s')}<input id="palIn" placeholder="Buscar militar, dia ou ação…" autocomplete="off" aria-label="Buscar"><span class="kbd">Esc</span></div><div id="palR"></div><div class="pal-pe"><span class="kbd">↑↓</span> navegar <span class="kbd">Enter</span> abrir <span style="margin-left:auto">Ex.: “Rocha”, “05/12”, “gerar quarto”</span></div>`;
  const inp=$('#palIn');inp.oninput=()=>{UI.palI=0;palDes()};palDes();setTimeout(()=>inp.focus(),30)}
 function palDes(){const r=resultados($('#palIn').value);let k=0;$('#palR').innerHTML=r.length?r.map(([g,l])=>`<div class="pal-g"><span class="r">${g}</span>${l.map(x=>`<button class="pal-op ${k===UI.palI?'on':''}" data-k="${k++}" data-pal-a="${x[1]}">${ic(x[2],'s')}<span>${x[0]}</span></button>`).join('')}</div>`).join(''):'<div class="vazio" style="padding:24px">Nada encontrado. Tente o nome de guerra, uma data como 05/12 ou uma ação.</div>'}
 function fechaPal(){$('#pal').classList.remove('on');if(!$('#gav').classList.contains('on'))$('#veu').classList.remove('on')}
-function execPal(a){fechaPal();if(a==='perso')abrePerso();else if(a==='tema')document.querySelector('button[data-tema]')?.click();else acao(a)}
+function execPal(a){fechaPal();if(/^(cic|mes):/.test(a)){const [k,v]=a.split(':');if(k==='cic'){UI.per='ciclo';UI.cic=+v}else{UI.per='mes';UI.mes=+v}if(!CFG.on.semana){CFG.on.semana=true}go('painel');setTimeout(()=>document.querySelector('[data-bloco="semana"]')?.scrollIntoView({behavior:'smooth',block:'start'}),80);return}if(a==='perso')abrePerso();else if(a==='tema')document.querySelector('button[data-tema]')?.click();else acao(a)}
 
 /* ---------- telas ---------- */
 const NAV=[['painel','Painel','painel'],['escala','Escala','dia-01'],['militares','Militares',''],['setores','Setores',''],['afast','Afastamentos','pendencias-afastamentos'],['hist','Histórico','']];
@@ -757,8 +863,14 @@ addEventListener('scroll',escondePrev,{passive:true});
 
 /* ---------- eventos ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r;scrollTo({top:0})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim],[data-per],[data-cic],[data-mesn],[data-hdia],[data-mdia],[data-vercic]');if(!t)return;const D=t.dataset;
  if(D.palA!==undefined){execPal(D.palA);return}
+ if(D.per){UI.per=D.per;if(D.per==='ciclo')UI.cic=CIC_ATUAL;render();return}
+ if(D.cic){UI.cic=Math.max(0,Math.min(CICLOS.length-1,UI.cic+ +D.cic));render();return}
+ if(D.mesn){UI.mes=Math.max(0,Math.min(MESES.length-1,UI.mes+ +D.mesn));render();return}
+ if(D.vercic){UI.per='ciclo';UI.cic=+D.vercic;render();return}
+ if(D.hdia){abreDiaHist(D.hdia);return}
+ if(D.mdia){abreDiaHist(D.mdia);return}
  if(D.semdia){UI.semDia=D.semdia;clearTimeout(pvT);escondePrev();render();return}
  if(D.mil){abreMil(D.mil,+D.mh);return}
  if(D.sim){if(D.sim==='vazio'){UI.vazio=!UI.vazio;UI.filtro='';render();toast(UI.vazio?'Simulação: painel sem pendências.':'Pendências de volta.',false)}else{UI.off=!UI.off;render();if(!UI.off)toast('Conexão de volta. Tudo sincronizado.',false)}return}
@@ -784,6 +896,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-g
  if(D.limpa){UI.sel={};render();return}
  if(D.copia){const txt=msgPlantao(D.copia==='1'?'02':D.copia);(navigator.clipboard?.writeText(txt)||Promise.reject()).then(()=>toast('Mensagem copiada. Cole no grupo do WhatsApp.',false)).catch(()=>toast('Não deu para copiar aqui. Selecione o texto da mensagem.',false))}});
 document.addEventListener('change',e=>{const D=e.target.dataset;
+ if(D.selcic){UI.cic=+e.target.value;render();return}
+ if(D.selmes){UI.mes=+e.target.value;render();return}
  if(D.sel){UI.sel[D.sel]=e.target.checked;render()}
  if(D.todos){itens(D.todos).forEach(i=>UI.sel[i.id]=e.target.checked);render()}
  if(D.caixa){CFG.caixas[D.caixa]=e.target.checked;CFG.visao='perso';salvaCfg();render()}

@@ -45,7 +45,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Avisos no app (também fechado), e-mail, calendário pessoal (ICS para Google e Apple) e mensagem pronta do plantão para o WhatsApp com lembrete ao escalante; preferências de aviso por militar.
 
 ## Fase 5 · Dia a dia
-- Painel do escalante configurável (faixa do ciclo por fase, caixas de pendência por tipo, atenção agora, hoje e próximos 6 dias com prévia ao passar o mouse, agora no plantão, projeção das horas até o fim do mês, blocos opcionais e visões salvas), com as telas 44 Dia de serviço e 45 Pendências; e painel do militar.
+- Painel do escalante configurável (faixa do ciclo por fase, caixas de pendência por tipo, atenção agora, hoje e próximos 6 dias com prévia ao passar o mouse, agora no plantão, projeção das horas até o fim do mês, blocos opcionais e visões salvas; composição por 7 dias, ciclo ou mês inteiro, com ciclos anteriores e rascunho do próximo em somente leitura), com as telas 44 Dia de serviço e 45 Pendências; e painel do militar.
 - Quem pode cobrir, afastamentos e atestados (inclusive retroativos) com anexo e substituto; acesso restrito ao arquivo e ao CID.
 - Substituições, pedidos de impedimento, plantões passados travados.
 - Permuta e cessão de plantão: pedido do militar, aceite do colega, aprovação do escalante com checagem das regras.
