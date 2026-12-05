@@ -400,6 +400,48 @@ button.pto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
 .mal{font:600 10px var(--t);color:var(--crit)}.mev{font:500 10px var(--t);color:var(--suave)}
 .leg i{display:inline-block;vertical-align:-1px}
 @media (max-width:760px){.msem,.mgrid{gap:3px}.mc{min-height:58px;padding:5px 4px;border-radius:10px;gap:2px}.mn{font-size:13px}.mg,.mcic,.mf,.mev,.mal,.mhj{display:none}.mdots{gap:2px;flex-wrap:wrap}.mdots i{width:5px;height:5px}.msem span{font-size:9px;padding:0;text-align:center}.navp select{max-width:170px}}
+
+/* pesquisa: convocação, fadiga, comparar, tv, histórico */
+.conv-b{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--brasa-s);color:var(--brasa-t)}
+.conv-b b{display:block;font:600 13.5px var(--t)}.conv-b .small{color:inherit;opacity:.9}.conv-b .btn{flex:none}
+.cv{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--linha);background:var(--cartao2);transition:all .4s}
+.cv.chamado{border-color:var(--ambar);box-shadow:0 0 0 3px color-mix(in srgb,var(--ambar) 18%,transparent)}
+.cv.sem{opacity:.6}.cv.aceitou{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 18%,transparent)}
+.cv.fila{opacity:.75}
+.pulsa{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:2px;animation:pulsa 1s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.25;transform:scale(.7)}}
+.at.fz{border-top:1px solid var(--linha);padding-top:10px}
+.cmp{display:flex;flex-direction:column;gap:10px}
+.cmp-l{display:grid;grid-template-columns:minmax(0,1fr) 170px 48px;gap:14px;align-items:end}
+.cmp-n b{display:block;font:600 12.5px var(--t)}
+.cmp-b{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;height:40px;align-items:end}
+.cb{position:relative;display:block;background:var(--fraco);border-radius:4px 4px 0 0;min-height:4px;cursor:default}
+.cb.ult{background:var(--brasa)}
+.cb.parc{background:transparent;border:1.5px dashed var(--suave);border-bottom:0}
+.cb:after{content:"";position:absolute;inset:-6px -2px}
+.cb:hover:before{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--tinta);color:var(--fundo);font:600 11px var(--t);padding:4px 8px;border-radius:8px;z-index:5;pointer-events:none}
+.cmp-v{font:600 18px var(--d);text-align:right}
+.cmp-x .cmp-b{height:auto}.cmp-x .cmp-b span{font:500 10px var(--t);color:var(--suave);text-align:center}
+.cmp-t{width:100%;border-collapse:collapse;font-size:12.5px}.cmp-t th,.cmp-t td{padding:7px 8px;border-top:1px solid var(--linha);text-align:right}.cmp-t th:first-child{text-align:left;font-weight:500}.cmp-t thead th{color:var(--suave);font:600 11px var(--t);border-top:0}
+.hd-li{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--linha);font-size:12.5px}
+.hd-li b{display:block;font-weight:600}.hd-h{font:500 11.5px var(--m);color:var(--suave)}
+.tv{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--fundo);padding:28px 32px;display:flex;flex-direction:column;gap:20px}
+.tv-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.tv-logo svg{width:56px;height:56px}
+.tv h1{font:600 34px/1.1 var(--d);letter-spacing:-.02em}.tv .it{color:var(--brasa-t)}
+.tv-ey{font:600 13px var(--t);color:var(--suave)}
+.tv-rel{font:600 64px/1 var(--d);letter-spacing:-.03em}
+.tv-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tv-c{background:var(--cartao);border:1px solid var(--linha);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.tv-s{font:600 18px var(--d);margin-bottom:6px}
+.tv-f{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--linha);font-size:16px}.tv-f span{color:var(--suave)}.tv-f b{font-weight:600;text-align:right}
+.tv-q{grid-column:span 2}
+.tv-qg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.tv-qg span{display:flex;flex-direction:column;padding:8px;border-radius:12px;background:var(--cartao2);font:600 13px var(--t)}.tv-qg small{font:500 11px var(--m);color:var(--suave)}
+.tv-qg span.ag{background:var(--brasa);color:var(--sobre)}.tv-qg span.ag small{color:inherit}
+.tv-sair{align-self:center;font:600 12px var(--t);color:var(--suave);padding:8px 14px;border-radius:999px;border:1px solid var(--linha)}
+@media (max-width:1100px){.tv-g{grid-template-columns:1fr 1fr}.tv-q{grid-column:span 2}.tv-qg{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:760px){.tv{padding:18px 16px}.tv-g{grid-template-columns:1fr}.tv-q{grid-column:auto}.tv h1{font-size:24px}.tv-rel{font-size:40px}.tv-f{font-size:14px}.cmp-l{grid-template-columns:minmax(0,1fr) 120px 40px;gap:10px}.conv-b{flex-direction:column;align-items:stretch}}
 @media (max-width:760px){.tudo-ok{grid-template-columns:1fr;gap:12px}}
 </style>
 
@@ -489,20 +531,27 @@ function novoEstado(){
   qual:[{id:'q1',quem:'Cb BM Melo',q:'Condutor (CNH categoria D)',d:5,txt:'vence 10/12'},{id:'q2',quem:'Sd BM Teles',q:'APH',d:13,txt:'vence 18/12'},{id:'q3',quem:'3º Sgt BM Cunha',q:'Condutor (CNH categoria D)',d:23,txt:'vence 28/12'},{id:'q4',quem:'Sd BM Duarte',q:'Salvamento aquático',d:41,txt:'vence 15/01'}],
   afs:[{id:'a1',quem:'Cb BM Rocha',tipo:'Atestado médico',per:'01 a 02/12',txt:'volta na quinta, 03/12',dia:'01'},{id:'a2',quem:'Cb BM Dantas',tipo:'Curso de APH',per:'02 a 04/12',txt:'começa amanhã',dia:'02'},{id:'a3',quem:'Sd BM Guedes',tipo:'Férias',per:'01 a 20/12',txt:'começou hoje',dia:'05'}],
   extra:[{id:'e1',txt:'Operação Verão · Sáb 19/12',sub:'08:00–20:00 · orla · remunerada · 3 vagas, 7 candidatos',prazo:'escolher até 10/12'}],
-  leit:['Cb BM Farias','Sd BM Paiva','Sd BM Sales','Sd BM Xavier','Sd BM Rangel']};
+  leit:['Cb BM Farias','Sd BM Paiva','Sd BM Sales','Sd BM Xavier','Sd BM Rangel'],
+  prevf:[{id:'pf1',t:'ABT-12 sem condutor · 30/12',s:'A CNH D do 3º Sgt BM Cunha vence em 28/12, e ele é o condutor do ABT-12 no rascunho do ciclo 2.',sug:'pedir a renovação até 20/12 ou trocar pelo Cb BM Freitas no rascunho',prazo:'até 20/12',bt:'Avisar o Cunha',k:'2026-12-30',dia:'30',msg:'3º Sgt BM Cunha avisado para renovar a CNH D até 20/12.'},
+   {id:'pf2',t:'UR-03 sem socorrista · 21/12',s:'O APH do Sd BM Teles vence em 18/12, e ele é socorrista da UR-03 em 21/12.',sug:'inscrever o Teles na reciclagem de 14/12 ou trocar pelo Sd BM Fontes',prazo:'até 14/12',bt:'Inscrever na reciclagem',k:'2026-12-21',dia:'21',msg:'Sd BM Teles inscrito na reciclagem de APH de 14/12.'},
+   {id:'pf3',t:'ABT-12 com 3 de 4 · 10/12',s:'As férias do Sd BM Guedes (01 a 20/12) foram lançadas depois da geração, e ele estava no ABT-12 em 10/12.',sug:'escalar o Sd BM Lopes, que está de folga e qualificado',prazo:'até 09/12',bt:'Escalar Lopes',k:'2026-12-10',dia:'10',msg:'Sd BM Lopes escalado no ABT-12 em 10/12, no lugar do Sd BM Guedes.'}],
+  fad:[{id:'fz1',quem:'Sd BM Nunes',g:'crit',t:'3 plantões de 24h seguidos',s:'03, 04 e 05/12, depois da permuta com o Sd BM Gomes.',sug:'o Sd BM Lopes cobre o 05/12, e o Nunes fica com 2 seguidos'},
+   {id:'fz2',quem:'Cb BM Melo',g:'am',t:'8h de descanso antes do plantão',s:'Sobreaviso acionado até 00:00 de 02/12 e plantão às 08:00.',sug:'trocar o sobreaviso de 01/12 com o Sd BM Moraes'},
+   {id:'fz3',quem:'2º Sgt BM Prado',g:'am',t:'Triplica com 186h projetadas',s:'12, 13 e 14/12, acima da meta da função.',sug:'tirar o 14/12 e passar para o 3º Sgt BM Leal'}],
+  hist:{}};
 }
 let E=novoEstado();
-const UI={per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
+const UI={conv:null,cmpTab:false,per:'7',cic:4,mes:2,semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
 
 /* ---------- configuração do painel ---------- */
 const BL={ciclo:['Faixa do ciclo',[8,12]],agora:['Agora no plantão',[4,6]],caixas:['O que precisa de você (caixas e atenção agora)',[12]],
  semana:['Hoje e próximos dias',[8,12]],horas:['Horas do mês com projeção',[6,8,12]],equidade:['Equidade do ciclo',[4,6]],banco:['Banco de horas',[4,6]],
- feriados:['Feriados e recessos',[4,6]],extra:['Escala extra',[4,6]],sobreaviso:['Sobreaviso do ciclo',[4,6]],mensagem:['Mensagem do plantão',[4,6]]};
+ fadiga:['Risco de fadiga',[6,4,12]],comparar:['Comparar ciclos',[6,12]],feriados:['Feriados e recessos',[4,6]],extra:['Escala extra',[4,6]],sobreaviso:['Sobreaviso do ciclo',[4,6]],mensagem:['Mensagem do plantão',[4,6]]};
 const VISOES={
- padrao:{n:'Padrão',ordem:['ciclo','agora','caixas','semana','horas','equidade','banco','feriados','extra','sobreaviso','mensagem'],on:['ciclo','agora','caixas','semana','horas'],tam:{ciclo:8,agora:4,caixas:12,semana:12,horas:12}},
- comeco:{n:'Começo de ciclo',ordem:['ciclo','caixas','horas','equidade','feriados','semana','agora','banco','extra','sobreaviso','mensagem'],on:['ciclo','caixas','horas','equidade','feriados','semana'],tam:{ciclo:12,caixas:12,horas:8,equidade:4,feriados:4,semana:12}},
- dia:{n:'Dia a dia',ordem:['agora','mensagem','sobreaviso','caixas','semana','ciclo','horas','equidade','banco','feriados','extra'],on:['agora','mensagem','sobreaviso','caixas','semana'],tam:{agora:4,mensagem:4,sobreaviso:4,caixas:12,semana:12}}};
-const TIPOS=[['furos','Furos na escala','crit'],['impedimentos','Impedimentos','br'],['permutas','Permutas e cessões','br'],['previa','Sem resposta na prévia','am'],['horas','Fora da faixa ou acima da meta','am'],['qualificacoes','Qualificações vencendo','am'],['afastamentos','Afastamentos da semana','ne'],['extra','Escala extra','ne'],['leitura','Não leram a divulgação','ne']];
+ padrao:{n:'Padrão',ordem:['ciclo','agora','caixas','semana','horas','fadiga','comparar','equidade','banco','feriados','extra','sobreaviso','mensagem'],on:['ciclo','agora','caixas','semana','horas','fadiga','comparar'],tam:{ciclo:8,agora:4,caixas:12,semana:12,horas:12,fadiga:6,comparar:6}},
+ comeco:{n:'Começo de ciclo',ordem:['ciclo','caixas','horas','equidade','feriados','semana','comparar','fadiga','agora','banco','extra','sobreaviso','mensagem'],on:['ciclo','caixas','horas','equidade','feriados','semana','comparar'],tam:{ciclo:12,caixas:12,horas:8,equidade:4,feriados:4,semana:12,comparar:12}},
+ dia:{n:'Dia a dia',ordem:['agora','mensagem','sobreaviso','caixas','fadiga','semana','ciclo','comparar','horas','equidade','banco','feriados','extra'],on:['agora','mensagem','sobreaviso','caixas','fadiga','semana'],tam:{agora:4,mensagem:4,sobreaviso:4,caixas:12,fadiga:12,semana:12}}};
+const TIPOS=[['furos','Furos na escala','crit'],['previstos','Furos previstos','am'],['impedimentos','Impedimentos','br'],['permutas','Permutas e cessões','br'],['previa','Sem resposta na prévia','am'],['horas','Fora da faixa ou acima da meta','am'],['qualificacoes','Qualificações vencendo','am'],['afastamentos','Afastamentos da semana','ne'],['extra','Escala extra','ne'],['leitura','Não leram a divulgação','ne']];
 const TIPON=Object.fromEntries(TIPOS.map(t=>[t[0],t]));
 function cfgPadrao(v='padrao'){const p=VISOES[v];const tam={};Object.keys(BL).forEach(k=>tam[k]=p.tam[k]||BL[k][1][0]);
  return {visao:v,ordem:[...p.ordem],on:Object.fromEntries(Object.keys(BL).map(k=>[k,p.on.includes(k)])),tam,caixas:Object.fromEntries(TIPOS.map(t=>[t[0],true])),qualDias:30}}
@@ -537,6 +586,7 @@ function quarto(d){const di=['06–08','08–10','10–12','12–14','14–16','
 const btn=(t,a,cl='')=>`<button class="btn pq ${cl}" data-a="${a}">${t}</button>`;
 function itens(tipo){if(UI.vazio)return [];
  switch(tipo){
+ case 'previstos':return E.prevf.map(p=>({id:p.id,g:'am',t:p.t,s:p.s,sug:'Sugestão: '+p.sug,prazo:p.prazo,pa:`prevf:${p.id}`,acs:btn(p.bt,`prevf:${p.id}`,'br')+btn('Ver o dia',`hd:${p.k}`),dia:p.dia}));
  case 'furos':return furos().map(f=>({id:`f${f.d}${f.s}${f.k}`,g:f.d<='02'?'crit':'br',t:`${furoTit(f)} · ${quando(f.d)}`,s:f.qh?'O quarto de hora da Guarita ainda não foi gerado para este dia.':`${f.x.saiu} ${f.x.mot}.`,sug:f.qh?'Sugestão: gerar pela prioridade da unidade (9 no revezamento)':`Sugestão: ${f.x.sug}, ${f.x.sugW}`,
    prazo:quando(f.d),pa:f.qh?`qh:${f.d}`:`cobrir:${f.d}:${f.s}:${f.k}`,acs:f.qh?btn('Gerar quarto',`qh:${f.d}`,'br'):btn(`Escalar ${sob(f.x.sug)}`,`cobrir:${f.d}:${f.s}:${f.k}`,'br')+btn('Quem pode cobrir',`quem:${f.d}:${f.s}:${f.k}`),dia:f.d}));
  case 'impedimentos':return E.imp.map(p=>({id:p.id,g:p.hoje?'crit':'br',t:`${p.quem} · ${NOMED[p.dia][1]} ${p.dia}/12 · ${SETN[p.set].n}`,s:`Pede impedimento por ${p.mot}.`,sug:p.sub?`Sugestão: aceitar e escalar ${p.sub} no lugar`:'Sugestão: aceitar e cobrir a Guarita com quarto de hora',prazo:p.prazo,pa:`impA:${p.id}`,acs:btn('Recusar',`impR:${p.id}`)+btn('Aceitar e substituir',`impA:${p.id}`,'br'),dia:p.dia}));
@@ -558,7 +608,7 @@ function atencao(){const l=[];
  itens('permutas').filter(i=>/amanhã/.test(i.prazo)).forEach(i=>l.push({...i,ord:3,ver:'pendencias-permutas'}));
  itens('horas').slice(0,1).forEach(i=>l.push({...i,ord:5,ver:'pendencias-horas'}));
  return l.sort((a,b)=>a.ord-b.ord)}
-const PORQUE={furos:'A composição mínima do setor exige essa função preenchida. A sugestão segue a regra da unidade: canga do ciclo 2 primeiro, depois quem tem qualificação válida, descanso mínimo e menos horas no mês.',
+const PORQUE={previstos:'O app cruza a escala com validades de qualificação, afastamentos e férias lançados. Quando uma dessas datas derruba alguém de um serviço futuro, o furo aparece aqui antes de acontecer.',furos:'A composição mínima do setor exige essa função preenchida. A sugestão segue a regra da unidade: canga do ciclo 2 primeiro, depois quem tem qualificação válida, descanso mínimo e menos horas no mês.',
  impedimentos:'O pedido chegou dentro do prazo de 72h. Se aceitar, o substituto sugerido é quem cumpre a função, o descanso mínimo e fica dentro da faixa de horas.',
  permutas:'As duas pessoas aceitaram. O app conferiu função, descanso mínimo, horas na faixa e composição dos dois dias.',horas:'A projeção soma os plantões já escalados até 31/12. A sugestão é a menor mudança que traz o militar para a faixa de 140h a 160h.'};
 
@@ -570,7 +620,9 @@ function cobrir(d,s,k,nome){const x=E.esc[d][s][k];Object.assign(x,{m:nome,sub:t
 function acao(a){const [k,...p]=a.split(':');
  if(k==='dia'){go('dia-'+p[0]);return}if(k==='pend'){go('pendencias-'+p[0]);return}
  if(k==='quem'){abreQuem(...p);return}
- const antes=JSON.stringify(E);let msg='';
+ if(k==='hd'){abreDiaHist(p[0]);return}
+ if(k==='tv'){go('tv');return}
+ const antes=JSON.stringify(E);let msg='',dia=/^\d\d$/.test(p[0]||'')?p[0]:null;
  if(k==='cobrir'){const x=E.esc[p[0]][p[1]][+p[2]];msg=cobrir(p[0],p[1],+p[2],p[3]||x.sug)}
  else if(k==='qh'){E.esc[p[0]].gua[0].qh=true;msg=`Quarto de hora da Guarita gerado para ${quando(p[0])}, pela prioridade da unidade.`}
  else if(k==='impA'||k==='impR'){const i=E.imp.find(x=>x.id===p[0]);E.imp=E.imp.filter(x=>x!==i);
@@ -584,8 +636,13 @@ function acao(a){const [k,...p]=a.split(':');
  else if(k==='qual'){const q=E.qual.find(x=>x.id===p[0]);E.qual=E.qual.filter(x=>x!==q);msg=`${q.quem} avisado: ${q.q} ${q.txt}.`}
  else if(k==='afsOk'){E.afs=E.afs.filter(x=>x.id!==p[0]);msg='Marcado como ciente.'}
  else if(k==='extra'){E.extra=E.extra.filter(x=>x.id!==p[0]);msg='Pires, Teles e Lopes escolhidos para a Operação Verão. Os 4 não escolhidos foram avisados.'}
+ else if(k==='prevf'){const x=E.prevf.find(y=>y.id===p[0]);E.prevf=E.prevf.filter(y=>y!==x);if(x.id==='pf3'){const sl=E.esc['10'].abt.find(y=>y.m==='Sd BM Guedes');if(sl){sl.m='Sd BM Lopes';sl.sub=true}dia='10'}msg=x.msg}
+ else if(k==='fad'){const x=E.fad.find(y=>y.id===p[0]);E.fad=E.fad.filter(y=>y!==x);msg=`Sugestão aplicada: ${x.sug}.`}
  else if(k==='leit'){E.leit=E.leit.filter(n=>n!==p[0]);msg=`Lembrete de leitura enviado ao ${p[0]}.`}
  else return;
+ if(k==='impA'||k==='impR'){dia=(JSON.parse(antes).imp.find(x=>x.id===p[0])||{}).dia||dia}
+ if(['permA','permR'].includes(k))dia='03';
+ if(dia){(E.hist[dia]=E.hist[dia]||[]).push([`01/12 ${AGORA}`,'Cap BM Ferreira',msg])}
  snap=antes;fecha();render();toast(msg)}
 function lote(tipo){const l=itens(tipo).filter(i=>UI.sel[i.id]);if(!l.length)return;const antes=JSON.stringify(E);
  l.forEach(i=>{const s=snap;acao(i.pa);snap=s});snap=antes;UI.sel={};render();toast(`${l.length} ${l.length>1?'itens resolvidos':'item resolvido'} de uma vez.`)}
@@ -604,16 +661,16 @@ function rCiclo(){const F={rascunho:['Ciclo 2 <span class="it">em rascunho</span
  <div class="etapas" title="Toque nas etapas para ver como o painel muda em cada fase"><i class="fill" style="width:${(n-1)*25}%"></i>${ET.map((e,i)=>`<button class="etapa ${i<n-1?'feita':i===n-1?'atual':''}" data-fase="${e[0]}" title="Ver o painel nesta fase"><span class="bol"></span><b>${e[1]}</b><small>${e[2]}</small></button>`).join('')}</div>
  <span class="dica-f">${UI.vazio?'Nada pendente no rascunho. Já dá para enviar a prévia.':F[2]}</span></div>`}
 function rAgora(){const [D,N]=quarto(HOJE);const now=N[0],prox=N[1];const g=E.esc[HOJE];const pres=slots(HOJE).filter(x=>x.m).length;
- return `<div class="c agora"><div class="lin esp"><span class="r">Agora no plantão · ${AGORA}</span><span class="selo s-ok">${ic('check','s')}em serviço</span></div>
+ return `<div class="c agora"><div class="lin esp"><span class="r">Agora no plantão · ${AGORA}</span><span class="lin" style="gap:6px"><button class="lk" data-go="tv" title="Tela cheia para a TV do quartel">modo TV</button><span class="selo s-ok">${ic('check','s')}em serviço</span></span></div>
  <div class="li-a"><span class="ico-q s-ok">${ic('check','s')}</span><div><b>Passagem das 08:00 · xerife ${g.abt[0].m.replace(' BM ',' ')}</b><span>${pres-1} presentes · 1 atraso (Sd BM Reis, 08:25) · 0 faltas</span></div></div>
  <div class="li-a"><span class="ico-q s-nt">${ic('hist','s')}</span><div><b>Guarita ${now.h} · ${now.m}</b><span>Próximo: ${prox.h} · ${prox.m}</span></div></div>
  <div class="li-a"><span class="ico-q s-am">${ic('sino','s')}</span><div><b>Sobreaviso acionado às 19:40</b><span>Sd BM Assis · ocorrência 2026-12031 · voltou às 21:05</span></div></div>
  <button class="lk lk-ag" data-a="dia:${HOJE}">Abrir o dia de hoje ${ic('seta','s')}</button></div>`}
-const RESOLVER=['furos','impedimentos','permutas'],ACOMP=['previa','horas','qualificacoes','afastamentos','extra','leitura'];
+const RESOLVER=['furos','impedimentos','permutas'],ACOMP=['previstos','previa','horas','qualificacoes','afastamentos','extra','leitura'];
 const GCOR={crit:['var(--crit)','var(--crit)'],br:['var(--brasa)','var(--brasa-t)'],am:['var(--ambar)','var(--ambar-t)'],ne:['var(--fraco)','var(--suave)']};
 const gravT=(t,l)=>(t==='furos'||t==='impedimentos')&&l.some(i=>i.g==='crit')?'crit':TIPON[t][2];
 function itemAt(i,tp){return `<div class="at"><i class="pt g-${i.g}" style="margin-top:6px"></i><div class="tx"><b>${i.t}</b><span class="sb">${i.s} ${PORQUE[tp]?`<button class="lk" data-pq="${i.id}">por quê?</button>`:''}</span>${i.sug?`<span class="sug">${i.sug}</span>`:''}${UI.porque[i.id]?`<div class="pq-exp">${PORQUE[tp]||''}</div>`:''}<div class="lin" style="gap:6px;margin-top:8px;flex-wrap:wrap">${i.acs}</div></div></div>`}
-function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=>CFG.caixas[t];
+function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=>CFG.caixas[t]!==false;
  const f=UI.filtro&&L[UI.filtro]?UI.filtro:'';const tot=TIPOS.reduce((a,t)=>a+(vis(t[0])?L[t[0]].length:0),0);
  const grandes=RESOLVER.filter(vis).map(t=>{const l=L[t],g=GCOR[l.length?gravT(t,l):'ne'],fc=FOCO[UI.fase].includes(t);
   return `<button class="cx ${fc?'foco':''} ${f===t?'sel':''} ${l.length?'':'zero'}" data-filtra="${t}" aria-pressed="${f===t}" style="--g:${g[0]};--g2:${g[1]}"><span class="go">${ic('seta','s')}</span><span class="q">${l.length||'✓'}</span><span class="nm">${TIPON[t][1]}</span><span class="pz">${l.length?PRAZO1[t](l):'nada pendente'}</span>${fc?'<span class="tagf">em foco nesta fase</span>':''}</button>`}).join('');
@@ -751,7 +808,23 @@ function abreDiaHist(k){const [,mm,dd]=k.split('-').map(Number),x=diaGen(mm-1,dd
  <div><span class="r">Sobreaviso</span>${x.sobr.map(n=>`<div class="kv"><span class="lin" style="gap:6px">${av(n,'mini-av')}${n}</span><span class="small">${x.passado&&hsh(k+n)%7===0?'acionado':'não acionado'}</span></div>`).join('')}</div>
  ${x.ev.length?`<div><span class="r">O que mudou neste dia</span>${x.ev.map(e=>`<div class="kv"><span>${e}</span><span class="small">${x.passado?'registrado':'no rascunho'}</span></div>`).join('')}</div>`:''}
  ${x.passado?`<span class="small">Correções em ciclo encerrado exigem justificativa e geram uma retificação. Se o relatório já teve visto, volta para novo visto.</span><button class="btn" data-a="soon:Corrigir com justificativa">Corrigir com justificativa</button>`:`<button class="btn br" data-a="soon:Rascunho do ciclo 2">Abrir no rascunho ${ic('seta','s')}</button>`}`)}
-const RB={ciclo:rCiclo,agora:rAgora,caixas:rCaixas,semana:rSemana,horas:rHoras,...OPC};
+
+function rFadiga(){const L=UI.vazio?[]:E.fad;
+ return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Risco de fadiga · próximos 7 dias</span><h2>${L.length?`${L.length} ${L.length>1?'militares':'militar'} em atenção`:'Ninguém em risco'}</h2></div><button class="lk" data-a="soon:Regras de fadiga">regras da unidade</button></div>
+ <span class="small">Regras configuráveis: no máximo 3 plantões de 24h seguidos, 24h de folga depois e 12h de descanso mínimo entre serviços.</span>
+ ${L.length?L.map(x=>`<div class="at fz"><i class="pt g-${x.g}" style="margin-top:6px"></i><div class="tx"><b>${x.quem} · ${x.t}</b><span class="sb">${x.s}</span><span class="sug">Sugestão: ${x.sug}</span><div class="lin" style="gap:6px;margin-top:8px">${btn('Aplicar',`fad:${x.id}`,'br')}${btn('Ver o militar',`soon:Ficha do militar`)}</div></div></div>`).join(''):`<div class="vazio" style="padding:18px">${ic('check')}<b>Descanso em dia</b>Ninguém passa das regras de fadiga com a escala atual.</div>`}</div>`}
+const CMPC=['out 1','out 2','nov 1','nov 2','dez 1'],CMPN=['Ciclo 1 de outubro','Ciclo 2 de outubro','Ciclo 1 de novembro','Ciclo 2 de novembro','Ciclo 1 de dezembro (até hoje)'];
+const CMP=[['Furos na escala','',[9,7,6,4,1]],['Permutas','',[12,9,11,7,1]],['Tempo médio para cobrir um furo','h',[6.5,4.2,3.1,2.4,1.1]],['Militares com hora extra','',[5,4,4,2,2]],['Diferença de noturnos entre militares','',[4,3,3,2,2]]];
+function rComparar(){const fmt=(v,u)=>String(v).replace('.',',')+(u?u:'');
+ const lin=([n,u,v])=>{const mx=Math.max(...v),a=v[2],b=v[3],dif=a?Math.round((b-a)/a*100):0;
+  return `<div class="cmp-l"><div class="cmp-n"><b>${n}</b><span class="small">${dif<0?`caiu ${-dif}%`:dif>0?`subiu ${dif}%`:'igual'} do ciclo 1 para o 2 de novembro</span></div>
+  <div class="cmp-b" role="img" aria-label="${n}: ${v.map((x,i)=>CMPC[i]+' '+fmt(x,u)).join(', ')}">${v.map((x,i)=>`<span class="cb ${i===3?'ult':''} ${i===4?'parc':''}" style="height:${Math.max(6,x/mx*100)}%" data-tip="${CMPN[i]}: ${fmt(x,u)}"></span>`).join('')}</div>
+  <b class="cmp-v">${fmt(b,u)}</b></div>`};
+ return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Comparar ciclos · os últimos 5</span><h2>A escala está melhorando?</h2></div><button class="btn" data-cmptab="1">${UI.cmpTab?'Ver gráfico':'Ver em tabela'}</button></div>
+ ${UI.cmpTab?`<div class="sem-w"><table class="cmp-t"><thead><tr><th></th>${CMPC.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CMP.map(([n,u,v])=>`<tr><th>${n}</th>${v.map(x=>`<td>${fmt(x,u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+ :`<div class="cmp">${CMP.map(lin).join('')}<div class="cmp-l cmp-x"><span></span><div class="cmp-b">${CMPC.map(c=>`<span>${c}</span>`).join('')}</div><span></span></div></div>`}
+ <span class="small">Valor em destaque: ciclo 2 de novembro, o último encerrado. O ciclo 1 de dezembro ainda está no dia 1, e a barra dele aparece tracejada. Em todos os números, menor é melhor.</span></div>`}
+const RB={fadiga:rFadiga,comparar:rComparar,ciclo:rCiclo,agora:rAgora,caixas:rCaixas,semana:rSemana,horas:rHoras,...OPC};
 
 /* ---------- novidades, avisos e paleta de comandos ---------- */
 const NOV=[['18:52','Sd BM Nunes pediu impedimento para sex 04/12 (consulta médica)','pend:impedimentos','afast'],['19:10','Sd BM Gomes e Sd BM Braga fecharam uma permuta (03 ⇄ 04/12)','pend:permutas','troca'],['19:40','Sobreaviso acionado: Sd BM Assis, ocorrência 2026-12031','dia:01','sino'],['21:02','Atestado do Cb BM Rocha lançado (01 e 02/12)','dia:01','afast'],['21:30','Sd BM Ventura pediu impedimento para sáb 05/12 (curso)','pend:impedimentos','afast']];
@@ -763,7 +836,7 @@ function abreAvisos(){UI.lido=true;render();const li=(x,novo)=>`<button class="a
  <span class="small" style="margin-top:auto">Os mesmos avisos chegam pelo app, por e-mail e pelo WhatsApp, conforme as preferências de cada um.</span>`)}
 const semAc=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function resultados(q){const Q=semAc(q.trim());const r=[];
- const acoes=[['Gerar o quarto de hora de amanhã','qh:02','hist'],['Personalizar o painel','perso','ajuste'],['Abrir o dia de hoje','dia:01','escala'],['Trocar o tema claro/escuro','tema','sol'],...TIPOS.map(t=>[`Ver pendências: ${t[1].toLowerCase()}`,'pend:'+t[0],'alerta'])];
+ const acoes=[['Abrir o modo TV do quartel','tv','escala'],['Gerar o quarto de hora de amanhã','qh:02','hist'],['Personalizar o painel','perso','ajuste'],['Abrir o dia de hoje','dia:01','escala'],['Trocar o tema claro/escuro','tema','sol'],...TIPOS.map(t=>[`Ver pendências: ${t[1].toLowerCase()}`,'pend:'+t[0],'alerta'])];
  const dias=DIAS.map(([d,s,n])=>[`${n}, ${d}/12${FERIADO[d]?' · feriado':''}`,'dia:'+d,'escala',`${d} ${d}/12 ${s} ${n}`]);
  const mil=[...new Set(DIAS.flatMap(([d])=>slots(d).filter(x=>x.m).map(x=>x.m)).concat(SBP))].map(n=>{const d=DIAS.find(([d])=>slots(d).some(x=>x.m===n));return [`${n}${d?` · escalado em ${d[0]}/12`:' · sobreaviso, ciclo 2'}`,d?'dia:'+d[0]:'dia:01','militares',n]});
  const add=(g,l)=>{const m=l.filter(x=>!Q||semAc(x[3]||x[0]).includes(Q)).slice(0,Q?6:3);if(m.length)r.push([g,m])};
@@ -777,12 +850,28 @@ function execPal(a){fechaPal();if(/^(cic|mes):/.test(a)){const [k,v]=a.split(':'
 
 /* ---------- telas ---------- */
 const NAV=[['painel','Painel','painel'],['escala','Escala','dia-01'],['militares','Militares',''],['setores','Setores',''],['afast','Afastamentos','pendencias-afastamentos'],['hist','Histórico','']];
+
+let tvInt;
+function telaTV(){const d=HOJE,g=E.esc[d],[D,N]=quarto(d);const t0=Date.now(),[h0,m0]=AGORA.split(':').map(Number);const hm=()=>{const mn=(h0*60+m0+Math.floor((Date.now()-t0)/6e4))%1440;return String(Math.floor(mn/60)).padStart(2,'0')+':'+String(mn%60).padStart(2,'0')};
+ clearInterval(tvInt);tvInt=setInterval(()=>{const el=document.getElementById('tvRel');if(el)el.textContent=hm();else clearInterval(tvInt)},15000);
+ const card=z=>{const v=g[z.id];return `<div class="tv-c"><div class="lin esp"><b class="tv-s">${z.n}</b><span class="ch ${estadoSet(d,z.id).c}" style="height:26px;line-height:26px;padding:0 10px">${estadoSet(d,z.id).t}</span></div>${v.map(x=>x.ext?`<div class="tv-f"><span>Apoio externo</span><b>função externa</b></div>`:x.qh!==undefined&&!x.m?`<div class="tv-f"><span>Sentinela</span><b>quarto de hora</b></div>`:`<div class="tv-f"><span>${x.f}</span><b>${x.m?x.m:`<em style="color:var(--crit)">sem ${x.f.toLowerCase()}</em>`}${x.xer?' · xerife':''}</b></div>`).join('')}</div>`};
+ return `<div class="tv"><div class="tv-top"><div class="lin" style="gap:16px"><span class="tv-logo">${LOGO}</span><div><span class="tv-ey">1º GBM · ${NOMED[d][2]}, ${d}/12 · grupo ${GD[0]}</span><h1>Serviço de hoje <span class="it">08:00 → 08:00</span></h1></div></div><div style="text-align:right"><div class="tv-rel" id="tvRel">${hm()}</div><span class="tv-ey">atualiza sozinho</span></div></div>
+ <div class="tv-g">${SET.filter(z=>z.id!=='gua'&&z.id!=='apo').map(card).join('')}
+ <div class="tv-c tv-q"><div class="lin esp"><b class="tv-s">Guarita · quarto de hora</b><span class="tv-ey">agora: ${N[0].h}</span></div><div class="tv-qg">${[...D,...N].map((q,i)=>`<span class="${i===D.length?'ag':''}"><small>${q.h}</small>${sob(q.m)}</span>`).join('')}</div></div>
+ <div class="tv-c"><b class="tv-s">Sobreaviso</b>${SOBR[d].map(n=>`<div class="tv-f"><span>${n}</span><b>${n==='Sd BM Assis'?'acionado 19:40':'de prontidão'}</b></div>`).join('')}<b class="tv-s" style="margin-top:14px">Avisos</b><div class="tv-f"><span>Troca de serviço</span><b>amanhã às 08:00 · grupo ${GD[1]}</b></div><div class="tv-f"><span>Prazo do quarto de hora</span><b>trocas até 10:00</b></div></div></div>
+ <button class="tv-sair" data-go="painel">Sair do modo TV · Esc</button></div>`}
 function shell(on,body,eyebrow,titulo,acoes=''){return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAV.map(n=>`<button class="ic ${n[0]===on?'on':''}" title="${n[1]}" ${n[2]?`data-go="${n[2]}"`:`data-a="soon:${n[1]}"`}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
  <main><div class="top"><div><div class="eyebrow">${eyebrow}</div><h1>${titulo}</h1></div><div class="acoes-top">${acoes}<button class="busca" data-pal="1">${ic('busca','s')}<span>Buscar militar, dia ou ação…</span><span class="kbd">Ctrl K</span></button><button class="bt so-mob" data-pal="1" aria-label="Buscar">${ic('busca','s')}</button><button class="bt" data-tema="1" title="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><button class="bt" title="Avisos" aria-label="Avisos${UI.lido?'':`, ${NOV.length} novos`}" data-avisos="1">${ic('sino','s')}${UI.lido?'':`<i class="dot n">${NOV.length}</i>`}</button><span class="av so-pc"></span></div></div>${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando os dados de hoje às ${AGORA}. O que você fizer fica guardado no aparelho e é enviado quando o sinal voltar.</span></div>`:''}${body}<div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular: <button class="lk" data-sim="vazio">${UI.vazio?'voltar às pendências':'tudo em dia'}</button> · <button class="lk" data-sim="off">${UI.off?'internet de volta':'sem internet'}</button></div></main></div>
  <div class="tabbar">${[['painel','painel'],['escala','dia-01'],['afast','pendencias-afastamentos'],['militares',''],['menu','']].map(([k,r])=>`<button class="ic ${k===on?'on':''}" ${r?`data-go="${r}"`:`data-a="soon:${k}"`} aria-label="${k}">${ic(k)}</button>`).join('')}</div>`}
 function telaPainel(){let ord=CFG.ordem.filter(k=>CFG.on[k]);if(innerWidth<=760&&ord.includes('caixas'))ord=['caixas',...ord.filter(k=>k!=='caixas')];
  const corpo=`${rNovidades()}<div class="grade" id="grade">${ord.map((k,i)=>`<section class="b${CFG.tam[k]} entra" style="animation-delay:${i*50}ms;display:flex;flex-direction:column" data-bloco="${k}">${RB[k]()}</section>`).join('')}</div>`;
  return shell('painel',corpo.replace(/<section([^>]*)>(<div class="(c|faixa)[^"]*")/g,(m,a,b)=>`<section${a}>${b}`),`Terça, 1 de dezembro · 1º GBM · visão “${VISOES[CFG.visao]?.n||'Personalizada'}”`,'Boa noite, Cap BM Ferreira',`<button class="btn" data-perso="1">${ic('ajuste','s')}<span class="so-pc">Personalizar painel</span></button>`)}
+function histDia(d){const b=[['15/11 10:12','Cap BM Ferreira · escalante','Escala do ciclo 1 divulgada no app e no grupo']];
+ if(d==='01')b.push(['01/12 07:10','1º Sgt BM Lima · xerife','Atestado do Cb BM Rocha lançado (01 e 02/12)'],['01/12 08:25','Sistema','Sd BM Reis registrado com atraso na passagem'],['01/12 19:40','Sala de rádio','Sobreaviso acionado: Sd BM Assis, ocorrência 2026-12031']);
+ if(d==='02')b.push(['01/12 07:10','1º Sgt BM Lima · xerife','Atestado do Cb BM Rocha lançado (01 e 02/12)'],['01/12 16:02','Cb BM Dantas','Curso de APH lançado (02 a 04/12)']);
+ if(d==='03'||d==='04')b.push(['30/11 19:10','Sd BM Gomes e Sd BM Braga','Permuta pedida entre 03 e 04/12']);
+ if(d==='04')b.push(['01/12 18:52','Sd BM Nunes','Pedido de impedimento por consulta médica']);
+ return [...b,...(E.hist[d]||[])].reverse()}
 function telaDia(d){const g=E.esc[d],[D,N]=quarto(d),i=DIAS.findIndex(x=>x[0]===d);const temQh=g.gua[0].qh!==undefined&&!g.gua[0].m;
  const als=[...itens('furos').filter(x=>x.dia===d),...itens('impedimentos').filter(x=>x.dia===d),...itens('permutas').filter(x=>E.perm.find(p=>p.id===x.id).dias.includes(d))];
  const tabs=`<div class="dtabs">${DIAS.map(([x,s])=>`<button class="dtab ${x===d?'on':''}" data-go="dia-${x}">${x===HOJE?'Hoje':s}<b>${x}</b>${furos().some(f=>f.d===x)?'<i></i>':''}</button>`).join('')}</div>`;
@@ -804,6 +893,7 @@ function telaDia(d){const g=E.esc[d],[D,N]=quarto(d),i=DIAS.findIndex(x=>x[0]===
  <div class="c"><span class="r">Passagem e cumprimento</span>${d===HOJE?`<div class="pas">${pas.map(p=>`<span>${p[0]}</span><span class="mono" style="font:500 12px var(--m);color:var(--suave)">${p[1][2]}</span><span class="selo ${p[1][0]}">${p[1][1]}</span>`).join('')}</div><span class="small">Cumprimento confirmado pelo xerife na troca de amanhã, 08:00.</span>`:`<span class="small">A passagem de ${d}/12 às 08:00 é gerada da escala no próprio dia. O xerife confirma presentes, atrasos e faltas.</span>`}</div>
  <div class="c"><span class="r">Sobreaviso · ciclo 2</span>${SOBR[d].map(n=>`<div class="lin">${av(n)}<b style="font-size:13px;flex:1">${n}</b>${d===HOJE&&n==='Sd BM Assis'?'<span class="selo s-am">acionado 19:40</span>':'<span class="selo s-ne">de prontidão</span>'}</div>`).join('')}${d===HOJE?'<span class="small">Ocorrência 2026-12031 · voltou às 21:05 · conta horas cheias</span>':''}</div>
  <div class="c"><span class="r">Apoio e reforço</span><div class="kv"><span>Apoio operacional</span><b>função externa</b></div><div class="kv"><span>Reforço operacional</span><b>nenhum</b></div></div>
+ <div class="c"><div class="lin esp"><span class="r">Histórico do dia</span><span class="small">quem mudou o quê</span></div>${histDia(d).map(([q,w,t])=>`<div class="hd-li"><span class="hd-h">${q}</span><div><b>${t}</b><span class="small">${w}</span></div></div>`).join('')}</div>
  <div class="c"><span class="r">Documentos</span><div class="lin" style="flex-wrap:wrap;gap:8px"><button class="btn" data-a="soon:Documento do dia">${ic('doc','s')}Documento do dia</button><button class="btn" data-copia="${d}">${ic('wa','s')}Copiar mensagem</button></div></div>`;
  const corpo=`${tabs}<div class="grade"><div class="b8" style="display:flex;flex-direction:column;gap:16px"><div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Guarnições · ${escalados(d)} escalados</span><h2>Xerife do dia: ${g.abt[0].m}</h2></div><div class="lin"><button class="bt" ${i>0?`data-go="dia-${DIAS[i-1][0]}"`:'disabled'} aria-label="Dia anterior">${ic('esq','s')}</button><button class="bt" ${i<DIAS.length-1?`data-go="dia-${DIAS[i+1][0]}"`:'disabled'} aria-label="Próximo dia">${ic('seta','s')}</button></div></div>${setores}</div>${qh}</div><div class="b4" style="display:flex;flex-direction:column;gap:16px">${lado}</div></div>`;
  return shell('escala',corpo,`<button class="lk" data-go="painel" style="font-size:12.5px">← Painel</button> · Ciclo 1 · plantão 08:00 → 08:00`,`${NOMED[d][2]}, ${d}/12 · <span class="it">dia de serviço</span>`)}
@@ -818,7 +908,7 @@ function telaPend(tipo){const l=itens(tipo);const sel=l.filter(i=>UI.sel[i.id]).
 
 /* ---------- gaveta: personalizar e quem pode cobrir ---------- */
 function abreGav(html){$('#gav').innerHTML=html;$('#gav').classList.add('on');$('#veu').classList.add('on');setTimeout(()=>$('#gav').querySelector('button')?.focus(),50)}
-function fecha(){$('#gav').classList.remove('on');$('#veu').classList.remove('on')}
+function fecha(){UI.conv=null;$('#gav').classList.remove('on');$('#veu').classList.remove('on')}
 $('#veu').onclick=()=>{fecha();fechaPal()};
 function abreMil(n,h){const at=(UI.vazio?[]:E.horas).find(x=>x.quem===n);const cat=at?at.cat:'in';
  const st={abaixo:['abaixo do mínimo','var(--crit)'],extra:['com hora extra','var(--ambar)'],meta:['acima da meta da função','var(--noite-t)'],in:['dentro da faixa','var(--ok)']}[cat];
@@ -828,10 +918,21 @@ function abreMil(n,h){const at=(UI.vazio?[]:E.horas).find(x=>x.quem===n);const c
  <div><div class="kv"><span>Faixa da unidade</span><span>140h a 160h</span></div><div class="kv"><span>Plantões de 24h no mês</span><span>${Math.round(h/24)}</span></div><div class="kv"><span>Ciclos</span><span>ciclo 1 e ciclo 2</span></div>${at?`<div class="kv"><span>Motivo</span><span style="text-align:right">${at.txt}</span></div>`:''}</div>
  ${at?`<div class="sug-b"><span class="r">Sugestão</span><b>${at.sug}</b><button class="btn br" data-a="horas:${at.id}" data-fx="1">Aplicar a sugestão</button></div>`:`<div class="vazio" style="padding:16px">${ic('check')}<b>Nada a fazer</b>Com a escala atual, fecha o mês dentro da faixa.</div>`}
  <button class="btn" data-a="soon:Ficha do militar">Abrir a ficha do militar ${ic('seta','s')}</button>`)}
+function convoca(d,s,k){const x=E.esc[d][s][+k];const L=[x.sug,...(ALTS[x.f]||[])].slice(0,4);const c={d,s,k:+k,L,st:L.map(()=>'fila')};c.st[0]='chamado';UI.conv=c;rConv();
+ setTimeout(()=>{if(UI.conv!==c)return;c.st[0]='sem';c.st[1]='chamado';rConv()},2300);
+ setTimeout(()=>{if(UI.conv!==c)return;c.st[1]='aceitou';c.fim=true;rConv();setTimeout(()=>{if(UI.conv!==c)return;UI.conv=null;(E.hist[d]=E.hist[d]||[]).push(['01/12 22:24','Convocação automática',`${L[0]} chamado, sem resposta em 15 minutos`],['01/12 22:39','Convocação automática',`${L[1]} chamado, aceitou às 22:41`]);acao(`cobrir:${d}:${s}:${k}:${L[1]}`)},1600)},4600)}
+function rConv(){const c=UI.conv,x=E.esc[c.d][c.s][c.k],H=['22:24','22:39','22:54','23:09'];
+ const tx={fila:['aguardando a vez','s-ne','na fila'],chamado:[null,'s-am','chamado agora'],sem:['não respondeu em 15 minutos','s-ne','sem resposta'],aceitou:['aceitou às 22:41','s-ok','aceitou']};
+ $('#gav').innerHTML=`<div class="lin esp"><div><div class="eyebrow">${SETN[c.s].n} · ${x.f} · ${NOMED[c.d][2]} ${c.d}/12</div><h1 style="font-size:24px">${c.fim?'Serviço <span class="it">coberto</span>':'Convocação <span class="it">em andamento</span>'}</h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
+ <span class="small">O app chama um militar por vez, na ordem sugerida, pelo app e pelo WhatsApp. Cada um tem 15 minutos para responder, e o primeiro que aceitar fica com o serviço. Aqui a espera está acelerada para você ver o fluxo.</span>
+ ${c.L.map((n,i)=>{const t=tx[c.st[i]];return `<div class="cv ${c.st[i]}">${av(n,'av-m')}<div style="flex:1"><b style="display:block;font-size:13.5px">${i+1}º · ${n}</b><span class="small">${t[0]||`chamado às ${H[i]} · responde até ${H[i+1]}`}</span></div><span class="selo ${t[1]}">${c.st[i]==='chamado'?'<i class="pulsa"></i>':''}${t[2]}</span></div>`}).join('')}
+ ${c.fim?`<div class="sug-b"><b>${c.L[1]} aceitou e foi escalado.</b><span class="small" style="color:inherit">O grupo da escala e o militar recebem o aviso. Dá para desfazer.</span></div>`:`<button class="btn" data-convx="1">Cancelar a convocação</button>`}
+ <span class="small">Cada chamada fica no histórico do dia, com hora e resposta.</span>`;$('#gav').classList.add('on');$('#veu').classList.add('on')}
 function abreQuem(d,s,k){const x=E.esc[d][s][+k];const alt=ALTS[x.f]||[];const c=[[x.sug,x.sugW,1],...alt.map(n=>[n,'ciclo 2 · qualificado · descanso mínimo ok',0])];
  abreGav(`<div class="lin esp"><div><div class="eyebrow">${SETN[s].n} · ${x.f} · ${NOMED[d][2]} ${d}/12</div><h1 style="font-size:24px">Quem pode <span class="it">cobrir?</span></h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
  <div class="lin" style="padding:10px 12px;border-radius:14px;background:var(--crit-s);color:var(--crit);font-size:12.5px">${ic('afast','s')}<span>Vaga de <b>${x.saiu}</b>, ${x.mot}</span></div>
  <div class="lin" style="gap:6px;flex-wrap:wrap">${['qualificado','descanso mínimo','livre no dia','dentro da faixa'].map(f=>`<span class="selo s-ok">${ic('check','s')}${f}</span>`).join('')}</div>
+ <div class="conv-b"><div><b>Convocação automática</b><span class="small">Chama um por vez, na ordem abaixo, com 15 minutos para cada um responder. O primeiro que aceitar fica.</span></div><button class="btn br" data-conv="${d}:${s}:${k}">Convocar em ordem</button></div>
  <span class="r">${c.length} podem cobrir · ordem sugerida</span>
  ${c.map(([n,w,top])=>`<div class="cand ${top?'top':''}"><div class="lin">${av(n,'av-m')}<div style="flex:1"><b style="display:block;font-size:13.5px">${n}</b><span class="small">${w}</span></div>${top?'<span class="selo s-br">Mais indicado</span>':''}</div><button class="btn ${top?'br':''}" data-a="cobrir:${d}:${s}:${k}:${n}">Escalar ${sob(n)}</button></div>`).join('')}
  <details open><summary class="r" style="cursor:pointer">Não podem · ${NAOPODE.length}</summary>${NAOPODE.map(n=>`<div class="kv"><span>${n[0]}</span><span class="small">${n[1]}</span></div>`).join('')}</details>
@@ -863,8 +964,11 @@ addEventListener('scroll',escondePrev,{passive:true});
 
 /* ---------- eventos ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r;scrollTo({top:0})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim],[data-per],[data-cic],[data-mesn],[data-hdia],[data-mdia],[data-vercic]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim],[data-per],[data-cic],[data-mesn],[data-hdia],[data-mdia],[data-vercic],[data-conv],[data-convx],[data-cmptab]');if(!t)return;const D=t.dataset;
  if(D.palA!==undefined){execPal(D.palA);return}
+ if(D.conv){const [d,s2,k]=D.conv.split(':');convoca(d,s2,k);return}
+ if(D.convx){fecha();toast('Convocação cancelada. Ninguém mais será chamado.',false);return}
+ if(D.cmptab){UI.cmpTab=!UI.cmpTab;render();return}
  if(D.per){UI.per=D.per;if(D.per==='ciclo')UI.cic=CIC_ATUAL;render();return}
  if(D.cic){UI.cic=Math.max(0,Math.min(CICLOS.length-1,UI.cic+ +D.cic));render();return}
  if(D.mesn){UI.mes=Math.max(0,Math.min(MESES.length-1,UI.mes+ +D.mesn));render();return}
@@ -908,18 +1012,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();UI.palI=(UI.palI+(e.key==='ArrowDown'?1:-1)+n)%Math.max(n,1);palDes();document.querySelector('.pal-op.on')?.scrollIntoView({block:'nearest'});return}
   if(e.key==='Enter'){e.preventDefault();const o=document.querySelector('.pal-op.on');if(o)execPal(o.dataset.palA);return}
   if(e.key==='Escape'){fechaPal();return}}
- if(e.key==='Escape'){fecha();escondePrev()}
+ if(e.key==='Escape'){if(location.hash==='#tv'){go('painel');return}fecha();escondePrev()}
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('td[data-a],td[data-semdia]')){e.preventDefault();e.target.click()}});
 let larg=innerWidth<=760;addEventListener('resize',()=>{const n=innerWidth<=760;if(n!==larg){larg=n;render()}});
 
 function render(){const h=(location.hash||'#painel').slice(1);let html;
- if(/^dia-(0[1-9]|1[0-5])$/.test(h))html=telaDia(h.slice(4));
+ if(h==='tv')html=telaTV();
+ else if(/^dia-(0[1-9]|1[0-5])$/.test(h))html=telaDia(h.slice(4));
  else if(/^pendencias-/.test(h)&&TIPON[h.slice(11)])html=telaPend(h.slice(11));
  else html=telaPainel();
  $('#app').innerHTML=html;
  document.querySelectorAll('.sem td[data-a],.sem td[data-semdia]').forEach(td=>td.tabIndex=-1)}
 addEventListener('offline',()=>{UI.off=true;render()});addEventListener('online',()=>{UI.off=false;render();toast('Conexão de volta. Tudo sincronizado.',false)});
-addEventListener('hashchange',()=>{UI.sel={};fecha();fechaPal();render()});
+addEventListener('hashchange',()=>{if(location.hash!=='#tv')clearInterval(tvInt);UI.sel={};fecha();fechaPal();render()});
 render();
 }
 </script>
