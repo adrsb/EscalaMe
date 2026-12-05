@@ -141,17 +141,59 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .feito b{display:block;font:700 24px Sora;margin:14px 0 6px}.feito p{margin:0 0 16px;color:var(--suave);font-size:14px}
 .feito .sel{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:linear-gradient(180deg,#ef6820,#cc500d);color:#fff;font-size:26px}
 @media (max-width:980px){.aviso{position:static;display:block;text-align:center;margin-top:18px}.ctl{top:16px;bottom:auto}}
+
+/* vida: pulsos nas linhas, pontos, grão, luz do cursor, borda girando, reflexo do botão, logo */
+.pulso{fill:none;stroke:#ffb27a;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:70 1000;animation:corre 7s linear infinite}
+:root[data-tema=claro] .pulso{stroke:#e8661c}
+@keyframes corre{from{stroke-dashoffset:70}to{stroke-dashoffset:-1000}}
+.pisca{transform-box:fill-box;transform-origin:center;animation:pisca-p 3.2s ease-in-out infinite;fill:#f06e28;opacity:0}
+@keyframes pisca-p{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.35;transform:scale(1.6)}}
+#par{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-tema=claro] body::after{opacity:.05;mix-blend-mode:multiply}
+.luz{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(240,110,40,.16),transparent);opacity:0;transition:opacity .6s ease;will-change:transform}
+:root[data-tema=claro] .luz{background:radial-gradient(closest-side,rgba(204,80,13,.10),transparent)}
+.luz.on{opacity:1}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:7;background:conic-gradient(from var(--ang),transparent 0 60%,rgba(255,160,100,.0) 64%,rgba(255,170,110,.95) 76%,transparent 88% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira-b 9s linear infinite}
+@keyframes gira-b{to{--ang:360deg}}
+.card{transform:perspective(1400px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card.vivo{transition:transform .35s ease-out,opacity .7s ease}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .75s ease;pointer-events:none}
+.btn:hover::after{left:125%}
+.okm{margin-left:auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(92,196,138,.16);color:#5cc48a;font:700 12px Inter;opacity:0;transform:scale(.5);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.in.ok .okm{opacity:1;transform:none}
+.in.erro{animation:treme .42s ease}
+.in.erro,.in.erro:focus-within{border-color:#e5534b;box-shadow:0 0 0 3px rgba(229,83,75,.18)}
+@keyframes treme{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.marca i{background:none!important;width:34px!important;height:34px!important;border-radius:0!important}
+.marca i svg{width:34px;height:34px;overflow:visible}
+.marca em{font-style:normal;color:var(--brasa2)}
+.lg-arco{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s cubic-bezier(.76,0,.22,1) .5s}
+body:not(.pre) .lg-arco{stroke-dashoffset:0}
+.lg-pont{transform-origin:16px 16px;transform:rotate(0deg);transition:transform 1.6s cubic-bezier(.76,0,.22,1) .5s}
+body:not(.pre) .lg-pont{transform:rotate(120deg)}
+.lg-bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+body:not(.pre) .lg-bar{transform:none}
+.segl{display:inline-flex;align-items:center;gap:4px;padding:5px 6px 5px 12px}
+.segl button{border:0;background:transparent;color:var(--suave);font:600 12px Inter;width:26px;height:26px;border-radius:50%;cursor:pointer}
+.segl button.on{background:var(--brasa2);color:#fff}
+.ponto-ag{transform-box:fill-box;transform-origin:center;animation:bate 2.4s ease-in-out infinite}
+@keyframes bate{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(1.55);opacity:.05}}
+@media (max-width:980px){.luz{display:none}.card{transform:none!important}.ctl{position:static;justify-content:center;flex-wrap:wrap;margin:0 0 12px}}
+@media (prefers-reduced-motion:reduce){.pulso,.pisca,.card::after,.ponto-ag,.in.erro{animation:none!important}.luz{display:none}.pulso{opacity:0}}
 </style>
 <svg class="bg" id="bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"></svg>
-<span class="marca"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5"/></svg></i>EscalaMe</span>
-<div class="ctl"><span class="tema-bt" id="reBt" role="button" tabindex="0">Rever entrada</span><span class="tema-bt" id="temaBt" role="button" tabindex="0">Tema claro</span></div><span class="aviso">Protótipo navegável com dados fictícios.</span>
+<span class="marca"><i id="logoI" aria-hidden="true"></i><span>Escala<em>Me</em></span></span><div class="luz" id="luz"></div>
+<div class="ctl"><span class="tema-bt segl" id="segL">Logo <button data-l="0" aria-label="Logo 1">1</button><button data-l="1" aria-label="Logo 2">2</button><button data-l="2" aria-label="Logo 3">3</button></span><span class="tema-bt" id="reBt" role="button" tabindex="0">Rever entrada</span><span class="tema-bt" id="temaBt" role="button" tabindex="0">Tema claro</span></div><span class="aviso">Protótipo navegável com dados fictícios.</span>
 <div class="topo"><span class="pill">Corpo de Bombeiros Militar</span></div>
 <div class="card"><div class="feito" id="feito"><div><div class="sel">✓</div><b id="fT">Bem-vindo, Sd BM Costa</b><p id="fP">Abrindo o seu painel…</p><span class="ghost" style="border-color:var(--brasa2);color:var(--tinta)" tabindex="0" role="button" onclick="reinicia()">Voltar ao início do protótipo</span></div></div>
  <div class="forms" id="forms">
   <div class="fm f-ent" id="fEnt">
    <h1>Entrar</h1><p class="sub">Use sua matrícula e senha.</p>
    <label>Matrícula</label>
-   <div class="in" id="mat"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><input id="iMat" inputmode="numeric" autocomplete="username" placeholder="000.000-0" value="123.456-7" aria-label="Matrícula"></div>
+   <div class="in ok" id="mat"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><input id="iMat" inputmode="numeric" autocomplete="username" placeholder="000.000-0" value="123.456-7" aria-label="Matrícula"><span class="okm" aria-hidden="true">✓</span></div>
    <label>Senha</label>
    <div class="in" id="sen"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="iSen" type="password" autocomplete="current-password" placeholder="Sua senha" aria-label="Senha"><svg class="olho" role="button" tabindex="0" aria-label="Mostrar senha" viewBox="0 0 24 24" style="margin-left:auto"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
    <div class="msg" id="mEnt"></div><div class="lembra" id="lembra" role="switch" tabindex="0" aria-checked="false"><i class="tg"></i><span>Manter conectado neste aparelho</span></div>
@@ -192,24 +234,28 @@ document.documentElement.dataset.tema=tema;
 // índice de cada item para a entrada escalonada
 document.querySelectorAll('.fm').forEach(f=>[...f.children].forEach((c,i)=>c.style.setProperty('--i',i)));
 // relógio de 24h: plantão começa às 08:00, agora 22:23
-(function(){const c=100,R=84,ang=h=>(h/24)*2*Math.PI-Math.PI/2,pt=(h,r)=>[c+r*Math.cos(ang(h)),c+r*Math.sin(ang(h))],f=n=>n.toFixed(1);
- const agora=new Date(),hh=agora.getHours(),mm=agora.getMinutes(),ini=8,ag=hh+mm/60,dec=((ag-ini)+24)%24,falta=24-dec,pad=n=>String(n).padStart(2,'0'),hora=pad(hh)+':'+pad(mm),fh=Math.floor(falta),fm=Math.round((falta-fh)*60);let g='<defs><filter id="rg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+function desenhaRelogio(){const c=100,R=84,ang=h=>(h/24)*2*Math.PI-Math.PI/2,pt=(h,r)=>[c+r*Math.cos(ang(h)),c+r*Math.sin(ang(h))],f=n=>n.toFixed(1);
+ const agora=new Date(),hh=agora.getHours(),mm=agora.getMinutes(),ini=8,ag=hh+mm/60,dec=((ag-ini)+24)%24,falta=24-dec,pad=n=>String(n).padStart(2,'0'),hora=pad(hh)+':'+pad(mm),tm=Math.round(falta*60),fh=Math.floor(tm/60),fm=tm%60;let g='<defs><filter id="rg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
  for(let k=0;k<96;k++){const h=k/4,hr=k%4==0,big=k%24==0;const [x1,y1]=pt(h,big?94:hr?95:97),[x2,y2]=pt(h,100);g+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="rgba(255,255,255,${big?.9:hr?.55:.28})" stroke-width="${big?2:hr?1.5:1}" stroke-linecap="round"/>`}
  [[0,'00'],[12,'12']].forEach(([h,t])=>{const [x,y]=pt(h,70);g+=`<text x="${f(x)}" y="${f(y+3.5)}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,.6)">${t}</text>`});
  g+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9"/>`;
  const [sx,sy]=pt(ini,R),[ex,ey]=pt(ag,R);
  g+=`<path d="M${f(sx)} ${f(sy)} A${R} ${R} 0 ${dec>12?1:0} 1 ${f(ex)} ${f(ey)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" filter="url(#rg)" class="arco"/>`;
  g+=`<circle cx="${f(sx)}" cy="${f(sy)}" r="6.5" fill="#9e3d08" stroke="#fff" stroke-width="2.5"/>`;
- g+=`<g><circle cx="${f(ex)}" cy="${f(ey)}" r="13" fill="rgba(255,255,255,.22)"/><circle cx="${f(ex)}" cy="${f(ey)}" r="7" fill="#fff" filter="url(#rg)"/></g>`;
- document.getElementById('rel').innerHTML=`<svg viewBox="0 0 200 200">${g}</svg><div class="pilha"><div class="e"><small>desde 08:00</small><b>${hora}</b><span>faltam ${fh}h${pad(fm%60)}</span></div><div class="p"><small>plantão</small><b>08:00</b><span>troca de serviço</span></div></div>`;
-})();
+ g+=`<g><circle class="ponto-ag" cx="${f(ex)}" cy="${f(ey)}" r="13" fill="#fff"/><circle cx="${f(ex)}" cy="${f(ey)}" r="7" fill="#fff" filter="url(#rg)"/></g>`;
+ document.getElementById('rel').innerHTML=`<svg viewBox="0 0 200 200">${g}</svg><div class="pilha"><div class="e"><small>desde 08:00</small><b>${hora}</b><span>troca em ${fh}h${pad(fm)}</span></div><div class="p"><small>plantão</small><b>08:00</b><span>troca de serviço</span></div></div>`;
+}
+desenhaRelogio();
 // fundo com linhas acesas (computador)
-function fundo(){const dark=tema==='escuro';let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(700)"><stop stop-color="#cc500d" stop-opacity="${dark?.35:.18}"/><stop offset="1" stop-color="#cc500d" stop-opacity="0"/></radialGradient>
-<radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="#9e3d08" stop-opacity="${dark?.4:.16}"/><stop offset="1" stop-color="#9e3d08" stop-opacity="0"/></radialGradient>
-<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1440" height="900" fill="url(#r1)"/><rect width="1440" height="900" fill="url(#r2)"/>`;
- g+=['M230 0V300H330','M170 900V560H290','M1260 0V280H1130','M1440 520H1150','M1300 900V640H1160','M60 380H210','M0 470H120V700'].map(d=>`<path d="${d}" fill="none" stroke="var(--linhaC)" stroke-width="1.5" filter="url(#gl)"/>`).join('');
+function fundo(){const dark=tema==='escuro',hr=new Date().getHours(),dia=hr>=6&&hr<22;document.documentElement.dataset.turno=dia?'dia':'noite';let g=`<defs><radialGradient id="r1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) scale(700)"><stop stop-color="${dia?'#ef6820':'#b8470b'}" stop-opacity="${dark?(dia?.42:.3):(dia?.22:.14)}"/><stop offset="1" stop-color="#cc500d" stop-opacity="0"/></radialGradient>
+<radialGradient id="r2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1440 900) scale(760)"><stop stop-color="${dia?'#c4520e':'#7a2e06'}" stop-opacity="${dark?(dia?.42:.34):(dia?.18:.12)}"/><stop offset="1" stop-color="#9e3d08" stop-opacity="0"/></radialGradient>
+<filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="1440" height="900" fill="url(#r1)"/><rect width="1440" height="900" fill="url(#r2)"/><g id="par">`;
+ const LN=['M230 0V300H330','M170 900V560H290','M1260 0V280H1130','M1440 520H1150','M1300 900V640H1160','M60 380H210','M0 470H120V700'];
+ g+=LN.map(d=>`<path d="${d}" fill="none" stroke="var(--linhaC)" stroke-width="1.5" filter="url(#gl)"/>`).join('');
+ g+=LN.map((d,i)=>`<path class="pulso" d="${d}" pathLength="1000" style="animation-duration:${5.5+i*1.15}s;animation-delay:-${(i*1.9).toFixed(1)}s"/>`).join('');
  g+=[[230,300],[330,300],[290,560],[1130,280],[1150,520],[1160,640],[210,380],[120,700]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i%3?4:6}" fill="${i%3?'none':'#f06e28'}" stroke="#f06e28" stroke-width="1.5" filter="url(#gl)"/>`).join('');
- document.getElementById('bg').innerHTML=g;}fundo();
+ g+=[[230,300],[290,560],[1130,280],[1150,520],[120,700]].map((p,i)=>`<circle class="pisca" cx="${p[0]}" cy="${p[1]}" r="10" style="animation-delay:-${i*0.7}s"/>`).join('');
+ document.getElementById('bg').innerHTML=g+'</g>';}fundo();
 // alterna entre Entrar e Primeiro acesso; no celular a altura acompanha o formulário ativo
 function altura(){const m=innerWidth<=980,fo=document.getElementById('forms');if(!m){fo.style.removeProperty('--h');return}
  const a=document.body.classList.contains('prim')?fPri:fEnt;fo.style.setProperty('--h',a.offsetHeight+'px')}
@@ -218,6 +264,7 @@ if(q.get('m')==='primeiro')document.body.classList.add('prim');
 document.body.classList.add('pre');altura();
 // arco do relógio desenhado na entrada
 (function(){const a=document.querySelector('.arco');if(!a)return;const L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=document.body.classList.contains('pre')?L:0;window.__L=L})();
+setInterval(()=>{desenhaRelogio();const a=document.querySelector('.arco');if(a){const L=a.getTotalLength();a.style.transition='none';a.style.strokeDasharray=L;a.style.strokeDashoffset=0;window.__L=L}},30000);
 addEventListener('resize',altura);
 const $=id=>document.getElementById(id);
 const temaBt=$('temaBt');const rotTema=()=>temaBt.textContent=tema==='escuro'?'Tema claro':'Tema escuro';rotTema();
@@ -228,13 +275,14 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
  if(e.key==='Enter'&&e.target.matches('#iMat,#iSen'))entrar();if(e.key==='Enter'&&e.target.matches('#iNs,#iCs'))criar()});
 $('lembra').onclick=function(){const on=!this.classList.contains('on');this.classList.toggle('on',on);this.setAttribute('aria-checked',on)};
 document.querySelector('.olho').onclick=function(){const i=$('iSen'),v=i.type==='password';i.type=v?'text':'password';this.classList.toggle('on',v);this.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha')};
-$('iMat').oninput=function(){let d=this.value.replace(/\D/g,'').slice(0,7);this.value=d.length>6?d.slice(0,3)+'.'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'.'+d.slice(3):d;$('mat').classList.remove('erro');$('mEnt').textContent=''};
+function erro(id){const e=$(id);e.classList.remove('erro');void e.offsetWidth;e.classList.add('erro')}
+$('iMat').oninput=function(){let d=this.value.replace(/\D/g,'').slice(0,7);this.value=d.length>6?d.slice(0,3)+'.'+d.slice(3,6)+'-'+d.slice(6):d.length>3?d.slice(0,3)+'.'+d.slice(3):d;$('mat').classList.remove('erro');$('mat').classList.toggle('ok',d.length===7);$('mEnt').textContent=''};
 $('iSen').oninput=()=>{$('sen').classList.remove('erro');$('mEnt').textContent=''};
-$('esq').onclick=()=>{const m=$('iMat').value;if(m.replace(/\D/g,'').length<7){$('mat').classList.add('erro');$('mEnt').textContent='Digite a sua matrícula para receber o link.';$('iMat').focus();return}$('okMat').textContent=m;$('okEnv').classList.add('on');document.querySelector('.f-ent .mini').style.display='none'};
+$('esq').onclick=()=>{const m=$('iMat').value;if(m.replace(/\D/g,'').length<7){erro('mat');$('mEnt').textContent='Digite a sua matrícula para receber o link.';$('iMat').focus();return}$('okMat').textContent=m;$('okEnv').classList.add('on');document.querySelector('.f-ent .mini').style.display='none'};
 function carrega(id,txt,fim){const b=$(id),s=b.querySelector('span');b.classList.add('ap');setTimeout(()=>{b.classList.remove('ap');b.classList.add('vai');s.dataset.t=s.textContent;s.textContent=txt},140);setTimeout(()=>{b.classList.remove('vai');s.textContent=s.dataset.t;fim()},1300)}
 function entrar(){const m=$('iMat').value.replace(/\D/g,''),p=$('iSen').value;
- if(m.length<7){$('mat').classList.add('erro');$('mEnt').textContent='A matrícula tem 7 números.';$('iMat').focus();return}
- if(!p){$('sen').classList.add('erro');$('mEnt').textContent='Digite a sua senha.';$('iSen').focus();return}
+ if(m.length<7){erro('mat');$('mEnt').textContent='A matrícula tem 7 números.';$('iMat').focus();return}
+ if(!p){erro('sen');$('mEnt').textContent='Digite a sua senha.';$('iSen').focus();return}
  carrega('bEnt','Entrando…',()=>{$('fT').textContent='Bom plantão!';$('fP').textContent=$('lembra').classList.contains('on')?'Você fica conectado neste aparelho. Abrindo o seu painel…':'Abrindo o seu painel…';$('feito').classList.add('on')})}
 $('bEnt').onclick=entrar;
 function nivel(v){let n=0;if(v.length>=12)n++;if(/\d/.test(v))n++;if(/[^\w\s]/.test(v))n++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))n++;return n}
@@ -242,9 +290,9 @@ $('iNs').oninput=function(){const v=this.value,n=nivel(v);document.querySelector
  $('dica').textContent=!v?'Mínimo de 12 caracteres, com número e símbolo':v.length<12?`Continue: ${v.length} de 12 caracteres`:n<3?'Falta um número ou um símbolo':n<4?'Senha boa · use maiúsculas e minúsculas para ficar forte':'Senha forte';$('mPri').textContent='';$('csen').classList.remove('erro')};
 $('iCs').oninput=()=>{$('csen').classList.remove('erro');$('mPri').textContent=''};
 function criar(){const a=$('iNs').value,b=$('iCs').value;
- if(a.length<12||nivel(a)<3){$('nsen').classList.add('erro');$('mPri').textContent='A senha precisa de 12 caracteres, um número e um símbolo.';$('iNs').focus();return}
+ if(a.length<12||nivel(a)<3){erro('nsen');$('mPri').textContent='A senha precisa de 12 caracteres, um número e um símbolo.';$('iNs').focus();return}
  $('nsen').classList.remove('erro');
- if(a!==b){$('csen').classList.add('erro');$('mPri').textContent='As duas senhas estão diferentes.';$('iCs').focus();return}
+ if(a!==b){erro('csen');$('mPri').textContent='As duas senhas estão diferentes.';$('iCs').focus();return}
  carrega('bPri','Criando…',()=>{$('fT').textContent='Senha criada';$('fP').textContent='Bem-vindo, Sd BM Costa. Agora confira a sua unidade e o seu ciclo.';$('feito').classList.add('on')})}
 $('bPri').onclick=criar;
 // entrada da página, como no vídeo: cartão sobe, painel laranja varre, campos surgem em sequência e o arco do relógio se desenha
@@ -252,6 +300,25 @@ function entrada(){demo.entra()}
 function reentra(){const b=document.body,a=document.querySelector('.arco');b.classList.add('pre');if(a){a.style.transition='none';a.style.strokeDashoffset=window.__L;a.getBoundingClientRect();a.style.transition=''}
  void b.offsetHeight;setTimeout(entrada,120)}
 $('reBt').onclick=reentra;
+const LOGOS=[
+ // 1 · arco do plantão: anel de 24h com o arco desde as 08:00 e o ponto da troca
+ `<svg viewBox="0 0 32 32"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f27a35"/><stop offset="1" stop-color="#a84109"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lgA)"/><circle cx="16" cy="16" r="9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.6"/><path class="lg-arco" pathLength="100" d="M23.79 20.5A9 9 0 1 1 16 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23.79" cy="20.5" r="2.4" fill="#fff"/></svg>`,
+ // 2 · ponteiro das 08:00: mostrador de 24h com o ponteiro girando até a troca de serviço
+ `<svg viewBox="0 0 32 32"><rect x=".75" y=".75" width="30.5" height="30.5" rx="10" fill="#1d1a1e" stroke="#f06e28" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*45*Math.PI/180;return `<line x1="${(16+9.5*Math.sin(a)).toFixed(2)}" y1="${(16-9.5*Math.cos(a)).toFixed(2)}" x2="${(16+11.2*Math.sin(a)).toFixed(2)}" y2="${(16-11.2*Math.cos(a)).toFixed(2)}" stroke="rgba(255,255,255,${k%2?.35:.8})" stroke-width="1.4" stroke-linecap="round"/>`}).join('')}<g class="lg-pont"><path d="M16 16V7.5" stroke="#f06e28" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>`,
+ // 3 · E de turnos: três barras de turno formando o E, dentro do arco
+ `<svg viewBox="0 0 32 32"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f27a35"/><stop offset="1" stop-color="#a84109"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lgC)"/><path class="lg-arco" pathLength="100" d="M24 9.5A10 10 0 1 0 24 22.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round"/><rect class="lg-bar" x="11" y="10.4" width="10.5" height="2.6" rx="1.3" fill="#fff" style="transition-delay:.55s"/><rect class="lg-bar" x="11" y="14.7" width="7.5" height="2.6" rx="1.3" fill="#fff" style="transition-delay:.7s"/><rect class="lg-bar" x="11" y="19" width="10.5" height="2.6" rx="1.3" fill="#fff" style="transition-delay:.85s"/></svg>`];
+let LG=0;try{LG=+(localStorage.getItem('em-logo')||0)||0}catch(e){}
+function poeLogo(n){LG=n;$('logoI').innerHTML=LOGOS[n];document.querySelectorAll('#segL button').forEach((b,k)=>b.classList.toggle('on',k===n));try{localStorage.setItem('em-logo',n)}catch(e){}}
+document.querySelectorAll('#segL button').forEach(b=>b.onclick=e=>{e.stopPropagation();poeLogo(+b.dataset.l);reentra()});
+poeLogo(LG);
+// luz do cursor, profundidade do fundo e inclinação leve do cartão (só no computador)
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,fino=matchMedia('(hover: hover) and (pointer: fine)').matches;
+if(!calmo&&fino){const luz=$('luz'),card=document.querySelector('.card');let raf=0,mx=0,my=0;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(innerWidth<=980)return;
+  luz.style.transform=`translate(${mx}px,${my}px)`;luz.classList.add('on');
+  const x=mx/innerWidth-.5,y=my/innerHeight-.5,p=document.getElementById('par');if(p)p.style.transform=`translate(${(-x*14).toFixed(1)}px,${(-y*10).toFixed(1)}px)`;
+  if(!document.body.classList.contains('pre')){card.classList.add('vivo');card.style.setProperty('--rx',(-y*3.2).toFixed(2)+'deg');card.style.setProperty('--ry',(x*4.2).toFixed(2)+'deg')}})});
+ document.addEventListener('pointerleave',()=>{luz.classList.remove('on');card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')})}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>setTimeout(entrada,150)));
 function reinicia(){$('feito').classList.remove('on');['iSen','iNs','iCs'].forEach(i=>$(i).value='');$('iNs').oninput.call($('iNs'));$('okEnv').classList.remove('on');document.querySelector('.f-ent .mini').style.display=''}
 
