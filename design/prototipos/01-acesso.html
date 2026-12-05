@@ -130,7 +130,8 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .btn,.ghost,.links a,.lembra,.olho,.tema-bt{cursor:pointer;user-select:none}
 .btn:hover{filter:brightness(1.08)}.btn:focus-visible,.ghost:focus-visible,.lembra:focus-visible,.tema-bt:focus-visible{outline:2px solid var(--brasa2);outline-offset:3px}
 .ghost:hover{background:rgba(255,255,255,.12)}
-.tema-bt{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:9;padding:9px 14px;border-radius:999px;border:1px solid var(--borda);background:var(--vidro);backdrop-filter:blur(12px);color:var(--tinta);font:600 12.5px Inter}
+.ctl{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;z-index:9;display:flex;gap:8px}
+.tema-bt{padding:9px 14px;border-radius:999px;border:1px solid var(--borda);background:var(--vidro);backdrop-filter:blur(12px);color:var(--tinta);font:600 12.5px Inter}
 .aviso{font-size:12px;color:var(--fraco);position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:22px;z-index:9}
 .ok-env{display:none;padding:10px 12px;border-radius:12px;background:rgba(92,196,138,.12);color:#5cc48a;font-size:12.5px;line-height:1.4;text-align:center}
 :root[data-tema=claro] .ok-env{color:#1f7345;background:#dff3e7}
@@ -139,11 +140,11 @@ h2 span{text-shadow:0 0 22px rgba(255,255,255,.55),0 0 50px rgba(255,255,255,.25
 .feito.on{opacity:1;pointer-events:auto}
 .feito b{display:block;font:700 24px Sora;margin:14px 0 6px}.feito p{margin:0 0 16px;color:var(--suave);font-size:14px}
 .feito .sel{width:58px;height:58px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:linear-gradient(180deg,#ef6820,#cc500d);color:#fff;font-size:26px}
-@media (max-width:980px){.aviso{position:static;display:block;text-align:center;margin-top:18px}.tema-bt{top:16px;bottom:auto}}
+@media (max-width:980px){.aviso{position:static;display:block;text-align:center;margin-top:18px}.ctl{top:16px;bottom:auto}}
 </style>
 <svg class="bg" id="bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"></svg>
 <span class="marca"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M12 3v1.5M21 12h-1.5M12 21v-1.5M3 12h1.5"/></svg></i>EscalaMe</span>
-<span class="tema-bt" id="temaBt" role="button" tabindex="0">Tema claro</span><span class="aviso">Protótipo navegável com dados fictícios.</span>
+<div class="ctl"><span class="tema-bt" id="reBt" role="button" tabindex="0">Rever entrada</span><span class="tema-bt" id="temaBt" role="button" tabindex="0">Tema claro</span></div><span class="aviso">Protótipo navegável com dados fictícios.</span>
 <div class="topo"><span class="pill">Corpo de Bombeiros Militar</span></div>
 <div class="card"><div class="feito" id="feito"><div><div class="sel">✓</div><b id="fT">Bem-vindo, Sd BM Costa</b><p id="fP">Abrindo o seu painel…</p><span class="ghost" style="border-color:var(--brasa2);color:var(--tinta)" tabindex="0" role="button" onclick="reinicia()">Voltar ao início do protótipo</span></div></div>
  <div class="forms" id="forms">
@@ -214,7 +215,7 @@ function altura(){const m=innerWidth<=980,fo=document.getElementById('forms');if
  const a=document.body.classList.contains('prim')?fPri:fEnt;fo.style.setProperty('--h',a.offsetHeight+'px')}
 function alterna(){document.body.classList.toggle('prim');altura()}
 if(q.get('m')==='primeiro')document.body.classList.add('prim');
-if(q.get('demo'))document.body.classList.add('pre');altura();
+document.body.classList.add('pre');altura();
 // arco do relógio desenhado na entrada
 (function(){const a=document.querySelector('.arco');if(!a)return;const L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=document.body.classList.contains('pre')?L:0;window.__L=L})();
 addEventListener('resize',altura);
@@ -246,6 +247,12 @@ function criar(){const a=$('iNs').value,b=$('iCs').value;
  if(a!==b){$('csen').classList.add('erro');$('mPri').textContent='As duas senhas estão diferentes.';$('iCs').focus();return}
  carrega('bPri','Criando…',()=>{$('fT').textContent='Senha criada';$('fP').textContent='Bem-vindo, Sd BM Costa. Agora confira a sua unidade e o seu ciclo.';$('feito').classList.add('on')})}
 $('bPri').onclick=criar;
+// entrada da página, como no vídeo: cartão sobe, painel laranja varre, campos surgem em sequência e o arco do relógio se desenha
+function entrada(){demo.entra()}
+function reentra(){const b=document.body,a=document.querySelector('.arco');b.classList.add('pre');if(a){a.style.transition='none';a.style.strokeDashoffset=window.__L;a.getBoundingClientRect();a.style.transition=''}
+ void b.offsetHeight;setTimeout(entrada,120)}
+$('reBt').onclick=reentra;
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>setTimeout(entrada,150)));
 function reinicia(){$('feito').classList.remove('on');['iSen','iNs','iCs'].forEach(i=>$(i).value='');$('iNs').oninput.call($('iNs'));$('okEnv').classList.remove('on');document.querySelector('.f-ent .mini').style.display=''}
 
 // demonstração para o vídeo da tela (?demo=1 começa sem nada, como ao abrir)
