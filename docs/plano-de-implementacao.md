@@ -21,7 +21,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Setores de serviço com guarnição (funções ordenadas), modelos de setor, indisponibilidades.
 - Faixa de horas da unidade (igual para todos) e catálogo de funções com meta de horas mensal, tipos de plantão, regimes, modelos de regras prontos (24x96 como padrão de 1 ciclo, 24x72, 24x48, expediente), feriados (pré-carga por IBGE + confirmação) com rodízio opcional por feriado e opção do militar, recessos (Natal, Ano-Novo...) com preferência do militar em ordem e prioridade configurável quando lota (padrão: antiguidade), operações, modelos de escala de emergência.
 - Militares: cadastro completo, importação de militares e da escala atual por planilha com prévia de erros, qualificações, cursos, transferência.
-- Assistente de implantação em 5 passos e unidade de demonstração com dados fictícios.
+- Assistente de implantação em 5 passos a partir de modelos prontos (GBM 24x96 com 1 ciclo, GBM com 2 ciclos, Expediente, Posto avançado), opções avançadas em "Mais opções" e unidade de demonstração com dados fictícios (ADR 0010).
 
 ## Fase 2 · Escala manual
 - Ciclos do mês, plantões e atribuições; grade militar × dia e quadro de guarnição por setor; escala de expediente.
@@ -30,6 +30,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Simulação "e se" antes de aplicar uma mudança.
 
 ## Fase 3 · Gerador
+- Antes de começar: teste de uso com cinco militares e dois escalantes no protótipo, com tarefas reais; o que travar volta para simplificação (ADR 0010).
 - Equilíbrio entre ciclos: mesma quantidade de militares por função em cada ciclo (diferença máxima configurável), checado na lotação, nas transferências, nos afastamentos e nas mudanças de ciclo, com sugestão de canga.
 - Gerador por ciclo com a ordem de prioridade acordada (regras rígidas › impedimentos antecipados › composição › faixa › cota operacional › recessos (preferência + antiguidade) › equilíbrio e rodízio de feriados › preferências); entrega com alertas quando não fecha.
 - Modos de distribuição configuráveis pelo escalante (ADR 0009): plantões fixos pelo regime ou rotativos, rodízio de setores, rodízio de fins de semana e alocação no ciclo (padrão pelo regime ou flexível, com dobra ou triplica e folga equivalente), compensação de horas em outro ciclo, todos desligáveis e com simulação antes de valer.

@@ -163,10 +163,10 @@ const ESTADO=(claro)=>{const st=[['Rascunho','gerado 30/11',2],['Prévia','envio
  return `<div style="display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin:4px 0 2px"><i style="position:absolute;left:12.5%;right:12.5%;top:9px;height:2px;background:${ln}"></i><i style="position:absolute;left:12.5%;width:12%;top:9px;height:2px;background:var(--brasa)"></i>
  ${st.map(x=>`<div style="text-align:center;position:relative"><span style="display:block;margin:0 auto 6px;width:20px;height:20px;border-radius:50%;${x[2]==2?'background:var(--brasa);box-shadow:0 0 0 5px rgba(240,68,40,.25)':x[2]==1?'background:'+(claro?'var(--cartao)':'#2a2226')+';border:2px dashed var(--brasa)':'background:'+(claro?'var(--cartao)':'#2a2226')+';border:2px solid '+ln}"></span><b style="display:block;font:600 12px var(--t);color:${x[2]?c1:c2}">${x[0]}</b><span style="font:500 10.5px var(--t);color:${c2}">${x[1]}</span></div>`).join('')}</div>`};
 /* v3 · painel do escalante: atenção primeiro, próximos 7 dias, guarnição de hoje, horas que escalam para 42 */
-const ATENCAO=[['s-crit','UR-03 sem condutor hoje','Cb BM Rocha afastado por atestado','Sugerir substituto','br'],
- ['s-crit','Guarita sem sentinela amanhã','02/12 · quarto de hora ainda não gerado','Gerar quarto','p'],
- ['s-br','Cb BM Rocha 48h abaixo do mínimo','96h de 144h no ciclo 1','Mover de ciclo',''],
- ['s-ne','Rascunho do ciclo 2 tem 4 conflitos','prévia vai aos militares em 09/12','Revisar','']];
+const ATENCAO=[['s-crit','UR-03 sem condutor hoje','Cb BM Rocha afastado por atestado','Escalar Cb BM Melo','br','Sugestão: Cb BM Melo, canga do Rocha, folga há 3 dias'],
+ ['s-crit','Guarita sem sentinela amanhã','quarto de hora de 02/12 ainda não gerado','Gerar quarto','p','9 militares no revezamento, pela prioridade da unidade'],
+ ['s-br','Cb BM Rocha 44h abaixo do mínimo','96h de 140h no mês · atestado','Aplicar','','Sugestão: 2 plantões no ciclo 2 (18 e 22/12)'],
+ ['s-ne','Rascunho do ciclo 2 tem 4 conflitos','prévia vai aos militares em 09/12','Corrigir 3','','3 têm correção pronta · 1 precisa de você']];
 const SETS7=[['ABT-12',4,[4,4,4,4,3,4,4]],['UR-03',3,[2,2,3,3,3,3,3]],['Guarita',1,[0,0,1,1,0,1,1]],['Sala de rádio',1,[1,1,1,1,1,1,1]],['Apoio operacional',1,[1,1,1,1,1,1,1]]];
 const PED7={'2|4':1,'0|4':0};// Guarita sáb: pedido pendente
 const GUARN=[['ABT-12','4/4','s-ok',[['LI','1º Sgt BM Lima','Chefe de guarnição · xerife',0],['SO','3º Sgt BM Souza','Condutor',1],['NU','Sd BM Nunes','Combatente',3],['RE','Sd BM Reis','Combatente',4]]],
@@ -184,8 +184,8 @@ S['03-painel-escalante-v3']={html:()=>shell('painel','Terça, 1 de dezembro · 1
   </div>
  </div>
  <div class="c" style="gap:4px;padding:16px 18px">
-  <div class="lin esp" style="margin-bottom:4px"><div class="lin"><span class="r">Atenção agora</span><span class="selo s-crit" style="padding:3px 8px">2 críticos</span></div><span class="small">ordem de gravidade</span></div>
-  ${ATENCAO.map(a=>`<div class="lin" style="padding:5px 0;border-top:1px solid var(--linha);gap:10px"><i style="width:8px;height:8px;border-radius:50%;flex:none;background:var(--${a[0]=='s-crit'?'crit':a[0]=='s-br'?'brasa':a[0]=='s-am'?'ambar':'fraco'})"></i><div class="nm" style="flex:1;min-width:0"><b style="font-size:13px">${a[1]}</b><span>${a[2]}</span></div><span class="btn ${a[4]}" style="padding:6px 11px;font-size:11.5px">${a[3]}</span></div>`).join('')}
+  <div class="lin esp" style="margin-bottom:4px"><div class="lin"><span class="r">Atenção agora</span><span class="selo s-crit" style="padding:3px 8px">2 críticos</span></div><span class="small">solução sugerida em 1 toque · ver 4</span></div>
+  ${ATENCAO.slice(0,3).map(a=>`<div class="lin" style="padding:5px 0;border-top:1px solid var(--linha);gap:10px"><i style="width:8px;height:8px;border-radius:50%;flex:none;background:var(--${a[0]=='s-crit'?'crit':a[0]=='s-br'?'brasa':a[0]=='s-am'?'ambar':'fraco'})"></i><div class="nm" style="flex:1;min-width:0"><b style="font-size:13px">${a[1]}</b><span>${a[2]} · <u style="text-underline-offset:2px">por quê?</u></span><span style="display:block;color:var(--brasa-t);font-weight:500">${a[5]}</span></div><span class="btn ${a[4]}" style="padding:6px 11px;font-size:11.5px;flex:none">${a[3]}</span></div>`).join('')}
  </div>
 </div>
 <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;flex:1;min-height:0">
@@ -211,12 +211,12 @@ S['03-painel-escalante-v3']={html:()=>shell('painel','Terça, 1 de dezembro · 1
   <div class="col" style="margin-top:auto;gap:4px;padding-top:8px;border-top:1px solid var(--linha);font-size:12px"><div class="lin esp"><span style="color:var(--suave)">Guarita</span><b>quarto de hora · 9 no revezamento</b></div><div class="lin esp"><span style="color:var(--suave)">Sobreaviso</span><b>4 militares do ciclo 2</b></div></div>
  </div>
  <div class="c" style="gap:8px">
-  <div class="lin esp"><div><span class="r">Horas no ciclo 1</span><h2>42 militares</h2></div><span class="btn" style="padding:7px 12px;font-size:12px">Equidade</span></div>
+  <div class="lin esp"><div><span class="r">Horas no mês · faixa 140h–160h</span><h2>42 militares</h2></div><span class="btn" style="padding:7px 12px;font-size:12px">Equidade</span></div>
   <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px;margin-top:4px"><i style="flex:3;background:var(--crit)"></i><i style="flex:38;background:linear-gradient(90deg,#ef3f20,var(--brasa))"></i><i style="flex:1;background:var(--ambar)"></i></div>
   <div class="lin esp" style="font-size:12px"><span><b style="color:var(--crit)">3</b> abaixo</span><span><b>38</b> dentro da faixa</span><span><b style="color:var(--ambar-t)">1</b> acima</span></div>
   <div class="sep" style="margin:4px 0"></div>
   <span class="r">Fora da faixa</span>
-  ${[['RO','Cb BM Rocha','96h de 144h · atestado','faltam 48h','s-crit','Mover de ciclo',2],['BA','Sd BM Barros','88h de 160h · expediente','faltam 72h','s-crit','Ver escala',5],['LI','1º Sgt BM Lima','196h de 192h máx.','4h acima','s-am','Rever',0]].map(o=>`<div class="col" style="gap:5px;padding:7px 0;border-top:1px solid var(--linha)"><div class="lin" style="gap:9px"><span class="av-m" style="background:${COR[o[6]]};color:#fff;border:0">${o[0]}</span><div class="nm" style="flex:1"><b>${o[1]}</b><span>${o[2]}</span></div><span class="selo ${o[4]}" style="padding:4px 8px">${o[3]}</span></div>
+  ${[['RO','Cb BM Rocha','96h de 140h · atestado','faltam 44h','s-crit','Aplicar sugestão',2],['BA','Sd BM Barros','88h de 140h · expediente','faltam 52h','s-crit','Ver sugestão',5],['LI','1º Sgt BM Lima','168h · meta da função 180h','8h de hora extra','s-am','Por quê?',0]].map(o=>`<div class="col" style="gap:5px;padding:7px 0;border-top:1px solid var(--linha)"><div class="lin" style="gap:9px"><span class="av-m" style="background:${COR[o[6]]};color:#fff;border:0">${o[0]}</span><div class="nm" style="flex:1"><b>${o[1]}</b><span>${o[2]}</span></div><span class="selo ${o[4]}" style="padding:4px 8px">${o[3]}</span></div>
    <div class="lin" style="gap:8px;padding-left:37px"><div class="meta" style="flex:1;height:5px;margin:0"><i style="width:${o[4]=='s-am'?92:o[0]=='TA'?55:o[0]=='BA'?40:44}%;${o[4]=='s-am'?'background:var(--ambar)':''}"></i><b style="left:66%;top:-3px;bottom:-3px;width:1.5px"></b><b style="left:88%;top:-3px;bottom:-3px;width:1.5px"></b></div><span style="font:600 11.5px var(--t);color:var(--brasa-t)">${o[5]} →</span></div></div>`).join('')}
   <div class="sep" style="margin:2px 0"></div><span class="r">Equidade do ciclo</span>
   ${[['Quartos noturnos','diferença máx. 2','s-ok'],['Plantões em fim de semana','diferença máx. 1','s-ok'],['Feriado 08/12','4 escalados · rodízio ok','s-ne']].map(x=>`<div class="lin esp" style="font-size:12.5px"><span style="color:var(--suave)">${x[0]}</span><span class="selo ${x[2]}" style="padding:3px 8px">${x[1]}</span></div>`).join('')}
@@ -236,11 +236,14 @@ function cobrir(compacto){return `
   <div class="lin" style="gap:8px"><span class="mono" style="font-size:11.5px;width:96px">${c[4]}h no ciclo</span><div class="meta" style="flex:1;height:5px;margin:0"><i style="width:${c[4]/2.2}%"></i><b style="left:66%;top:-3px;bottom:-3px;width:1.5px"></b><b style="left:88%;top:-3px;bottom:-3px;width:1.5px"></b></div></div>
   <div class="lin" style="gap:6px;flex-wrap:wrap">${c[5].map(t=>`<span class="selo ${/até|sobreaviso/.test(t)?'s-am':'s-ne'}" style="padding:3px 8px;font-size:11px">${t}</span>`).join('')}${i==0?'':`<span class="btn" style="margin-left:auto;padding:5px 11px;font-size:11.5px">Escolher</span>`}</div></div>`).join('')}
  <details open style="font-size:12.5px"><summary class="r" style="list-style:none;margin:2px 0 6px">Não podem · 3</summary>${NAOPODE.map(n=>`<div class="lin esp" style="padding:4px 0;color:var(--suave)"><span>${n[0]}</span><span style="font-size:11.5px">${n[1]}</span></div>`).join('')}</details>`}
-S['19-quem-pode-cobrir']={html:()=>S['03-painel-escalante-v3'].html()+`<div class="veu" style="place-items:stretch end;padding:16px"><div class="modal" style="width:500px;height:100%;border-radius:28px;gap:12px;overflow:hidden">
+const BASE03=S['03-painel-escalante-v3'].html;
+S['19-quem-pode-cobrir']={html:()=>BASE03()+`<div class="veu" style="place-items:stretch end;padding:16px"><div class="modal" style="width:500px;height:100%;border-radius:28px;gap:12px;overflow:hidden">
  <div class="lin esp"><div><div class="eyebrow">UR-03 · Condutor · Ter 01/12 · 08:00 → 08:00</div><h1 style="font-size:26px">Quem pode <span class="it" style="font-size:30px">cobrir?</span></h1></div><span class="bt">${ic('x','s')}</span></div>
  <div class="lin" style="gap:10px;padding:10px 12px;border-radius:14px;background:var(--crit-s);color:var(--crit);font-size:12.5px">${ic('afast','s')}<span>Vaga de <b>Cb BM Rocha</b>, afastado por atestado (01 e 02/12)</span></div>
  ${cobrir()}
  <div class="lin" style="margin-top:auto;gap:10px"><span class="lin" style="font-size:12.5px;gap:8px;flex:1"><i class="tg on"></i>Avisar no grupo da escala</span><span class="btn br" style="padding:13px 18px">Escalar Cb BM Melo</span></div></div></div>`};
+const TOAST=(txt,pos='position:fixed;right:28px;bottom:24px')=>`<div style="${pos};z-index:6;display:flex;align-items:center;gap:14px;padding:11px 12px 11px 16px;border-radius:16px;background:#1d1a1e;color:#f4eef0;font:500 13px var(--t);box-shadow:0 14px 40px rgba(0,0,0,.28)"><span style="color:#7ad7a0">${ic('check','s')}</span><span>${txt}</span><span style="font:600 12.5px var(--t);color:#ff8a72;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.08)">${ic('volta','s')} Desfazer</span></div>`;
+S['03-painel-escalante-v3']={html:()=>BASE03()+TOAST('Sd BM Pires escalado na Guarita, sáb 05/12. Pedido do Sd BM Reis aceito.')};
 
 /* 20 · passagem de serviço às 08:00 (gerada da escala, ajustes até o prazo, sem assinatura) */
 const PASS=[['ABT-12',[['LI','1º Sgt BM Lima','Chefe de guarnição','ok','07:41',0],['SO','3º Sgt BM Souza','Condutor','ok','07:52',1],['NU','Sd BM Nunes','Combatente','ok','07:48',3],['RE','Sd BM Reis','Combatente','at','08:25',4]]],
@@ -286,7 +289,7 @@ Xerife do dia: 1º Sgt BM Lima
 Mudanças desde ontem: Cb BM Rocha afastado (atestado) até 02/12.
 Escala completa: escalame.app/1gbm/02-12`;
 const bolha=(w)=>`<div style="background:var(--ok-s);color:var(--tinta);border-radius:18px 18px 4px 18px;padding:14px 16px;font:400 13px/1.5 var(--t);white-space:pre-wrap;max-width:${w}px;box-shadow:var(--sombra)">${MSG.replace(/\*([^*]+)\*/g,'<b>$1</b>')}<div style="text-align:right;font:500 10.5px var(--t);color:var(--suave);margin-top:4px">22:23 ✓✓</div></div>`;
-S['21-mensagem-plantao']={html:()=>S['03-painel-escalante-v3'].html()+`<div class="veu"><div class="modal" style="width:880px;flex-direction:row;gap:24px;padding:24px">
+S['21-mensagem-plantao']={html:()=>BASE03()+`<div class="veu"><div class="modal" style="width:880px;flex-direction:row;gap:24px;padding:24px">
  <div style="flex:1;background:var(--fundo);border-radius:20px;padding:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="r" style="align-self:flex-start">Prévia no grupo · Escala 1º GBM</span>${bolha(400)}</div>
  <div class="col" style="width:340px;gap:14px">
   <div class="lin esp"><h1 style="font-size:24px">Mensagem do <span class="it" style="font-size:28px">plantão</span></h1><span class="bt">${ic('x','s')}</span></div>
