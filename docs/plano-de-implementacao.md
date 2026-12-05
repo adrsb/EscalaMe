@@ -8,7 +8,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Next.js (App Router, TypeScript), Tailwind com os tokens da paleta vermelha (claro e escuro), Framer Motion.
 - Projeto Supabase (plano gratuito): Postgres, autenticação, armazenamento de anexos, RLS por unidade e perfil de acesso; cada unidade só enxerga a si mesma (ADR 0004).
 - Acesso por permissões (ADR 0008): quatro perfis padrão (administrador geral, com acesso total a todas as unidades, só para urgência e emergência, auditado; escalante, que também administra a unidade; comandante; militar), perfis próprios da unidade, permissão avulsa com prazo, delegação com data de fim; pedidos do escalante aprovados pelo comandante.
-- Login por matrícula e senha com entrar e primeiro acesso na mesma página (painel que desliza); convite por e-mail; verificação em duas etapas obrigatória para administrador geral, comandante e escalante.
+- Login por matrícula e senha com entrar e primeiro acesso na mesma página (painel que desliza); convite por e-mail; verificação em duas etapas obrigatória para quem tem permissão de gestão (ADR 0008).
 - Registro de eventos imutável (gatilhos) e vigência desde a primeira tabela (ADR 0002); expurgo de anexos sensíveis após o prazo de guarda (ADR 0006).
 - App instalável (PWA), notificações web, leitura sem internet e fila de envio (ADR 0005).
 - Casca do app: menu lateral, barra superior, paleta de comandos, tema claro, escuro e alto contraste, celular com barra inferior; acessibilidade WCAG AA.
@@ -25,7 +25,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 
 ## Fase 2 · Escala manual
 - Ciclos do mês, plantões e atribuições; grade militar × dia e quadro de guarnição por setor; escala de expediente.
-- Motor de regras: horas (totais, noturnas, que contam), faixa do perfil, composição mínima, descanso, regras de fadiga (dobra, seguidos, descanso após noturno), qualificação vencida, afastamentos, cota operacional, folga pós-plantão. Cada regra alerta ou bloqueia conforme a unidade; liberação com motivo.
+- Motor de regras: horas (totais, noturnas, que contam), faixa de horas da unidade, meta da função, composição mínima, descanso, regras de fadiga (dobra, seguidos, descanso após noturno), qualificação vencida, afastamentos, cota operacional, folga pós-plantão. Cada regra alerta ou bloqueia conforme a unidade; liberação com motivo.
 - Rascunho salvo, ajustes manuais marcados, desfazer e refazer, versões do rascunho, cangas e troca de ciclo.
 - Simulação "e se" antes de aplicar uma mudança.
 
