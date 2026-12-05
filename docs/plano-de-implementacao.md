@@ -1,6 +1,6 @@
 # Plano de implementação do EscalaMe
 
-Base: [CONTEXT.md](../CONTEXT.md) (glossário), [docs/cadastros.md](cadastros.md) (modelo de dados), ADRs em `docs/adr/` e telas de referência em `design/telas/{desktop,mobile}/{claro,escuro}` (paleta laranja, tema escuro como principal, logo relógio, troca do plantão às 08:00; vídeo de motion de cada tela em `design/videos/`).
+Base: [CONTEXT.md](../CONTEXT.md) (glossário), [docs/cadastros.md](cadastros.md) (modelo de dados), ADRs em `docs/adr/` e telas de referência em `design/telas/{desktop,mobile}/{claro,escuro}` (paleta laranja, tema escuro como principal, logo = mostrador de 24h com o ponteiro que gira até as 08:00, escrita "Escala" + "Me" em laranja; troca do plantão às 08:00). A revisão das telas é feita em protótipos navegáveis em `design/prototipos/` (página privada interativa); imagens e vídeos só quando pedidos.
 
 Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina com um PR revisado por Adrian. Regras de negócio (horas, regras de escala, gerador, quarto de hora, permuta, cota operacional) vivem em módulos TypeScript puros, escritos com testes primeiro (Vitest). Fluxos principais têm testes de ponta a ponta (Playwright). Não há MVP: todas as fases compõem a v1 (ADR 0003). Tudo que puder ser configurado é configurado por unidade, a partir de um padrão da corporação.
 

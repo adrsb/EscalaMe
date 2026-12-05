@@ -186,7 +186,7 @@ body:not(.pre) .lg-bar{transform:none}
 </style>
 <svg class="bg" id="bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%"></svg>
 <span class="marca"><i id="logoI" aria-hidden="true"></i><span>Escala<em>Me</em></span></span><div class="luz" id="luz"></div>
-<div class="ctl"><span class="tema-bt segl" id="segL">Logo <button data-l="0" aria-label="Logo 1">1</button><button data-l="1" aria-label="Logo 2">2</button><button data-l="2" aria-label="Logo 3">3</button></span><span class="tema-bt" id="reBt" role="button" tabindex="0">Rever entrada</span><span class="tema-bt" id="temaBt" role="button" tabindex="0">Tema claro</span></div><span class="aviso">Protótipo navegável com dados fictícios.</span>
+<div class="ctl"><span class="tema-bt" id="reBt" role="button" tabindex="0">Rever entrada</span><span class="tema-bt" id="temaBt" role="button" tabindex="0">Tema claro</span></div><span class="aviso">Protótipo navegável com dados fictícios.</span>
 <div class="topo"><span class="pill">Corpo de Bombeiros Militar</span></div>
 <div class="card"><div class="feito" id="feito"><div><div class="sel">✓</div><b id="fT">Bem-vindo, Sd BM Costa</b><p id="fP">Abrindo o seu painel…</p><span class="ghost" style="border-color:var(--brasa2);color:var(--tinta)" tabindex="0" role="button" onclick="reinicia()">Voltar ao início do protótipo</span></div></div>
  <div class="forms" id="forms">
@@ -300,17 +300,9 @@ function entrada(){demo.entra()}
 function reentra(){const b=document.body,a=document.querySelector('.arco');b.classList.add('pre');if(a){a.style.transition='none';a.style.strokeDashoffset=window.__L;a.getBoundingClientRect();a.style.transition=''}
  void b.offsetHeight;setTimeout(entrada,120)}
 $('reBt').onclick=reentra;
-const LOGOS=[
- // 1 · arco do plantão: anel de 24h com o arco desde as 08:00 e o ponto da troca
- `<svg viewBox="0 0 32 32"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f27a35"/><stop offset="1" stop-color="#a84109"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lgA)"/><circle cx="16" cy="16" r="9" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2.6"/><path class="lg-arco" pathLength="100" d="M23.79 20.5A9 9 0 1 1 16 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23.79" cy="20.5" r="2.4" fill="#fff"/></svg>`,
- // 2 · ponteiro das 08:00: mostrador de 24h com o ponteiro girando até a troca de serviço
- `<svg viewBox="0 0 32 32"><rect x=".75" y=".75" width="30.5" height="30.5" rx="10" fill="#1d1a1e" stroke="#f06e28" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*45*Math.PI/180;return `<line x1="${(16+9.5*Math.sin(a)).toFixed(2)}" y1="${(16-9.5*Math.cos(a)).toFixed(2)}" x2="${(16+11.2*Math.sin(a)).toFixed(2)}" y2="${(16-11.2*Math.cos(a)).toFixed(2)}" stroke="rgba(255,255,255,${k%2?.35:.8})" stroke-width="1.4" stroke-linecap="round"/>`}).join('')}<g class="lg-pont"><path d="M16 16V7.5" stroke="#f06e28" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>`,
- // 3 · E de turnos: três barras de turno formando o E, dentro do arco
- `<svg viewBox="0 0 32 32"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f27a35"/><stop offset="1" stop-color="#a84109"/></linearGradient></defs><rect width="32" height="32" rx="10" fill="url(#lgC)"/><path class="lg-arco" pathLength="100" d="M24 9.5A10 10 0 1 0 24 22.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round"/><rect class="lg-bar" x="11" y="10.4" width="10.5" height="2.6" rx="1.3" fill="#fff" style="transition-delay:.55s"/><rect class="lg-bar" x="11" y="14.7" width="7.5" height="2.6" rx="1.3" fill="#fff" style="transition-delay:.7s"/><rect class="lg-bar" x="11" y="19" width="10.5" height="2.6" rx="1.3" fill="#fff" style="transition-delay:.85s"/></svg>`];
-let LG=0;try{LG=+(localStorage.getItem('em-logo')||0)||0}catch(e){}
-function poeLogo(n){LG=n;$('logoI').innerHTML=LOGOS[n];document.querySelectorAll('#segL button').forEach((b,k)=>b.classList.toggle('on',k===n));try{localStorage.setItem('em-logo',n)}catch(e){}}
-document.querySelectorAll('#segL button').forEach(b=>b.onclick=e=>{e.stopPropagation();poeLogo(+b.dataset.l);reentra()});
-poeLogo(LG);
+// logo escolhido por Adrian (05/12): mostrador de 24h com o ponteiro girando até as 08:00, a troca de serviço
+const LOGO=`<svg viewBox="0 0 32 32"><rect x=".75" y=".75" width="30.5" height="30.5" rx="10" fill="#1d1a1e" stroke="#f06e28" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*45*Math.PI/180;return `<line x1="${(16+9.5*Math.sin(a)).toFixed(2)}" y1="${(16-9.5*Math.cos(a)).toFixed(2)}" x2="${(16+11.2*Math.sin(a)).toFixed(2)}" y2="${(16-11.2*Math.cos(a)).toFixed(2)}" stroke="rgba(255,255,255,${k%2?.35:.8})" stroke-width="1.4" stroke-linecap="round"/>`}).join('')}<g class="lg-pont"><path d="M16 16V7.5" stroke="#f06e28" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>`;
+$('logoI').innerHTML=LOGO;
 // luz do cursor, profundidade do fundo e inclinação leve do cartão (só no computador)
 const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,fino=matchMedia('(hover: hover) and (pointer: fine)').matches;
 if(!calmo&&fino){const luz=$('luz'),card=document.querySelector('.card');let raf=0,mx=0,my=0;
