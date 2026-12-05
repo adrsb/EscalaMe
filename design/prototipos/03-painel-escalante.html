@@ -68,6 +68,7 @@ h3{margin:0;font:600 15px var(--d)}
 :root[data-tema=claro] .faixa{background:linear-gradient(120deg,#1c191d 0%,#2a2226 55%,#4a2612 100%);border:0}
 .faixa:before{content:"";position:absolute;right:80px;top:-170px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,110,40,.32),transparent);pointer-events:none}
 .faixa>*{position:relative}
+.grade>section>.faixa{justify-content:space-between}
 .chip-v{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font:600 11px var(--t);color:#f7f3f4}
 .chip-v i{width:6px;height:6px;border-radius:50%;background:#5cc48a;box-shadow:0 0 0 3px rgba(92,196,138,.2)}
 .faixa h2{font:600 25px/1.12 var(--d);letter-spacing:-.02em}
@@ -90,7 +91,7 @@ h3{margin:0;font:600 15px var(--d)}
 .li-a b{display:block;font:600 13px var(--t)}
 .li-a span{font-size:12px;color:var(--suave)}
 /* caixas de pendência */
-.caixas{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.caixas{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px}
 .cx{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 14px 12px 16px;border-radius:18px;background:var(--cartao2);border:1px solid var(--linha);transition:transform .2s ease,border-color .2s,box-shadow .2s;overflow:hidden}
 .cx:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--g)}
 .cx:hover{transform:translateY(-2px);border-color:var(--fraco);box-shadow:var(--sombra)}
@@ -100,7 +101,7 @@ h3{margin:0;font:600 15px var(--d)}
 .cx .go{position:absolute;right:12px;top:12px;color:var(--suave);opacity:0;transition:opacity .2s}
 .cx:hover .go{opacity:1}
 .cx.foco{border-color:var(--brasa);box-shadow:0 0 0 3px var(--brasa-s)}
-.cx .tagf{position:absolute;right:10px;bottom:10px;font:600 10px var(--t);color:var(--brasa-t)}
+.cx .tagf{align-self:flex-start;margin-top:4px;font:600 10px var(--t);color:var(--sobre);background:var(--brasa);border-radius:999px;padding:2px 7px}
 .vazias{display:flex;flex-wrap:wrap;gap:6px}
 .vz{font:600 11.5px var(--t);color:var(--ok);background:var(--ok-s);border-radius:999px;padding:4px 10px}
 /* atenção agora */
@@ -247,6 +248,17 @@ table.sem{width:100%;border-collapse:separate;border-spacing:4px 5px;table-layou
 .tabbar{display:none}
 .entra{animation:entra .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}
+.grade>section>*{flex:1}
+.semc .leg{margin-top:auto}
+.app{position:relative;z-index:1}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.faixa:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 60%,rgba(255,170,110,.9) 76%,transparent 88% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gira-b 10s linear infinite}
+@keyframes gira-b{to{--ang:360deg}}
+.logo{background:none;box-shadow:none;width:42px;height:42px}
+.logo svg{width:42px;height:42px;overflow:visible}
+.lg-pont{transform-origin:16px 16px;animation:pont 1.6s cubic-bezier(.76,0,.22,1) .3s both}
+@keyframes pont{from{transform:rotate(0)}to{transform:rotate(120deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:1180px){.b4,.b6{grid-column:span 6}.b8{grid-column:span 12}.grade{grid-auto-flow:dense}.horas-in{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
@@ -298,6 +310,7 @@ wa:'<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/>',menu:'<
 ajuste:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
 cima:'<path d="m18 15-6-6-6 6"/>',baixo:'<path d="m6 9 6 6 6-6"/>',lua:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'};
 const ic=(k,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${I[k]||''}</svg>`;
+const LOGO=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="10" fill="#1d1a1e" stroke="#f06e28" stroke-width="1.5"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*45*Math.PI/180;return `<line x1="${(16+9.5*Math.sin(a)).toFixed(2)}" y1="${(16-9.5*Math.cos(a)).toFixed(2)}" x2="${(16+11.2*Math.sin(a)).toFixed(2)}" y2="${(16-11.2*Math.cos(a)).toFixed(2)}" stroke="rgba(255,255,255,${k%2?.35:.8})" stroke-width="1.4" stroke-linecap="round"/>`}).join('')}<g class="lg-pont"><path d="M16 16V7.5" stroke="#f06e28" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>`;
 const COR=['#c96f3f','#7a5a4a','#3d6fb6','#1f7345','#8a5a05','#4b3f6b','#9e1b14','#5a6b7a','#b0704a'];
 const corDe=n=>COR[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%COR.length];
 const ini=n=>n.replace(/^.*BM /,'').slice(0,2).toUpperCase();
@@ -482,17 +495,17 @@ function rCaixas(){const vis=TIPOS.filter(t=>CFG.caixas[t[0]]);const cheias=[],v
  <div class="caixas">${cheias.map(([t,l])=>{const gg=t[0]==='furos'&&l.some(i=>i.g==='crit')?'crit':t[0]==='impedimentos'&&l.some(i=>i.g==='crit')?'crit':t[2];const f=FOCO[UI.fase].includes(t[0]);
   return `<button class="cx ${f?'foco':''}" data-a="pend:${t[0]}" style="--g:${g[gg][0]};--g2:${g[gg][1]}"><span class="go">${ic('seta','s')}</span><span class="q">${l.length}</span><span class="nm">${t[1]}</span><span class="pz">${PRAZO1[t[0]](l)}</span>${f?'<span class="tagf">em foco nesta fase</span>':''}</button>`}).join('')}</div>
  ${vazias.length?`<div class="vazias">${vazias.map(([t])=>`<span class="vz">✓ ${t[1]}</span>`).join('')}</div>`:''}</div>`}
-function rAtencao(){const l=atencao().slice(0,4);const crit=l.filter(i=>i.g==='crit').length;
+function rAtencao(){const todos=atencao(),l=todos.slice(0,3);const crit=l.filter(i=>i.g==='crit').length;
  return `<div class="c"><div class="lin esp"><div class="lin"><span class="r">Atenção agora</span>${crit?`<span class="selo s-crit">${crit} ${crit>1?'críticos':'crítico'}</span>`:'<span class="selo s-ok">sem críticos</span>'}</div><span class="small">solução em 1 toque</span></div>
  ${l.length?l.map(i=>{const tp=i.ver.split('-')[1];return `<div class="at"><i class="pt g-${i.g}" style="margin-top:6px"></i><div class="tx"><b>${i.t}</b><span class="sb">${i.s} <button class="lk" data-pq="${i.id}">por quê?</button></span>${i.sug?`<span class="sug">${i.sug}</span>`:''}${UI.porque[i.id]?`<div class="pq-exp">${PORQUE[tp]||''}</div>`:''}<div class="lin" style="gap:6px;margin-top:8px;flex-wrap:wrap">${i.acs}</div></div></div>`}).join('')
- :`<div class="vazio" style="padding:20px"><b>Tudo em dia</b>Nenhuma ação urgente agora.</div>`}</div>`}
+ :`<div class="vazio" style="padding:20px"><b>Tudo em dia</b>Nenhuma ação urgente agora.</div>`}${todos.length>3?`<button class="btn" style="margin-top:auto" data-a="pend:furos">Ver as outras ${todos.length-3} ${ic('seta','s')}</button>`:''}</div>`}
 function chip(d,s){const e=estadoSet(d,s);return `<span class="ch ${e.c}">${e.t}</span>`}
 function rSemana(){const estreito=innerWidth<=760;
  if(estreito)return `<div class="c"><div class="lin esp"><div><span class="r">Hoje e próximos 6 dias</span><h2>Composição por setor</h2></div></div>
  <div class="col" style="display:flex;flex-direction:column;gap:8px">${DIAS.map(([d,s])=>{const ab=UI.aberto[d],al=furos().some(f=>f.d===d)||E.imp.some(p=>p.dia===d);
   return `<div class="dia-m ${d===HOJE?'hoje':''} ${ab?'aberto':''}"><button data-abre="${d}" aria-expanded="${!!ab}"><span class="dd">${d===HOJE?'Hoje':s}<b>${d}</b></span><span class="chs">${SET.map(x=>chip(d,x.id).replace('class="ch ',`title="${x.n}" class="ch `).replace(/>([^<]*)</,`>${x.n.split(' ')[0].replace('Apoio','Apoio')} · $1<`)).join('')}</span>${al?'<i class="pt g-crit"></i>':''}<span class="seta">${ic('seta','s')}</span></button>
   ${ab?`<div class="corpo entra">${previa(d,true)}<button class="btn br" data-a="dia:${d}">Abrir o dia ${ic('seta','s')}</button></div>`:''}</div>`}).join('')}</div>${legenda()}</div>`;
- return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Hoje e próximos 6 dias</span><h2>Composição por setor</h2></div><span class="small">passe o mouse num dia para ver a guarnição · clique para abrir</span></div>
+ return `<div class="c semc"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Hoje e próximos 6 dias</span><h2>Composição por setor</h2></div><span class="small">passe o mouse num dia para ver a guarnição · clique para abrir</span></div>
  <div class="sem-w"><table class="sem" id="sem"><colgroup><col style="width:118px"><col style="width:232px">${'<col>'.repeat(6)}</colgroup>
  <thead><tr><th></th>${DIAS.map(([d,s])=>`<th class="${d===HOJE?'hj':''}" data-dia="${d}"><button data-a="dia:${d}" aria-label="Abrir ${NOMED[d][2]}, ${d}/12">${d===HOJE?'Hoje · '+s:s}<b>${d}</b></button></th>`).join('')}</tr></thead>
  <tbody id="semb">${SET.map(s=>`<tr data-set="${s.id}"><th class="rot" data-setor="${s.id}">${s.n}<small>${s.t}</small></th>${DIAS.map(([d])=>{
@@ -529,7 +542,7 @@ const RB={ciclo:rCiclo,agora:rAgora,caixas:rCaixas,atencao:rAtencao,semana:rSema
 
 /* ---------- telas ---------- */
 const NAV=[['painel','Painel','painel'],['escala','Escala','dia-01'],['militares','Militares',''],['setores','Setores',''],['afast','Afastamentos','pendencias-afastamentos'],['hist','Histórico','']];
-function shell(on,body,eyebrow,titulo,acoes=''){return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo">${ic('relogio')}</div>${NAV.map(n=>`<button class="ic ${n[0]===on?'on':''}" title="${n[1]}" ${n[2]?`data-go="${n[2]}"`:`data-a="soon:${n[1]}"`}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
+function shell(on,body,eyebrow,titulo,acoes=''){return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAV.map(n=>`<button class="ic ${n[0]===on?'on':''}" title="${n[1]}" ${n[2]?`data-go="${n[2]}"`:`data-a="soon:${n[1]}"`}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
  <main><div class="top"><div><div class="eyebrow">${eyebrow}</div><h1>${titulo}</h1></div><div class="acoes-top">${acoes}<input class="busca" placeholder="Buscar militar, setor ou plantão…" aria-label="Buscar"><button class="bt" data-tema="1" title="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><button class="bt" title="Avisos" data-go="pendencias-furos">${ic('sino','s')}<i class="dot"></i></button><span class="av so-pc"></span></div></div>${body}<div class="amostra">Protótipo navegável com dados fictícios · EscalaMe</div></main></div>
  <div class="tabbar">${[['painel','painel'],['escala','dia-01'],['afast','pendencias-afastamentos'],['militares',''],['menu','']].map(([k,r])=>`<button class="ic ${k===on?'on':''}" ${r?`data-go="${r}"`:`data-a="soon:${k}"`} aria-label="${k}">${ic(k)}</button>`).join('')}</div>`}
 function telaPainel(){const corpo=`<div class="grade" id="grade">${CFG.ordem.filter(k=>CFG.on[k]).map((k,i)=>`<section class="b${CFG.tam[k]} entra" style="animation-delay:${i*50}ms;display:flex;flex-direction:column" data-bloco="${k}">${RB[k]()}</section>`).join('')}</div>`;
