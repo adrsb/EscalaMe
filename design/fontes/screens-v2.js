@@ -46,7 +46,7 @@ S['03-painel-escalante-v2']={html:()=>shell('painel','Terça, 1 de dezembro · 1
   <div class="hbars">${[['LI',.62],['SO',.74],['RO',.44,'96h'],['CO',.7],['AL',.6],['BA',.5],['NU',.62],['RE',.68],['PI',.66],['FE',.58]].map(b=>`<div><u class="${b[2]?'on':''}" data-v="${b[2]||''}" style="height:${b[1]*100}%"></u><span>${b[0]}</span></div>`).join('')}</div>
   <div class="sep"></div>
   <div class="lin esp"><div class="nm"><b>Cb BM Rocha</b><span>Condutor · atestado em 01 e 02/12</span></div><span class="selo s-crit">faltam 48h</span></div>
-  <div class="meta"><i style="width:44%"></i><b style="left:66%"><span>mín 144h</span></b><b style="left:88%"><span>máx 192h</span></b></div>
+  <div class="meta"><i style="width:44%"></i><b style="left:66%"><span>mín 140h</span></b><b style="left:88%"><span>máx 192h</span></b></div>
   <div class="lin esp"><span class="mono">${odo('9|6')}h no ciclo</span><span class="btn al" style="padding:7px 12px;font-size:12px">Mover para o ciclo 2</span></div>
  </div>
  <div class="col" style="gap:16px;min-height:0">
@@ -91,7 +91,7 @@ S['05-escala-ciclo-v2']={html:()=>shell('escala','1º GBM · Escala ordinária �
 <div class="lin"><span class="tg-p" style="background:rgba(240,68,40,.18);color:#ff6a52">Ajuste manual</span><span class="tg-p" style="background:rgba(255,255,255,.08)">Motivo: preferência</span></div></div>
 </div>
 <div class="col" style="gap:12px"><div class="c"><span class="r">Alertas do ciclo · 4</span>
-${[['s-crit','UR-03 sem condutor em 01 e 02/12','Cb BM Rocha afastado. Sugestão: 3º Sgt BM Souza (canga do ciclo 2).'],['s-br','Cb BM Rocha abaixo do mínimo','96h de 144h. Mover para o ciclo 2 para completar?'],['s-am','Qualificação vencendo','Sd BM Nunes · Condutor vence em 10/12.'],['s-ne','Preferência não atendida','Sd BM Costa pediu folga mínima de 2 dias (04 → 07).']].map(a=>`<div class="col" style="gap:4px;padding:8px 0;border-bottom:1px solid var(--linha)"><span class="selo ${a[0]}">${ic('alerta','s')}${a[1]}</span><span class="small">${a[2]}</span></div>`).join('')}</div>
+${[['s-crit','UR-03 sem condutor em 01 e 02/12','Cb BM Rocha afastado. Sugestão: 3º Sgt BM Souza (canga do ciclo 2).'],['s-br','Cb BM Rocha abaixo do mínimo','96h de 140h. Mover para o ciclo 2 para completar?'],['s-am','Qualificação vencendo','Sd BM Nunes · Condutor vence em 10/12.'],['s-ne','Preferência não atendida','Sd BM Costa pediu folga mínima de 2 dias (04 → 07).']].map(a=>`<div class="col" style="gap:4px;padding:8px 0;border-bottom:1px solid var(--linha)"><span class="selo ${a[0]}">${ic('alerta','s')}${a[1]}</span><span class="small">${a[2]}</span></div>`).join('')}</div>
 <div class="c"><span class="r">Cangas de ciclo</span>${[['Cb BM Rocha','3º Sgt BM Souza','Condutor'],['Sd BM Costa','Sd BM Pires','Socorrista']].map(c=>`<div class="lin esp" style="font-size:13px"><b>${c[0]}</b><span class="mono">⇄</span><b>${c[1]}</b></div><span class="small" style="margin-top:-6px">${c[2]} · ciclo 1 ⇄ ciclo 2</span>`).join('')}<span class="btn" style="justify-content:center">Trocar de ciclo</span></div></div></div>`)};
 
 S['18-paleta-comandos-v2']={html:()=>S['05-escala-ciclo-v2'].html()+`<div class="veu" style="place-items:start center;padding-top:120px"><div class="paleta">
@@ -146,7 +146,7 @@ ${[0,1].map(k=>`<div style="width:390px;height:800px;border-radius:48px;backgrou
 <div style="padding:0 18px;flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden">
 ${k==0?`<div><div class="eyebrow">Terça, 01/12 · Ciclo 1</div><h1 style="font-size:24px">Bom plantão, <span class="it" style="font-size:28px">Sd BM Costa</span></h1></div>
 <div class="faixa" style="padding:18px;border-radius:24px;flex-direction:column;align-items:stretch;gap:8px"><span class="r" style="position:relative">Próximo plantão</span><span style="font:600 30px var(--d);position:relative">Sex, 04/12</span><span class="chip-v" style="align-self:flex-start">08:00 → 08:00 · ABT-12 · Socorrista</span></div>
-<div class="c"><div class="lin esp"><span class="r">Minhas horas no ciclo</span><span class="selo s-ok">na faixa</span></div><div class="lin" style="align-items:baseline;gap:8px"><span class="n" style="font-size:34px">${odo('1|2>4|4>4')}h</span><span class="mono">faixa 144h–192h</span></div><div class="meta" style="margin-top:22px"><i style="width:66%"></i><b style="left:66%"><span>mín</span></b><b style="left:88%"><span>máx</span></b></div></div>
+<div class="c"><div class="lin esp"><span class="r">Minhas horas no ciclo</span><span class="selo s-ok">na faixa</span></div><div class="lin" style="align-items:baseline;gap:8px"><span class="n" style="font-size:34px">${odo('1|2>4|4>4')}h</span><span class="mono">faixa 140h–160h</span></div><div class="meta" style="margin-top:22px"><i style="width:66%"></i><b style="left:66%"><span>mín</span></b><b style="left:88%"><span>máx</span></b></div></div>
 <div class="c feed"><span class="r">Avisos</span><div class="it-f"><span class="ico-f selo s-nt" style="padding:0">${ic('volta','s')}</span><span>Seu quarto de hora mudou para 00:00–01:00 hoje.</span></div><div class="it-f"><span class="ico-f selo s-br" style="padding:0">${ic('escala','s')}</span><span>Plantão movido para sexta, 04/12. Confirme até amanhã.</span></div></div>`:
 `<div><div class="eyebrow">Afastamento</div><h1 style="font-size:24px">Lançar <span class="it" style="font-size:28px">atestado</span></h1></div>
 <div class="c" style="gap:12px"><div class="campo"><label>Militar</label><div class="in">Cb BM Rocha<span class="ph">▾</span></div></div>
@@ -544,7 +544,7 @@ S['30-banco-horas']={html:()=>shell('painel','Sd BM Costa · 1º GBM · limite d
  </div>
  <div class="col" style="gap:16px">
   <div class="c" style="gap:8px"><span class="r">Dezembro até agora</span>
-   <div class="lin" style="align-items:baseline;gap:8px"><span class="n">72h</span><span class="mono">de 144h a 192h</span></div>${`<div class="meta" style="margin:6px 0"><i style="width:38%"></i><b style="left:66%"></b><b style="left:88%"></b></div>`}
+   <div class="lin" style="align-items:baseline;gap:8px"><span class="n">72h</span><span class="mono">de 140h a 160h</span></div>${`<div class="meta" style="margin:6px 0"><i style="width:38%"></i><b style="left:66%"></b><b style="left:88%"></b></div>`}
    <span class="small">Se fechar acima de 192h, o excedente entra no banco. Abaixo de 144h, sai do banco.</span></div>
   <div class="c" style="gap:6px;flex:1"><span class="r">Regras do 1º GBM</span>
    ${[['Banco de horas','ativo'],['Limite','±48h'],['Prazo para compensar','3 meses'],['Saldo vencido','zera e fica registrado'],['Folga de compensação','aprovada pelo escalante']].map(r=>`<div class="lin esp" style="padding:5px 0;font-size:12.5px;border-top:1px solid var(--linha)"><span style="color:var(--suave)">${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>
