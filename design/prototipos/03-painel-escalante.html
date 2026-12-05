@@ -332,6 +332,38 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
  .tabbar{display:flex;position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:64px;background:var(--carvao);border-radius:24px;justify-content:space-around;align-items:center;border:1px solid var(--linha)}
  .tabbar .ic{width:46px;height:46px}
 }
+
+/* revisão 3 */
+.faixa{padding:16px 22px;gap:10px}
+.faixa h2{font-size:22px}
+.faixa .btn.cl{padding:8px 14px}
+.etapa span.bol{width:16px;height:16px;margin-bottom:4px}
+.etapas:before,.etapas .fill{top:7px}
+.etapa.atual span.bol{box-shadow:0 0 0 4px rgba(240,110,40,.22)}
+.agora{gap:6px}
+.agora .li-a{padding:6px 0}
+.agora .ico-q{width:30px;height:30px}
+.lk-ag{display:inline-flex;gap:4px;align-items:center;align-self:flex-start;margin-top:auto;padding-top:4px;color:var(--brasa-t);font-weight:600;text-decoration:none}
+.lk-ag:hover{text-decoration:underline}
+.sem th.rot,.sem .rot-h{position:sticky;left:0;z-index:3;background:var(--cartao);box-shadow:6px 0 8px -6px rgba(0,0,0,.35)}
+table.sem.d15{min-width:1120px}
+.sem td[data-semdia]:hover .ch{filter:brightness(1.18)}
+.sem td[data-a] .hj-cel{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--brasa) 55%,transparent)}
+button.pto{border:0;padding:0;cursor:pointer}
+button.pto:after{content:"";position:absolute;inset:-4px;border-radius:50%}
+button.pto:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+.sug-b{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;background:var(--brasa-s);color:var(--brasa-t)}
+.sug-b b{font:600 13.5px var(--t)}
+.dot.n{width:auto;min-width:17px;height:17px;padding:0 4px;top:-3px;right:-3px;font:700 10px/17px var(--t);color:#fff;text-align:center;border-radius:999px;border:2px solid var(--fundo);box-sizing:content-box}
+.tudo-ok{display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(0,320px);gap:22px;align-items:center}
+.ok-ic{width:56px;height:56px;border-radius:50%;background:var(--ok-s);color:var(--ok);display:grid;place-items:center}
+.ok-ic svg{width:26px;height:26px}
+.offline{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:16px;background:var(--ambar-s);color:var(--ambar-t);font-size:12.5px;border:1px solid color-mix(in srgb,var(--ambar) 35%,transparent)}
+.offline b{color:inherit}
+.amostra .lk{font-size:11.5px}
+.toast button[hidden]{display:none}
+.sem th.rot,.sem .rot-h{box-shadow:-8px 0 0 4px var(--cartao),10px 0 10px -10px rgba(0,0,0,.55)}
+@media (max-width:760px){.tudo-ok{grid-template-columns:1fr;gap:12px}}
 </style>
 
 <div id="app"></div>
@@ -423,7 +455,7 @@ function novoEstado(){
   leit:['Cb BM Farias','Sd BM Paiva','Sd BM Sales','Sd BM Xavier','Sd BM Rangel']};
 }
 let E=novoEstado();
-const UI={fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
+const UI={semDia:'01',vazio:false,off:false,fase:'rascunho',aberto:{'01':true},porque:{},sel:{},filtro:'',ndias:7,novOk:false,lido:false,horasTodas:false,palI:0};
 
 /* ---------- configuração do painel ---------- */
 const BL={ciclo:['Faixa do ciclo',[8,12]],agora:['Agora no plantão',[4,6]],caixas:['O que precisa de você (caixas e atenção agora)',[12]],
@@ -466,7 +498,7 @@ function quarto(d){const di=['06–08','08–10','10–12','12–14','14–16','
 
 /* ---------- pendências ---------- */
 const btn=(t,a,cl='')=>`<button class="btn pq ${cl}" data-a="${a}">${t}</button>`;
-function itens(tipo){
+function itens(tipo){if(UI.vazio)return [];
  switch(tipo){
  case 'furos':return furos().map(f=>({id:`f${f.d}${f.s}${f.k}`,g:f.d<='02'?'crit':'br',t:`${furoTit(f)} · ${quando(f.d)}`,s:f.qh?'O quarto de hora da Guarita ainda não foi gerado para este dia.':`${f.x.saiu} ${f.x.mot}.`,sug:f.qh?'Sugestão: gerar pela prioridade da unidade (9 no revezamento)':`Sugestão: ${f.x.sug}, ${f.x.sugW}`,
    prazo:quando(f.d),pa:f.qh?`qh:${f.d}`:`cobrir:${f.d}:${f.s}:${f.k}`,acs:f.qh?btn('Gerar quarto',`qh:${f.d}`,'br'):btn(`Escalar ${sob(f.x.sug)}`,`cobrir:${f.d}:${f.s}:${f.k}`,'br')+btn('Quem pode cobrir',`quem:${f.d}:${f.s}:${f.k}`),dia:f.d}));
@@ -528,20 +560,18 @@ function rCiclo(){const F={rascunho:['Ciclo 2 <span class="it">em rascunho</span
  divulgada:['Ciclo 2 <span class="it">divulgado</span> · começa em 16/12','Ver quem não leu','A escala oficial foi divulgada no app e no grupo. 5 militares ainda não leram.',4]}[UI.fase];
  const ET=[['rascunho','Rascunho','gerado 30/11'],['previa','Prévia','envio 09/12'],['confirmacoes','Confirmações','48h · até 11/12'],['divulgada','Divulgada','16/12']];
  const n=F[3],dest={rascunho:'pend:furos',previa:'pend:previa',confirmacoes:'pend:impedimentos',divulgada:'pend:leitura'}[UI.fase];
- const hj=escalados(HOJE),comp=SET.filter(s=>estadoSet(HOJE,s.id).ok).length,naF=42-E.horas.length;
+ const hj=escalados(HOJE),comp=SET.filter(s=>estadoSet(HOJE,s.id).ok).length,naF=42-(UI.vazio?0:E.horas.length);
  return `<div class="faixa">
  <div class="lin esp" style="flex-wrap:wrap"><span class="chip-v"><i></i>Ciclo 1 em andamento · dia 1 de 15</span><span style="font:500 12px var(--t);color:#c9b8be">${hj} no plantão · ${comp}/5 setores completos · ${naF} de 42 fecham na faixa</span></div>
- <h2>${F[0]}</h2>
- <div class="etapas"><i class="fill" style="width:${(n-1)*25}%"></i>${ET.map((e,i)=>`<button class="etapa ${i<n-1?'feita':i===n-1?'atual':''}" data-fase="${e[0]}" title="Ver o painel nesta fase"><span class="bol"></span><b>${e[1]}</b><small>${e[2]}</small></button>`).join('')}</div>
- <span class="dica-f">${F[2]}</span>
- <div class="lin" style="flex-wrap:wrap;gap:8px"><button class="btn cl" data-a="${dest}">${ic('escala','s')}${F[1]}</button><span class="dica-f so-pc" style="margin-left:auto;opacity:.75">Toque nas etapas para ver como o painel muda em cada fase</span></div></div>`}
+ <div class="lin esp" style="flex-wrap:wrap;gap:10px"><h2>${F[0]}</h2><button class="btn cl" data-a="${dest}">${ic('escala','s')}${F[1]}</button></div>
+ <div class="etapas" title="Toque nas etapas para ver como o painel muda em cada fase"><i class="fill" style="width:${(n-1)*25}%"></i>${ET.map((e,i)=>`<button class="etapa ${i<n-1?'feita':i===n-1?'atual':''}" data-fase="${e[0]}" title="Ver o painel nesta fase"><span class="bol"></span><b>${e[1]}</b><small>${e[2]}</small></button>`).join('')}</div>
+ <span class="dica-f">${UI.vazio?'Nada pendente no rascunho. Já dá para enviar a prévia.':F[2]}</span></div>`}
 function rAgora(){const [D,N]=quarto(HOJE);const now=N[0],prox=N[1];const g=E.esc[HOJE];const pres=slots(HOJE).filter(x=>x.m).length;
  return `<div class="c agora"><div class="lin esp"><span class="r">Agora no plantão · ${AGORA}</span><span class="selo s-ok">${ic('check','s')}em serviço</span></div>
- <div class="li-a"><span class="ico-q s-ok">${ic('check','s')}</span><div><b>Passagem das 08:00</b><span>${pres-1} presentes · 1 atraso (Sd BM Reis, 08:25) · 0 faltas</span></div></div>
+ <div class="li-a"><span class="ico-q s-ok">${ic('check','s')}</span><div><b>Passagem das 08:00 · xerife ${g.abt[0].m.replace(' BM ',' ')}</b><span>${pres-1} presentes · 1 atraso (Sd BM Reis, 08:25) · 0 faltas</span></div></div>
  <div class="li-a"><span class="ico-q s-nt">${ic('hist','s')}</span><div><b>Guarita ${now.h} · ${now.m}</b><span>Próximo: ${prox.h} · ${prox.m}</span></div></div>
  <div class="li-a"><span class="ico-q s-am">${ic('sino','s')}</span><div><b>Sobreaviso acionado às 19:40</b><span>Sd BM Assis · ocorrência 2026-12031 · voltou às 21:05</span></div></div>
- <div class="li-a"><span class="ico-q s-br">${ic('setores','s')}</span><div><b>Xerife do dia · ${g.abt[0].m}</b><span>troca de serviço amanhã às 08:00</span></div></div>
- <button class="btn" style="margin-top:auto" data-a="dia:${HOJE}">Abrir o dia de hoje ${ic('seta','s')}</button></div>`}
+ <button class="lk lk-ag" data-a="dia:${HOJE}">Abrir o dia de hoje ${ic('seta','s')}</button></div>`}
 const RESOLVER=['furos','impedimentos','permutas'],ACOMP=['previa','horas','qualificacoes','afastamentos','extra','leitura'];
 const GCOR={crit:['var(--crit)','var(--crit)'],br:['var(--brasa)','var(--brasa-t)'],am:['var(--ambar)','var(--ambar-t)'],ne:['var(--fraco)','var(--suave)']};
 const gravT=(t,l)=>(t==='furos'||t==='impedimentos')&&l.some(i=>i.g==='crit')?'crit':TIPON[t][2];
@@ -554,6 +584,7 @@ function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=
   return l.length?`<button class="chp ${f===t?'sel':''} ${fc?'foco':''}" data-filtra="${t}" aria-pressed="${f===t}"><i class="pt g-${gravT(t,l)}"></i>${TIPON[t][1]}<b>${l.length}</b></button>`:`<span class="vz">✓ ${TIPON[t][1]}</span>`}).join('');
  const todos=atencao(),lista=f?L[f].slice(0,5):todos.slice(0,4),crit=lista.filter(i=>i.g==='crit').length,resto=(f?L[f].length:todos.length)-lista.length;
  const tpDe=i=>f||(i.ver||'-').split('-')[1];
+ if(!tot)return `<div class="c tudo-ok"><span class="ok-ic">${ic('check')}</span><div><span class="r">O que precisa de você</span><h2>Tudo em dia</h2><p class="small" style="margin-top:4px">Nenhuma pendência na unidade agora. Quando surgir um furo, um pedido ou uma permuta, ele aparece aqui com a solução sugerida.</p></div><div><span class="r">Próximos marcos</span><div class="kv"><span>Envio da prévia do ciclo 2</span><span>09/12</span></div><div class="kv"><span>Fim das confirmações</span><span>11/12, 08:00</span></div><div class="kv"><span>Divulgação</span><span>16/12</span></div></div></div>`;
  return `<div class="c"><div class="pq-grid"><div class="col" style="display:flex;flex-direction:column;gap:12px">
  <div class="lin esp" style="flex-wrap:wrap"><div><span class="r">O que precisa de você</span><h2>${tot} pendências</h2></div><button class="btn" data-go="pendencias-${f||'furos'}">Abrir Pendências ${ic('seta','s')}</button></div>
  <span class="r" style="font-size:10.5px">Resolver agora</span><div class="grandes">${grandes}</div>
@@ -564,7 +595,7 @@ function rCaixas(){const L={};TIPOS.forEach(t=>L[t[0]]=itens(t[0]));const vis=t=
  ${resto>0?`<button class="btn" style="margin-top:auto" data-go="pendencias-${f||'furos'}">Ver mais ${resto} em Pendências ${ic('seta','s')}</button>`:''}</div></div></div>`}
 function chip(d,s){const e=estadoSet(d,s);return `<span class="ch ${e.c}">${e.t}</span>`}
 function chipSob(d){const n=SOBR[d]||[];return `<span class="ch c-sb" title="${n.join(', ')}">${n.map(ini).join(' · ')}</span>`}
-function rSemana(){const estreito=innerWidth<=760,DD=DIAS.slice(0,UI.ndias);
+function rSemana(){const estreito=innerWidth<=760,DD=DIAS.slice(0,UI.ndias);if(!DD.some(x=>x[0]===UI.semDia))UI.semDia=HOJE;const SD=UI.semDia;
  const tog=`<div class="seg" role="group" aria-label="Período">${[[7,'7 dias'],[15,'Ciclo 1 inteiro']].map(([n,t])=>`<button class="${UI.ndias===n?'on':''}" data-ndias="${n}">${t}</button>`).join('')}</div>`;
  const tit=`<div><span class="r">${UI.ndias===7?'Hoje e próximos 6 dias':'Ciclo 1 · 01 a 15/12'}</span><h2>Composição por setor</h2></div>`;
  if(estreito)return `<div class="c"><div class="lin esp" style="flex-wrap:wrap">${tit}${tog}</div>
@@ -572,13 +603,13 @@ function rSemana(){const estreito=innerWidth<=760,DD=DIAS.slice(0,UI.ndias);
   return `<div class="dia-m ${d===HOJE?'hoje':''} ${ab?'aberto':''} ${FDS(d)||FERIADO[d]?'fds':''}"><button data-abre="${d}" aria-expanded="${!!ab}"><span class="dd">${d===HOJE?'Hoje':s}<b>${d}</b>${FERIADO[d]?'<small>feriado</small>':''}</span><span class="chs">${SET.map(x=>chip(d,x.id).replace('class="ch ',`title="${x.n}" class="ch `).replace(/>([^<]*)</,`>${x.n.split(' ')[0]} · $1<`)).join('')}</span>${al?'<i class="pt g-crit"></i>':''}<span class="seta">${ic('seta','s')}</span></button>
   ${ab?`<div class="corpo entra">${previa(d,true)}<button class="btn br" data-a="dia:${d}">Abrir o dia ${ic('seta','s')}</button></div>`:''}</div>`}).join('')}</div>${legenda()}</div>`;
  const cls=d=>[d===HOJE?'hj':'',FDS(d)?'fds':'',FERIADO[d]?'fer':''].join(' ');
- return `<div class="c semc"><div class="lin esp" style="flex-wrap:wrap">${tit}<div class="lin" style="flex-wrap:wrap"><span class="small so-pc">passe o mouse num dia para ver a guarnição · clique para abrir</span>${tog}</div></div>
- <div class="sem-w"><table class="sem" id="sem"><colgroup><col style="width:118px"><col style="width:${UI.ndias===7?232:196}px">${'<col>'.repeat(DD.length-1)}</colgroup>
- <thead><tr><th></th>${DD.map(([d,s])=>`<th class="${cls(d)}" data-dia="${d}"><button data-a="dia:${d}" aria-label="Abrir ${NOMED[d][2]}, ${d}/12">${d===HOJE?'Hoje · '+s:s}<b>${d}</b>${FERIADO[d]?'<small class="fer-t">feriado</small>':''}</button></th>`).join('')}</tr></thead>
+ return `<div class="c semc"><div class="lin esp" style="flex-wrap:wrap">${tit}<div class="lin" style="flex-wrap:wrap"><span class="small so-pc">clique num dia para ver os nomes · clique na data para abrir o dia</span>${tog}</div></div>
+ <div class="sem-w"><table class="sem ${UI.ndias===15?'d15':''}" id="sem"><colgroup><col style="width:118px">${DD.map(([d])=>d===SD?`<col style="width:${UI.ndias===7?232:196}px">`:'<col>').join('')}</colgroup>
+ <thead><tr><th class="rot-h"></th>${DD.map(([d,s])=>`<th class="${cls(d)}" data-dia="${d}"><button data-a="dia:${d}" aria-label="Abrir ${NOMED[d][2]}, ${d}/12">${d===HOJE?'Hoje · '+s:s}<b>${d}</b>${FERIADO[d]?'<small class="fer-t">feriado</small>':''}</button></th>`).join('')}</tr></thead>
  <tbody id="semb">${SET.map(s=>`<tr data-set="${s.id}"><th class="rot" data-setor="${s.id}">${s.n}<small>${s.t}</small></th>${DD.map(([d])=>{
-   if(d!==HOJE)return `<td class="${cls(d)}" data-dia="${d}" data-a="dia:${d}">${chip(d,s.id)}</td>`;
-   const v=E.esc[d][s.id];return `<td data-dia="${d}" data-a="dia:${d}"><div class="hj-cel">${v.map(x=>x.ext?`<span class="nmz" style="color:var(--apoio-t)">${ic('mais','s')}<span>apoio externo · função</span></span>`:x.qh!==undefined&&!x.m?`<span class="nmz" style="color:var(--noite-t)">${ic('hist','s')}<span>quarto de hora · ${quarto(d)[0].length+quarto(d)[1].length} turnos</span></span>`:x.m?`<span class="nmz">${av(x.m,'mini-av')}<span>${x.m.replace(' BM ',' ')}${x.xer?' · xerife':''}${x.sub?' · substituto':''}</span></span>`:`<span class="nmz vz2">${ic('alerta','s')}<span>sem ${x.f.toLowerCase()}</span></span>`).join('')}</div></td>`}).join('')}</tr>`).join('')}
- <tr data-set="sob"><th class="rot" data-setor="sob">Sobreaviso<small>militares do ciclo 2</small></th>${DD.map(([d])=>d===HOJE?`<td data-dia="${d}" data-a="dia:${d}"><div class="hj-cel">${SOBR[d].map(n=>`<span class="nmz">${av(n,'mini-av')}<span>${n.replace(' BM ',' ')}${n==='Sd BM Assis'?' · acionado 19:40':''}</span></span>`).join('')}</div></td>`:`<td class="${cls(d)}" data-dia="${d}" data-a="dia:${d}">${chipSob(d)}</td>`).join('')}</tr></tbody></table></div>${legenda()}</div>`}
+   if(d!==SD)return `<td class="${cls(d)}" data-dia="${d}" data-semdia="${d}" title="Ver os nomes de ${NOMED[d][2].toLowerCase()}, ${d}/12">${chip(d,s.id)}</td>`;
+   const v=E.esc[d][s.id];return `<td class="${cls(d)}" data-dia="${d}" data-a="dia:${d}" title="Abrir o dia"><div class="hj-cel">${v.map(x=>x.ext?`<span class="nmz" style="color:var(--apoio-t)">${ic('mais','s')}<span>apoio externo · função</span></span>`:x.qh!==undefined&&!x.m?`<span class="nmz" style="color:var(--noite-t)">${ic('hist','s')}<span>quarto de hora · ${quarto(d)[0].length+quarto(d)[1].length} turnos</span></span>`:x.m?`<span class="nmz">${av(x.m,'mini-av')}<span>${x.m.replace(' BM ',' ')}${x.xer?' · xerife':''}${x.sub?' · substituto':''}</span></span>`:`<span class="nmz vz2">${ic('alerta','s')}<span>sem ${x.f.toLowerCase()}</span></span>`).join('')}</div></td>`}).join('')}</tr>`).join('')}
+ <tr data-set="sob"><th class="rot" data-setor="sob">Sobreaviso<small>militares do ciclo 2</small></th>${DD.map(([d])=>d===SD?`<td class="${cls(d)}" data-dia="${d}" data-a="dia:${d}" title="Abrir o dia"><div class="hj-cel">${(SOBR[d]||[]).map(n=>`<span class="nmz">${av(n,'mini-av')}<span>${n.replace(' BM ',' ')}${d===HOJE&&n==='Sd BM Assis'?' · acionado 19:40':''}</span></span>`).join('')}</div></td>`:`<td class="${cls(d)}" data-dia="${d}" data-semdia="${d}">${chipSob(d)}</td>`).join('')}</tr></tbody></table></div>${legenda()}</div>`}
 const legenda=()=>`<div class="leg"><span><i style="background:var(--ok-s)"></i>completo</span><span><i style="background:var(--crit-s)"></i>falta gente</span><span><i style="background:var(--ambar-s)"></i>pedido de impedimento</span><span><i style="background:var(--noite-s)"></i>quarto de hora</span><span><i style="background:var(--apoio-s)"></i>apoio externo</span><span><i style="background:var(--cartao2);border:1px solid var(--linha)"></i>sobreaviso</span><span><i style="background:var(--listra),var(--cartao2);border:1px solid var(--linha)"></i>fim de semana ou feriado</span></div>`;
 function previa(d,inline){const g=E.esc[d],[D,N]=quarto(d),qhOk=!(g.gua[0].qh===false),temQh=g.gua[0].qh!==undefined&&!g.gua[0].m;
  const als=[...furos().filter(f=>f.d===d).map(f=>[`crit`,furoTit(f)]),...E.imp.filter(p=>p.dia===d).map(p=>['am',`Pedido de impedimento do ${p.quem}`]),...E.perm.filter(p=>p.dias.includes(d)).map(p=>['br',`${p.tipo} ${sob(p.a)} ⇄ ${sob(p.b)} aguarda aprovação`])];
@@ -593,20 +624,20 @@ function previa(d,inline){const g=E.esc[d],[D,N]=quarto(d),qhOk=!(g.gua[0].qh===
 const HBASE=JSON.parse(JSON.stringify(novoEstado().horas));
 const POOL=(()=>{const n=new Set();Object.values(G).forEach(g=>['abt','ur','gua','rad'].forEach(k=>Array.isArray(g[k])&&g[k].forEach(x=>n.add(x))));SBP.forEach(x=>n.add(x));['Sd BM Viana','Sd BM Galvão','Cb BM Dias','Sd BM Moura'].forEach(x=>n.add(x));HBASE.forEach(h=>n.delete(h.quem));return [...n].slice(0,36)})();
 const HIN=POOL.map((n,i)=>[n,141+((i*7919)%19)]);
-function rHoras(){const c={abaixo:0,extra:0,meta:0};E.horas.forEach(h=>c[h.cat]++);const fx=42-E.horas.length;
+function rHoras(){const EH=UI.vazio?[]:E.horas;const c={abaixo:0,extra:0,meta:0};EH.forEach(h=>c[h.cat]++);const fx=42-EH.length;
  const pos=h=>Math.max(0,Math.min(100,(h-100)));
- const pontos=[...HIN.map(([n,h])=>({n,h,cl:'in'})),...HBASE.map((b,k)=>{const at=E.horas.find(x=>x.id===b.id);return at?{n:b.quem,h:b.h,cl:b.cat}:{n:b.quem,h:146+k*2,cl:'in ok'}})];
+ const pontos=[...HIN.map(([n,h])=>({n,h,cl:'in'})),...HBASE.map((b,k)=>{const at=EH.find(x=>x.id===b.id);return at?{n:b.quem,h:b.h,cl:b.cat}:{n:b.quem,h:146+k*2,cl:'in ok'}})];
  const pilha={};pontos.forEach(p=>{const b=Math.round(p.h/1.6);p.y=(pilha[b]=(pilha[b]||0)+1)-1});
- const lista=UI.horasTodas?E.horas:[...E.horas].sort((a,b)=>Math.abs(b.h-150)-Math.abs(a.h-150)).slice(0,3);
+ const lista=UI.horasTodas?EH:[...EH].sort((a,b)=>Math.abs(b.h-150)-Math.abs(a.h-150)).slice(0,3);
  return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Horas do mês · faixa 140h–160h · meta por função</span><h2>Projeção para 31/12 com a escala atual</h2></div><button class="btn" data-go="pendencias-horas">Ver em Pendências ${ic('seta','s')}</button></div>
  <div class="horas-in"><div style="display:flex;flex-direction:column;gap:12px">
  <div class="regua" role="img" aria-label="Cada ponto é um militar, de 100h a 200h no mês"><div class="faixa-h" style="left:40%;width:20%"><span>faixa</span></div><div class="meta-h" style="left:80%"><span>meta 180h</span></div>
-  ${pontos.map(p=>`<i class="pto ${p.cl}" style="left:${pos(p.h)}%;bottom:${10+p.y*11}px" title="${p.n} · ${p.h}h"></i>`).join('')}
+  ${pontos.map(p=>`<button class="pto ${p.cl}" style="left:${pos(p.h)}%;bottom:${10+p.y*11}px" title="${p.n} · ${p.h}h" aria-label="${p.n}, ${p.h}h" data-mil="${p.n}" data-mh="${p.h}"></button>`).join('')}
   <div class="eixo">${[100,120,140,160,180,200].map(v=>`<span style="left:${v-100}%">${v}h</span>`).join('')}</div></div>
  <div class="num4"><div><b style="color:var(--crit)">${c.abaixo}</b><span>abaixo do mínimo</span></div><div><b>${fx}</b><span>dentro da faixa</span></div><div><b style="color:var(--ambar-t)">${c.extra}</b><span>com hora extra</span></div><div><b style="color:var(--noite-t)">${c.meta}</b><span>acima da meta</span></div></div>
- <span class="small">Cada ponto é um militar. A projeção soma os plantões já escalados até o fim do mês. Passe o mouse num ponto para ver quem é.</span></div>
- <div>${E.horas.length?`<span class="r">${UI.horasTodas?'Todos fora da faixa':'Os 3 mais longe da faixa'}</span>`+lista.map(h=>{const p=Math.min(h.h/200*100,100);const cor=h.cat==='abaixo'?'var(--crit)':h.cat==='extra'?'var(--ambar)':'var(--noite-t)';
-  return `<div class="hr-li">${av(h.quem)}<div class="tx"><b>${h.quem}</b><span class="sb">${h.txt}</span><div class="sug">Sugestão: ${h.sug}</div><div class="barh"><i style="width:${p}%;background:${cor}"></i><u style="left:70%"></u><u style="left:80%"></u></div></div><button class="btn pq br" data-a="horas:${h.id}">Aplicar</button></div>`}).join('')+(E.horas.length>3?`<button class="btn" style="margin-top:8px" data-horas="1">${UI.horasTodas?'Mostrar só os 3 mais graves':`Ver todos os ${E.horas.length}`}</button>`:'')
+ <span class="small">Cada ponto é um militar. A projeção soma os plantões já escalados até o fim do mês. Toque num ponto para ver o militar.</span></div>
+ <div>${EH.length?`<span class="r">${UI.horasTodas?'Todos fora da faixa':'Os 3 mais longe da faixa'}</span>`+lista.map(h=>{const p=Math.min(h.h/200*100,100);const cor=h.cat==='abaixo'?'var(--crit)':h.cat==='extra'?'var(--ambar)':'var(--noite-t)';
+  return `<div class="hr-li">${av(h.quem)}<div class="tx"><b>${h.quem}</b><span class="sb">${h.txt}</span><div class="sug">Sugestão: ${h.sug}</div><div class="barh"><i style="width:${p}%;background:${cor}"></i><u style="left:70%"></u><u style="left:80%"></u></div></div><button class="btn pq br" data-a="horas:${h.id}">Aplicar</button></div>`}).join('')+(EH.length>3?`<button class="btn" style="margin-top:8px" data-horas="1">${UI.horasTodas?'Mostrar só os 3 mais graves':`Ver todos os ${EH.length}`}</button>`:'')
   :'<div class="vazio"><b>Todos na faixa</b>Com a escala atual, os 42 militares fecham o mês entre 140h e 160h.</div>'}</div></div></div>`}
 const OPC={equidade:()=>`<div class="c"><span class="r">Equidade do ciclo</span><h3>Distribuição justa</h3>${[['Quartos noturnos','diferença máx. 2','s-ok'],['Plantões em fim de semana','diferença máx. 1','s-ok'],['Feriado 08/12','4 escalados · rodízio ok','s-ne'],['Dobras no ciclo','2 militares','s-am']].map(x=>`<div class="kv"><span>${x[0]}</span><span class="selo ${x[2]}">${x[1]}</span></div>`).join('')}</div>`,
  banco:()=>`<div class="c"><span class="r">Banco de horas</span><h3>Saldo da unidade +124h</h3>${[['Saldos vencendo em 30 dias','6 militares'],['Maior saldo','Sd BM Pires · +22h'],['Folgas de compensação marcadas','3 em dezembro']].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`,
@@ -641,9 +672,10 @@ function execPal(a){fechaPal();if(a==='perso')abrePerso();else if(a==='tema')doc
 /* ---------- telas ---------- */
 const NAV=[['painel','Painel','painel'],['escala','Escala','dia-01'],['militares','Militares',''],['setores','Setores',''],['afast','Afastamentos','pendencias-afastamentos'],['hist','Histórico','']];
 function shell(on,body,eyebrow,titulo,acoes=''){return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAV.map(n=>`<button class="ic ${n[0]===on?'on':''}" title="${n[1]}" ${n[2]?`data-go="${n[2]}"`:`data-a="soon:${n[1]}"`}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
- <main><div class="top"><div><div class="eyebrow">${eyebrow}</div><h1>${titulo}</h1></div><div class="acoes-top">${acoes}<button class="busca" data-pal="1">${ic('busca','s')}<span>Buscar militar, dia ou ação…</span><span class="kbd">Ctrl K</span></button><button class="bt so-mob" data-pal="1" aria-label="Buscar">${ic('busca','s')}</button><button class="bt" data-tema="1" title="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><button class="bt" title="Avisos" data-avisos="1">${ic('sino','s')}${UI.lido?'':'<i class="dot"></i>'}</button><span class="av so-pc"></span></div></div>${body}<div class="amostra">Protótipo navegável com dados fictícios · EscalaMe</div></main></div>
+ <main><div class="top"><div><div class="eyebrow">${eyebrow}</div><h1>${titulo}</h1></div><div class="acoes-top">${acoes}<button class="busca" data-pal="1">${ic('busca','s')}<span>Buscar militar, dia ou ação…</span><span class="kbd">Ctrl K</span></button><button class="bt so-mob" data-pal="1" aria-label="Buscar">${ic('busca','s')}</button><button class="bt" data-tema="1" title="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><button class="bt" title="Avisos" aria-label="Avisos${UI.lido?'':`, ${NOV.length} novos`}" data-avisos="1">${ic('sino','s')}${UI.lido?'':`<i class="dot n">${NOV.length}</i>`}</button><span class="av so-pc"></span></div></div>${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando os dados de hoje às ${AGORA}. O que você fizer fica guardado no aparelho e é enviado quando o sinal voltar.</span></div>`:''}${body}<div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular: <button class="lk" data-sim="vazio">${UI.vazio?'voltar às pendências':'tudo em dia'}</button> · <button class="lk" data-sim="off">${UI.off?'internet de volta':'sem internet'}</button></div></main></div>
  <div class="tabbar">${[['painel','painel'],['escala','dia-01'],['afast','pendencias-afastamentos'],['militares',''],['menu','']].map(([k,r])=>`<button class="ic ${k===on?'on':''}" ${r?`data-go="${r}"`:`data-a="soon:${k}"`} aria-label="${k}">${ic(k)}</button>`).join('')}</div>`}
-function telaPainel(){const corpo=`${rNovidades()}<div class="grade" id="grade">${CFG.ordem.filter(k=>CFG.on[k]).map((k,i)=>`<section class="b${CFG.tam[k]} entra" style="animation-delay:${i*50}ms;display:flex;flex-direction:column" data-bloco="${k}">${RB[k]()}</section>`).join('')}</div>`;
+function telaPainel(){let ord=CFG.ordem.filter(k=>CFG.on[k]);if(innerWidth<=760&&ord.includes('caixas'))ord=['caixas',...ord.filter(k=>k!=='caixas')];
+ const corpo=`${rNovidades()}<div class="grade" id="grade">${ord.map((k,i)=>`<section class="b${CFG.tam[k]} entra" style="animation-delay:${i*50}ms;display:flex;flex-direction:column" data-bloco="${k}">${RB[k]()}</section>`).join('')}</div>`;
  return shell('painel',corpo.replace(/<section([^>]*)>(<div class="(c|faixa)[^"]*")/g,(m,a,b)=>`<section${a}>${b}`),`Terça, 1 de dezembro · 1º GBM · visão “${VISOES[CFG.visao]?.n||'Personalizada'}”`,'Boa noite, Cap BM Ferreira',`<button class="btn" data-perso="1">${ic('ajuste','s')}<span class="so-pc">Personalizar painel</span></button>`)}
 function telaDia(d){const g=E.esc[d],[D,N]=quarto(d),i=DIAS.findIndex(x=>x[0]===d);const temQh=g.gua[0].qh!==undefined&&!g.gua[0].m;
  const als=[...itens('furos').filter(x=>x.dia===d),...itens('impedimentos').filter(x=>x.dia===d),...itens('permutas').filter(x=>E.perm.find(p=>p.id===x.id).dias.includes(d))];
@@ -682,6 +714,14 @@ function telaPend(tipo){const l=itens(tipo);const sel=l.filter(i=>UI.sel[i.id]).
 function abreGav(html){$('#gav').innerHTML=html;$('#gav').classList.add('on');$('#veu').classList.add('on');setTimeout(()=>$('#gav').querySelector('button')?.focus(),50)}
 function fecha(){$('#gav').classList.remove('on');$('#veu').classList.remove('on')}
 $('#veu').onclick=()=>{fecha();fechaPal()};
+function abreMil(n,h){const at=(UI.vazio?[]:E.horas).find(x=>x.quem===n);const cat=at?at.cat:'in';
+ const st={abaixo:['abaixo do mínimo','var(--crit)'],extra:['com hora extra','var(--ambar)'],meta:['acima da meta da função','var(--noite-t)'],in:['dentro da faixa','var(--ok)']}[cat];
+ abreGav(`<div class="lin esp"><div><div class="eyebrow">Horas de dezembro · projeção para 31/12</div><h1 style="font-size:24px">${n}</h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
+ <div class="lin" style="gap:14px">${av(n,'av-m')}<div><b style="display:block;font:600 32px/1 var(--d)">${h}h</b><span class="small" style="color:${st[1]};font-weight:600">${st[0]}</span></div></div>
+ <div><div class="barh" style="height:8px"><i style="width:${Math.min(h/2,100)}%;background:${st[1]}"></i><u style="left:70%"></u><u style="left:80%"></u><u style="left:90%;background:var(--noite-t)"></u></div><div class="lin esp small" style="margin-top:6px"><span>0h</span><span>faixa 140–160h · meta 180h</span><span>200h</span></div></div>
+ <div><div class="kv"><span>Faixa da unidade</span><span>140h a 160h</span></div><div class="kv"><span>Plantões de 24h no mês</span><span>${Math.round(h/24)}</span></div><div class="kv"><span>Ciclos</span><span>ciclo 1 e ciclo 2</span></div>${at?`<div class="kv"><span>Motivo</span><span style="text-align:right">${at.txt}</span></div>`:''}</div>
+ ${at?`<div class="sug-b"><span class="r">Sugestão</span><b>${at.sug}</b><button class="btn br" data-a="horas:${at.id}" data-fx="1">Aplicar a sugestão</button></div>`:`<div class="vazio" style="padding:16px">${ic('check')}<b>Nada a fazer</b>Com a escala atual, fecha o mês dentro da faixa.</div>`}
+ <button class="btn" data-a="soon:Ficha do militar">Abrir a ficha do militar ${ic('seta','s')}</button>`)}
 function abreQuem(d,s,k){const x=E.esc[d][s][+k];const alt=ALTS[x.f]||[];const c=[[x.sug,x.sugW,1],...alt.map(n=>[n,'ciclo 2 · qualificado · descanso mínimo ok',0])];
  abreGav(`<div class="lin esp"><div><div class="eyebrow">${SETN[s].n} · ${x.f} · ${NOMED[d][2]} ${d}/12</div><h1 style="font-size:24px">Quem pode <span class="it">cobrir?</span></h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
  <div class="lin" style="padding:10px 12px;border-radius:14px;background:var(--crit-s);color:var(--crit);font-size:12.5px">${ic('afast','s')}<span>Vaga de <b>${x.saiu}</b>, ${x.mot}</span></div>
@@ -709,7 +749,7 @@ function mostraPrev(d,el){const p=$('#prev');document.querySelectorAll('.sem .co
  let y=Math.max(12,t.top);if(y+p.offsetHeight>innerHeight-12)y=Math.max(12,innerHeight-p.offsetHeight-12);
  p.style.left=x+'px';p.style.top=y+'px';p.classList.add('on')}
 function escondePrev(){$('#prev').classList.remove('on');pvD=null;document.querySelectorAll('.sem .col-on').forEach(x=>x.classList.remove('col-on'))}
-document.addEventListener('mouseover',e=>{const c=e.target.closest('.sem [data-dia]');if(c){clearTimeout(pvT);const d=c.dataset.dia;pvT=setTimeout(()=>mostraPrev(d),90)}
+document.addEventListener('mouseover',e=>{const c=e.target.closest('.sem [data-dia]');if(c&&c.dataset.dia===UI.semDia){clearTimeout(pvT);escondePrev()}else if(c){clearTimeout(pvT);const d=c.dataset.dia;pvT=setTimeout(()=>mostraPrev(d),90)}
  const s=e.target.closest('.sem .rot');const tb=$('#semb');if(tb){tb.querySelectorAll('tr.lit').forEach(x=>x.classList.remove('lit'));tb.classList.toggle('tem-lit',!!s);if(s)s.parentElement.classList.add('lit')}});
 document.addEventListener('mouseout',e=>{if(e.target.closest('.sem')&&!e.relatedTarget?.closest?.('.sem')){clearTimeout(pvT);escondePrev();$('#semb')?.classList.remove('tem-lit');document.querySelectorAll('.sem tr.lit').forEach(x=>x.classList.remove('lit'))}});
 document.addEventListener('focusin',e=>{const b=e.target.closest('.sem thead [data-dia]');if(b)mostraPrev(b.dataset.dia);else escondePrev()});
@@ -717,8 +757,11 @@ addEventListener('scroll',escondePrev,{passive:true});
 
 /* ---------- eventos ---------- */
 function go(r){if(location.hash==='#'+r)render();else location.hash=r;scrollTo({top:0})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-go],[data-fase],[data-pq],[data-abre],[data-perso],[data-fecha],[data-visao],[data-liga],[data-tam],[data-move],button[data-tema],[data-lote],[data-limpa],[data-copia],[data-filtra],[data-ndias],[data-avisos],[data-novx],[data-pal],[data-pal-a],[data-horas],[data-semdia],[data-mil],[data-sim]');if(!t)return;const D=t.dataset;
  if(D.palA!==undefined){execPal(D.palA);return}
+ if(D.semdia){UI.semDia=D.semdia;clearTimeout(pvT);escondePrev();render();return}
+ if(D.mil){abreMil(D.mil,+D.mh);return}
+ if(D.sim){if(D.sim==='vazio'){UI.vazio=!UI.vazio;UI.filtro='';render();toast(UI.vazio?'Simulação: painel sem pendências.':'Pendências de volta.',false)}else{UI.off=!UI.off;render();if(!UI.off)toast('Conexão de volta. Tudo sincronizado.',false)}return}
  if(D.filtra!==undefined){UI.filtro=UI.filtro===D.filtra?'':D.filtra;render();return}
  if(D.ndias){UI.ndias=+D.ndias;render();return}
  if(D.avisos){abreAvisos();return}
@@ -726,7 +769,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-g
  if(D.pal){abrePal();return}
  if(D.horas){UI.horasTodas=!UI.horasTodas;render();return}
  if(D.go){escondePrev();go(D.go);return}
- if(D.a){if(D.a.startsWith('soon:')){toast(`${D.a.slice(5)}: esta tela entra no protótipo nas próximas revisões.`,false);return}escondePrev();acao(D.a);return}
+ if(D.a){if(D.a.startsWith('soon:')){toast(`${D.a.slice(5)}: esta tela entra no protótipo nas próximas revisões.`,false);return}escondePrev();if(D.fx)fecha();acao(D.a);return}
  if(D.fase){UI.fase=D.fase;render();return}
  if(D.pq){UI.porque[D.pq]=!UI.porque[D.pq];render();return}
  if(D.abre){UI.aberto[D.abre]=!UI.aberto[D.abre];render();return}
@@ -752,7 +795,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){e.preventDefault();const o=document.querySelector('.pal-op.on');if(o)execPal(o.dataset.palA);return}
   if(e.key==='Escape'){fechaPal();return}}
  if(e.key==='Escape'){fecha();escondePrev()}
- if((e.key==='Enter'||e.key===' ')&&e.target.matches('td[data-a]')){e.preventDefault();e.target.click()}});
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('td[data-a],td[data-semdia]')){e.preventDefault();e.target.click()}});
 let larg=innerWidth<=760;addEventListener('resize',()=>{const n=innerWidth<=760;if(n!==larg){larg=n;render()}});
 
 function render(){const h=(location.hash||'#painel').slice(1);let html;
@@ -760,7 +803,8 @@ function render(){const h=(location.hash||'#painel').slice(1);let html;
  else if(/^pendencias-/.test(h)&&TIPON[h.slice(11)])html=telaPend(h.slice(11));
  else html=telaPainel();
  $('#app').innerHTML=html;
- document.querySelectorAll('.sem td[data-a]').forEach(td=>td.tabIndex=-1)}
+ document.querySelectorAll('.sem td[data-a],.sem td[data-semdia]').forEach(td=>td.tabIndex=-1)}
+addEventListener('offline',()=>{UI.off=true;render()});addEventListener('online',()=>{UI.off=false;render();toast('Conexão de volta. Tudo sincronizado.',false)});
 addEventListener('hashchange',()=>{UI.sel={};fecha();fechaPal();render()});
 render();
 }
