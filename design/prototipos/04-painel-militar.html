@@ -222,6 +222,9 @@ table.esc{border-collapse:separate;border-spacing:3px 4px;width:100%;min-width:7
 .chk svg{color:var(--ok);flex:none;margin-top:1px}
 .dias7{display:flex;gap:6px;flex-wrap:wrap}
 .dias7 button{min-width:52px;padding:9px 10px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao2);font:600 12.5px var(--t);color:var(--suave)}
+.dias7 button:disabled{opacity:.35;cursor:not-allowed}
+.seqg{display:grid;grid-template-columns:auto 1fr;gap:12px 20px}.seqg>div{display:flex;flex-direction:column;gap:6px}
+.seqv{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}.seqv span{height:30px;border-radius:7px;display:grid;place-items:center;background:var(--cartao2);border:1px solid var(--linha)}.seqv span.s{background:var(--tinta);border-color:var(--tinta)}.seqv small{font:500 10px var(--m);color:var(--suave)}.seqv span.s small{color:var(--fundo)}
 .dias7 button.on{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
 .campo{display:flex;flex-direction:column;gap:6px}
 .campo>label,.campo>span.r{font:600 12.5px var(--t);color:var(--tinta);text-transform:none;letter-spacing:0}
@@ -264,6 +267,7 @@ textarea.txa{min-height:70px;resize:vertical}
  .pl-li{grid-template-columns:52px minmax(0,1fr);gap:10px}.pl-st{grid-column:2;justify-content:flex-start}
  .num3{grid-template-columns:repeat(3,minmax(0,1fr))}
  .opc,.opc3{grid-template-columns:1fr}
+ .seqg{grid-template-columns:1fr}
  .troca{grid-template-columns:1fr}.troca>svg{transform:rotate(90deg);justify-self:center}
  .toast{bottom:96px}
  .btn,.lk,.seg2 button,.dias7 button{min-height:44px}.lk{display:inline-flex;align-items:center}
@@ -322,8 +326,8 @@ function novoEstado(){return {
  sob:{d:'09'},perm:null,
  pend:[{id:'perm',prazo:'até 03/12, 08:00',tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
   {id:'rec',prazo:'até 10/12',tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
-  {id:'pref',prazo:'até 20/12',tit:'Envie suas preferências de janeiro',exp:'Dias, sequência de serviço e folga, função e folga mínima. O gerador tenta atender.',bt:'Preencher preferências'}],
- feito:{},rec:null,pref:{dias:['Ter','Sex'],seq:'2x2',func:'Socorrista',folga:2,dobra:false,obs:''},prefEnv:false,
+  {id:'pref',prazo:'até 20/12',tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a função. O gerador tenta atender.',bt:'Preencher preferências'}],
+ feito:{},rec:null,pref:{sv:2,fg:2,semSeq:false,func:'Socorrista',obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-12'},{d:'05',w:'Seg',set:'ABT-12'},{d:'08',w:'Qui',set:'UR-03'},{d:'11',w:'Dom',set:'ABT-12'},{d:'14',w:'Qua',set:'ABT-12'},{d:'15',w:'Qui',set:'ABT-12'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
 const UI={vista:'meus',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
@@ -381,9 +385,13 @@ function rHoras(){const feito=14,esc=E.meus.length*24,sa=8,tot=esc+sa,pos=h=>((h
  <div class="num3"><div><b>${feito}h</b><span>cumpridas até agora</span></div><div><b>${esc-feito}h</b><span>ainda escaladas</span></div><div><b>${sa}h</b><span>do sobreaviso (1/3)</span></div></div>
  <span class="small">O quarto de hora não soma horas. O sobreaviso conta 1/3 se não for acionado e conta inteiro se for.</span></div>`}
 function rSob(){return `<div class="c"><span class="r">Sobreaviso</span><div class="sob-d"><span class="dd">${dn(E.sob.d)}<b>${E.sob.d}</b></span><div><h3>Você fica de sobreaviso na quarta</h3><span class="small">Se for acionado, o app te chama com destaque e você responde com um toque.</span></div></div><button class="btn" data-conv="1">${ic('sino','s')}Ver como chega a convocação</button></div>`}
+const LIM_SV=3,PLANT=6;
+const FUNCS=[['Guarnição móvel',[['Chefe de guarnição','precisa ser 3º Sgt ou acima'],['Condutor','precisa do curso de condutor'],['Combatente',''],['Socorrista','']]],['Guarnição não móvel',[['Sentinela',''],['Rádio-operador','']]],['Administrativo',[['Auxiliar administrativo',''],['Apoio operacional','']]]];
+const seqTx=P=>P.semSeq?'sem preferência':`${P.sv} ${P.sv>1?'dias':'dia'} de serviço e ${P.fg} de folga`;
+function seqDias(P){const o=[];let n=0;while(o.length<15){for(let i=0;i<P.sv&&o.length<15;i++){o.push(n<PLANT?'s':'f');n++}for(let i=0;i<P.fg&&o.length<15;i++)o.push('f')}return o}
 function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><span class="r">Preferências · janeiro</span><span class="st">${E.prefEnv?'enviadas':'prazo 20/12'}</span></div>
- <h3>${E.prefEnv?'O gerador vai considerar o que você pediu':'Ainda dá tempo de pedir dias e sequência'}</h3>
- <div class="kv"><span>Dias preferidos</span><span>${P.dias.join(', ')||'sem preferência'}</span></div><div class="kv"><span>Sequência</span><span>${{'':'sem preferência','2x2':'2 de serviço e 2 de folga','3x2':'3 de serviço e 2 de folga'}[P.seq]}</span></div><div class="kv"><span>Folga mínima</span><span>${P.folga} ${P.folga>1?'dias':'dia'}</span></div>
+ <h3>${E.prefEnv?'O gerador vai considerar o que você pediu':'Ainda dá tempo de pedir sequência e função'}</h3>
+ <div class="kv"><span>Sequência</span><span>${seqTx(P)}</span></div><div class="kv"><span>Função preferida</span><span>${P.func||'sem preferência'}</span></div>
  <button class="btn" data-pend="pref">${E.prefEnv?'Editar preferências':'Preencher preferências'}</button></div>`}
 function rCal(){return `<div class="c"><span class="r">Calendário pessoal</span><h3>Seus plantões na agenda do celular</h3><span class="small">Assine uma vez. Quando a escala mudar, a agenda muda sozinha.</span>
  <div class="ics"><span>escalame.app/cal/c0sta-7f2e.ics</span><button class="btn pq" data-copia="1">Copiar</button></div>
@@ -427,10 +435,13 @@ function abrePend(id){
   <div class="opc opc3">${[['natal','Semana do Natal','21 a 27/12 · folga de 28/12 a 03/01'],['ano','Semana do Ano-Novo','28/12 a 03/01 · folga de 21 a 27/12'],['ind','Tanto faz','você completa a semana que tiver vaga']].map(([k,t,d])=>`<button class="${E.rec===k?'on':''}" data-rec="${k}" aria-pressed="${E.rec===k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
   <button class="btn br" data-a="rec" ${E.rec?'':'disabled style="opacity:.5"'}>Salvar escolha</button>`);
  if(id==='pref'){const P=E.pref;abreGav(`${cab('Preferências · janeiro, ciclo 1','O que você prefere em janeiro?')}<span class="small">O escalante e o gerador tentam atender. Nada aqui é garantido, e você vê depois quais foram atendidas.</span>
-  <div class="campo"><span class="r">Dias que prefere trabalhar</span><div class="dias7">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<button class="${P.dias.includes(d)?'on':''}" data-pdia="${d}" aria-pressed="${P.dias.includes(d)}">${d}</button>`).join('')}</div></div>
-  <div class="campo"><label for="pseq">Sequência de serviço e folga</label><select class="sel" id="pseq" data-pf="seq"><option value="" ${P.seq===''?'selected':''}>Sem preferência</option><option value="2x2" ${P.seq==='2x2'?'selected':''}>2 de serviço e 2 de folga</option><option value="3x2" ${P.seq==='3x2'?'selected':''}>3 de serviço e 2 de folga</option></select></div>
-  <div class="campo"><label for="pfun">Função preferida</label><select class="sel" id="pfun" data-pf="func"><option>Socorrista</option><option>Combatente</option></select></div>
-  <div class="campo"><span class="r">Folga mínima entre plantões</span><div class="dias7">${[1,2,3,4].map(n=>`<button class="${P.folga===n?'on':''}" data-pfolga="${n}" aria-pressed="${P.folga===n}">${n} ${n>1?'dias':'dia'}</button>`).join('')}</div></div>
+  <div class="campo"><span class="r">Sequência de serviço e folga</span>
+  <label class="lin small" style="gap:8px;color:var(--tinta)"><input type="checkbox" class="ck" data-psem="1" ${P.semSeq?'checked':''}>Sem preferência, o gerador decide</label>
+  ${P.semSeq?'':`<div class="seqg"><div><span class="small">Dias seguidos de serviço</span><div class="dias7">${[1,2,3,4].map(n=>`<button class="${P.sv===n?'on':''}" data-psv="${n}" aria-pressed="${P.sv===n}" ${n>LIM_SV?'disabled title="Acima do limite de fadiga da unidade: 3 plantões seguidos"':''}>${n}</button>`).join('')}</div><span class="small">${{1:'um plantão por vez',2:'dobra',3:'triplica'}[P.sv]||''}</span></div>
+  <div><span class="small">Dias de folga depois</span><div class="dias7">${[1,2,3,4,5,6].map(n=>`<button class="${P.fg===n?'on':''}" data-pfg="${n}" aria-pressed="${P.fg===n}">${n}</button>`).join('')}</div></div></div>
+  <div class="seqv" role="img" aria-label="Exemplo no ciclo de 15 dias">${seqDias(P).map((x,i)=>`<span class="${x}"><small>${i+1}</small></span>`).join('')}</div>
+  <span class="small">Exemplo no ciclo de 15 dias com os seus ${PLANT} plantões: <b style="color:var(--tinta)">${seqTx(P)}</b>${(()=>{const d=seqDias(P),u=d.lastIndexOf('s')+1;return u<15?`, e você fica de folga do dia ${u+1} ao 15.`:'.'})()} O máximo de dias seguidos segue a regra de fadiga da unidade (${LIM_SV}).</span>`}</div>
+  <div class="campo"><label for="pfun">Função preferida</label><select class="sel" id="pfun" data-pf="func"><option value="" ${!P.func?'selected':''}>Sem preferência</option>${FUNCS.map(([g,l])=>`<optgroup label="${g}">${l.map(([f,q])=>`<option value="${f}" ${P.func===f?'selected':''}>${f}${q?` (${q})`:''}</option>`).join('')}</optgroup>`).join('')}</select><span class="small">Funções que pedem qualificação só valem quando você a tiver.</span></div>
   <div class="campo"><label for="pobs">Observação</label><textarea class="txa" id="pobs" data-pf="obs" placeholder="Ex.: faço faculdade às quintas à noite">${P.obs}</textarea></div>
   <button class="btn br" data-a="pref">Enviar preferências</button>`)}
  if(id==='prev'){const L=E.prev;abreGav(`${cab('Prévia · janeiro, ciclo 1 · até 28/12, 08:00','Confirme seus 6 plantões')}<span class="small">Confirme cada dia ou aponte o impedimento agora. Quem não responder até o prazo aparece para o escalante como sem resposta.</span>
@@ -452,7 +463,7 @@ function acao(a){const [k,p]=a.split(':');
  else if(k==='imp'){const m=E.meus.find(x=>x.d===p);m.pm=0;msg=`Pedido de impedimento para ${p}/12 enviado ao escalante.`}
  else return;
  snap=antes;fecha();render();toast(msg)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-vista],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-pdia],[data-pfolga],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-vista],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-psv],[data-pfg],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
  if(D.a){acao(D.a);return}
  if(D.pend){abrePend(D.pend);return}
  if(D.fila){UI.fila=!UI.fila;render();return}
@@ -465,14 +476,14 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.fecha){fecha();return}
  if(D.sim){if(D.sim==='prev'){UI.prevSim=!UI.prevSim;E.feito.prev=0;render();toast(UI.prevSim?'Simulação: chegou a prévia de janeiro.':'Prévia retirada.',false)}else if(D.sim==='vazio'){UI.vazio=!UI.vazio;render()}else{UI.off=!UI.off;render();if(!UI.off)toast('Conexão de volta. Suas respostas foram enviadas.',false)}return}
  if(D.rec){E.rec=D.rec;abrePend('rec');return}
- if(D.pdia){const l=E.pref.dias;E.pref.dias=l.includes(D.pdia)?l.filter(x=>x!==D.pdia):[...l,D.pdia];abrePend('pref');return}
- if(D.pfolga){E.pref.folga=+D.pfolga;abrePend('pref');return}
+ if(D.psv){E.pref.sv=+D.psv;abrePend('pref');return}
+ if(D.pfg){E.pref.fg=+D.pfg;abrePend('pref');return}
  if(D.cf!==undefined){const [i,r]=D.cf.split(':');E.prev[+i].r=r||null;abrePend('prev');return}
  if(D.imp){abreImp(D.imp);return}
  if(D.copia){try{navigator.clipboard.writeText('https://escalame.app/cal/c0sta-7f2e.ics')}catch(x){}toast('Link copiado. Cole na agenda do celular.',false);return}
  if(D.ir){const el=document.getElementById('escala');el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
 });
-document.addEventListener('change',e=>{const f=e.target.dataset.pf;if(f){E.pref[f]=e.target.value}});
+document.addEventListener('change',e=>{if(e.target.dataset.psem){E.pref.semSeq=e.target.checked;abrePend('pref');return}const f=e.target.dataset.pf;if(f){E.pref[f]=e.target.value}});
 document.addEventListener('input',e=>{const f=e.target.dataset.pf;if(f==='obs'){E.pref.obs=e.target.value}});
 function render(){$('#app').innerHTML=shell(telaPainel())}
 addEventListener('offline',()=>{UI.off=true;render()});addEventListener('online',()=>{UI.off=false;render()});

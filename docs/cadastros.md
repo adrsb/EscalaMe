@@ -57,7 +57,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
-**Preferências (por mês)**: dias, dobra/triplica, sequência de serviço e folga (ex.: 2 e 2, 3 e 2), função preferida, folga mínima (1 a 4 dias), observação; registro de atendida ou não.
+**Preferências (por mês)**: sequência de serviço e folga (dias seguidos de serviço de 1 até o limite da regra de fadiga, padrão 3; dias de folga de 1 a 6; ou sem preferência), função preferida (qualquer função da unidade; as que pedem qualificação só valem com ela), observação; sem escolha de dias da semana; registro de atendida ou não.
 
 **Histórico calculado**: horas por mês e ciclo, plantões noturnos, fins de semana e feriados, dobras, substituições feitas e recebidas, afastamentos, preferências atendidas.
 
@@ -143,7 +143,7 @@ Plantão, faixa horária, diurno/noturno, militar ou apoio externo, critério qu
 
 ## Preferência
 
-Militar, mês, itens pedidos (dias, dobra/triplica, sequência de serviço e folga, função, folga mínima, observação), quando pediu; por item: atendida ou não e motivo.
+Militar, mês, itens pedidos (sequência de serviço e folga, função, observação), quando pediu; por item: atendida ou não e motivo.
 
 ## Aviso
 
