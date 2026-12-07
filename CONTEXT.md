@@ -266,10 +266,10 @@ Período em que o militar não pode ser escalado, de um tipo e motivo do catálo
 _Avoid_: Ausência, falta
 
 **Feriado**:
-Data que pode gerar folga (feriado, ponto facultativo ou data da corporação), com rodízio opcional.
+Data que pode gerar folga (feriado, ponto facultativo ou data da corporação), com rodízio opcional decidido pelo escalante. O militar não escolhe se trabalha em feriados.
 
 **Recesso**:
-Período de folga em datas festivas (Natal, Ano-Novo). O militar indica sua preferência em ordem; quando lota, decidem os critérios da unidade.
+Semana de folga nas festas de fim de ano: a semana do Natal ou a semana do Ano-Novo. O militar diz em qual semana prefere trabalhar (Natal, Ano-Novo ou indiferente) e folga na outra. É preferência, não garantia; quando lota, decidem os critérios da unidade.
 _Avoid_: Férias, dispensa
 
 **Operação**:

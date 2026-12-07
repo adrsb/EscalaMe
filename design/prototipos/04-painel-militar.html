@@ -212,6 +212,7 @@ table.esc{border-collapse:separate;border-spacing:3px 4px;width:100%;min-width:7
 .opc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opc button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border-radius:18px;border:1.5px solid var(--linha);background:var(--cartao2);transition:border-color .2s,box-shadow .2s}
 .opc button b{font:600 15px var(--d)}.opc button span{font-size:12.5px;color:var(--suave)}
+.opc3{grid-template-columns:repeat(3,1fr)}
 .opc button.on{border-color:var(--brasa);box-shadow:0 0 0 3px var(--brasa-s)}
 .troca{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
 .troca>div{padding:12px 14px;border-radius:16px;background:var(--cartao2);border:1px solid var(--linha)}
@@ -219,9 +220,6 @@ table.esc{border-collapse:separate;border-spacing:3px 4px;width:100%;min-width:7
 .troca span{font-size:12.5px;color:var(--suave)}
 .chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 0}
 .chk svg{color:var(--ok);flex:none;margin-top:1px}
-.ord-li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--cartao2);border:1px solid var(--linha)}
-.ord-li .n{font:600 20px var(--d);width:26px;color:var(--brasa-t)}
-.ord-li .tx{flex:1}.ord-li b{display:block;font:600 14px var(--t)}
 .dias7{display:flex;gap:6px;flex-wrap:wrap}
 .dias7 button{min-width:52px;padding:9px 10px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao2);font:600 12.5px var(--t);color:var(--suave)}
 .dias7 button.on{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
@@ -265,7 +263,7 @@ textarea.txa{min-height:70px;resize:vertical}
  .pend{grid-template-columns:1fr;padding:16px 16px 16px 20px}.pend .ac{justify-content:flex-start}
  .pl-li{grid-template-columns:52px minmax(0,1fr);gap:10px}.pl-st{grid-column:2;justify-content:flex-start}
  .num3{grid-template-columns:repeat(3,minmax(0,1fr))}
- .opc{grid-template-columns:1fr}
+ .opc,.opc3{grid-template-columns:1fr}
  .troca{grid-template-columns:1fr}.troca>svg{transform:rotate(90deg);justify-self:center}
  .toast{bottom:96px}
  .btn,.lk,.seg2 button,.dias7 button{min-height:44px}.lk{display:inline-flex;align-items:center}
@@ -322,11 +320,10 @@ const horasDe=p=>[...p].reduce((a,c)=>a+(c==='s'?24:c==='a'?8:0),0);
 function novoEstado(){return {
  meus:[{d:'01',set:'ABT-12',f:'Socorrista'},{d:'04',set:'ABT-12',f:'Socorrista'},{d:'07',set:'ABT-12',f:'Socorrista'},{d:'10',set:'ABT-12',f:'Socorrista'},{d:'13',set:'UR-03',f:'Socorrista'},{d:'15',set:'ABT-12',f:'Socorrista'}],
  sob:{d:'09'},perm:null,
- pend:[{id:'fer',prazo:'até amanhã, 03/12, às 18:00',tit:'Escolha sua opção para o feriado de 08/12',exp:'O feriado municipal tem rodízio. A sua escolha entra no gerador antes do rodízio.',bt:'Escolher opção'},
-  {id:'perm',prazo:'até 03/12, 08:00',tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
-  {id:'rec',prazo:'até 10/12',tit:'Escolha a ordem do seu recesso de fim de ano',exp:'Natal ou Ano-Novo. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher recesso'},
+ pend:[{id:'perm',prazo:'até 03/12, 08:00',tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
+  {id:'rec',prazo:'até 10/12',tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
   {id:'pref',prazo:'até 20/12',tit:'Envie suas preferências de janeiro',exp:'Dias, sequência de serviço e folga, função e folga mínima. O gerador tenta atender.',bt:'Preencher preferências'}],
- feito:{},fer:null,rec:['natal','ano'],pref:{dias:['Ter','Sex'],seq:'2x2',func:'Socorrista',folga:2,dobra:false,obs:''},prefEnv:false,
+ feito:{},rec:null,pref:{dias:['Ter','Sex'],seq:'2x2',func:'Socorrista',folga:2,dobra:false,obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-12'},{d:'05',w:'Seg',set:'ABT-12'},{d:'08',w:'Qui',set:'UR-03'},{d:'11',w:'Dom',set:'ABT-12'},{d:'14',w:'Qua',set:'ABT-12'},{d:'15',w:'Qui',set:'ABT-12'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
 const UI={vista:'meus',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
@@ -421,17 +418,14 @@ function abreImp(d){abreGav(`${cab(`${dnx(d)} · ${d}/12`,'Avisar impedimento')}
  <div class="aviso-f">${ic('alerta','s')}<span>O motivo fica só entre você e o escalante. Os colegas veem apenas que há um pedido.</span></div>
  <button class="btn br" data-a="imp:${d}">Enviar pedido ao escalante</button>`)}
 function abrePend(id){
- if(id==='fer')abreGav(`${cab('Feriado municipal · terça, 08/12','Você quer trabalhar no feriado?')}<span class="small">O feriado tem rodízio nesta unidade. O gerador considera a sua opção primeiro e usa o rodízio só para desempatar.</span>
-  <div class="opc"><button class="${E.fer==='trab'?'on':''}" data-fer="trab"><b>Quero trabalhar</b><span>Entra na lista de quem prefere o feriado.</span></button><button class="${E.fer==='folga'?'on':''}" data-fer="folga"><b>Prefiro folgar</b><span>Você só é escalado se faltar gente.</span></button></div>
-  <span class="small">Prazo: amanhã, 03/12, às 18:00. Você pode mudar até lá.</span><button class="btn br" data-a="fer" ${E.fer?'':'disabled style="opacity:.5"'}>Salvar opção</button>`);
  if(id==='perm')abreGav(`${cab('Permuta proposta · ontem, 19:05','O Sd BM Lopes quer trocar com você')}
   <div class="troca"><div><small>Você entrega</small><b>Qui, 10/12</b><span>ABT-12 · Socorrista</span></div>${ic('troca')}<div><small>Você recebe</small><b>Sex, 11/12</b><span>ABT-12 · Socorrista</span></div></div>
   <span class="r">O app já conferiu</span>${['Mesma função: socorrista nos dois dias','Descanso mínimo de 24h antes e depois (você tem 13/12 depois)','Suas horas continuam 152h, dentro da faixa','A guarnição dos dois dias continua completa'].map(t=>`<div class="chk">${ic('check','s')}<span>${t}</span></div>`).join('')}
   <span class="small">Se você aceitar, a permuta vai para o escalante aprovar. Até lá, o seu plantão continua sendo 10/12.</span>
   <div class="lin" style="gap:8px"><button class="btn" data-a="permR">Recusar</button><button class="btn br" data-a="permA">${ic('check','s')}Aceitar permuta</button></div>`);
- if(id==='rec')abreGav(`${cab('Recesso de fim de ano','Qual recesso você prefere?')}<span class="small">Coloque na ordem da sua preferência. Não é garantido: se lotar, a unidade decide por antiguidade e depois pelo rodízio do ano anterior. Você vê qual recebeu e por quê.</span>
-  ${E.rec.map((k,i)=>`<div class="ord-li"><span class="n">${i+1}º</span><span class="tx"><b>${k==='natal'?'Natal':'Ano-Novo'}</b><span class="small">${k==='natal'?'folga em 24 e 25/12':'folga em 31/12 e 01/01'}</span></span><button class="mv" data-ord="${i}:-1" ${i===0?'disabled':''} aria-label="Subir">${ic('cima','s')}</button><button class="mv" data-ord="${i}:1" ${i===E.rec.length-1?'disabled':''} aria-label="Descer">${ic('baixo','s')}</button></div>`).join('')}
-  <button class="btn br" data-a="rec">Salvar preferência</button>`);
+ if(id==='rec')abreGav(`${cab('Recesso de fim de ano · até 10/12','Em qual semana você prefere trabalhar?')}<span class="small">Você trabalha na semana escolhida e folga na outra. Não é garantido: se uma semana lotar, a unidade decide por antiguidade e depois pelo rodízio do ano anterior. Você vê qual recebeu e por quê.</span>
+  <div class="opc opc3">${[['natal','Semana do Natal','21 a 27/12 · folga de 28/12 a 03/01'],['ano','Semana do Ano-Novo','28/12 a 03/01 · folga de 21 a 27/12'],['ind','Tanto faz','você completa a semana que tiver vaga']].map(([k,t,d])=>`<button class="${E.rec===k?'on':''}" data-rec="${k}" aria-pressed="${E.rec===k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+  <button class="btn br" data-a="rec" ${E.rec?'':'disabled style="opacity:.5"'}>Salvar escolha</button>`);
  if(id==='pref'){const P=E.pref;abreGav(`${cab('Preferências · janeiro, ciclo 1','O que você prefere em janeiro?')}<span class="small">O escalante e o gerador tentam atender. Nada aqui é garantido, e você vê depois quais foram atendidas.</span>
   <div class="campo"><span class="r">Dias que prefere trabalhar</span><div class="dias7">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<button class="${P.dias.includes(d)?'on':''}" data-pdia="${d}" aria-pressed="${P.dias.includes(d)}">${d}</button>`).join('')}</div></div>
   <div class="campo"><label for="pseq">Sequência de serviço e folga</label><select class="sel" id="pseq" data-pf="seq"><option value="" ${P.seq===''?'selected':''}>Sem preferência</option><option value="2x2" ${P.seq==='2x2'?'selected':''}>2 de serviço e 2 de folga</option><option value="3x2" ${P.seq==='3x2'?'selected':''}>3 de serviço e 2 de folga</option></select></div>
@@ -442,7 +436,7 @@ function abrePend(id){
  if(id==='prev'){const L=E.prev;abreGav(`${cab('Prévia · janeiro, ciclo 1 · até 28/12, 08:00','Confirme seus 6 plantões')}<span class="small">Confirme cada dia ou aponte o impedimento agora. Quem não responder até o prazo aparece para o escalante como sem resposta.</span>
   <div>${L.map((x,i)=>`<div class="cf-li ${x.r==='ok'?'ok':x.r==='imp'?'imp':''}"><span class="pl-d">${x.w}<b>${x.d}</b></span><span class="pl-tx"><b>${x.set} · Socorrista</b><span>${x.d}/01, 08:00 → 08:00</span></span><span class="pl-st">${x.r?`<span class="st">${x.r==='ok'?'confirmado':'impedimento'}</span><button class="lk" data-cf="${i}:">mudar</button>`:`<button class="btn pq" data-cf="${i}:imp">Impedimento</button><button class="btn pq p" data-cf="${i}:ok">Confirmar</button>`}</span></div>`).join('')}</div>
   <button class="btn br" data-a="prevTodos">${ic('check','s')}${L.some(x=>x.r)?'Confirmar os que faltam e enviar':'Confirmar todos e enviar'}</button>`)}}
-function abreAvisos(){UI.lido=true;render();const A=[['ontem, 19:05','O Sd BM Lopes propôs uma permuta','pend:perm'],['30/11, 18:00','Escala do ciclo 1 divulgada','dia:04'],['29/11, 09:12','Feriado de 08/12 com rodízio: escolha até 03/12','pend:fer']];
+function abreAvisos(){UI.lido=true;render();const A=[['ontem, 19:05','O Sd BM Lopes propôs uma permuta','pend:perm'],['30/11, 18:00','Escala do ciclo 1 divulgada','dia:04'],['29/11, 09:12','Escolha até 10/12 a semana de fim de ano em que prefere trabalhar','pend:rec']];
  abreGav(`${cab('3 novos','Avisos')}${A.map(a=>`<button class="fila-li" data-a="${a[2]}"><span class="tx"><b>${a[1]}</b><span class="small">${a[0]}</span></span>${ic('seta','s')}</button>`).join('')}<span class="small">Você recebe os avisos no app e por e-mail. Escolha o que receber e o horário de silêncio em Meu perfil.</span>`)}
 
 /* ---------- ações ---------- */
@@ -450,16 +444,15 @@ function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
  if(k==='pend'){abrePend(p);return}if(k==='dia'){abreDia(p);return}
  const antes=JSON.stringify(E);let msg='';
- if(k==='fer'){E.feito.fer=1;msg=E.fer==='trab'?'Opção salva: você quer trabalhar no feriado de 08/12.':'Opção salva: você prefere folgar no feriado de 08/12.'}
- else if(k==='permA'){E.feito.perm=1;E.perm='aceita';E.meus.find(x=>x.d==='10').pm=1;msg='Permuta aceita. Agora o escalante aprova, e você é avisado.'}
+ if(k==='permA'){E.feito.perm=1;E.perm='aceita';E.meus.find(x=>x.d==='10').pm=1;msg='Permuta aceita. Agora o escalante aprova, e você é avisado.'}
  else if(k==='permR'){E.feito.perm=1;E.perm='recusada';msg='Permuta recusada. O Sd BM Lopes foi avisado.'}
- else if(k==='rec'){E.feito.rec=1;msg=`Preferência salva: 1º ${E.rec[0]==='natal'?'Natal':'Ano-Novo'}, 2º ${E.rec[1]==='natal'?'Natal':'Ano-Novo'}.`}
+ else if(k==='rec'){E.feito.rec=1;msg={natal:'Escolha salva: você prefere trabalhar na semana do Natal.',ano:'Escolha salva: você prefere trabalhar na semana do Ano-Novo.',ind:'Escolha salva: tanto faz a semana em que você trabalha.'}[E.rec]}
  else if(k==='pref'){E.feito.pref=1;E.prefEnv=true;msg='Preferências de janeiro enviadas. Você pode editar até 20/12.'}
  else if(k==='prevTodos'){E.prev.forEach(x=>{if(!x.r)x.r='ok'});E.feito.prev=1;const ni=E.prev.filter(x=>x.r==='imp').length;msg=ni?`Prévia respondida: ${6-ni} confirmados e ${ni} ${ni>1?'impedimentos':'impedimento'}.`:'Prévia respondida: os 6 plantões confirmados.'}
  else if(k==='imp'){const m=E.meus.find(x=>x.d===p);m.pm=0;msg=`Pedido de impedimento para ${p}/12 enviado ao escalante.`}
  else return;
  snap=antes;fecha();render();toast(msg)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-vista],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-fer],[data-ord],[data-pdia],[data-pfolga],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-vista],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-pdia],[data-pfolga],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
  if(D.a){acao(D.a);return}
  if(D.pend){abrePend(D.pend);return}
  if(D.fila){UI.fila=!UI.fila;render();return}
@@ -471,8 +464,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.tema){TEMA=TEMA==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=TEMA;try{localStorage.setItem('em-tema',TEMA)}catch(x){}render();return}
  if(D.fecha){fecha();return}
  if(D.sim){if(D.sim==='prev'){UI.prevSim=!UI.prevSim;E.feito.prev=0;render();toast(UI.prevSim?'Simulação: chegou a prévia de janeiro.':'Prévia retirada.',false)}else if(D.sim==='vazio'){UI.vazio=!UI.vazio;render()}else{UI.off=!UI.off;render();if(!UI.off)toast('Conexão de volta. Suas respostas foram enviadas.',false)}return}
- if(D.fer){E.fer=D.fer;abrePend('fer');return}
- if(D.ord){const [i,dv]=D.ord.split(':').map(Number);const j=i+dv;[E.rec[i],E.rec[j]]=[E.rec[j],E.rec[i]];abrePend('rec');return}
+ if(D.rec){E.rec=D.rec;abrePend('rec');return}
  if(D.pdia){const l=E.pref.dias;E.pref.dias=l.includes(D.pdia)?l.filter(x=>x!==D.pdia):[...l,D.pdia];abrePend('pref');return}
  if(D.pfolga){E.pref.folga=+D.pfolga;abrePend('pref');return}
  if(D.cf!==undefined){const [i,r]=D.cf.split(':');E.prev[+i].r=r||null;abrePend('prev');return}
