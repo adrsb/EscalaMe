@@ -218,6 +218,14 @@ table.esc.mes{min-width:1400px}
 .dia-g{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.dia-u{width:100%}.dia-g>span{display:block;min-width:0}.dia-g i{display:inline-block}.dia-g b{font:600 11px var(--t);text-transform:uppercase;letter-spacing:.05em;color:var(--suave);margin-right:4px}.dia-g i{font-style:normal;margin-right:8px;white-space:nowrap}.dia-g i small{color:var(--suave);font:600 10.5px var(--t)}.dia-g i.eu{color:var(--brasa-t);font-weight:600}
 .setor-u{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid var(--linha);background:var(--cartao2)}.setor-u>b{font:600 11px var(--t);text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
 .pm-li{padding:8px 0;border-top:1px solid var(--linha);gap:10px}
+.pend.am:before{background:var(--ambar)}.pend.cr:before{background:var(--crit)}
+.pz.am{color:var(--ambar-t)}.pz.cr{color:var(--crit)}
+.pend .fila-t{grid-column:1/-1;margin-top:-6px}
+.rec-q{display:inline-flex;gap:6px;flex-wrap:wrap}
+.pend-ok{display:flex;gap:10px;align-items:center;padding:10px 16px;border-radius:999px;background:var(--cartao);border:1px solid var(--linha);font-size:13px;color:var(--suave)}.pend-ok b{color:var(--tinta)}.pend-ok svg{color:var(--ok)}
+.agora-m.s-fg .r i{background:#b5aab0;box-shadow:none}.agora-m.s-sa .r i{background:#c7bdf0;box-shadow:0 0 0 3px rgba(199,189,240,.22)}.agora-m.s-af .r i{background:#e8b04c;box-shadow:none}
+.agora-m .btn.cl.on{background:#f06e28;color:#1d0d04;border-color:#f06e28}
+.amostra .lk.on{font-weight:700;text-decoration:none;color:var(--tinta)}
 /* minha escala em calendário */
 .k-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .k-nav{display:flex;align-items:center;gap:10px}.k-mes{font:600 15px var(--t);min-width:132px;text-align:center}.mv:disabled{opacity:.3}
@@ -388,13 +396,13 @@ const horasDe=p=>[...p].reduce((a,c)=>a+(c==='s'?24:c==='a'?8:0),0);
 function novoEstado(){return {
  meus:[{d:'01',set:'ABT-12',f:'Socorrista'},{d:'04',set:'ABT-12',f:'Socorrista'},{d:'07',set:'ABT-12',f:'Socorrista'},{d:'10',set:'ABT-12',f:'Socorrista'},{d:'13',set:'ABT-12',f:'Socorrista'},{d:'15',set:'ABT-12',f:'Socorrista',sb:1}],
  sob:{d:'09'},perm:null,
- pend:[{id:'perm',prazo:'até 03/12, 08:00',tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
-  {id:'rec',prazo:'até 10/12',tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
-  {id:'pref',prazo:'até 20/12',tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a função. O gerador tenta atender.',bt:'Preencher preferências'}],
+ pend:[{id:'perm',prazo:'até 02/12, 08:00',h:9.6,tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
+  {id:'rec',prazo:'até 10/12',h:193,tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
+  {id:'pref',prazo:'até 20/12',h:433,tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a função. O gerador tenta atender.',bt:'Preencher preferências'}],
  feito:{},imp:{},prop:{},rec:null,pref:{sv:2,fg:2,semSeq:false,func:'Socorrista',obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-12'},{d:'05',w:'Seg',set:'ABT-12'},{d:'08',w:'Qui',set:'UR-03'},{d:'11',w:'Dom',set:'ABT-12'},{d:'14',w:'Qua',set:'ABT-12'},{d:'15',w:'Qui',set:'ABT-12'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
-const UI={mes:'dez',ciclo:null,kv:'eu',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
+const UI={sit:'sv',lembra:false,venc:false,mes:'dez',ciclo:null,kv:'eu',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
 let TEMA='escuro';try{TEMA=localStorage.getItem('em-tema')||'escuro'}catch(e){}
 document.documentElement.dataset.tema=TEMA;
 
@@ -406,22 +414,34 @@ $('#tDes').onclick=()=>{if(!snap)return;E=JSON.parse(snap);snap=null;fecha();ren
 function abreGav(html){$('#gav').innerHTML=html;$('#gav').classList.add('on');$('#veu').classList.add('on');setTimeout(()=>{const f=$('#gav').querySelector('button,select,input');f&&f.focus({preventScroll:true})},60)}
 function fecha(){$('#gav').classList.remove('on');$('#veu').classList.remove('on')}
 $('#veu').onclick=fecha;addEventListener('keydown',e=>{if(e.key==='Escape'){fecha();if(UI.conv){UI.conv=0;render()}}});
-const pendentes=()=>{if(UI.vazio)return [];const l=E.pend.filter(p=>!E.feito[p.id]);return UI.prevSim&&!E.feito.prev?[{id:'prev',prazo:'até 28/12, 08:00',tit:'Confirme seus 6 plantões da prévia de janeiro',exp:'Se não puder em algum dia, aponte o impedimento agora. Depois do prazo, vira pedido ao escalante.',bt:'Confirmar plantões'},...l]:l};
+const pendentes=()=>{if(UI.vazio)return [];const l=E.pend.filter(p=>!E.feito[p.id]);return UI.prevSim&&!E.feito.prev?[{id:'prev',prazo:'até 28/12, 08:00',h:609,tit:'Confirme seus 6 plantões da prévia de janeiro',exp:'Se não puder em algum dia, aponte o impedimento agora. Depois do prazo, vira pedido ao escalante.',bt:'Confirmar plantões'},...l]:l};
 const cab=(ey,tit)=>`<div class="gh"><div><span class="r">${ey}</span><h2>${tit}</h2></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>`;
 
 /* ---------- blocos ---------- */
-function rAgora(){const g=GU[HOJE],meu=QH.find(q=>q[1]===EU),antes=QH[QH.indexOf(meu)-1];
- return `<section class="agora-m entra"><div><span class="r"><i></i>Agora · ${AGORA} · você está de serviço</span>
- <p class="man">Você está na <b>ABT-12 até amanhã, às 08:00</b>. Seu quarto de hora é das <b>${meu[0]} à 01:00</b>, logo depois do ${antes[1]}.</p>
- <span class="sub">Depois, folga até <b>sexta, 04/12</b>, quando você volta à ABT-12 como socorrista. ${E.perm==='aceita'?'A permuta com o Sd BM Lopes espera a aprovação do escalante.':''}</span>
- <div class="gu">${g.map(([n])=>`<span class="av-m ${n===EU?'eu':''}" style="background:${corDe(n)}" title="${n}">${ini(n)}</span>`).join('')}<span style="margin-left:6px">${g.filter(x=>x[0]!==EU).map(x=>sob(x[0])).join(', ')} e você</span></div></div>
- <div class="ac"><div class="relq so-pc" aria-label="Seu quarto de hora começa em 1 hora e 37 minutos"><small>seu quarto em</small><b>1h37</b><span>00:00 · 01:00</span></div><button class="btn cl" data-dia="01">${ic('olho','s')}Ver o plantão de hoje</button></div></section>`}
+function prazoRel(p){const h=UI.venc&&p.id==='perm'?-2:p.h;if(h==null)return [p.prazo,''];
+ if(h<0)return [`vencido (era ${p.prazo.replace(/^até /,'até ')})`,'cr'];if(h<24)return [`faltam ${Math.floor(h)}h (${p.prazo})`,'am'];const d=Math.floor(h/24);return [`faltam ${d} ${d>1?'dias':'dia'} (${p.prazo})`,'']}
+function rAgora(){const g=GU[HOJE],meu=QH.find(q=>q[1]===EU),S=UI.sit;
+ const gu=`<div class="gu">${g.map(([n])=>`<span class="av-m ${n===EU?'eu':''}" style="background:${corDe(n)}" title="${n}">${ini(n)}</span>`).join('')}<span style="margin-left:6px">com ${g.filter(x=>x[0]!==EU).map(x=>sob(x[0])).join(', ')}</span></div>`;
+ const T={sv:['de serviço',`De serviço na <b>ABT-12 até amanhã, 08:00</b> · seu quarto de hora é <b>${meu[0]}–01:00</b>, em 1h37.`,gu,
+   `<div class="relq so-pc" aria-label="Seu quarto de hora começa em 1 hora e 37 minutos"><small>seu quarto em</small><b>1h37</b><span>00:00 · 01:00</span></div><button class="btn cl ${UI.lembra?'on':''}" data-lembra="1" aria-pressed="${!!UI.lembra}">${ic('sino','s')}${UI.lembra?'Aviso às 23:50 ligado':'Me avise 10 min antes'}</button><button class="btn cl" data-dia="01">${ic('olho','s')}Ver o plantão de hoje</button>`],
+  fg:['de folga','De folga · próximo plantão <b>sexta, 04/12, às 08:00</b>, na ABT-12, em 2 dias.','',
+   `<div class="relq so-pc"><small>próximo plantão</small><b>2d 09h</b><span>sex · 04/12</span></div><button class="btn cl" data-kd="dez:04">${ic('olho','s')}Ver o próximo plantão</button>`],
+  sa:['de sobreaviso','De sobreaviso até <b>amanhã, 08:00</b> · fique a até 30 min do quartel, com o celular ligado.','',
+   `<div class="relq so-pc"><small>sobreaviso até</small><b>9h37</b><span>amanhã · 08:00</span></div><button class="btn cl" data-conv="1">${ic('sino','s')}Ver como chega a convocação</button>`],
+  af:['afastado','Afastado até <b>10/12</b> · você volta no plantão de <b>domingo, 13/12</b>, na ABT-12.','',
+   `<div class="relq so-pc"><small>você volta em</small><b>11 dias</b><span>dom · 13/12</span></div><button class="btn cl" data-kd="dez:13">${ic('olho','s')}Ver o plantão da volta</button>`]}[S];
+ return `<section class="agora-m entra s-${S}"><div><span class="r"><i></i>Agora · ${AGORA} · ${T[0]}</span><p class="man">${T[1]}</p>${T[2]}</div><div class="ac">${T[3]}</div></section>`}
+function acoesPend(p){
+ if(p.id==='perm')return `<button class="lk" data-pend="perm">ver detalhes</button><button class="btn" data-a="permR">Recusar</button><button class="btn br" data-a="permA">${ic('check','s')}Aceitar</button>`;
+ if(p.id==='rec')return `<div class="rec-q">${[['natal','Natal'],['ano','Ano-Novo'],['ind','Tanto faz']].map(([k,t])=>`<button class="btn ${k!=='ind'?'':''}" data-recq="${k}">${t}</button>`).join('')}</div><button class="lk" data-pend="rec">ver datas</button>`;
+ return `<button class="btn br" data-pend="${p.id}">${p.bt} ${ic('seta','s')}</button>`}
 function rPend(){const l=pendentes();
- if(!l.length)return `<section class="pend ok entra"><div class="tudo"><span class="ok-ic">${ic('check')}</span><div><span class="r">Sua próxima pendência</span><h2>Nada pendente</h2><span class="small">Quando a prévia de janeiro chegar, por volta de 25/12, ela aparece aqui com o prazo para confirmar.</span></div></div></section>`;
- const p=l[0];
- return `<section class="pend entra"><div><span class="r">Sua próxima pendência · 1 de ${l.length} · ${p.prazo}</span><h2>${p.tit}</h2><span class="small">${p.exp}</span></div>
- <div class="ac">${l.length>1?`<button class="lk" data-fila="1" aria-expanded="${UI.fila}">${UI.fila?'esconder as outras':`ver as outras ${l.length-1}`}</button>`:''}<button class="btn br" data-pend="${p.id}">${p.bt} ${ic('seta','s')}</button></div>
- ${UI.fila&&l.length>1?`<div class="fila">${l.slice(1).map((x,i)=>`<button class="fila-li" data-pend="${x.id}"><span class="n">${i+2}</span><span class="tx"><b>${x.tit}</b><span class="small">${x.prazo}</span></span>${ic('seta','s')}</button>`).join('')}</div>`:''}</section>`}
+ if(!l.length)return `<div class="pend-ok entra">${ic('check','s')}<span><b>Tudo em dia.</b> A prévia de janeiro chega por volta de 25/12, com prazo para confirmar.</span></div>`;
+ const p=l[0],[pz,cz]=prazoRel(p);
+ return `<section class="pend entra ${cz}"><div><span class="r">Sua próxima pendência · 1 de ${l.length} · <span class="pz ${cz}">${pz}</span></span><h2>${p.tit}</h2><span class="small">${p.exp}</span></div>
+ <div class="ac">${acoesPend(p)}</div>
+ ${l.length>1?`<div class="fila-t"><button class="lk" data-fila="1" aria-expanded="${UI.fila}">${UI.fila?'esconder as outras':`mais ${l.length-1} ${l.length>2?'pendências':'pendência'}`}</button></div>`:''}
+ ${UI.fila&&l.length>1?`<div class="fila">${l.slice(1).map((x,i)=>{const [z,c]=prazoRel(x);return `<button class="fila-li" data-pend="${x.id}"><span class="n">${i+2}</span><span class="tx"><b>${x.tit}</b><span class="small pz ${c}">${z}</span></span>${ic('seta','s')}</button>`}).join('')}</div>`:''}</section>`}
 /* ---------- Minha escala em calendário ---------- */
 const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DSEMX=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const FC={'Chefe de guarnição':'CG','Condutor':'CD','Combatente':'CB','Socorrista':'SC','Rádio-operador':'RO','Sentinela':'SN'};
@@ -543,7 +563,7 @@ function shell(body){const np=pendentes().length;
  return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAVM.map((n,i)=>`<button class="ic ${i===0?'on':''}" title="${n[1]}" aria-label="${n[1]}" ${i===1?'data-ir="escala"':i?`data-a="soon:${n[1]}"`:''}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Avisos e configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
  <main><div class="top"><div><div class="eyebrow">Terça, 1 de dezembro · 1º GBM · ciclo 1</div><h1>Bom plantão, Sd BM Costa</h1></div><div class="acoes-top"><button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><button class="bt" aria-label="Avisos${UI.lido?'':', 3 novos'}" data-avisos="1">${ic('sino','s')}${UI.lido?'':'<i class="dot n">3</i>'}</button><span class="av so-pc"></span></div></div>
  ${body}
- <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular: <button class="lk" data-sim="prev">${UI.prevSim?'tirar a prévia de janeiro':'chegou a prévia de janeiro'}</button> · <button class="lk" data-sim="vazio">${UI.vazio?'voltar às pendências':'tudo em dia'}</button> · <button class="lk" data-sim="off">${UI.off?'internet de volta':'sem internet'}</button> · <button class="lk" data-conv="1">convocação</button></div></main></div>
+ <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular situação: ${[['sv','serviço'],['fg','folga'],['sa','sobreaviso'],['af','afastado']].map(([k,t])=>`<button class="lk ${UI.sit===k?'on':''}" data-sit="${k}">${t}</button>`).join(' · ')} · <button class="lk" data-venc="1">${UI.venc?'prazo em dia':'prazo vencido'}</button> · <button class="lk" data-sim="prev">${UI.prevSim?'tirar a prévia de janeiro':'chegou a prévia de janeiro'}</button> · <button class="lk" data-sim="vazio">${UI.vazio?'voltar às pendências':'tudo em dia'}</button> · <button class="lk" data-sim="off">${UI.off?'internet de volta':'sem internet'}</button> · <button class="lk" data-conv="1">convocação</button></div></main></div>
  <div class="tabbar">${[['painel','Início',''],['escala','Minha escala','data-ir="escala"'],['sino','Avisos','data-avisos="1"'],['militares','Meu perfil','data-a="soon:Meu perfil"']].map(([k,t,a],i)=>`<button class="ic ${i===0?'on':''}" aria-label="${t}" ${a}>${ic(k)}${k==='sino'&&!UI.lido?'<i class="dot n">3</i>':''}</button>`).join('')}</div>
  ${UI.conv?rConv():''}`}
 function rConv(){return `<div class="conv" role="alertdialog" aria-modal="true" aria-labelledby="cvT"><div class="conv-c"><span class="sirene">${ic('sino')}</span><span class="r">Sobreaviso acionado · 09/12, 19:42</span><h2 id="cvT">${UI.conv===1?'Você foi convocado':UI.conv===2?'Ciente. Estamos te esperando':'Apresentação registrada'}</h2>
@@ -597,9 +617,13 @@ function acao(a){const [k,p]=a.split(':');
  else if(k==='imp'){E.imp[p]=1;msg=`Pedido de impedimento para ${p}/12 enviado ao escalante.`}
  else return;
  snap=antes;fecha();render();toast(msg)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-km],[data-kc],[data-kv],[data-kd],[data-kag],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-psv],[data-pfg],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-sit],[data-lembra],[data-recq],[data-venc],[data-fila],[data-km],[data-kc],[data-kv],[data-kd],[data-kag],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-psv],[data-pfg],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
  if(D.a){acao(D.a);return}
  if(D.pend){abrePend(D.pend);return}
+ if(D.sit){UI.sit=D.sit;render();return}
+ if(D.lembra){UI.lembra=!UI.lembra;render();toast(UI.lembra?'Lembrete ligado: o celular avisa às 23:50, 10 min antes do seu quarto de hora.':'Lembrete desligado.',false);return}
+ if(D.recq){const a0=JSON.stringify(E);E.rec=D.recq;acao('rec');snap=a0;return}
+ if(D.venc){UI.venc=!UI.venc;render();return}
  if(D.fila){UI.fila=!UI.fila;render();return}
  if(D.km!==undefined){if(D.km){UI.mes=D.km;UI.ciclo=null;render()}return}
  if(D.kc){UI.ciclo=UI.ciclo===+D.kc?null:+D.kc;render();return}
