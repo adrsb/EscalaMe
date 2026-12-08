@@ -467,7 +467,7 @@ function cobertura(mes,d){const c=compDia(mes,d);if(!c)return null;const n=c.red
 function celK(mes,x){const s=x.me,V=UI.kv,fora=UI.ciclo&&x.c!==UI.ciclo;
  const cls=['kc',x.hj?'hj':'',x.pas?'pas':'',x.fer?'fer':'',x.rec?'rec':'',fora?'fora':'',s?'t-'+s.t:'',s&&(s.pm||s.prop)?'pm':'',V==='comigo'&&!ehPl(s)?'dim':''].filter(Boolean).join(' ');
  let ext='';if(V==='comigo'&&ehPl(s)&&s.t==='pl'){const L=colegas(mes,x.d);ext=L.length?`<span class="kc-com">${L.slice(0,3).map(c=>curto(c.n)).join(', ')}${L.length>3?` <em>+${L.length-3}</em>`:''}</span>`:''}
- if(V==='uni'){const n=cobertura(mes,x.d);ext=n===null?(x.d==='16'&&mes!=='jan'?'<span class="kc-un mu">outro grupo</span>':''):`<span class="kc-un ${n<VAGAS?'cr':''}"><b>${n}/${VAGAS}</b>${n<VAGAS?` · ${VAGAS-n} vaga`:' de serviço'}</span>`}
+ if(V==='uni'){const n=cobertura(mes,x.d)??(mes==='nov'&&x.c===2?VAGAS:null);ext=n===null?(x.d==='16'&&mes!=='jan'?'<span class="kc-un mu">outro grupo</span>':''):`<span class="kc-un ${n<VAGAS?'cr':''}"><b>${n}/${VAGAS}</b>${n<VAGAS?` · ${VAGAS-n} vaga`:' de serviço'}</span>`}
  const recl=x.rec&&(+x.d===x.rec[1])?`<span class="kc-recl">${x.rec[4]}${E.rec===x.rec[3]?' · sua preferência':''}</span>`:'';
  const lbl=`${DSEMX[(x.w+1)%7]}, ${x.d}${x.fer?', '+x.fer:''}${s?', '+({pl:'plantão',prv:'prévia',sa:'sobreaviso',imp:'impedimento',fg:'folga'})[s.t]:', folga'}`;
  return `<button class="${cls}" data-kd="${mes}:${x.d}" aria-label="${lbl}"><span class="kc-top"><span class="kc-n">${+x.d}</span>${x.hj?'<span class="kc-ag">agora</span>':x.fer?`<span class="kc-fer">${x.fer.length>13?'Feriado':x.fer}</span>`:''}</span>${recl}${chipMe(s)}${seloMe(s)}${ext}</button>`}
