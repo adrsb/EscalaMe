@@ -391,13 +391,13 @@ const dn=d=>SEM[(+d-1)%7],dnx=d=>SEMX[(+d-1)%7];
 const FDS=d=>['Sáb','Dom'].includes(dn(d)),FER={'08':'feriado municipal'};
 const GU={'01':[['1º Sgt BM Lima','Chefe de guarnição · xerife'],['3º Sgt BM Souza','Condutor'],['Sd BM Costa','Socorrista'],['Sd BM Reis','Combatente']],
  '04':[['2º Sgt BM Prado','Chefe de guarnição'],['Cb BM Rocha','Condutor'],['Sd BM Nunes','Combatente'],['Sd BM Costa','Socorrista']]};
-const QH=[['22:00','Sd BM Teles'],['23:00','Sd BM Almeida'],['00:00','Sd BM Costa'],['01:00','Sd BM Reis'],['02:00','3º Sgt BM Souza'],['03:00','Sd BM Vaz'],['04:00','Cb BM Melo'],['05:00','1º Sgt BM Lima']];
-/* quarto de hora: cada militar do dia fica 1 vez no diurno (06:00 às 22:00, 2h) e 1 vez no noturno (22:00 às 06:00, 1h) */
-const QHD=[['08:00','Sd BM Reis'],['10:00','Cb BM Melo'],['12:00','Sd BM Vaz'],['14:00','Sd BM Costa'],['16:00','Sd BM Teles'],['18:00','3º Sgt BM Souza'],['20:00','Sd BM Almeida'],['06:00','1º Sgt BM Lima']];
+const QH=[['00:00','Sd BM Costa'],['01:00','Sd BM Reis'],['02:00','3º Sgt BM Souza'],['03:00','Sd BM Vaz'],['04:00','Cb BM Melo'],['05:00','1º Sgt BM Lima'],['06:00','Sd BM Teles'],['07:00','Sd BM Almeida']];
+/* quarto de hora: cada militar do dia fica 1 vez no diurno (08:00 às 00:00, 2h) e 1 vez no noturno (00:00 às 08:00, 1h) */
+const QHD=[['08:00','Sd BM Reis'],['10:00','Cb BM Melo'],['12:00','Sd BM Vaz'],['14:00','Sd BM Costa'],['16:00','Sd BM Teles'],['18:00','3º Sgt BM Souza'],['20:00','Sd BM Almeida'],['22:00','1º Sgt BM Lima']];
 const fimQ=(h,n)=>{const x=(+h.slice(0,2)+n)%24;return String(x).padStart(2,'0')+':00'};
 const qhGrade=()=>`<span class="r" style="margin-top:4px">Quarto de hora · cada um fica 1 vez de dia e 1 vez de noite</span>
- <span class="small">Diurno, 2h cada</span><div class="qh-g">${QHD.map(([hh,n])=>`<span class="${n===EU?'eu':''} ${hh!=='06:00'?'feito':''}"><small>${hh}–${fimQ(hh,2)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>
- <span class="small">Noturno, 1h cada</span><div class="qh-g">${QH.map(([hh,n],i)=>`<span class="${n===EU?'eu':''} ${i===0?'ag':''}"><small>${hh}–${fimQ(hh,1)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>`;
+ <span class="small">Diurno, 2h cada</span><div class="qh-g">${QHD.map(([hh,n])=>`<span class="${n===EU?'eu':''} ${hh==='22:00'?'ag':'feito'}"><small>${hh}–${fimQ(hh,2)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>
+ <span class="small">Noturno, 1h cada</span><div class="qh-g">${QH.map(([hh,n],i)=>`<span class="${n===EU?'eu':''}"><small>${hh}–${fimQ(hh,1)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>`;
 const horasDe=p=>[...p].reduce((a,c)=>a+(c==='s'?24:c==='a'?8:0),0);
 function novoEstado(){return {
  meus:[{d:'01',set:'ABT-12',f:'Socorrista'},{d:'04',set:'ABT-12',f:'Socorrista'},{d:'07',set:'ABT-12',f:'Socorrista'},{d:'10',set:'ABT-12',f:'Socorrista'},{d:'13',set:'ABT-12',f:'Socorrista'},{d:'15',set:'ABT-12',f:'Socorrista',sb:1}],
