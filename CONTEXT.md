@@ -187,7 +187,7 @@ _Avoid_: Log, auditoria
 ## Turnos
 
 **Quarto de hora**:
-Turno de vigilância revezado entre os escalados quando não há sentinela. Não soma horas.
+Turno de vigilância revezado entre os escalados quando não há sentinela, em duas partes: diurno e noturno. Cada militar do dia fica uma vez no diurno e uma vez no noturno. Não soma horas.
 _Avoid_: Ronda, turno de guarda
 
 **Melhores horários**:

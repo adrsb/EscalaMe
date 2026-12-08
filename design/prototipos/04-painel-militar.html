@@ -313,7 +313,7 @@ textarea.txa{min-height:70px;resize:vertical}
 .qh-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .qh-g span{display:flex;flex-direction:column;padding:8px;border-radius:12px;background:var(--cartao2);border:1px solid var(--linha);font:600 12.5px var(--t)}
 .qh-g small{font:500 11px var(--m);color:var(--suave)}
-.qh-g span.eu{border-color:var(--brasa);color:var(--brasa-t)}
+.qh-g span.eu{border-color:var(--brasa);color:var(--brasa-t)}.qh-g span.feito{opacity:.55}
 .qh-g span.ag{background:var(--tinta);color:var(--fundo)}.qh-g span.ag small{color:inherit;opacity:.75}
 .aviso-f{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--cartao2);border:1px solid var(--linha);font-size:12.5px;color:var(--suave)}
 .aviso-f svg{flex:none;margin-top:1px}
@@ -392,6 +392,12 @@ const FDS=d=>['Sáb','Dom'].includes(dn(d)),FER={'08':'feriado municipal'};
 const GU={'01':[['1º Sgt BM Lima','Chefe de guarnição · xerife'],['3º Sgt BM Souza','Condutor'],['Sd BM Costa','Socorrista'],['Sd BM Reis','Combatente']],
  '04':[['2º Sgt BM Prado','Chefe de guarnição'],['Cb BM Rocha','Condutor'],['Sd BM Nunes','Combatente'],['Sd BM Costa','Socorrista']]};
 const QH=[['22:00','Sd BM Teles'],['23:00','Sd BM Almeida'],['00:00','Sd BM Costa'],['01:00','Sd BM Reis'],['02:00','3º Sgt BM Souza'],['03:00','Sd BM Vaz'],['04:00','Cb BM Melo'],['05:00','1º Sgt BM Lima']];
+/* quarto de hora: cada militar do dia fica 1 vez no diurno (06:00 às 22:00, 2h) e 1 vez no noturno (22:00 às 06:00, 1h) */
+const QHD=[['08:00','Sd BM Reis'],['10:00','Cb BM Melo'],['12:00','Sd BM Vaz'],['14:00','Sd BM Costa'],['16:00','Sd BM Teles'],['18:00','3º Sgt BM Souza'],['20:00','Sd BM Almeida'],['06:00','1º Sgt BM Lima']];
+const fimQ=(h,n)=>{const x=(+h.slice(0,2)+n)%24;return String(x).padStart(2,'0')+':00'};
+const qhGrade=()=>`<span class="r" style="margin-top:4px">Quarto de hora · cada um fica 1 vez de dia e 1 vez de noite</span>
+ <span class="small">Diurno, 2h cada</span><div class="qh-g">${QHD.map(([hh,n])=>`<span class="${n===EU?'eu':''} ${hh!=='06:00'?'feito':''}"><small>${hh}–${fimQ(hh,2)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>
+ <span class="small">Noturno, 1h cada</span><div class="qh-g">${QH.map(([hh,n],i)=>`<span class="${n===EU?'eu':''} ${i===0?'ag':''}"><small>${hh}–${fimQ(hh,1)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>`;
 const horasDe=p=>[...p].reduce((a,c)=>a+(c==='s'?24:c==='a'?8:0),0);
 function novoEstado(){return {
  meus:[{d:'01',set:'ABT-12',f:'Socorrista'},{d:'04',set:'ABT-12',f:'Socorrista'},{d:'07',set:'ABT-12',f:'Socorrista'},{d:'10',set:'ABT-12',f:'Socorrista'},{d:'13',set:'ABT-12',f:'Socorrista'},{d:'15',set:'ABT-12',f:'Socorrista',sb:1}],
@@ -422,8 +428,8 @@ function prazoRel(p){const h=UI.venc&&p.id==='perm'?-2:p.h;if(h==null)return [p.
  if(h<0)return [`vencido (era ${p.prazo.replace(/^até /,'até ')})`,'cr'];if(h<24)return [`faltam ${Math.floor(h)}h (${p.prazo})`,'am'];const d=Math.floor(h/24);return [`faltam ${d} ${d>1?'dias':'dia'} (${p.prazo})`,'']}
 function rAgora(){const g=GU[HOJE],meu=QH.find(q=>q[1]===EU),S=UI.sit;
  const gu=`<div class="gu">${g.map(([n])=>`<span class="av-m ${n===EU?'eu':''}" style="background:${corDe(n)}" title="${n}">${ini(n)}</span>`).join('')}<span style="margin-left:6px">com ${g.filter(x=>x[0]!==EU).map(x=>sob(x[0])).join(', ')}</span></div>`;
- const T={sv:['de serviço',`De serviço na <b>ABT-12 até amanhã, 08:00</b> · seu quarto de hora é <b>${meu[0]}–01:00</b>, em 1h37.`,gu,
-   `<div class="relq so-pc" aria-label="Seu quarto de hora começa em 1 hora e 37 minutos"><small>seu quarto em</small><b>1h37</b><span>00:00 · 01:00</span></div><button class="btn cl ${UI.lembra?'on':''}" data-lembra="1" aria-pressed="${!!UI.lembra}">${ic('sino','s')}${UI.lembra?'Aviso às 23:50 ligado':'Me avise 10 min antes'}</button><button class="btn cl" data-dia="01">${ic('olho','s')}Ver o plantão de hoje</button>`],
+ const T={sv:['de serviço',`De serviço na <b>ABT-12 até amanhã, 08:00</b> · quarto de hora diurno <b>14:00–16:00</b> cumprido; o noturno é <b>${meu[0]}–01:00</b>, em 1h37.`,gu,
+   `<div class="relq so-pc" aria-label="Seu quarto de hora começa em 1 hora e 37 minutos"><small>seu noturno em</small><b>1h37</b><span>00:00 · 01:00</span></div><button class="btn cl ${UI.lembra?'on':''}" data-lembra="1" aria-pressed="${!!UI.lembra}">${ic('sino','s')}${UI.lembra?'Aviso às 23:50 ligado':'Me avise 10 min antes'}</button><button class="btn cl" data-dia="01">${ic('olho','s')}Ver o plantão de hoje</button>`],
   fg:['de folga','De folga · próximo plantão <b>sexta, 04/12, às 08:00</b>, na ABT-12, em 2 dias.','',
    `<div class="relq so-pc"><small>próximo plantão</small><b>2d 09h</b><span>sex · 04/12</span></div><button class="btn cl" data-kd="dez:04">${ic('olho','s')}Ver o próximo plantão</button>`],
   sa:['de sobreaviso','De sobreaviso até <b>amanhã, 08:00</b> · fique a até 30 min do quartel, com o celular ligado.','',
@@ -527,7 +533,7 @@ function abreDiaC(mes,d){const x=diasMes(mes).find(y=>y.d===d),s=x.me,M=MESES[me
   const vg=c.flatMap(g=>g[2]).find(o=>!o.n);if(vg&&futuro&&!s){const bloq=ehPl(meDia(mes,dd2(+d-1)))?`você sai de um plantão às 08:00 deste dia`:ehPl(meDia(mes,prox))?`você entra no plantão de ${prox}/${mm} logo depois, o que daria 48h seguidas`:'';
    h+=bloq?`<div class="aviso-f">${ic('alerta','s')}<span>Você não pode cobrir esta vaga: ${bloq}.</span></div>`:`<button class="btn br" data-a="oferecer:${d}">Me oferecer para cobrir</button>`}}
  else if(x.c===2&&mes!=='jan')h+=`<span class="small">O ciclo 2 é de outro grupo de militares. ${mes==='dez'?'A composição aparece na divulgação, em 16/12, na escala completa do ciclo.':'A composição fica na escala completa do ciclo.'}</span><button class="btn" data-a="soon:Escala do ciclo">Ver a escala completa do ciclo</button>`;
- if(x.hj)h+=`<span class="r" style="margin-top:4px">Quarto de hora da noite</span><div class="qh-g">${QH.map(([hh,n],i)=>`<span class="${n===EU?'eu':''} ${i===0?'ag':''}"><small>${hh}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div><div class="aviso-f">${ic('relogio','s')}<span>As trocas de quarto de hora fecharam às 10:00. Depois desse horário, só o escalante corrige.</span></div>`;
+ if(x.hj)h+=qhGrade()+`<div class="aviso-f">${ic('relogio','s')}<span>As trocas de quarto de hora fecharam às 10:00. Depois desse horário, só o escalante corrige.</span></div>`;
  if(futuro&&s&&s.t==='pl'&&!s.pm&&!s.prop){const soc=POOL.flatMap(g=>g[2].filter(z=>z[0]===s.f).flatMap(z=>z[1])).filter(n=>n!==EU&&!af.includes(n)&&!trabalha(mes,d,n)&&!ehPl(meDia(mes,dd2(+d-1)))).map(n=>({n,x:trocaPara(mes,d,n)})).filter(o=>o.x);
   h+=`<span class="r" style="margin-top:6px">Permuta · quem pode assumir este plantão</span><span class="small">${s.f}s livres neste dia; você assume um plantão deles em troca. O app já conferiu descanso e horas. A proposta vai primeiro ao colega e, se ele aceitar, ao escalante.</span>${soc.length?soc.map(o=>`<div class="lin esp pm-li">${av(o.n)}<span style="flex:1"><b>${o.n}</b><span class="small"> · você assume o dia ${o.x}/${mm} dele</span></span><button class="btn pq" data-a="propor:${o.n}|${d}">${ic('troca','s')}Propor</button></div>`).join(''):'<span class="small">Ninguém pode trocar este dia sem quebrar o descanso mínimo.</span>'}
   <div class="lin" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button class="btn" data-imp="${d}">Tenho impedimento</button></div>`}
@@ -621,7 +627,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.a){acao(D.a);return}
  if(D.pend){abrePend(D.pend);return}
  if(D.sit){UI.sit=D.sit;render();return}
- if(D.lembra){UI.lembra=!UI.lembra;render();toast(UI.lembra?'Lembrete ligado: o celular avisa às 23:50, 10 min antes do seu quarto de hora.':'Lembrete desligado.',false);return}
+ if(D.lembra){UI.lembra=!UI.lembra;render();toast(UI.lembra?'Lembrete ligado: o celular avisa 10 min antes de cada quarto de hora seu (hoje, às 23:50 para o noturno).':'Lembrete desligado.',false);return}
  if(D.recq){const a0=JSON.stringify(E);E.rec=D.recq;acao('rec');snap=a0;return}
  if(D.venc){UI.venc=!UI.venc;render();return}
  if(D.fila){UI.fila=!UI.fila;render();return}
