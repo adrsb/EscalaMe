@@ -539,7 +539,7 @@ const FUROS=[5,10,15],CIC=[[1,15,'Ciclo 1'],[16,31,'Ciclo 2']],DIVULG=15; /* cic
 const MIL_DIA=8,EFETIVO=24;
 const INC=[['ord','Escala ordinária','escala'],['sob','Sobreaviso','alerta'],['qh','Quarto de hora','relogio'],['perm','Permutas do dia','troca'],['hor','Horas por militar','hist'],['ass','Assinatura do escalante','assina']];
 const FMT=[['pdf','PDF','Imprimir, mural e visto do comandante'],['xls','Planilha','Conferir, filtrar e somar horas'],['csv','CSV','Análise de dados e outros sistemas']];
-const HIST=[['28/11 18:40','Cap BM Ferreira','pdf','Ciclo 1 · documento oficial'],['20/11 09:12','Cap BM Ferreira','xls','Novembro · planilha'],['15/11 14:30','1º Ten BM Dias','csv','Novembro · CSV pseudonimizado']];
+const HIST=[['01/12 08:31','EscalaMe','pdf','Ciclo 1 · PDF oficial v3 (automático)'],['30/11 17:02','EscalaMe','pdf','Ciclo 1 · PDF oficial v2 (automático)'],['20/11 09:12','Cap BM Ferreira','xls','Novembro · planilha'],['15/11 14:30','1º Ten BM Dias','csv','Novembro · CSV pseudonimizado']];
 const MUD=[['30/11','Rocha afastado 02 a 08/12','afast'],['01/12','Cunha entra no lugar de Rocha em 02/12','troca']];
 function novo(){return {ini:1,fim:15,fmt:'pdf',mod:'oficial',inc:{ord:1,sob:1,qh:1,perm:1,hor:0,ass:1},pseu:0,pick:null,feito:null}}
 let E=novo(),snap=null;const UI={an:true,mud:false};
@@ -556,11 +556,11 @@ function tamanho(){const n=nd(),s=Object.values(E.inc).filter(Boolean).length;
  const l=n*MIL_DIA*(E.inc.qh?2:1)+(E.inc.sob?n*2:0);return {q:l,u:'linhas',det:'separado por ponto e vírgula, UTF-8'}}
 /* ---------- blocos ---------- */
 function rTopo(){const novo=E.feito;
- const pts=novo?[['ok','check','28/11','PDF antigo'],['mu','alerta','2 mudanças','30/11 e 01/12'],['ok','check','Agora',`${E.feito} novo`]]:[['ok','check','28/11','último PDF'],...MUD.map(m=>['mu',m[2],m[0],m[1]]),['ag','down','Agora','exportar de novo']];
+ const pts=[['ok','check','28/11','v1 · divulgação'],...MUD.map((m,i)=>['mu',m[2],m[0],`v${i+2} · ${m[1]}`]),['ag','doc','Agora','v3 pronta para baixar']];
  return `<section class="c hero16 entra"><div><span class="r">Exportar escala · 1º GBM</span>
- <h2>${novo?`<em class="ok">Tudo em dia:</em> o arquivo novo já tem as 2 mudanças`:`O PDF de 28/11 <em>ficou velho</em>: 2 mudanças depois dele`}</h2>
- <div class="chps">${chip(`${EFETIVO} militares`,'militares','')}${chip('ciclo 1 divulgado','check','ok')}${chip('ciclo 2 em rascunho','escala','am')}</div></div>
- <div class="tl16" role="img" aria-label="Linha do tempo desde a última exportação"><div class="eixo"><i></i></div><div class="pts">${pts.map(([c,i,b,s],k)=>`<div class="pt ${c}" style="--i:${k}"><span class="bo">${ic(i)}</span><b>${b}</b><small>${s}</small></div>`).join('')}</div></div></section>`}
+ <h2>O PDF oficial <em class="ok">se atualiza sozinho</em>: a versão 3 já tem as 2 mudanças</h2>
+ <div class="chps">${chip(`${EFETIVO} militares`,'militares','')}${chip('ciclo 1 divulgado','check','ok')}${chip('ciclo 2 em rascunho','escala','am')}${chip('versões antigas no Histórico','hist','')}</div></div>
+ <div class="tl16" role="img" aria-label="Versões do PDF oficial do ciclo 1"><div class="eixo"><i></i></div><div class="pts">${pts.map(([c,i,b,s],k)=>`<div class="pt ${c}" style="--i:${k}"><span class="bo">${ic(i)}</span><b>${b}</b><small>${s}</small></div>`).join('')}</div></div></section>`}
 function rPeriodo(){return `<div class="c entra" style="--d:.06s"><div class="lin esp"><span class="r">Período</span><b style="font:600 13px var(--t)">${rotulo()} · ${nd()} ${nd()>1?'dias':'dia'}</b></div>
  <div class="seg16">${[['hoje','Hoje',1,1],['7','7 dias',1,7],['c1','Ciclo 1',1,15],['c2','Ciclo 2',16,31],['mes','Mês',1,31]].map(([k,t,a,b])=>`<button class="chp ${E.ini===a&&E.fim===b?'br':''}" data-per="${a}-${b}">${t}</button>`).join('')}</div>
  <div class="mes" role="group" aria-label="Dias de dezembro">${Array.from({length:31},(_,i)=>{const d=i+1,dentro=d>=E.ini&&d<=E.fim,ex=d===E.ini||d===E.fim;
