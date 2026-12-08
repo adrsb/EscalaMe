@@ -604,13 +604,13 @@ function prev(it){if(!it)return '';const m=it.m;
   ${faixa(m,ini,fim)}${leg([['var(--brasa)','plantão'],['var(--crit)','vira furo'],['var(--crit-s)','afastado']])}
   ${fur.length?`<div class="cob">${cand.map(([d,c])=>`<div class="cob-r"><span class="dt">${wd(d)} ${dd(d)}</span><span class="avs">${c.slice(0,3).map(o=>av(o[0])).join('')}</span><small>${c.length?`${sob(c[0][0])} sugerido · ${c[0][4]}h no mês`:'ninguém livre: abre vaga extra'}</small></div>`).join('')}</div>`:''}
   ${dep(fur.length?`<b>Depois:</b> você escolhe tipo e motivo, ${todos.length?`${nomes(todos)} ${todos.length>1?'recebem':'recebe'} o convite para cobrir`:'abre vaga extra para quem puder cobrir'} e ${sob(m[0])} é avisado.`:`<b>Depois:</b> nenhum plantão é afetado; só registra o afastamento.`)}
-  <div class="pr-ac"><button class="btn br" data-a="exec">${ic('afast','s')}Continuar afastamento</button></div>`}
+  <div class="pr-ac"><button class="btn br" data-a="exec">${ic('afast','s')}Abrir afastamento preenchido</button></div>`}
  if(it.t==='pm'){const d=dias(m).find(x=>x>HOJE),c=MIL.filter(o=>o!==m&&o[5].includes(m[1])&&!AFAST[o[0]]).map(o=>[o,dias(o).find(x=>x>HOJE&&x!==d&&!dias(m).some(y=>y!==d&&Math.abs(y-x)<=1)&&!dias(o).some(y=>y!==x&&Math.abs(y-d)<=1))]).filter(x=>x[1]);
   const o=c[0];return `<div class="pr-h">${av(m[0])}<div><span class="r">Prévia · permuta</span><h3 class="pr-t">${sob(m[0])} pode permutar ${wd(d).toLowerCase()} ${dd(d)} com <em>${c.length} ${c.length===1?'colega':'colegas'}</em></h3></div></div>
   ${o?`<div class="troca18"><div class="lado">${av(m[0])}<b>${sob(m[0])}</b><small>${wd(d)} ${dd(d)}/12</small></div><span class="meio">${ic('troca')}</span><div class="lado">${av(o[0][0])}<b>${sob(o[0][0])}</b><small>${wd(o[1])} ${dd(o[1])}/12</small></div></div>`:''}
   <div class="chps">${c.slice(1).map(([x,dx])=>chip(`${sob(x[0])} · ${dd(dx)}/12`,'','')).join('')}${chip('horas iguais','check','ok')}</div>
   ${dep(`<b>Depois:</b> ${o?sob(o[0][0]):'o colega'} aceita no celular e você aprova com 1 toque.`)}
-  <div class="pr-ac"><button class="btn br" data-a="exec">${ic('troca','s')}Propor permuta</button></div>`}
+  <div class="pr-ac"><button class="btn br" data-a="exec">${ic('troca','s')}Abrir permuta preenchida</button></div>`}
  if(it.t==='cc'){const fun=m[1],n1=MIL.filter(o=>o[1]===fun).length,c1=Math.ceil(n1/2),c2=n1-c1,dif=Math.abs((c1-1)-(c2+1)),ok=dif<=1;
   const tr=(n,ext,cls)=>`<span class="tr">${Array.from({length:n},()=>'<i></i>').join('')}${ext?`<i class="${cls}"></i>`:''}</span>`;
   return `<div class="pr-h">${av(m[0])}<div><span class="r">Prévia · equilíbrio dos ciclos</span><h3 class="pr-t">Mover ${sob(m[0])} para o ciclo 2 ${ok?'<em>mantém o equilíbrio</em>':'<em class="cr">desequilibra os ciclos</em>'}</h3></div></div>
@@ -618,7 +618,7 @@ function prev(it){if(!it)return '';const m=it.m;
   <div class="chps">${chip(`diferença ${dif}`,ok?'check':'alerta',ok?'ok':'cr')}${chip('limite 1','','')}</div>
   ${dep(ok?`<b>Depois:</b> a escala do ciclo 2 recalcula as horas de ${sob(m[0])}.`:`<b>Depois:</b> o app sugere uma canga: troque com um ${fun.toLowerCase()} do ciclo 2.`)}
   <div class="pr-ac"><button class="btn ${ok?'br':''}" data-a="exec">${ic('ciclo','s')}${ok?'Mover para o ciclo 2':'Ver canga sugerida'}</button></div>`}
- if(it.t==='cv'){const h=m[4];return `<div class="pr-h">${av(m[0])}<div><span class="r">Prévia · convocação</span><h3 class="pr-t">${sob(m[0])} ${h+24>MAX?'<em class="cr">passa da faixa</em>':'cabe na faixa'} se for convocado</h3></div></div>
+ if(it.t==='cv'){const h=m[4];return `<div class="pr-h">${av(m[0])}<div><span class="r">Prévia · convocação sai na hora</span><h3 class="pr-t">${sob(m[0])} ${h+24>MAX?'<em class="cr">passa da faixa</em>':'cabe na faixa'} se for convocado</h3></div></div>
   <div class="anel18">${anel(h+24,META,h+24>MAX?'cr':'ok',`${h+24}h`,`meta ${META}h`)}<div class="chps">${chip(`hoje ${h}h`,'relogio','')}${chip('+24h','mais','br')}${h+24>MAX?chip(`${h+24-MAX}h extra`,'alerta','am'):chip('sem hora extra','check','ok')}</div></div>
   ${dep(`<b>Depois:</b> o celular de ${sob(m[0])} toca agora, mesmo no silêncio, e você vê quando ele confirmar.`)}
   <div class="pr-ac"><button class="btn br" data-a="exec">${ic('alerta','s')}Convocar</button></div>`}
@@ -680,10 +680,10 @@ function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
  if(k==='exec'){const it=RES[UI.sel];if(!it)return;exec(it)}}
 function exec(it){snap=JSON.stringify({q:UI.q,sel:UI.sel,dur:UI.dur});const m=it.m;
- const msg={af:()=>`Afastamento de ${sob(m[0])} aberto já preenchido (${UI.dur} dias). Falta só tipo e motivo.`,pm:()=>`Permuta proposta. ${sob(m[0])} e o colega foram avisados.`,
+ const msg={af:()=>`Afastamento de ${sob(m[0])} aberto já preenchido (${UI.dur} dias). Falta só tipo e motivo.`,pm:()=>`Permuta de ${sob(m[0])} aberta já preenchida. Confira e envie ao colega.`,
   cc:()=>`Abrindo a mudança de ciclo de ${sob(m[0])}.`,cv:()=>`${sob(m[0])} convocado. O celular dele está tocando.`,mi:()=>`Abrindo o perfil de ${sob(m[0])}.`,
   di:()=>`Abrindo o dia ${dd(it.d)}/12.`,ac:()=>`${it.a[1]}: feito.`,te:()=>`Indo para ${it.tit.toLowerCase()}.`}[it.t]();
- UI.aberta=false;render();toast(msg,['af','pm','cv','ac'].includes(it.t))}
+ UI.aberta=false;render();toast(msg,['cv','ac'].includes(it.t))}
 function sim(k){if(k==='anim'){UI.an=true;UI.aberta=true;digita('afastar ro');setTimeout(()=>{UI.an=false},1500);return}
  UI.an=false;abre({vazia:'',nada:'xyz',dia:'sabado'}[k])}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-i],[data-q],[data-dur],[data-abre],[data-fechap],[data-sim],button[data-tema],[data-fecha]');
