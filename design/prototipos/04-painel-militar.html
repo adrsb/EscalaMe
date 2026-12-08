@@ -549,9 +549,8 @@ function rHoras(){const feito=14,esc=E.meus.length*24,sa=8,tot=esc+sa,pos=h=>((h
  <span class="hr-prev" style="left:${pos(feito)}%;width:${pos(tot)-pos(feito)}%"></span><span class="hr-feito" style="width:${pos(feito)}%"></span>
  <span class="hr-meta" style="left:${pos(180)}%"><span>meta 180h</span></span><span class="hr-pin" style="left:${pos(tot)}%"><i></i><em>${tot}h</em></span></div>
  <div class="hr-eixo">${[0,50,100,150,200].map(h=>`<span style="left:${pos(h)}%">${h}h</span>`).join('')}</div>
- <div class="hr-leg"><span><i style="background:var(--tinta)"></i>cumpridas</span><span><i style="background:color-mix(in srgb,var(--tinta) 30%,transparent)"></i>escaladas até o fim do mês</span></div>
  <div class="num3"><div><b>${feito}h</b><span>cumpridas até agora</span></div><div><b>${esc-feito}h</b><span>ainda escaladas</span></div><div><b>${sa}h</b><span>do sobreaviso (1/3)</span></div></div>
- <span class="small">O quarto de hora não soma horas. O sobreaviso conta 1/3 se não for acionado e conta inteiro se for.</span></div>`}
+</div>`}
 function rSob(){return `<div class="c"><span class="r">Sobreaviso</span><div class="sob-d"><span class="dd">${dn(E.sob.d)}<b>${E.sob.d}</b></span><div><h3>Você fica de sobreaviso na quarta</h3><span class="small">Se for acionado, o app te chama com destaque e você responde com um toque.</span></div></div><button class="btn" data-conv="1">${ic('sino','s')}Ver como chega a convocação</button></div>`}
 const LIM_SV=3,PLANT=6;
 const FUNCS=[['Guarnição móvel',[['Chefe de guarnição','precisa ser 3º Sgt ou acima'],['Condutor','precisa do curso de condutor'],['Combatente',''],['Socorrista','']]],['Guarnição não móvel',[['Sentinela',''],['Rádio-operador','']]],['Administrativo',[['Auxiliar administrativo',''],['Apoio operacional','']]]];
@@ -563,7 +562,7 @@ function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><spa
  <button class="btn" data-pend="pref">${E.prefEnv?'Editar preferências':'Preencher preferências'}</button></div>`}
 function telaPainel(){return `${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando a escala salva às ${AGORA}. Suas respostas ficam guardadas no aparelho e são enviadas quando o sinal voltar.</span></div>`:''}
  ${rAgora()}${rPend()}
- <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rSob()}${rPref()}</div></div>`}
+ <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rPref()}</div></div>`}
 const NAVM=[['painel','Início'],['escala','Minha escala'],['hist','Meu histórico'],['militares','Meu perfil']];
 function shell(body){const np=pendentes().length;
  return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAVM.map((n,i)=>`<button class="ic ${i===0?'on':''}" title="${n[1]}" aria-label="${n[1]}" ${i===1?'data-ir="escala"':i?`data-a="soon:${n[1]}"`:''}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Avisos e configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
