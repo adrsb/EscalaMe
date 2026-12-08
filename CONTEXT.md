@@ -281,7 +281,7 @@ Troca do militar de um plantão por outro, lançada pelo escalante.
 _Avoid_: Permuta
 
 **Permuta**:
-Troca recíproca de plantões entre dois militares, aprovada pelo escalante.
+Troca recíproca de plantões entre dois militares: um propõe, o outro aceita e o escalante aprova.
 _Avoid_: Troca (sozinho)
 
 **Cessão de plantão**:
