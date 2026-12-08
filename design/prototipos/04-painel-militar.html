@@ -218,6 +218,55 @@ table.esc.mes{min-width:1400px}
 .dia-g{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.dia-u{width:100%}.dia-g>span{display:block;min-width:0}.dia-g i{display:inline-block}.dia-g b{font:600 11px var(--t);text-transform:uppercase;letter-spacing:.05em;color:var(--suave);margin-right:4px}.dia-g i{font-style:normal;margin-right:8px;white-space:nowrap}.dia-g i small{color:var(--suave);font:600 10.5px var(--t)}.dia-g i.eu{color:var(--brasa-t);font-weight:600}
 .setor-u{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:16px;border:1px solid var(--linha);background:var(--cartao2)}.setor-u>b{font:600 11px var(--t);text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
 .pm-li{padding:8px 0;border-top:1px solid var(--linha);gap:10px}
+/* minha escala em calendário */
+.k-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.k-nav{display:flex;align-items:center;gap:10px}.k-mes{font:600 15px var(--t);min-width:132px;text-align:center}.mv:disabled{opacity:.3}
+.k-cic{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kb{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 12px;border-radius:14px;border:1px solid var(--linha);background:var(--cartao2);position:relative;overflow:hidden}
+.kb b{font:600 13px var(--t)}.kb span{font-size:12px;color:var(--suave)}
+.kb:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fraco)}
+.kb.st-and:before{background:var(--ok)}.kb.st-ras:before,.kb.st-prv:before{background:var(--ambar)}.kb.st-fut:before{background:var(--linha)}
+.kb.on{border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.k-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font:600 11px var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--suave);text-align:center}
+.k-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.kc{position:relative;min-height:96px;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 7px 7px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao2);text-align:left;min-width:0;transition:opacity .2s,transform .15s}
+.kc:hover{border-color:var(--suave)}.kc.vz{border:0;background:none;pointer-events:none}
+.kc-top{display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0}
+.kc-n{font:600 13px var(--t)}.kc.pas .kc-n{color:var(--suave)}
+.kc-ag{font:700 10px var(--t);text-transform:uppercase;letter-spacing:.05em;color:var(--ok)}
+.kc-fer{font:600 10px var(--t);color:var(--ambar-t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc.fer{background:color-mix(in srgb,var(--ambar-s) 55%,var(--cartao2))}
+.kc.rec{background:color-mix(in srgb,var(--noite-s) 55%,var(--cartao2))}
+.kc-recl{font:600 10px var(--t);color:var(--noite-t);line-height:1.2}
+.kc.hj{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.kc-pl{display:block;padding:5px 7px;border-radius:8px;background:var(--brasa);color:var(--sobre);font:700 11.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc.pas .kc-pl{background:color-mix(in srgb,var(--brasa) 45%,var(--cartao2));color:var(--tinta)}
+.kc-pl.prv{background:transparent;color:var(--brasa-t);border:1.5px dashed var(--brasa)}
+.kc-sa{display:block;padding:4px 7px;border-radius:8px;border:1.5px solid var(--noite-t);color:var(--noite-t);font:600 11.5px var(--t)}
+.kc-imp{display:block;padding:4px 7px;border-radius:8px;color:var(--tinta);font:600 11.5px var(--t);background:repeating-linear-gradient(135deg,var(--linha) 0 5px,transparent 5px 10px);border:1px solid var(--linha)}
+.kc-st{font:600 10.5px var(--t);color:var(--suave);line-height:1.25}.kc-st.am{color:var(--ambar-t)}
+.kc.pm .kc-pl{outline:2px dotted var(--ambar);outline-offset:2px}
+.kc-tail{position:relative;font:600 10px var(--t);color:var(--brasa-t);padding-left:12px}
+.kc-tail:before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:0 8px 8px 0;background:var(--brasa)}
+.kc-com{font-size:11px;line-height:1.3;color:var(--suave)}.kc-com em{font-style:normal;font-weight:700;color:var(--tinta)}
+.kc-un{margin-top:auto;font-size:11px;color:var(--suave)}.kc-un b{font:700 12.5px var(--t);color:var(--tinta)}.kc-un.cr,.kc-un.cr b{color:var(--crit)}.kc-un.mu{font-style:italic}
+.kc.fora,.kc.dim{opacity:.38}.kc.fora:hover,.kc.dim:hover{opacity:.8}
+.k-grid.vazio .kc{min-height:70px}
+.k-leg i{border-radius:3px}.lk-pl{background:var(--brasa)}.lk-sa{border:1.5px solid var(--noite-t)}.lk-imp{background:repeating-linear-gradient(135deg,var(--suave) 0 2px,transparent 2px 4px)}
+.lk-pm{outline:2px dotted var(--ambar);outline-offset:-2px}.lk-tail{background:var(--brasa);border-radius:0 6px 6px 0!important;width:7px!important}.lk-rec{background:var(--noite-s);border:1px solid var(--noite-t)}.lk-fer{background:var(--ambar-s);border:1px solid var(--ambar)}
+.ag-k{display:none}.av-m.vz{background:var(--linha)!important;color:var(--suave)}
+.ag-k .pl-li.ag-pl .pl-d b{color:var(--brasa-t)}.ag-k .pl-li.ag-sa .pl-d b{color:var(--noite-t)}
+@media (max-width:760px){
+ .k-cic{grid-template-columns:1fr}.k-bar{flex-direction:column;align-items:stretch}.k-nav{justify-content:space-between}.k-bar .seg2{display:grid;grid-template-columns:repeat(3,1fr)}
+ .k-grid,.k-sem{gap:4px}.kc{min-height:0;aspect-ratio:1;padding:0;align-items:center;justify-content:center;border-radius:10px;gap:0}
+ .kc>*:not(.kc-top){display:none}.kc-top{justify-content:center}.kc-ag,.kc-fer{display:none}.kc-n{font-size:13px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+ .kc.t-pl .kc-n{background:var(--brasa);color:var(--sobre)}.kc.pas.t-pl .kc-n{background:color-mix(in srgb,var(--brasa) 45%,transparent);color:var(--tinta)}
+ .kc.t-prv .kc-n{border:1.5px dashed var(--brasa);color:var(--brasa-t)}.kc.t-sa .kc-n{border:1.5px solid var(--noite-t);color:var(--noite-t)}
+ .kc.t-imp .kc-n{background:repeating-linear-gradient(135deg,var(--linha) 0 4px,transparent 4px 8px)}.kc.pm .kc-n{outline:2px dotted var(--ambar);outline-offset:1px}
+ .kc.tail:before{content:"";position:absolute;left:3px;top:50%;width:5px;height:10px;margin-top:-5px;border-radius:0 5px 5px 0;background:var(--brasa)}
+ .kc.fer:after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ambar)}
+ .ag-k{display:flex;flex-direction:column;gap:0}.k-leg{font-size:11.5px}
+}
 /* coluna direita */
 .sob-d{display:flex;gap:14px;align-items:center}
 .sob-d .dd{width:58px;height:62px;border-radius:16px;background:var(--noite-s);color:var(--noite-t);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;font:600 11px var(--t)}
@@ -335,20 +384,17 @@ const FDS=d=>['Sáb','Dom'].includes(dn(d)),FER={'08':'feriado municipal'};
 const GU={'01':[['1º Sgt BM Lima','Chefe de guarnição · xerife'],['3º Sgt BM Souza','Condutor'],['Sd BM Costa','Socorrista'],['Sd BM Reis','Combatente']],
  '04':[['2º Sgt BM Prado','Chefe de guarnição'],['Cb BM Rocha','Condutor'],['Sd BM Nunes','Combatente'],['Sd BM Costa','Socorrista']]};
 const QH=[['22:00','Sd BM Teles'],['23:00','Sd BM Almeida'],['00:00','Sd BM Costa'],['01:00','Sd BM Reis'],['02:00','3º Sgt BM Souza'],['03:00','Sd BM Vaz'],['04:00','Cb BM Melo'],['05:00','1º Sgt BM Lima']];
-/* escala do ciclo 1 (01 a 15/12): militares do ciclo 1 */
-const ESC=[['1º Sgt BM Lima','Chefe de guarnição','s..s..s..s..s.s'],['2º Sgt BM Prado','Chefe de guarnição','.s..s..s..s.s.s'],['3º Sgt BM Souza','Condutor','s.as..s..s..s.s'],
- ['Cb BM Rocha','Condutor','ff.s..s..s..s.s'],['Sd BM Costa','Socorrista','s..s..s.as..s.s'],['Sd BM Reis','Combatente','s..s..s..s..s.s'],['Sd BM Nunes','Combatente','.s..s..s..sa.ss'],['Sd BM Lopes','Socorrista','..s..s..s.s.s.s']];
 const horasDe=p=>[...p].reduce((a,c)=>a+(c==='s'?24:c==='a'?8:0),0);
 function novoEstado(){return {
- meus:[{d:'01',set:'ABT-12',f:'Socorrista'},{d:'04',set:'ABT-12',f:'Socorrista'},{d:'07',set:'ABT-12',f:'Socorrista'},{d:'10',set:'ABT-12',f:'Socorrista'},{d:'13',set:'UR-03',f:'Socorrista'},{d:'15',set:'ABT-12',f:'Socorrista'}],
+ meus:[{d:'01',set:'ABT-12',f:'Socorrista'},{d:'04',set:'ABT-12',f:'Socorrista'},{d:'07',set:'ABT-12',f:'Socorrista'},{d:'10',set:'ABT-12',f:'Socorrista'},{d:'13',set:'ABT-12',f:'Socorrista'},{d:'15',set:'ABT-12',f:'Socorrista',sb:1}],
  sob:{d:'09'},perm:null,
  pend:[{id:'perm',prazo:'até 03/12, 08:00',tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
   {id:'rec',prazo:'até 10/12',tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
   {id:'pref',prazo:'até 20/12',tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a função. O gerador tenta atender.',bt:'Preencher preferências'}],
- feito:{},rec:null,pref:{sv:2,fg:2,semSeq:false,func:'Socorrista',obs:''},prefEnv:false,
+ feito:{},imp:{},prop:{},rec:null,pref:{sv:2,fg:2,semSeq:false,func:'Socorrista',obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-12'},{d:'05',w:'Seg',set:'ABT-12'},{d:'08',w:'Qui',set:'UR-03'},{d:'11',w:'Dom',set:'ABT-12'},{d:'14',w:'Qua',set:'ABT-12'},{d:'15',w:'Qui',set:'ABT-12'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
-const UI={per:'d1',filtroU:'todos',vista:'meus',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
+const UI={mes:'dez',ciclo:null,kv:'eu',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
 let TEMA='escuro';try{TEMA=localStorage.getItem('em-tema')||'escuro'}catch(e){}
 document.documentElement.dataset.tema=TEMA;
 
@@ -376,59 +422,98 @@ function rPend(){const l=pendentes();
  return `<section class="pend entra"><div><span class="r">Sua próxima pendência · 1 de ${l.length} · ${p.prazo}</span><h2>${p.tit}</h2><span class="small">${p.exp}</span></div>
  <div class="ac">${l.length>1?`<button class="lk" data-fila="1" aria-expanded="${UI.fila}">${UI.fila?'esconder as outras':`ver as outras ${l.length-1}`}</button>`:''}<button class="btn br" data-pend="${p.id}">${p.bt} ${ic('seta','s')}</button></div>
  ${UI.fila&&l.length>1?`<div class="fila">${l.slice(1).map((x,i)=>`<button class="fila-li" data-pend="${x.id}"><span class="n">${i+2}</span><span class="tx"><b>${x.tit}</b><span class="small">${x.prazo}</span></span>${ic('seta','s')}</button>`).join('')}</div>`:''}</section>`}
-function stDe(m){if(m.d===HOJE)return '<span class="st ag">agora</span>';if(m.pm)return '<span class="st pm">permuta em análise</span>';if(+m.d<+HOJE)return '<span class="st">cumprido</span>';return '<span class="st">divulgado</span>'}
-function rMeus(){const L=[...E.meus.map(m=>({...m,t:'pl'})),{...E.sob,t:'sa'}].sort((a,b)=>+a.d-+b.d);const n=E.meus.length;
- const tog=`<div class="seg2" role="tablist"><button class="${UI.vista==='meus'?'on':''}" data-vista="meus" role="tab" aria-selected="${UI.vista==='meus'}">Meus plantões</button><button class="${UI.vista==='uni'?'on':''}" data-vista="uni" role="tab" aria-selected="${UI.vista==='uni'}">Escala da unidade</button></div>`;
- if(UI.vista==='uni')return rUni(tog);
- return `<div class="c" id="escala"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Dezembro · ciclo 1 · divulgado em 30/11</span><h2>${n} plantões e 1 sobreaviso, todos até 15/12</h2><span class="small">Do dia 16 em diante é o ciclo 2. Você volta a ser escalado no ciclo 1 de janeiro.</span></div>${tog}</div>
- <div>${L.map(m=>m.t==='sa'?`<button class="pl-li" data-sob="1"><span class="pl-d">${dn(m.d)}<b>${m.d}</b></span><span class="pl-tx"><b>Sobreaviso · ciclo 1</b><span>08:00 → 08:00 · em casa, pronto para ser acionado</span></span><span class="pl-st"><span class="st sa">sobreaviso</span></span></button>`
-  :`<button class="pl-li ${m.d===HOJE?'hoje':''}" data-dia="${m.d}"><span class="pl-d">${m.d===HOJE?'Hoje':dn(m.d)}<b>${m.d}</b></span><span class="pl-tx"><b>${m.set} · ${m.f}</b><span>08:00 → 08:00 do dia seguinte${FDS(m.d)?' · fim de semana':''}${m.d===HOJE?` · quarto de hora 00:00–01:00`:''}</span></span><span class="pl-st">${stDe(m)}</span></button>`).join('')}</div>
- <div class="lin" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="soon:Documento da escala">${ic('doc','s')}Abrir o documento divulgado</button><button class="btn" data-a="soon:Mês inteiro">${ic('escala','s')}Ver o mês inteiro</button></div></div>`}
-/* ---------- quadro da escala da unidade ---------- */
-const FC={'Chefe de guarnição':'CG','Condutor':'CD','Combatente':'CB','Socorrista':'SC','Rádio-operador':'RO','Sentinela':'SN'};
-const MIL=[['ABT-12','guarnição móvel',[['1º Sgt BM Lima','Chefe de guarnição','s..s..s..s..s.s'],['2º Sgt BM Prado','Chefe de guarnição','.s..s..s..s..s.'],['3º Sgt BM Souza','Condutor','s.as..s..s..s.s'],['Cb BM Rocha','Condutor','ff.s..s..s..s.s'],['Sd BM Reis','Combatente','s..s..s..s..s.s'],['Sd BM Nunes','Combatente','.s..s..s..sa.ss'],['Sd BM Costa','Socorrista','s..s..s.as..s.s'],['Sd BM Lopes','Socorrista','..s..s..s.s.s.s']]],
- ['UR-03','guarnição móvel',[['Cb BM Melo','Condutor','..s..s..s..s.s.'],['Cb BM Silveira','Condutor','.s..s..s..s.s..'],['Sd BM Almeida','Socorrista','s..s..s..s..s..'],['Sd BM Teles','Socorrista','s...s..s..s..s.']]],
- ['Guarita e sala de rádio','guarnição não móvel',[['Sd BM Vaz','Rádio-operador','s..s..s..s..s.s'],['Sd BM Pires','Sentinela','.s..s..s..s..s.']]]];
-const OV={'Sd BM Costa|13':'SC · UR-03'},MARK={'3º Sgt BM Souza|04':'sb','Sd BM Reis|07':'pm','Sd BM Teles|05':'pm'};
-const PER={d1:['Ciclo 1 · dezembro',11,1,15,0],dm:['Dezembro inteiro',11,1,31,0],d2:['Ciclo 2 · dezembro',11,16,31,0],n2:['Ciclo 2 · novembro',10,16,30,2],n1:['Ciclo 1 · novembro',10,1,15,1]};
+/* ---------- Minha escala em calendário ---------- */
 const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DSEMX=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-function diasPer(k){const [,m,a,b]=PER[k];return Array.from({length:b-a+1},(_,i)=>{const d=a+i,w=new Date(2026,m,d).getDay();return {d:String(d).padStart(2,'0'),m,w,i:d-a,hj:m===11&&d===1,c2:m===11&&d>15,fds:w===0||w===6,fer:m===11&&d===8}})}
-const rot=(p,k)=>k?p.slice(k)+p.slice(0,k):p;
-const code=(x,dd,k)=>{if(dd.c2)return '';const c=rot(x[2],PER[k][4])[dd.i]||'.';return c};
-const todos=()=>MIL.flatMap(g=>g[2].map(x=>({g:g[0],n:x[0],f:x[1],p:x[2]})));
-const meusDias=k=>diasPer(k).filter(dd=>code(['','',ESC_EU()],dd,k)==='s').map(dd=>dd.d);
-const ESC_EU=()=>MIL[0][2].find(x=>x[0]===EU)[2];
-const hrs=(p,k)=>horasDe(rot(p,PER[k][4]));
-function celU(x,dd,k,mine){const c=code(x,dd,k);if(dd.c2)return '<span class="ce c2"></span>';const key=x[0]+'|'+dd.d,mk=PER[k][1]===11?MARK[key]:null;
- if(c==='s'){const t=(PER[k][1]===11&&OV[key])?OV[key].split(' · ')[0]:FC[x[1]];return `<span class="ce sv ${mk||''}" title="${x[0]} · ${dd.d}: ${x[1]}${OV[key]&&PER[k][1]===11?' na '+OV[key].split(' · ')[1]:''}${mk==='pm'?' · permuta':mk==='sb'?' · substituição':''}">${t}${OV[key]&&PER[k][1]===11?'<sup>UR</sup>':''}${mk==='pm'?'<em>⇄</em>':mk==='sb'?'<em>↺</em>':''}</span>`}
- return c==='a'?'<span class="ce sa">SA</span>':c==='f'?'<span class="ce af">AF</span>':'<span class="ce vz">·</span>'}
-function hbar(h){const p=v=>Math.max(0,Math.min(100,(v-100)/1));return `<span class="hb" title="${h}h · faixa 140h a 160h"><i style="left:${p(140)}%;width:${p(160)-p(140)}%"></i><u style="left:${p(h)}%" class="${h<140?'ab':h>160?'ac':''}"></u></span><b>${h}h</b>`}
-function rUni(tog){const k=UI.per||'d1',DD=diasPer(k),F=UI.filtroU||'todos',md=meusDias(k),mob=innerWidth<=760;
- const comigo=x=>DD.some(dd=>md.includes(dd.d)&&code(x,dd,k)==='s');
- const rows=MIL.map(([g,t,L])=>[g,t,L.filter(x=>F==='todos'||(F==='comigo'&&(x[0]===EU||comigo(x)))||(F==='funcao'&&x[1]==='Socorrista'))]).filter(g=>g[2].length);
- const all=todos(),avg=Math.round(all.reduce((a,x)=>a+hrs(x.p,k),0)/all.length),me=hrs(ESC_EU(),k);
- const nav=`<div class="navu"><label class="small" for="perU">Período</label><select class="sel" id="perU" data-peru="1">${Object.entries(PER).map(([kk,v])=>`<option value="${kk}" ${kk===k?'selected':''}>${v[0]}${kk==='d1'?' (atual)':''}</option>`).join('')}</select>
- <div class="chips-u">${[['todos','Todos'],['comigo','Trabalham comigo'],['funcao','Só socorristas']].map(([v,t])=>`<button class="chu ${F===v?'on':''}" data-fu="${v}" aria-pressed="${F===v}">${t}</button>`).join('')}</div></div>`;
- const tit=`<div><span class="r">Escala da unidade · ${PER[k][0]}${PER[k][1]===10?' · encerrado, só leitura':''}</span><h2>${k==='d2'?'O ciclo 2 aparece quando a prévia sair, em 09/12':`Você tem ${me}h; a média da escala é ${avg}h`}</h2><span class="small">Toque num dia para ver a guarnição completa e quem pode fazer permuta com você. Motivos de afastamento e impedimento não aparecem.</span></div>`;
- let corpo;
- if(k==='d2')corpo=`<div class="vazio-u">${ic('relogio')}<b>Ciclo 2 ainda em rascunho</b><span class="small">Os militares do ciclo 2 recebem a prévia em 09/12. A escala completa aparece aqui na divulgação, em 16/12.</span></div>`;
- else if(mob){const DL=DD.filter(dd=>!dd.c2&&(F!=='comigo'||md.includes(dd.d)));
-  corpo=`<div class="dl-u">${DL.map(dd=>{const gs=rows.map(([g,t,L])=>[g,L.filter(x=>code(x,dd,k)==='s')]).filter(x=>x[1].length);
-   return `<button class="dia-u ${dd.hj?'hoje':''} ${md.includes(dd.d)?'meu':''}" data-diau="${k}:${dd.d}"><span class="pl-d">${dd.hj?'Hoje':DSEM[dd.w]}<b>${dd.d}</b></span><span class="dia-g">${gs.map(([g,L])=>`<span><b>${g}</b> ${L.map(x=>`<i class="${x[0]===EU?'eu':''}">${x[0]===EU?'Você':sob(x[0])} <small>${FC[x[1]]}</small></i>`).join('')}</span>`).join('')||'<span class="small">ninguém deste filtro</span>'}</span></button>`}).join('')}</div>`}
- else corpo=`<div class="esc-w"><table class="esc ${F==='comigo'?'f-comigo':''} ${k==='dm'?'mes':''}"><thead><tr><th class="nm"></th>${DD.map(dd=>`<th class="${dd.hj?'hj':''} ${md.includes(dd.d)?'md':''} ${dd.c2?'c2h':''}"><button class="thd" data-diau="${k}:${dd.d}" ${dd.c2?'disabled':''} aria-label="Abrir ${DSEMX[dd.w]}, ${dd.d}"><small>${dd.hj?'hoje':DSEM[dd.w]}</small>${dd.d}</button></th>`).join('')}<th class="hr-h">horas</th></tr></thead>
- <tbody>${rows.map(([g,t,L])=>`<tr class="grp"><th class="nm" colspan="1"><span class="gnm">${g}</span><span class="small">${t}</span></th><td colspan="${DD.length+1}"></td></tr>${L.map(x=>`<tr class="${x[0]===EU?'eu':''} ${F==='comigo'&&x[0]!==EU?'cg':''}"><th class="nm" scope="row"><b>${x[0]===EU?'Você · '+sob(x[0]):x[0]}</b><span>${x[1]}</span></th>${DD.map(dd=>`<td class="${dd.hj?'hj':''} ${dd.fds?'fds':''} ${dd.fer?'fer':''} ${md.includes(dd.d)?'md':''}">${celU(x,dd,k)}</td>`).join('')}<td class="hr">${hbar(hrs(x[2],k))}</td></tr>`).join('')}`).join('')}</tbody></table></div>`;
- return `<div class="c" id="escala"><div class="lin esp" style="flex-wrap:wrap;align-items:flex-start">${tit}${tog}</div>${nav}${corpo}
- <div class="leg"><span><b class="lgc">CG</b>chefe de guarnição</span><span><b class="lgc">CD</b>condutor</span><span><b class="lgc">CB</b>combatente</span><span><b class="lgc">SC</b>socorrista</span><span><b class="lgc">RO</b>rádio-operador</span><span><b class="lgc">SN</b>sentinela</span><span><b class="lgc sa">SA</b>sobreaviso</span><span><b class="lgc af">AF</b>afastado</span><span>⇄ permuta</span><span>↺ substituição</span><span><span class="hb"><i style="left:40%;width:20%"></i><u style="left:52%"></u></span>horas frente à faixa de 140h a 160h</span></div></div>`}
-function abreDiaU(k,d){const dd=diasPer(k).find(x=>x.d===d),md=meusDias(k),eu=md.includes(d),mes=PER[k][1]===11?'12':'11',pas=PER[k][1]===10;
- const gs=MIL.map(([g,t,L])=>[g,L.filter(x=>code(x,dd,k)==='s')]).filter(x=>x[1].length);
- const livre=dd2=>!md.includes(dd2);const viz=n=>String(+d+n).padStart(2,'0');
- const socD=todos().filter(x=>x.f==='Socorrista'&&x.n!==EU);
- let perm='';if(!pas&&!(PER[k][1]===11&&+d<=+HOJE)){
-  if(eu){const c=socD.filter(x=>['-1','0','1'].every(o=>code([x.n,x.f,x.p],{...dd,i:dd.i+ +o},k)!=='s'));perm=`<span class="r" style="margin-top:6px">Quem pode assumir o seu plantão</span><span class="small">Socorristas de folga neste dia e nos vizinhos, que cumprem o descanso mínimo.</span>${c.length?c.map(x=>`<div class="lin esp pm-li">${av(x.n)}<span style="flex:1"><b>${x.n}</b><span class="small"> · ${x.g} · ${hrs(x.p,k)}h</span></span><button class="btn pq" data-a="propor:${x.n}|${d}">${ic('troca','s')}Propor permuta</button></div>`).join(''):'<span class="small">Ninguém livre neste dia.</span>'}`}
-  else if(livre(viz(-1))&&livre(viz(1))){const c=socD.filter(x=>code([x.n,x.f,x.p],dd,k)==='s');perm=`<span class="r" style="margin-top:6px">Você pode assumir o plantão de</span><span class="small">Você está de folga neste dia e nos vizinhos.</span>${c.map(x=>`<div class="lin esp pm-li">${av(x.n)}<span style="flex:1"><b>${x.n}</b><span class="small"> · ${x.g}</span></span><button class="btn pq" data-a="propor:${x.n}|${d}">${ic('troca','s')}Propor permuta</button></div>`).join('')||'<span class="small">Nenhum socorrista escalado neste dia.</span>'}`}}
- abreGav(`${cab(`${dd.hj?'Hoje · ':''}${DSEMX[dd.w]}, ${d}/${mes}${pas?' · encerrado':''}`,eu?'Você trabalha neste dia':'Composição do dia')}
- ${gs.map(([g,L])=>`<div class="setor-u"><b>${g}</b>${L.map(x=>{const key=x[0]+'|'+d,mk=!pas&&MARK[key];return `<div class="lin" style="gap:10px">${av(x[0])}<span style="flex:1"><b style="font:600 13.5px var(--t)">${x[0]===EU?'Você':x[0]}</b><span class="small"> · ${x[1]}${!pas&&OV[key]?' na '+OV[key].split(' · ')[1]:''}</span></span>${mk?`<span class="st">${mk==='pm'?'⇄ permuta':'↺ substituição'}</span>`:''}</div>`}).join('')}</div>`).join('')}
- ${dd.hj?`<span class="r">Quarto de hora da noite</span><div class="qh-g">${QH.map(([h,n],i)=>`<span class="${n===EU?'eu':''} ${i===0?'ag':''}"><small>${h}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>`:''}${perm}`)}
+const FC={'Chefe de guarnição':'CG','Condutor':'CD','Combatente':'CB','Socorrista':'SC','Rádio-operador':'RO','Sentinela':'SN'};
+const POOL=[['ABT-12','guarnição móvel',[['Chefe de guarnição',['1º Sgt BM Lima','2º Sgt BM Teixeira','2º Sgt BM Prado']],['Condutor',['3º Sgt BM Souza','Cb BM Rocha','Cb BM Braga']],['Combatente',['Sd BM Reis','Sd BM Nunes','Sd BM Dias']],['Socorrista',['Sd BM Costa','Sd BM Lopes','Sd BM Freitas']]]],
+ ['UR-03','guarnição móvel',[['Condutor',['Cb BM Melo','Cb BM Silveira','Cb BM Cunha']],['Socorrista',['Sd BM Teles','Sd BM Gomes','Sd BM Barros']]]],
+ ['Guarita e sala de rádio','guarnição não móvel',[['Rádio-operador',['Sd BM Vaz','Sd BM Moura','Sd BM Lacerda']],['Sentinela',['Sd BM Almeida','Sd BM Pires','Sd BM Ramos']]]]];
+const VAGAS=POOL.reduce((a,g)=>a+g[2].length,0);
+const MESES={nov:{n:'Novembro',m:10,y:2026,dias:30,ant:null,prox:'dez'},dez:{n:'Dezembro',m:11,y:2026,dias:31,ant:'nov',prox:'jan'},jan:{n:'Janeiro',m:0,y:2027,dias:31,ant:'dez',prox:null}};
+const FERS={nov:{'02':'Finados','15':'Proclamação','20':'Consciência Negra'},dez:{'08':'Feriado municipal','25':'Natal'},jan:{'01':'Confraternização'}};
+const RECESSO=[['dez',21,27,'natal','Semana do Natal'],['dez',28,31,'ano','Semana do Ano-Novo'],['jan',1,3,'ano','Semana do Ano-Novo']];
+const TROCA={dez:{'04|ABT-12|Chefe de guarnição':['2º Sgt BM Prado','pm'],'06|ABT-12|Chefe de guarnição':['1º Sgt BM Lima','pm'],'12|UR-03|Socorrista':[null,'vaga'],'15|ABT-12|Socorrista':['Sd BM Costa','sb'],'07|ABT-12|Combatente':['Sd BM Dias','sb']},
+ nov:{'09|ABT-12|Socorrista':['Sd BM Lopes','sb'],'10|ABT-12|Socorrista':['Sd BM Costa','ex']}};
+const AFAST={dez:['Sd BM Barros']};
+const curto=n=>n.replace(/^\d+º /,'').replace(' BM','');
+const dd2=n=>String(n).padStart(2,'0');
+const CIC={nov:[['encerrado','Ciclo 1 · 01 a 15/11','encerrado'],['encerrado','Ciclo 2 · 16 a 30/11','encerrado']],
+ dez:[['and','Ciclo 1 · 01 a 15/12','divulgado · em andamento'],['ras','Ciclo 2 · 16 a 31/12','rascunho · prévia em 09/12']],
+ jan:[['fut','Ciclo 1 · 01 a 15/01','gerado em 20/12 · prévia por volta de 25/12'],['fut','Ciclo 2 · 16 a 31/01','gerado em janeiro']]};
+function cicStat(mes,c){const x=CIC[mes][c-1];if(mes==='jan'&&c===1&&UI.prevSim)return ['prv',x[1],'prévia · confirme até 28/12'];return x}
+const publicado=(mes,d)=>mes!=='jan'&&+d<=15; /* o militar vê a composição do próprio ciclo */
+function compDia(mes,d){if(!publicado(mes,d))return null;const sh=mes==='nov'?1:0,T=TROCA[mes]||{};
+ return POOL.map(([g,t,S])=>[g,t,S.map(([f,L])=>{const base=L[(+d-1+sh)%3];let n=base,mk='';const x=T[`${d}|${g}|${f}`];if(x){n=x[0];mk=x[1]}return {g,f,n,mk,base}})])}
+const trabalha=(mes,d,nome)=>{const c=compDia(mes,d);return !!c&&c.some(g=>g[2].some(s=>s.n===nome))};
+function meDia(mes,d){
+ if(mes==='dez'){if(E.imp[d])return {t:'imp',mot:'pedido ao escalante'};const m=E.meus.find(x=>x.d===d);if(m)return {t:'pl',set:m.set,f:m.f,pm:m.pm,sb:m.sb,prop:E.prop[d]};if(E.sob.d===d)return {t:'sa'};if(E.prop[d])return {t:'fg',prop:E.prop[d]};return null}
+ if(mes==='nov'){if(['03','06','12','15'].includes(d))return {t:'pl',set:'ABT-12',f:'Socorrista'};if(d==='10')return {t:'pl',set:'ABT-12',f:'Socorrista',ex:1};if(d==='09')return {t:'imp',mot:'impedimento atendido'};if(d==='11')return {t:'sa'};return null}
+ if(mes==='jan'&&UI.prevSim){const p=E.prev.find(x=>x.d===d);if(p)return {t:'prv',set:p.set,f:'Socorrista',r:p.r}}return null}
+const ehPl=s=>s&&(s.t==='pl'||s.t==='prv');
+function diasMes(mes){const M=MESES[mes];return Array.from({length:M.dias},(_,i)=>{const d=dd2(i+1),w=(new Date(M.y,M.m,i+1).getDay()+6)%7,rec=RECESSO.find(r=>r[0]===mes&&i+1>=r[1]&&i+1<=r[2]);
+ return {d,w,fer:FERS[mes][d],rec,c:i+1<=15?1:2,hj:mes==='dez'&&d===HOJE,pas:mes==='nov'||(mes==='dez'&&+d<+HOJE),me:meDia(mes,d),ontem:i?ehPl(meDia(mes,dd2(i))):(mes==='dez'&&ehPl(meDia('nov','30')))}})}
+function resumo(mes){const D=diasMes(mes).filter(x=>!UI.ciclo||x.c===UI.ciclo),pl=D.filter(x=>ehPl(x.me)).length,sa=D.filter(x=>x.me&&x.me.t==='sa').length,h=pl*24+sa*8,M=MESES[mes];
+ if(mes==='jan'&&!UI.prevSim)return [`${M.n} ainda não foi gerado`,'Seus plantões aparecem aqui com a prévia, por volta de 25/12. Você confirma ou aponta impedimento até 28/12.'];
+ if(UI.ciclo===2)return [`Você não trabalha no ciclo 2 de ${M.n.toLowerCase()}`,'O ciclo 2 é de outro grupo de militares. Seus plantões ficam no ciclo 1; nos dias do ciclo 2 você está de folga.'];
+ const pre=UI.ciclo?`Ciclo 1 de ${M.n.toLowerCase()}`:M.n;const fx=h<140?'abaixo da faixa':h>160?'acima da faixa':'dentro da faixa';
+ const pt=`${pl} ${pl>1?'plantões':'plantão'}${sa?` e ${sa} sobreaviso`:''}`;
+ if(mes==='jan')return [`${pre}: ${pt} na prévia, ${h}h`,'São plantões propostos. Confirme ou aponte impedimento até 28/12.'];
+ const ex=mes==='nov'?'Um impedimento em 09/11 tirou 24h; o escalante compensou com a substituição de 15/12.':mes==='dez'?`O plantão de 15/12 é uma substituição que compensa as horas de novembro.`:'';
+ return [`${pre}: ${pt}, ${h}h, ${fx}`,`A faixa da unidade é de 140h a 160h. ${ex}`]}
+function chipMe(s){if(!s)return '';if(s.t==='pl')return `<span class="kc-pl">${FC[s.f]} · ${s.set}</span>`;if(s.t==='prv')return `<span class="kc-pl prv">Prévia · ${s.set}</span>`;if(s.t==='sa')return '<span class="kc-sa">Sobreaviso</span>';if(s.t==='imp')return '<span class="kc-imp">Impedimento</span>';return ''}
+function seloMe(s){if(!s)return '';if(s.pm)return '<span class="kc-st am">⇄ permuta em análise</span>';if(s.prop)return `<span class="kc-st am">⇄ proposta a ${curto(s.prop)}</span>`;if(s.sb)return '<span class="kc-st">↺ substituição</span>';if(s.ex)return '<span class="kc-st">escala extra</span>';return ''}
+function colegas(mes,d){const c=compDia(mes,d);if(!c)return [];const g=c.find(x=>x[2].some(s=>s.n===EU));const L=c.flatMap(x=>x[2].filter(s=>s.n&&s.n!==EU).map(s=>({...s,mesma:x===g})));return [...L.filter(s=>s.mesma),...L.filter(s=>!s.mesma)]}
+function cobertura(mes,d){const c=compDia(mes,d);if(!c)return null;const n=c.reduce((a,g)=>a+g[2].filter(s=>s.n).length,0);return n}
+function celK(mes,x){const s=x.me,V=UI.kv,fora=UI.ciclo&&x.c!==UI.ciclo;
+ const cls=['kc',x.hj?'hj':'',x.pas?'pas':'',x.fer?'fer':'',x.rec?'rec':'',fora?'fora':'',s?'t-'+s.t:'',s&&(s.pm||s.prop)?'pm':'',x.ontem?'tail':'',V==='comigo'&&!ehPl(s)?'dim':''].filter(Boolean).join(' ');
+ let ext='';if(V==='comigo'&&ehPl(s)&&s.t==='pl'){const L=colegas(mes,x.d);ext=L.length?`<span class="kc-com">${L.slice(0,3).map(c=>curto(c.n)).join(', ')}${L.length>3?` <em>+${L.length-3}</em>`:''}</span>`:''}
+ if(V==='uni'){const n=cobertura(mes,x.d);ext=n===null?(x.d==='16'&&mes!=='jan'?'<span class="kc-un mu">outro grupo</span>':''):`<span class="kc-un ${n<VAGAS?'cr':''}"><b>${n}/${VAGAS}</b>${n<VAGAS?` · ${VAGAS-n} vaga`:' de serviço'}</span>`}
+ const recl=x.rec&&(+x.d===x.rec[1])?`<span class="kc-recl">${x.rec[4]}${E.rec===x.rec[3]?' · sua preferência':''}</span>`:'';
+ const lbl=`${DSEMX[(x.w+1)%7]}, ${x.d}${x.fer?', '+x.fer:''}${s?', '+({pl:'plantão',prv:'prévia',sa:'sobreaviso',imp:'impedimento',fg:'folga'})[s.t]:', folga'}`;
+ return `<button class="${cls}" data-kd="${mes}:${x.d}" aria-label="${lbl}"><span class="kc-top"><span class="kc-n">${+x.d}</span>${x.hj?'<span class="kc-ag">agora</span>':x.fer?`<span class="kc-fer">${x.fer.length>13?'Feriado':x.fer}</span>`:''}</span>${recl}${x.ontem?'<span class="kc-tail">saída 08:00</span>':''}${chipMe(s)}${seloMe(s)}${ext}</button>`}
+function rAgendaK(mes){const D=diasMes(mes);let i=mes==='dez'?+HOJE-1:(UI.ciclo===2?15:0);const L=D.slice(i,i+7);
+ return `<div class="ag-k so-mob"><span class="r">${mes==='dez'&&!UI.ciclo?'Próximos 7 dias':`7 dias a partir de ${L[0].d}/${dd2(MESES[mes].m+1)}`}</span>${L.map(x=>{const s=x.me,n=cobertura(mes,x.d);
+  const tit=s?({pl:`${s.set} · ${s.f}`,prv:`Prévia · ${s.set}`,sa:'Sobreaviso',imp:'Impedimento',fg:'Folga'})[s.t]:'Folga';
+  const sub=[ehPl(s)?'08:00 → 08:00':'',x.ontem?'saída do plantão às 08:00':'',x.fer||'',x.rec&&+x.d===x.rec[1]?x.rec[4]:'',UI.kv==='uni'&&n!==null?`${n}/${VAGAS} de serviço`:'',UI.kv==='comigo'&&s&&s.t==='pl'?'com '+colegas(mes,x.d).slice(0,4).map(c=>curto(c.n)).join(', '):''].filter(Boolean).join(' · ');
+  return `<button class="pl-li ${x.hj?'hoje':''} ${x.pas?'pas':''} ag-${s?s.t:'fg'}" data-kd="${mes}:${x.d}"><span class="pl-d">${x.hj?'Hoje':DSEM[(x.w+1)%7]}<b>${x.d}</b></span><span class="pl-tx"><b>${tit}</b><span>${sub||'dia livre'}</span></span></button>`}).join('')}</div>`}
+function rMinha(){const mes=UI.mes,M=MESES[mes],D=diasMes(mes),[h2,sub]=resumo(mes);
+ const nav=`<div class="k-nav"><button class="mv" data-km="${M.ant||''}" ${M.ant?'':'disabled'} aria-label="Mês anterior">‹</button><b class="k-mes">${M.n} ${M.y}</b><button class="mv" data-km="${M.prox||''}" ${M.prox?'':'disabled'} aria-label="Próximo mês">›</button>${mes!=='dez'?'<button class="lk" data-km="dez">voltar para hoje</button>':''}</div>`;
+ const bands=`<div class="k-cic">${[1,2].map(c=>{const [st,t,tx]=cicStat(mes,c);return `<button class="kb st-${st} ${UI.ciclo===c?'on':''} ${c===1?'meu':''}" data-kc="${c}" aria-pressed="${UI.ciclo===c}"><b>${t}</b><span>${tx}${c===1?' · seu ciclo':''}</span></button>`}).join('')}</div>`;
+ const seg=`<div class="seg2" role="tablist" aria-label="O que mostrar">${[['eu','Eu'],['comigo','Comigo'],['uni','Unidade']].map(([v,t])=>`<button class="${UI.kv===v?'on':''}" data-kv="${v}" role="tab" aria-selected="${UI.kv===v}">${t}</button>`).join('')}</div>`;
+ const head=`<div class="k-sem">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(s=>`<span>${s}</span>`).join('')}</div>`;
+ const grid=`<div class="k-grid ${mes==='jan'&&!UI.prevSim?'vazio':''}">${'<span class="kc vz"></span>'.repeat(D[0].w)}${D.map(x=>celK(mes,x)).join('')}</div>`;
+ return `<div class="c" id="escala"><div class="lin esp" style="flex-wrap:wrap;align-items:flex-start;gap:10px"><div><span class="r">Minha escala</span><h2>${h2}</h2><span class="small">${sub}</span></div><button class="btn" data-kag="1">${ic('escala','s')}Agenda do celular</button></div>
+ <div class="k-bar">${nav}${seg}</div>${bands}${head}${grid}${rAgendaK(mes)}
+ <div class="leg k-leg"><span><i class="lk-pl"></i>plantão (função · guarnição)</span><span><i class="lk-sa"></i>sobreaviso</span><span><i class="lk-imp"></i>impedimento ou afastamento</span><span><i class="lk-pm"></i>permuta em análise</span><span><i class="lk-tail"></i>saída às 08:00</span><span><i class="lk-rec"></i>semana de recesso</span><span><i class="lk-fer"></i>feriado</span></div>
+ <div class="lin" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="soon:Documento da escala">${ic('doc','s')}Abrir o documento divulgado</button><button class="btn" data-a="soon:Escala do ciclo">Ver a escala completa do ciclo</button></div></div>`}
+function abreAgenda(){abreGav(`${cab('Minha escala','Agenda do celular')}<span class="small">Assine uma vez. Seus plantões, sobreavisos e a prévia aparecem na agenda do celular, só para leitura. Quando a escala mudar, a agenda muda sozinha.</span>
+ <div class="ics"><span>escalame.app/cal/c0sta-7f2e.ics</span><button class="btn pq" data-copia="1">Copiar</button></div>
+ <div class="lin" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="soon:Google Agenda">Google Agenda</button><button class="btn" data-a="soon:Calendário do iPhone">iPhone</button><button class="btn" data-a="soon:Outlook">Outlook</button></div>
+ <span class="small">O link é pessoal. Se alguém tiver acesso a ele, gere outro em Meu perfil.</span>`)}
+function trocaPara(mes,d,nome){/* plantão do colega que você assume em troca: ninguém fica com plantões colados */
+ const meu=x=>x!==d&&ehPl(meDia(mes,x)),dele=(x,dado)=>x!==dado&&trabalha(mes,x,nome);
+ const ok=i=>{const x=dd2(i);return trabalha(mes,x,nome)&&!meDia(mes,x)&&!meu(dd2(i-1))&&!meu(dd2(i+1))&&!dele(dd2(+d-1),x)&&!dele(dd2(+d+1),x)};
+ for(let i=+d+1;i<=15;i++)if(ok(i))return dd2(i);for(let i=+d-1;i>+HOJE;i--)if(ok(i))return dd2(i);return null}
+function abreDiaC(mes,d){const x=diasMes(mes).find(y=>y.d===d),s=x.me,M=MESES[mes],mm=dd2(M.m+1),c=compDia(mes,d),af=AFAST[mes]||[],futuro=mes==='dez'&&+d>+HOJE&&x.c===1;
+ const prox=dd2(+d+1),tit=!s?(x.c===2&&!c?'Folga · ciclo 2 é de outro grupo':'Folga'):({pl:`${s.set} · ${s.f}`,prv:`Prévia · ${s.set} · ${s.f}`,sa:'Sobreaviso',imp:'Impedimento',fg:'Folga'})[s.t];
+ let h=`${cab(`${x.hj?'Hoje · ':''}${DSEMX[(x.w+1)%7]}, ${d}/${mm}${x.pas&&!x.hj?' · encerrado':''}`,tit)}`;
+ if(ehPl(s))h+=`<div class="kv"><span>Horário</span><span>${d}/${mm}, 08:00 → ${+d<M.dias?prox+'/'+mm:'01/'+dd2((M.m+1)%12+1)}, 08:00</span></div><div class="kv"><span>Situação</span><span>${s.t==='prv'?'prévia, confirme até 28/12':x.hj?'em andamento':x.pas?'cumprido':s.pm?'permuta em análise':s.prop?'permuta proposta, aguardando o colega':s.sb?'substituição':'divulgado'}</span></div>`;
+ if(s&&s.t==='sa')h+=`<div class="kv"><span>Período</span><span>${d}/${mm}, 08:00 → ${prox}/${mm}, 08:00</span></div><div class="kv"><span>Conta</span><span>8h (1/3) se não for acionado; 24h se for</span></div><button class="btn" data-conv="1">${ic('sino','s')}Ver como chega a convocação</button>`;
+ if(s&&s.t==='imp')h+=`<div class="kv"><span>Situação</span><span>${s.mot}</span></div>`;
+ if(x.ontem)h+=`<div class="aviso-f">${ic('relogio','s')}<span>Você sai do plantão de ${dd2(+d-1)}/${mm} às 08:00 deste dia.</span></div>`;
+ if(x.fer)h+=`<div class="kv"><span>Feriado</span><span>${x.fer}</span></div>`;
+ if(x.rec)h+=`<div class="kv"><span>Recesso</span><span>${x.rec[4]}${E.rec===x.rec[3]?' · você prefere trabalhar nesta semana':''}</span></div>`;
+ if(c){h+=`<span class="r" style="margin-top:4px">${ehPl(s)?'Quem trabalha com você':'Quem está de serviço'} · ${cobertura(mes,d)}/${VAGAS}</span>`+c.map(([g,t,S])=>`<div class="setor-u"><b>${g}</b>${S.map(o=>o.n?`<div class="lin" style="gap:10px">${av(o.n)}<span style="flex:1"><b style="font:600 13.5px var(--t)">${o.n===EU?'Você':o.n}</b><span class="small"> · ${o.f}</span></span>${o.mk==='pm'?'<span class="st">⇄ permuta</span>':o.mk==='sb'?'<span class="st">↺ substituição</span>':o.mk==='ex'?'<span class="st">escala extra</span>':''}</div>`:`<div class="lin vaga-k" style="gap:10px"><span class="av-m vz">?</span><span style="flex:1"><b style="font:600 13.5px var(--t)">Vaga aberta</b><span class="small"> · ${o.f} · o escalante está procurando quem cubra</span></span></div>`).join('')}</div>`).join('');
+  const vg=c.flatMap(g=>g[2]).find(o=>!o.n);if(vg&&futuro&&!s){const bloq=ehPl(meDia(mes,dd2(+d-1)))?`você sai de um plantão às 08:00 deste dia`:ehPl(meDia(mes,prox))?`você entra no plantão de ${prox}/${mm} logo depois, o que daria 48h seguidas`:'';
+   h+=bloq?`<div class="aviso-f">${ic('alerta','s')}<span>Você não pode cobrir esta vaga: ${bloq}.</span></div>`:`<button class="btn br" data-a="oferecer:${d}">Me oferecer para cobrir</button>`}}
+ else if(x.c===2&&mes!=='jan')h+=`<span class="small">O ciclo 2 é de outro grupo de militares. ${mes==='dez'?'A composição aparece na divulgação, em 16/12, na escala completa do ciclo.':'A composição fica na escala completa do ciclo.'}</span><button class="btn" data-a="soon:Escala do ciclo">Ver a escala completa do ciclo</button>`;
+ if(x.hj)h+=`<span class="r" style="margin-top:4px">Quarto de hora da noite</span><div class="qh-g">${QH.map(([hh,n],i)=>`<span class="${n===EU?'eu':''} ${i===0?'ag':''}"><small>${hh}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div><div class="aviso-f">${ic('relogio','s')}<span>As trocas de quarto de hora fecharam às 10:00. Depois desse horário, só o escalante corrige.</span></div>`;
+ if(futuro&&s&&s.t==='pl'&&!s.pm&&!s.prop){const soc=POOL.flatMap(g=>g[2].filter(z=>z[0]===s.f).flatMap(z=>z[1])).filter(n=>n!==EU&&!af.includes(n)&&!trabalha(mes,d,n)&&!ehPl(meDia(mes,dd2(+d-1)))).map(n=>({n,x:trocaPara(mes,d,n)})).filter(o=>o.x);
+  h+=`<span class="r" style="margin-top:6px">Permuta · quem pode assumir este plantão</span><span class="small">${s.f}s livres neste dia; você assume um plantão deles em troca. O app já conferiu descanso e horas. A proposta vai primeiro ao colega e, se ele aceitar, ao escalante.</span>${soc.length?soc.map(o=>`<div class="lin esp pm-li">${av(o.n)}<span style="flex:1"><b>${o.n}</b><span class="small"> · você assume o dia ${o.x}/${mm} dele</span></span><button class="btn pq" data-a="propor:${o.n}|${d}">${ic('troca','s')}Propor</button></div>`).join(''):'<span class="small">Ninguém pode trocar este dia sem quebrar o descanso mínimo.</span>'}
+  <div class="lin" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button class="btn" data-imp="${d}">Tenho impedimento</button></div>`}
+ if(s&&(s.pm||s.prop))h+=`<div class="aviso-f">${ic('troca','s')}<span>${s.pm?'Permuta aceita pelos dois. Falta o escalante aprovar.':`Permuta proposta ao ${s.prop}. Se ele aceitar, vai para o escalante.`}</span></div>`;
+ if(!futuro&&x.pas&&!x.hj)h+=`<span class="small">Dia encerrado: só leitura. Correções são feitas pelo escalante.</span>`;
+ abreGav(h)}
 function rHoras(){const feito=14,esc=E.meus.length*24,sa=8,tot=esc+sa,pos=h=>((h-0)/200*100).toFixed(1);
  const dentro=tot>=140&&tot<=160;
  return `<div class="c"><span class="r">Minhas horas · dezembro</span><h2>${dentro?`Você fecha o mês com ${tot}h, dentro da faixa`:tot<140?`Você fecha o mês com ${tot}h, abaixo da faixa`:`Você fecha o mês com ${tot}h, acima da faixa`}</h2>
@@ -450,12 +535,9 @@ function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><spa
  <h3>${E.prefEnv?'O gerador vai considerar o que você pediu':'Ainda dá tempo de pedir sequência e função'}</h3>
  <div class="kv"><span>Sequência</span><span>${seqTx(P)}</span></div><div class="kv"><span>Função preferida</span><span>${P.func||'sem preferência'}</span></div>
  <button class="btn" data-pend="pref">${E.prefEnv?'Editar preferências':'Preencher preferências'}</button></div>`}
-function rCal(){return `<div class="c"><span class="r">Calendário pessoal</span><h3>Seus plantões na agenda do celular</h3><span class="small">Assine uma vez. Quando a escala mudar, a agenda muda sozinha.</span>
- <div class="ics"><span>escalame.app/cal/c0sta-7f2e.ics</span><button class="btn pq" data-copia="1">Copiar</button></div>
- <div class="lin" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="soon:Google Agenda">Google Agenda</button><button class="btn" data-a="soon:Calendário do iPhone">iPhone</button></div></div>`}
 function telaPainel(){return `${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando a escala salva às ${AGORA}. Suas respostas ficam guardadas no aparelho e são enviadas quando o sinal voltar.</span></div>`:''}
  ${rAgora()}${rPend()}
- <div class="grade"><div class="b8 col">${rMeus()}<div class="duo">${rPref()}${rCal()}</div></div><div class="b4 col dir">${rHoras()}${rSob()}</div></div>`}
+ <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rSob()}${rPref()}</div></div>`}
 const NAVM=[['painel','Início'],['escala','Minha escala'],['hist','Meu histórico'],['militares','Meu perfil']];
 function shell(body){const np=pendentes().length;
  return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAVM.map((n,i)=>`<button class="ic ${i===0?'on':''}" title="${n[1]}" aria-label="${n[1]}" ${i===1?'data-ir="escala"':i?`data-a="soon:${n[1]}"`:''}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Avisos e configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
@@ -470,13 +552,6 @@ function rConv(){return `<div class="conv" role="alertdialog" aria-modal="true" 
  ${UI.conv===1?`<button class="btn br" data-conv="2">${ic('check','s')}Ciente, estou indo</button><button class="btn" data-a="soon:Não posso atender">Não posso atender</button>`:`<button class="btn br" data-conv="3">${ic('check','s')}Me apresentei</button><span class="small">O escalante vê na hora que você está a caminho.</span>`}`}</div></div>`}
 
 /* ---------- gavetas ---------- */
-function abreDia(d){const m=E.meus.find(x=>x.d===d);if(!m)return;const g=GU[d]||[['2º Sgt BM Prado','Chefe de guarnição'],['3º Sgt BM Souza','Condutor'],['Sd BM Reis','Combatente'],[EU,'Socorrista']];
- abreGav(`${cab(d===HOJE?'Hoje · de serviço':`${dnx(d)} · ${d}/12`,`${m.set} · ${m.f}`)}
- <div class="kv"><span>Horário</span><span>${d}/12, 08:00 → ${String(+d+1).padStart(2,'0')}/12, 08:00</span></div><div class="kv"><span>Situação</span><span>${m.pm?'permuta em análise':d===HOJE?'em andamento':'divulgado'}</span></div>
- <span class="r" style="margin-top:4px">Guarnição</span>${g.map(([n,f])=>`<div class="lin" style="gap:10px">${av(n)}<div><b style="font:600 13.5px var(--t)">${n===EU?'Você':n}</b><div class="small">${f}</div></div></div>`).join('')}
- ${d===HOJE?`<span class="r" style="margin-top:4px">Quarto de hora da noite</span><div class="qh-g">${QH.map(([h,n],i)=>`<span class="${n===EU?'eu':''} ${i===0?'ag':''}"><small>${h}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>
- <div class="aviso-f">${ic('relogio','s')}<span>As trocas de quarto de hora fecharam às 10:00. Depois desse horário, só o escalante corrige.</span></div>`
- :`<span class="small">O quarto de hora deste dia sai no próprio dia, pela prioridade da unidade.</span><div class="lin" style="gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-imp="${d}">Tenho impedimento</button><button class="btn" data-a="soon:Propor permuta">${ic('troca','s')}Propor permuta</button><button class="btn" data-a="soon:Adicionar à agenda">${ic('escala','s')}Adicionar à agenda</button></div>`}`)}
 function abreImp(d){abreGav(`${cab(`${dnx(d)} · ${d}/12`,'Avisar impedimento')}<span class="small">A escala já foi divulgada, então o aviso vira um pedido ao escalante. Ele decide e você é avisado.</span>
  <div class="campo"><label for="mot">Motivo</label><select class="sel" id="mot"><option>Consulta médica</option><option>Problema familiar</option><option>Curso ou capacitação</option><option>Outro</option></select></div>
  <div class="campo"><label for="obs">Observação (opcional)</label><textarea class="txa" id="obs" placeholder="Ex.: consulta marcada às 09:00, posso chegar às 11:00"></textarea></div>
@@ -510,23 +585,28 @@ function abreAvisos(){UI.lido=true;render();const A=[['ontem, 19:05','O Sd BM Lo
 /* ---------- ações ---------- */
 function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
- if(k==='pend'){abrePend(p);return}if(k==='dia'){abreDia(p);return}
+ if(k==='pend'){abrePend(p);return}if(k==='dia'){abreDiaC('dez',p);return}
  const antes=JSON.stringify(E);let msg='';
  if(k==='permA'){E.feito.perm=1;E.perm='aceita';E.meus.find(x=>x.d==='10').pm=1;msg='Permuta aceita. Agora o escalante aprova, e você é avisado.'}
  else if(k==='permR'){E.feito.perm=1;E.perm='recusada';msg='Permuta recusada. O Sd BM Lopes foi avisado.'}
  else if(k==='rec'){E.feito.rec=1;msg={natal:'Escolha salva: você prefere trabalhar na semana do Natal.',ano:'Escolha salva: você prefere trabalhar na semana do Ano-Novo.',ind:'Escolha salva: tanto faz a semana em que você trabalha.'}[E.rec]}
  else if(k==='pref'){E.feito.pref=1;E.prefEnv=true;msg='Preferências de janeiro enviadas. Você pode editar até 20/12.'}
  else if(k==='prevTodos'){E.prev.forEach(x=>{if(!x.r)x.r='ok'});E.feito.prev=1;const ni=E.prev.filter(x=>x.r==='imp').length;msg=ni?`Prévia respondida: ${6-ni} confirmados e ${ni} ${ni>1?'impedimentos':'impedimento'}.`:'Prévia respondida: os 6 plantões confirmados.'}
- else if(k==='propor'){const [n,d]=p.split('|');msg=`Proposta de permuta enviada ao ${n} para ${d}/12. Se ele aceitar, vai para o escalante aprovar.`}
- else if(k==='imp'){const m=E.meus.find(x=>x.d===p);m.pm=0;msg=`Pedido de impedimento para ${p}/12 enviado ao escalante.`}
+ else if(k==='oferecer'){msg=`Oferta enviada ao escalante para cobrir a vaga de ${p}/12. Você é avisado da decisão.`}
+ else if(k==='propor'){const [n,d]=p.split('|');E.prop[d]=n;msg=`Proposta de permuta enviada ao ${n} para ${d}/12. Se ele aceitar, vai para o escalante aprovar.`}
+ else if(k==='imp'){E.imp[p]=1;msg=`Pedido de impedimento para ${p}/12 enviado ao escalante.`}
  else return;
  snap=antes;fecha();render();toast(msg)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-vista],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-psv],[data-fu],[data-diau],[data-pfg],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pend],[data-fila],[data-km],[data-kc],[data-kv],[data-kd],[data-kag],[data-dia],[data-sob],[data-conv],[data-avisos],button[data-tema],[data-fecha],[data-sim],[data-rec],[data-psv],[data-pfg],[data-cf],[data-imp],[data-copia],[data-ir]');if(!t)return;const D=t.dataset;
  if(D.a){acao(D.a);return}
  if(D.pend){abrePend(D.pend);return}
  if(D.fila){UI.fila=!UI.fila;render();return}
- if(D.vista){UI.vista=D.vista;render();return}
- if(D.dia){abreDia(D.dia);return}
+ if(D.km!==undefined){if(D.km){UI.mes=D.km;UI.ciclo=null;render()}return}
+ if(D.kc){UI.ciclo=UI.ciclo===+D.kc?null:+D.kc;render();return}
+ if(D.kv){UI.kv=D.kv;render();return}
+ if(D.kd){const [m,d]=D.kd.split(':');abreDiaC(m,d);return}
+ if(D.kag){abreAgenda();return}
+ if(D.dia){abreDiaC('dez',D.dia);return}
  if(D.sob){abreGav(`${cab('Quarta · 09/12','Sobreaviso')}<div class="kv"><span>Período</span><span>09/12, 08:00 → 10/12, 08:00</span></div><div class="kv"><span>Onde ficar</span><span>em casa, até 30 min do quartel</span></div><div class="kv"><span>Se não for acionado</span><span>conta 8h (1/3)</span></div><div class="kv"><span>Se for acionado</span><span>conta inteiro (24h)</span></div><span class="small">Se for acionado, o app toca mesmo no silencioso e você responde "ciente" e "me apresentei" com um toque.</span><button class="btn" data-conv="1">Ver como chega a convocação</button>`);return}
  if(D.conv!==undefined){UI.conv=+D.conv;fecha();render();if(UI.conv)setTimeout(()=>{const b=document.querySelector('.conv .btn');b&&b.focus()},50);return}
  if(D.avisos){abreAvisos();return}
@@ -534,8 +614,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.fecha){fecha();return}
  if(D.sim){if(D.sim==='prev'){UI.prevSim=!UI.prevSim;E.feito.prev=0;render();toast(UI.prevSim?'Simulação: chegou a prévia de janeiro.':'Prévia retirada.',false)}else if(D.sim==='vazio'){UI.vazio=!UI.vazio;render()}else{UI.off=!UI.off;render();if(!UI.off)toast('Conexão de volta. Suas respostas foram enviadas.',false)}return}
  if(D.rec){E.rec=D.rec;abrePend('rec');return}
- if(D.fu){UI.filtroU=D.fu;render();return}
- if(D.diau){const [k,d]=D.diau.split(':');abreDiaU(k,d);return}
  if(D.psv){E.pref.sv=+D.psv;abrePend('pref');return}
  if(D.pfg){E.pref.fg=+D.pfg;abrePend('pref');return}
  if(D.cf!==undefined){const [i,r]=D.cf.split(':');E.prev[+i].r=r||null;abrePend('prev');return}
@@ -543,7 +621,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.copia){try{navigator.clipboard.writeText('https://escalame.app/cal/c0sta-7f2e.ics')}catch(x){}toast('Link copiado. Cole na agenda do celular.',false);return}
  if(D.ir){const el=document.getElementById('escala');el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
 });
-document.addEventListener('change',e=>{if(e.target.dataset.peru){UI.per=e.target.value;render();return}if(e.target.dataset.psem){E.pref.semSeq=e.target.checked;abrePend('pref');return}const f=e.target.dataset.pf;if(f){E.pref[f]=e.target.value}});
+document.addEventListener('change',e=>{if(e.target.dataset.psem){E.pref.semSeq=e.target.checked;abrePend('pref');return}const f=e.target.dataset.pf;if(f){E.pref[f]=e.target.value}});
 document.addEventListener('input',e=>{const f=e.target.dataset.pf;if(f==='obs'){E.pref.obs=e.target.value}});
 function render(){$('#app').innerHTML=shell(telaPainel())}
 let rzT,rzW=innerWidth<=760;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{const m=innerWidth<=760;if(m!==rzW){rzW=m;render()}},150)});
