@@ -226,6 +226,58 @@ table.esc.mes{min-width:1400px}
 .agora-m.s-fg .r i{background:#b5aab0;box-shadow:none}.agora-m.s-sa .r i{background:#c7bdf0;box-shadow:0 0 0 3px rgba(199,189,240,.22)}.agora-m.s-af .r i{background:#e8b04c;box-shadow:none}
 .agora-m .btn.cl.on{background:#f06e28;color:#1d0d04;border-color:#f06e28}
 .amostra .lk.on{font-weight:700;text-decoration:none;color:var(--tinta)}
+/* visual v2 */
+.agora-m .ag-c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.agora-m h2.man{margin:0;font:500 26px/1.2 var(--d);letter-spacing:-.015em}.agora-m h2.man b{color:#ff8f52;font-weight:600}
+.agora-m .ac{display:flex;flex-direction:row;gap:16px;align-items:center}.agora-m .ac-b{display:flex;flex-direction:column;gap:8px}
+.tl{position:relative;margin:14px 0 6px;max-width:760px}
+.tl-tr{position:relative;height:12px;border-radius:12px;background:rgba(255,255,255,.08)}
+.tl-fd{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:linear-gradient(90deg,rgba(240,110,40,.15),rgba(240,110,40,.45))}
+.tl-sg{position:absolute;top:-4px;height:20px;border-radius:6px;min-width:8px}
+.tl-sg em{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font:600 11px var(--t);font-style:normal;white-space:nowrap;color:#f7f3f4}
+.tl-sg.ok{background:rgba(92,196,138,.35);border:1px solid #5cc48a}.tl-sg.ok em{color:#7fd6a3}
+.tl-sg.prox{background:#f06e28;box-shadow:0 0 0 4px rgba(240,110,40,.25);animation:pulso 2s ease-in-out infinite}.tl-sg.prox em{color:#ff8f52}
+.tl-sg.sa{top:0;height:12px;background:repeating-linear-gradient(90deg,rgba(199,189,240,.35) 0 6px,transparent 6px 10px)}.tl-sg.sa em{color:#c7bdf0;left:8%;transform:none}
+.tl-sg.af{top:0;height:12px;background:repeating-linear-gradient(135deg,rgba(232,176,76,.45) 0 5px,transparent 5px 10px)}.tl-sg.af em{color:#f0c06a;left:20px;transform:none}
+.tl-now{position:absolute;top:-6px;width:2px;height:24px;background:#fff;border-radius:2px;margin-left:-1px}.tl-now i{position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.tl-tk{position:relative;height:18px;margin-top:8px;font:500 11.5px var(--m);color:#b8a9b0}
+.tl-tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}.tl-tk span:first-child{transform:none}.tl-tk span.fim{transform:translateX(-100%);color:#f7f3f4}.tl-tk span.nw{color:#fff;font-weight:700}
+@keyframes pulso{50%{box-shadow:0 0 0 7px rgba(240,110,40,.08)}}
+@media (prefers-reduced-motion:reduce){.tl-sg.prox{animation:none}}
+.ring{position:relative;width:128px;height:128px;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}.rg-b{stroke:rgba(255,255,255,.1)}.rg-f{stroke:#f06e28;stroke-linecap:round}
+.ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.ring b{font:600 24px/1.1 var(--d)}.ring small{font:500 11px var(--t);color:#c9b8be;max-width:86px}
+.agora-m .chp{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#e9dfe3}
+.chp{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:999px;font:600 12px var(--t);background:var(--cartao2);border:1px solid var(--linha);color:var(--tinta);white-space:nowrap}
+.chp.br{background:var(--brasa-s);color:var(--brasa-t);border-color:transparent}.chp.ok{background:var(--ok-s);color:var(--ok);border-color:transparent}.chp.cr{background:var(--crit-s);color:var(--crit);border-color:transparent}
+.chp.am{background:var(--ambar-s);color:var(--ambar-t);border-color:transparent}.chp.sa,.chp.nt{background:var(--noite-s);color:var(--noite-t);border-color:transparent}
+.chps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pend.v2{grid-template-columns:48px minmax(0,1fr) auto;align-items:center}
+.p-ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--brasa-s);color:var(--brasa-t)}.pend.am .p-ic{background:var(--ambar-s);color:var(--ambar-t)}.pend.cr .p-ic{background:var(--crit-s);color:var(--crit)}
+.p-mid{display:flex;flex-direction:column;gap:6px;min-width:0}.p-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qd{display:inline-flex;gap:4px}.qd i{width:6px;height:6px;border-radius:50%;background:var(--linha)}.qd i.on{background:var(--brasa);width:16px;border-radius:6px}
+.pzp{display:inline-flex;gap:5px;align-items:center;padding:3px 9px;border-radius:999px;font:700 11.5px var(--t);background:var(--cartao2);border:1px solid var(--linha);color:var(--suave)}
+.pzp.am{background:var(--ambar-s);color:var(--ambar-t);border-color:transparent}.pzp.cr{background:var(--crit-s);color:var(--crit);border-color:transparent}
+.pv-tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pv-ar{color:var(--suave);display:grid}
+.dch{display:inline-flex;flex-direction:column;align-items:center;min-width:64px;padding:6px 10px;border-radius:12px;background:var(--cartao2);border:1px solid var(--linha)}
+.dch small{font:600 10.5px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.04em}.dch b{font:600 16px var(--d)}.dch.rc{border-color:var(--brasa);background:var(--brasa-s)}.dch.rc b{color:var(--brasa-t)}
+.pv-dt{display:flex;gap:6px;flex-wrap:wrap}.pv-dt .dch{min-width:48px}
+.pv-wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:560px}
+.wk{display:flex;flex-direction:column;gap:5px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1px solid var(--linha);background:var(--cartao2);text-align:left}
+.wk b{font:600 14px var(--t)}.wk small{font-size:11.5px;color:var(--suave)}.wk:hover{border-color:var(--brasa)}.wk.on{border-color:var(--brasa);box-shadow:inset 0 0 0 1px var(--brasa)}
+.wk-d{display:inline-flex;gap:3px}.wk-d i{width:10px;height:10px;border-radius:3px;background:var(--noite-s);border:1px solid var(--noite-t)}.wk-d.any i{background:var(--linha);border-color:var(--fraco)}
+.pv-sq{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.pv-sq i{width:14px;height:22px;border-radius:5px;background:var(--linha)}.pv-sq i.s{background:var(--brasa)}.pv-sq .small,.pv-sq .chp{margin-left:8px}
+.pf-at{display:flex;gap:6px;flex-wrap:wrap}
+.fila-t{grid-column:1/-1;display:flex;gap:6px;align-items:center;margin-top:-4px}
+.fi-ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--cartao2);border:1px solid var(--linha);color:var(--suave);flex:none}
+.hr-faixa span,.hr-meta span{display:none}
+@media (max-width:760px){
+ .pend.v2 .p-ic{display:none}.pend.v2{grid-template-columns:minmax(0,1fr)!important}
+ .agora-m h2.man{font-size:21px}.agora-m .ac{flex-direction:column;align-items:stretch}.agora-m .ac-b{flex-direction:row;flex-wrap:wrap}
+ .tl-tk span.m-esc{display:none}
+ .pend.v2{grid-template-columns:40px minmax(0,1fr)}.pend.v2 .p-ic{width:40px;height:40px;border-radius:13px}.pend.v2 .ac{grid-column:1/-1}
+ .pv-wk{grid-template-columns:1fr 1fr 1fr}.wk{padding:8px}.wk-d i{width:7px;height:7px}
+}
 /* minha escala em calendário */
 .k-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .k-nav{display:flex;align-items:center;gap:10px}.k-mes{font:600 15px var(--t);min-width:132px;text-align:center}.mv:disabled{opacity:.3}
@@ -426,28 +478,49 @@ const cab=(ey,tit)=>`<div class="gh"><div><span class="r">${ey}</span><h2>${tit}
 /* ---------- blocos ---------- */
 function prazoRel(p){const h=UI.venc&&p.id==='perm'?-2:p.h;if(h==null)return [p.prazo,''];
  if(h<0)return [`vencido (era ${p.prazo.replace(/^até /,'até ')})`,'cr'];if(h<24)return [`faltam ${Math.floor(h)}h (${p.prazo})`,'am'];const d=Math.floor(h/24);return [`faltam ${d} ${d>1?'dias':'dia'} (${p.prazo})`,'']}
-function rAgora(){const g=GU[HOJE],meu=QH.find(q=>q[1]===EU),S=UI.sit;
- const gu=`<div class="gu">${g.map(([n])=>`<span class="av-m ${n===EU?'eu':''}" style="background:${corDe(n)}" title="${n}">${ini(n)}</span>`).join('')}<span style="margin-left:6px">com ${g.filter(x=>x[0]!==EU).map(x=>sob(x[0])).join(', ')}</span></div>`;
- const T={sv:['de serviço',`De serviço na <b>ABT-12 até amanhã, 08:00</b> · quarto de hora diurno <b>14:00–16:00</b> cumprido; o noturno é <b>${meu[0]}–01:00</b>, em 1h37.`,gu,
-   `<div class="relq so-pc" aria-label="Seu quarto de hora começa em 1 hora e 37 minutos"><small>seu noturno em</small><b>1h37</b><span>00:00 · 01:00</span></div><button class="btn cl ${UI.lembra?'on':''}" data-lembra="1" aria-pressed="${!!UI.lembra}">${ic('sino','s')}${UI.lembra?'Aviso às 23:50 ligado':'Me avise 10 min antes'}</button><button class="btn cl" data-dia="01">${ic('olho','s')}Ver o plantão de hoje</button>`],
-  fg:['de folga','De folga · próximo plantão <b>sexta, 04/12, às 08:00</b>, na ABT-12, em 2 dias.','',
-   `<div class="relq so-pc"><small>próximo plantão</small><b>2d 09h</b><span>sex · 04/12</span></div><button class="btn cl" data-kd="dez:04">${ic('olho','s')}Ver o próximo plantão</button>`],
-  sa:['de sobreaviso','De sobreaviso até <b>amanhã, 08:00</b> · fique a até 30 min do quartel, com o celular ligado.','',
-   `<div class="relq so-pc"><small>sobreaviso até</small><b>9h37</b><span>amanhã · 08:00</span></div><button class="btn cl" data-conv="1">${ic('sino','s')}Ver como chega a convocação</button>`],
-  af:['afastado','Afastado até <b>10/12</b> · você volta no plantão de <b>domingo, 13/12</b>, na ABT-12.','',
-   `<div class="relq so-pc"><small>você volta em</small><b>11 dias</b><span>dom · 13/12</span></div><button class="btn cl" data-kd="dez:13">${ic('olho','s')}Ver o plantão da volta</button>`]}[S];
- return `<section class="agora-m entra s-${S}"><div><span class="r"><i></i>Agora · ${AGORA} · ${T[0]}</span><p class="man">${T[1]}</p>${T[2]}</div><div class="ac">${T[3]}</div></section>`}
+const hp=h=>+(((h-8+24)%24)/24*100).toFixed(2);
+function tl(o){return `<div class="tl" role="img" aria-label="${o.aria}"><div class="tl-tr"><span class="tl-fd" style="width:${o.now}%"></span>${o.segs.map(([l,w,c,t])=>`<span class="tl-sg ${c}" style="left:${l}%;width:${w}%"><em>${t}</em></span>`).join('')}<span class="tl-now" style="left:${o.now}%"><i></i></span></div><div class="tl-tk">${o.ticks.map(([q,t,c])=>`<span class="${c||''}" style="left:${q}%">${t}</span>`).join('')}</div></div>`}
+function ring(pct,big,small){const r=52,c=2*Math.PI*r;return `<div class="ring so-pc" role="img" aria-label="${big} ${small}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" class="rg-b"/><circle cx="60" cy="60" r="${r}" class="rg-f" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}"/></svg><div><b>${big}</b><small>${small}</small></div></div>`}
+const chip=(t,ic0='',c='')=>`<span class="chp ${c}">${ic0?ic(ic0,'s'):''}${t}</span>`;
+function prazoRel(p){const h=UI.venc&&p.id==='perm'?-2:p.h;if(h==null)return [p.prazo,'',p.prazo];
+ if(h<0)return [`vencido (era ${p.prazo})`,'cr','vencido'];if(h<24)return [`faltam ${Math.floor(h)}h (${p.prazo})`,'am',`${Math.floor(h)}h`];const d=Math.floor(h/24);return [`faltam ${d} ${d>1?'dias':'dia'} (${p.prazo})`,'',`${d} ${d>1?'dias':'dia'}`]}
+function rAgora(){const g=GU[HOJE],S=UI.sit,nw=hp(22+23/60);
+ const gu=`<div class="gu">${g.map(([n])=>`<span class="av-m ${n===EU?'eu':''}" style="background:${corDe(n)}" title="${n}">${ini(n)}</span>`).join('')}<span>com ${g.filter(x=>x[0]!==EU).map(x=>sob(x[0])).join(', ')}</span></div>`;
+ const T={
+  sv:['de serviço · ABT-12','Faltam <b>1h37</b> para o seu quarto noturno',
+   tl({aria:'Plantão das 08:00 às 08:00; quarto diurno das 14:00 às 16:00 cumprido; quarto noturno das 00:00 às 01:00; agora 22:23',now:nw,segs:[[hp(14),hp(16)-hp(14),'ok','✓ diurno'],[hp(0),hp(1)-hp(0),'prox','noturno']],ticks:[[0,'08:00'],[hp(14),'14:00','m-esc'],[nw,'22:23','nw'],[hp(0),'00:00','m-esc'],[100,'saída 08:00','fim']]}),
+   gu,ring(nw,'1h37','até o noturno'),`<button class="btn cl ${UI.lembra?'on':''}" data-lembra="1" aria-pressed="${!!UI.lembra}">${ic('sino','s')}${UI.lembra?'Aviso ligado':'Me avise 10 min antes'}</button><button class="btn cl" data-dia="01">${ic('olho','s')}Plantão de hoje</button>`],
+  fg:['de folga','Você volta ao serviço em <b>2 dias</b>',
+   tl({aria:'Folga até sexta, 04/12, às 08:00',now:28,segs:[[90,10,'prox','plantão']],ticks:[[0,'ter 01'],[30,'qua 02'],[60,'qui 03'],[90,'sex 04 · 08:00','fim']]}),
+   `<div class="gu">${chip('ABT-12 · socorrista','escala')}</div>`,ring(28,'2d 09h','até sex, 04/12'),`<button class="btn cl" data-kd="dez:04">${ic('olho','s')}Próximo plantão</button>`],
+  sa:['de sobreaviso','Você pode ser chamado até <b>08:00</b>',
+   tl({aria:'Sobreaviso das 08:00 às 08:00, agora 22:23',now:nw,segs:[[0,100,'sa','sobreaviso']],ticks:[[0,'08:00'],[nw,'22:23','nw'],[100,'08:00','fim']]}),
+   `<div class="gu">${chip('até 30 min do quartel','alerta')}${chip('8h se não for acionado','relogio')}</div>`,ring(nw,'9h37','até 08:00'),`<button class="btn cl" data-conv="1">${ic('sino','s')}Como chega a convocação</button>`],
+  af:['afastado','Você volta em <b>11 dias</b>',
+   tl({aria:'Afastado até 10/12; volta no plantão de 13/12',now:2,segs:[[0,77,'af','afastado'],[92,8,'prox','volta']],ticks:[[0,'hoje'],[77,'10/12','m-esc'],[92,'dom 13','fim']]}),
+   `<div class="gu">${chip('volta na ABT-12 · socorrista','escala')}</div>`,ring(8,'11 dias','até dom, 13/12'),`<button class="btn cl" data-kd="dez:13">${ic('olho','s')}Plantão da volta</button>`]}[S];
+ return `<section class="agora-m entra s-${S}"><div class="ag-c"><span class="r"><i></i>Agora · ${AGORA} · ${T[0]}</span><h2 class="man">${T[1]}</h2>${T[2]}${T[3]}</div><div class="ac">${T[4]}<div class="ac-b">${T[5]}</div></div></section>`}
+const PIC={perm:'troca',rec:'escala',pref:'ajuste',prev:'check'};
+const PTIT={perm:'Lopes quer trocar um plantão com você',rec:'Natal ou Ano-Novo: qual semana você prefere trabalhar?',pref:'Janeiro: como você prefere trabalhar?',prev:'Janeiro chegou: confirme seus 6 plantões'};
+const dots7=(a,b,mk)=>`<span class="wk-d">${Array.from({length:7},(_,i)=>`<i class="${mk(i)?'on':''}"></i>`).join('')}</span>`;
+function visPend(p){
+ if(p.id==='perm')return `<div class="pv-tr"><span class="dch"><small>você entrega</small><b>Qui 10</b></span><span class="pv-ar">${ic('troca')}</span><span class="dch rc"><small>você recebe</small><b>Sex 11</b></span>${chip('regras conferidas','check','ok')}</div>`;
+ if(p.id==='rec')return `<div class="pv-wk">${[['natal','Natal','21–27/12'],['ano','Ano-Novo','28/12–03/01'],['ind','Tanto faz','você completa a vaga']].map(([k,t,d])=>`<button class="wk ${E.rec===k?'on':''}" data-recq="${k}"><b>${t}</b>${k==='ind'?'<span class="wk-d any"><i></i><i></i><i></i></span>':dots7(0,0,()=>true)}<small>${d}</small></button>`).join('')}</div>`;
+ if(p.id==='pref'){const P=E.pref;return `<div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}<span class="small">${P.semSeq?'sem preferência':`${P.sv} de serviço · ${P.fg} de folga`}</span>${chip(P.func||'qualquer função','militares')}</div>`}
+ if(p.id==='prev')return `<div class="pv-dt">${E.prev.map(x=>`<span class="dch ${x.r==='ok'?'rc':''}"><small>${x.w}</small><b>${x.d}</b></span>`).join('')}</div>`;return ''}
 function acoesPend(p){
- if(p.id==='perm')return `<button class="lk" data-pend="perm">ver detalhes</button><button class="btn" data-a="permR">Recusar</button><button class="btn br" data-a="permA">${ic('check','s')}Aceitar</button>`;
- if(p.id==='rec')return `<div class="rec-q">${[['natal','Natal'],['ano','Ano-Novo'],['ind','Tanto faz']].map(([k,t])=>`<button class="btn ${k!=='ind'?'':''}" data-recq="${k}">${t}</button>`).join('')}</div><button class="lk" data-pend="rec">ver datas</button>`;
+ if(p.id==='perm')return `<button class="btn" data-a="permR">Recusar</button><button class="btn br" data-a="permA">${ic('check','s')}Aceitar</button><button class="lk" data-pend="perm">detalhes</button>`;
+ if(p.id==='rec')return `<button class="lk" data-pend="rec">como funciona</button>`;
  return `<button class="btn br" data-pend="${p.id}">${p.bt} ${ic('seta','s')}</button>`}
 function rPend(){const l=pendentes();
- if(!l.length)return `<div class="pend-ok entra">${ic('check','s')}<span><b>Tudo em dia.</b> A prévia de janeiro chega por volta de 25/12, com prazo para confirmar.</span></div>`;
- const p=l[0],[pz,cz]=prazoRel(p);
- return `<section class="pend entra ${cz}"><div><span class="r">Sua próxima pendência · 1 de ${l.length} · <span class="pz ${cz}">${pz}</span></span><h2>${p.tit}</h2><span class="small">${p.exp}</span></div>
+ if(!l.length)return `<div class="pend-ok entra">${ic('check','s')}<span><b>Tudo em dia.</b> Próximo capítulo: a prévia de janeiro, por volta de 25/12.</span></div>`;
+ const p=l[0],[pz,cz,pc]=prazoRel(p);
+ return `<section class="pend v2 entra ${cz}"><span class="p-ic">${ic(PIC[p.id]||'alerta')}</span>
+ <div class="p-mid"><div class="p-top"><span class="r">Sua próxima pendência</span><span class="qd" aria-label="1 de ${l.length}">${l.map((x,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span class="pzp ${cz}" title="${pz}">${ic('relogio','s')}${pc}</span></div>
+ <h2>${PTIT[p.id]||p.tit}</h2>${visPend(p)}</div>
  <div class="ac">${acoesPend(p)}</div>
- ${l.length>1?`<div class="fila-t"><button class="lk" data-fila="1" aria-expanded="${UI.fila}">${UI.fila?'esconder as outras':`mais ${l.length-1} ${l.length>2?'pendências':'pendência'}`}</button></div>`:''}
- ${UI.fila&&l.length>1?`<div class="fila">${l.slice(1).map((x,i)=>{const [z,c]=prazoRel(x);return `<button class="fila-li" data-pend="${x.id}"><span class="n">${i+2}</span><span class="tx"><b>${x.tit}</b><span class="small pz ${c}">${z}</span></span>${ic('seta','s')}</button>`}).join('')}</div>`:''}</section>`}
+ ${l.length>1?`<div class="fila-t"><button class="lk" data-fila="1" aria-expanded="${UI.fila}">${UI.fila?'esconder':`+ ${l.length-1} ${l.length>2?'pendências':'pendência'}`}</button>${UI.fila?'':l.slice(1).map(x=>`<span class="fi-ic" title="${x.tit}">${ic(PIC[x.id]||'alerta','s')}</span>`).join('')}</div>`:''}
+ ${UI.fila&&l.length>1?`<div class="fila">${l.slice(1).map((x,i)=>{const [z,c,zc]=prazoRel(x);return `<button class="fila-li" data-pend="${x.id}"><span class="fi-ic">${ic(PIC[x.id]||'alerta','s')}</span><span class="tx"><b>${PTIT[x.id]||x.tit}</b></span><span class="pzp ${c}" title="${z}">${ic('relogio','s')}${zc}</span></button>`}).join('')}</div>`:''}</section>`}
 /* ---------- Minha escala em calendário ---------- */
 const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DSEMX=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const FC={'Chefe de guarnição':'CG','Condutor':'CD','Combatente':'CB','Socorrista':'SC','Rádio-operador':'RO','Sentinela':'SN'};
@@ -478,14 +551,14 @@ function meDia(mes,d){
 const ehPl=s=>s&&(s.t==='pl'||s.t==='prv');
 function diasMes(mes){const M=MESES[mes];return Array.from({length:M.dias},(_,i)=>{const d=dd2(i+1),w=(new Date(M.y,M.m,i+1).getDay()+6)%7,rec=RECESSO.find(r=>r[0]===mes&&i+1>=r[1]&&i+1<=r[2]);
  return {d,w,fer:FERS[mes][d],rec,c:i+1<=15?1:2,hj:mes==='dez'&&d===HOJE,pas:mes==='nov'||(mes==='dez'&&+d<+HOJE),me:meDia(mes,d),ontem:i?ehPl(meDia(mes,dd2(i))):(mes==='dez'&&ehPl(meDia('nov','30')))}})}
-function resumo(mes){const D=diasMes(mes).filter(x=>!UI.ciclo||x.c===UI.ciclo),pl=D.filter(x=>ehPl(x.me)).length,sa=D.filter(x=>x.me&&x.me.t==='sa').length,h=pl*24+sa*8,M=MESES[mes];
- if(mes==='jan'&&!UI.prevSim)return [`${M.n} ainda não foi gerado`,'Seus plantões aparecem aqui com a prévia, por volta de 25/12. Você confirma ou aponta impedimento até 28/12.'];
- if(UI.ciclo===2)return [`Você não trabalha no ciclo 2 de ${M.n.toLowerCase()}`,'O ciclo 2 é de outro grupo de militares. Seus plantões ficam no ciclo 1; nos dias do ciclo 2 você está de folga.'];
- const pre=UI.ciclo?`Ciclo 1 de ${M.n.toLowerCase()}`:M.n;const fx=h<140?'abaixo da faixa':h>160?'acima da faixa':'dentro da faixa';
- const pt=`${pl} ${pl>1?'plantões':'plantão'}${sa?` e ${sa} sobreaviso`:''}`;
- if(mes==='jan')return [`${pre}: ${pt} na prévia, ${h}h`,'São plantões propostos. Confirme ou aponte impedimento até 28/12.'];
- const ex=mes==='nov'?'Um impedimento em 09/11 tirou 24h; o escalante compensou com a substituição de 15/12.':mes==='dez'?`O plantão de 15/12 é uma substituição que compensa as horas de novembro.`:'';
- return [`${pre}: ${pt}, ${h}h, ${fx}`,`A faixa da unidade é de 140h a 160h. ${ex}`]}
+function resumo(mes){const D=diasMes(mes).filter(x=>!UI.ciclo||x.c===UI.ciclo),pl=D.filter(x=>ehPl(x.me)).length,sa=D.filter(x=>x.me&&x.me.t==='sa').length,h=pl*24+sa*8,M=MESES[mes],mn=M.n.toLowerCase();
+ if(mes==='jan'&&!UI.prevSim)return [`${M.n} ainda está sendo preparado`,[['relogio','prévia ~25/12'],['check','você confirma até 28/12']]];
+ if(UI.ciclo===2)return [`O ciclo 2 é de outro grupo: você folga`,[['escala',`16 a ${M.dias}/${dd2(M.m+1)}`],['militares','seu ciclo é o 1']]];
+ const fx=h<140?'abaixo':h>160?'acima':'dentro',c=fx==='dentro'?'ok':'cr',pre=UI.ciclo?`o ciclo 1 de ${mn}`:mn;
+ const st=[['escala',`${pl} ${pl>1?'plantões':'plantão'}`,'br'],...(sa?[['sino',`${sa} sobreaviso`,'sa']]:[]),['relogio',`${h}h`,c]];
+ if(mes==='jan')return [`Janeiro: ${pl} plantões propostos para você`,[...st,['alerta','confirme até 28/12','am']]];
+ if(mes==='nov')return [`Novembro fechou abaixo da faixa`,[...st,['volta','1 impedimento, compensado em 15/12','am']]];
+ return [`Você fecha ${pre} ${fx} da faixa`,[...st,['volta','15/12 compensa novembro','']]]}
 function chipMe(s){if(!s)return '';if(s.t==='pl')return `<span class="kc-pl">${FC[s.f]} · ${s.set}</span>`;if(s.t==='prv')return `<span class="kc-pl prv">Prévia · ${s.set}</span>`;if(s.t==='sa')return '<span class="kc-sa">Sobreaviso</span>';if(s.t==='imp')return '<span class="kc-imp">Impedimento</span>';return ''}
 function seloMe(s){if(!s)return '';if(s.pm)return '<span class="kc-st am">⇄ permuta em análise</span>';if(s.prop)return `<span class="kc-st am">⇄ proposta a ${curto(s.prop)}</span>`;if(s.sb)return '<span class="kc-st">↺ substituição</span>';if(s.ex)return '<span class="kc-st">escala extra</span>';return ''}
 function colegas(mes,d){const c=compDia(mes,d);if(!c)return [];const g=c.find(x=>x[2].some(s=>s.n===EU));const L=c.flatMap(x=>x[2].filter(s=>s.n&&s.n!==EU).map(s=>({...s,mesma:x===g})));return [...L.filter(s=>s.mesma),...L.filter(s=>!s.mesma)]}
@@ -508,7 +581,7 @@ function rMinha(){const mes=UI.mes,M=MESES[mes],D=diasMes(mes),[h2,sub]=resumo(m
  const seg=`<div class="seg2" role="tablist" aria-label="O que mostrar">${[['eu','Eu'],['comigo','Comigo'],['uni','Unidade']].map(([v,t])=>`<button class="${UI.kv===v?'on':''}" data-kv="${v}" role="tab" aria-selected="${UI.kv===v}">${t}</button>`).join('')}</div>`;
  const head=`<div class="k-sem">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(s=>`<span>${s}</span>`).join('')}</div>`;
  const grid=`<div class="k-grid ${mes==='jan'&&!UI.prevSim?'vazio':''}">${'<span class="kc vz"></span>'.repeat(D[0].w)}${D.map(x=>celK(mes,x)).join('')}</div>`;
- return `<div class="c" id="escala"><div class="lin esp" style="flex-wrap:wrap;align-items:flex-start;gap:10px"><div><span class="r">Minha escala</span><h2>${h2}</h2><span class="small">${sub}</span></div><button class="btn" data-kag="1">${ic('escala','s')}Agenda do celular</button></div>
+ return `<div class="c" id="escala"><div class="lin esp" style="flex-wrap:wrap;align-items:flex-start;gap:10px"><div><span class="r">Minha escala</span><h2>${h2}</h2><div class="chps">${sub.map(([i,t,c])=>chip(t,i,c)).join('')}</div></div><button class="btn" data-kag="1">${ic('escala','s')}Agenda do celular</button></div>
  <div class="k-bar">${nav}${seg}</div>${bands}${head}${grid}${rAgendaK(mes)}
  <div class="leg k-leg"><span><i class="lk-pl"></i>plantão (função · guarnição)</span><span><i class="lk-sa"></i>sobreaviso</span><span><i class="lk-imp"></i>impedimento ou afastamento</span><span><i class="lk-pm"></i>permuta em análise</span><span><i class="lk-rec"></i>semana de recesso</span><span><i class="lk-fer"></i>feriado</span></div>
  <div class="lin" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="soon:Documento da escala">${ic('doc','s')}Abrir o documento divulgado</button><button class="btn" data-a="soon:Escala do ciclo">Ver a escala completa do ciclo</button></div></div>`}
@@ -542,8 +615,8 @@ function abreDiaC(mes,d){const x=diasMes(mes).find(y=>y.d===d),s=x.me,M=MESES[me
  abreGav(h)}
 function rHoras(){const feito=14,esc=E.meus.length*24,sa=8,tot=esc+sa,pos=h=>((h-0)/200*100).toFixed(1);
  const dentro=tot>=140&&tot<=160;
- return `<div class="c"><span class="r">Minhas horas · dezembro</span><h2>${dentro?`Você fecha o mês com ${tot}h, dentro da faixa`:tot<140?`Você fecha o mês com ${tot}h, abaixo da faixa`:`Você fecha o mês com ${tot}h, acima da faixa`}</h2>
- <span class="small">${dentro?`A faixa da unidade é de 140h a 160h. A meta da sua função é 180h, então ainda cabem ${180-tot}h se você quiser e houver vaga.`:'Fale com o escalante para ajustar.'}</span>
+ return `<div class="c"><span class="r">Minhas horas · dezembro</span><h2>${dentro?`${tot}h: dentro da faixa, e ainda cabem ${180-tot}h até a meta`:tot<140?`${tot}h: abaixo da faixa`:`${tot}h: acima da faixa`}</h2>
+ <div class="chps">${chip('faixa 140–160h','','ok')}${chip('meta 180h','','nt')}</div>
  <div class="hr-reg" role="img" aria-label="${feito} horas cumpridas, ${tot} horas previstas, faixa de 140 a 160 horas, meta de 180 horas">
  <span class="hr-trilho"></span><span class="hr-faixa" style="left:${pos(140)}%;width:${pos(160)-pos(140)}%"><span>faixa</span></span>
  <span class="hr-prev" style="left:${pos(feito)}%;width:${pos(tot)-pos(feito)}%"></span><span class="hr-feito" style="width:${pos(feito)}%"></span>
@@ -556,10 +629,12 @@ const LIM_SV=3,PLANT=6;
 const FUNCS=[['Guarnição móvel',[['Chefe de guarnição','precisa ser 3º Sgt ou acima'],['Condutor','precisa do curso de condutor'],['Combatente',''],['Socorrista','']]],['Guarnição não móvel',[['Sentinela',''],['Rádio-operador','']]],['Administrativo',[['Auxiliar administrativo',''],['Apoio operacional','']]]];
 const seqTx=P=>P.semSeq?'sem preferência':`${P.sv} ${P.sv>1?'dias':'dia'} de serviço e ${P.fg} de folga`;
 function seqDias(P){const o=[];let n=0;while(o.length<15){for(let i=0;i<P.sv&&o.length<15;i++){o.push(n<PLANT?'s':'f');n++}for(let i=0;i<P.fg&&o.length<15;i++)o.push('f')}return o}
-function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><span class="r">Preferências · janeiro</span><span class="st">${E.prefEnv?'enviadas':'prazo 20/12'}</span></div>
- <h3>${E.prefEnv?'O gerador vai considerar o que você pediu':'Ainda dá tempo de pedir sequência e função'}</h3>
- <div class="kv"><span>Sequência</span><span>${seqTx(P)}</span></div><div class="kv"><span>Função preferida</span><span>${P.func||'sem preferência'}</span></div>
- <button class="btn" data-pend="pref">${E.prefEnv?'Editar preferências':'Preencher preferências'}</button></div>`}
+function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><span class="r">Preferências · janeiro</span><span class="pzp">${ic('relogio','s')}${E.prefEnv?'enviadas':'até 20/12'}</span></div>
+ <h3>Em dezembro, seus 2 pedidos foram atendidos</h3>
+ <div class="pf-at">${chip('sequência 2 × 2','check','ok')}${chip('socorrista','check','ok')}</div>
+ <span class="r" style="margin-top:2px">Para janeiro</span>
+ <div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}${chip(P.func||'qualquer função','militares')}</div>
+ <button class="btn" data-pend="pref">${E.prefEnv?'Editar':'Pedir para janeiro'}</button></div>`}
 function telaPainel(){return `${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando a escala salva às ${AGORA}. Suas respostas ficam guardadas no aparelho e são enviadas quando o sinal voltar.</span></div>`:''}
  ${rAgora()}${rPend()}
  <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rPref()}</div></div>`}
