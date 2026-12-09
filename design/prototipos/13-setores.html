@@ -460,7 +460,9 @@ button.chp:hover{border-color:var(--brasa)}
 .baixa{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--crit-s);color:var(--crit);font-size:12.5px}.baixa b{color:inherit}.baixa .btn{margin-left:auto}
 .vig{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:var(--ambar-s);color:var(--ambar-t);font-size:12.5px}.vig b{color:inherit}
 .vig .acs{margin-left:auto;display:flex;gap:6px}
-.fsel{display:flex;gap:6px;flex-wrap:wrap}
+.fsel{display:flex;gap:6px;flex-wrap:wrap}.fsel .chp[hidden]{display:none}
+.nova{display:flex;gap:6px;width:100%}.nova input{flex:1;min-width:0;padding:9px 12px;border-radius:12px;background:var(--cartao);border:1px solid var(--linha);color:var(--tinta);font:500 13px var(--t)}.nova input:focus{border-color:var(--brasa);outline:0}
+.vg.add:has(.nova){grid-column:1/-1}
 @media (max-width:900px){.g13,.hero13{grid-template-columns:1fr}}
 @media (max-width:760px){.fr{grid-template-columns:96px 1fr 60px}.dados{grid-template-columns:repeat(2,minmax(0,1fr))}.vagas{grid-template-columns:repeat(2,minmax(0,1fr))}.det-h h2{font-size:20px}}
 
@@ -510,13 +512,15 @@ const cab=(ey,tit)=>`<div class="gh"><div><span class="r">${ey}</span><h2>${tit}
 /* ---------- dados fictícios ---------- */
 Object.assign(I,{barco:'<path d="M3 17l2 3h14l2-3H3zM6 17V9h12v8M12 9V3l5 6"/>',radio:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M8 8 17 3M8 14h4M15 14h.01"/>',guarita:'<path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/>',
  maleta:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',lixo:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',chave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>'});
-const EFETIVO=48,REG=5; /* 24x96: cada militar trabalha 1 dia em 5 */
-const HAB={'Chefe de guarnição':11,'Condutor':12,'Combatente':30,'Socorrista':18,'Sentinela':48,'Rádio-operador':9,'Condutor de embarcação':4,'Guarda-vidas':6,'Chefe da seção':2,'Auxiliar':4};
+const EFETIVO=60,REG=5; /* 24x96: cada militar trabalha 1 dia em 5 */
+const HAB0={'Comandante da equipe':12,'Condutor de ABT':7,'Condutor de AR':8,'Condutor de USB':6,'Condutor de lancha':4,'Condutor de moto aquática':3,'Condutor de motocicleta':4,'Socorrista':18,'Resgateiro':6,'Chefe da 1ª linha':8,'Auxiliar da 1ª linha':10,'Chefe da 2ª linha':6,'Auxiliar da 2ª linha':8,'Sentinela':60,'Rádio-operador':9,'Chefe da seção':2,'Auxiliar':4};
+const ADM=['Chefe da seção','Auxiliar'];let HAB={...HAB0};
 const CAT={mov:['Guarnições móveis','setores'],nmov:['Guarnições não móveis','guarita'],adm:['Administrativo','maleta']};
 function base(){return [
- {id:'abt12',nome:'ABT-12',cat:'mov',ic:'setores',tipo:'Viatura · auto bomba tanque',nat:'Combate a incêndio',vagas:[['Chefe de guarnição',1],['Condutor',1],['Combatente',1],['Combatente',1],['Socorrista',0]],h:[0,24],dados:[['Placa','QRF-2B14'],['Modelo','Atego 1725'],['Ano','2019']]},
- {id:'ur03',nome:'UR-03',cat:'mov',ic:'setores',tipo:'Viatura · unidade de resgate',nat:'APH',vagas:[['Chefe de guarnição',1],['Condutor',1],['Socorrista',1]],h:[0,24],dados:[['Placa','QRE-7C02'],['Modelo','Master'],['Ano','2021']]},
- {id:'abs01',nome:'ABS-01',cat:'mov',ic:'barco',tipo:'Embarcação',nat:'Salvamento aquático',vagas:[['Condutor de embarcação',1],['Guarda-vidas',1]],h:[0,24],baixa:['manutenção do motor','até 20/12'],dados:[['Inscrição','BM-0412'],['Modelo','Bote 5,5 m'],['Ano','2016']]},
+ {id:'abt12',nome:'ABT-005',cat:'mov',ic:'setores',tipo:'Viatura · auto bomba tanque',nat:'Combate a incêndio',vagas:[['Comandante da equipe',1],['Condutor de ABT',1],['Chefe da 1ª linha',1],['Auxiliar da 1ª linha',1],['Chefe da 2ª linha',0],['Auxiliar da 2ª linha',0]],h:[0,24],dados:[['Placa','QRF-2B14'],['Modelo','Atego 1725'],['Ano','2019']]},
+ {id:'ur03',nome:'USB-021',cat:'mov',ic:'setores',tipo:'Viatura · unidade de suporte básico',nat:'APH',vagas:[['Comandante da equipe',1],['Condutor de USB',1],['Socorrista',1]],h:[0,24],dados:[['Placa','QRE-7C02'],['Modelo','Master'],['Ano','2021']]},
+ {id:'ar052',nome:'AR-052',cat:'mov',ic:'setores',tipo:'Viatura · auto resgate',nat:'Resgate',vagas:[['Condutor de AR',1],['Resgateiro',1],['Resgateiro',0]],h:[0,24],dados:[['Placa','QRA-5D52'],['Modelo','Sprinter 515'],['Ano','2020']]},
+ {id:'abs01',nome:'ABS-003',cat:'mov',ic:'barco',tipo:'Embarcação · lancha',nat:'Salvamento aquático',vagas:[['Condutor de lancha',1],['Resgateiro',1]],h:[0,24],baixa:['manutenção do motor','até 20/12'],dados:[['Inscrição','BM-0412'],['Modelo','Bote 5,5 m'],['Ano','2016']]},
  {id:'gua',nome:'Guarita',cat:'nmov',ic:'guarita',tipo:'Guarita · posto de guarda',nat:'Guarda',vagas:[['Sentinela',1]],h:[0,24],guarda:1},
  {id:'rad',nome:'Sala de rádio',cat:'nmov',ic:'radio',tipo:'Sala de rádio',nat:'Comunicações',vagas:[['Rádio-operador',1]],h:[0,24]},
  {id:'pes',nome:'Seção de pessoal',cat:'adm',ic:'maleta',tipo:'Seção administrativa',nat:'Administrativo',vagas:[['Chefe da seção',1],['Auxiliar',0]],h:[8,14],exp:1}]}
@@ -528,10 +532,11 @@ const setor=()=>S.find(s=>s.id===sel);
 function porFuncao(){const m={};S.filter(s=>!s.baixa&&!s.exp).forEach(s=>s.vagas.forEach(([f,o])=>{if(o)m[f]=(m[f]||0)+1}));
  return Object.entries(m).map(([f,n])=>{const cap=HAB[f]/REG;return {f,n,cap,folga:cap-n}}).sort((a,b)=>a.folga-b.folga)}
 const vagasDia=()=>S.filter(s=>!s.baixa&&!s.exp).reduce((a,s)=>a+s.vagas.filter(v=>v[1]).length,0);
+const lc=t=>t.replace(/^\S+/,w=>w.toLowerCase());
 const n1=x=>x.toFixed(1).replace('.',',');
 /* ---------- blocos ---------- */
 function rTopo(){const P=porFuncao(),g=P[0],vd=vagasDia(),cap=EFETIVO/REG,falta=P.filter(p=>p.folga<0);
- const tit=falta.length?`Falta gente: <em class="cr">${falta[0].f.toLowerCase()}</em> precisa de ${falta[0].n} por dia e só há ${n1(falta[0].cap)}`:vd>cap?`<em class="cr">${vd} vagas por dia</em> para ${n1(cap)} militares de serviço`:`${vd} vagas por dia cabem no efetivo; o gargalo é <em>${g.f.toLowerCase()}</em>, com folga de ${n1(g.folga)}`;
+ const tit=falta.length?`Falta gente: <em class="cr">${lc(falta[0].f)}</em> precisa de ${falta[0].n} por dia e só há ${n1(falta[0].cap)}`:vd>cap?`<em class="cr">${vd} vagas por dia</em> para ${n1(cap)} militares de serviço`:`${vd} vagas por dia cabem no efetivo; o gargalo é <em>${lc(g.f)}</em>, com folga de ${n1(g.folga)}`;
  const mx=Math.max(...P.map(p=>Math.max(p.n,p.cap)));
  return `<section class="c hero13 entra"><div><span class="r">Setores de serviço · 1º GBM</span><h2>${tit}</h2>
  <div class="chps">${chip(`${S.filter(s=>!s.baixa).length} setores ativos`,'setores','')}${chip(`${vd} vagas obrigatórias por dia`,'militares','br')}${chip(`${EFETIVO} militares em 24x96 = ${n1(cap)} por dia`,'relogio','')}${S.some(s=>s.baixa)?chip(`${S.filter(s=>s.baixa).length} baixado`,'chave','cr'):''}</div></div>
@@ -541,7 +546,7 @@ function rLista(){let h='';Object.entries(CAT).forEach(([k,[t,i]])=>{const ss=S.
  ss.forEach(s=>{h+=`<button class="st ${s.id===sel?'on':''} ${s.baixa?'bx':''}" data-sel="${s.id}" aria-pressed="${s.id===sel}"><span class="ib">${ic(s.ic)}</span><span class="tx"><b>${s.nome}</b><small>${s.baixa?`baixado · ${s.baixa[0]}`:s.tipo}</small></span><span class="assentos" aria-label="${s.vagas.length} vagas">${s.vagas.map(v=>`<i class="${v[1]?'':'op'}"></i>`).join('')}</span></button>`})});
  return `<div class="c entra" style="--d:.06s;gap:2px">${h}<button class="btn" style="margin-top:8px;justify-content:center" data-a="soon:Novo setor (a partir de um modelo)">${ic('mais','s')}Novo setor</button></div>`}
 function rDetalhe(){const s=setor(),ob=s.vagas.filter(v=>v[1]).length,gar=s.vagas.filter(v=>v[1]).map(v=>v[0]).sort((a,b)=>HAB[a]-HAB[b])[0];
- const tit=s.baixa?`${s.nome} está <em class="cr">baixado</em>: ${s.vagas.filter(v=>v[1]).length} militares vão para outros setores`:`${s.nome} sai com <em>${ob} ${ob>1?'obrigatórios':'obrigatório'}</em>${s.vagas.length>ob?` e ${s.vagas.length-ob} ${s.vagas.length-ob>1?'opcionais':'opcional'}`:''}; ${gar?`${HAB[gar]} militares podem ser ${gar.toLowerCase()}`:''}`;
+ const tit=s.baixa?`${s.nome} está <em class="cr">baixado</em>: ${s.vagas.filter(v=>v[1]).length} militares vão para outros setores`:`${s.nome} sai com <em>${ob} ${ob>1?'obrigatórios':'obrigatório'}</em>${s.vagas.length>ob?` e ${s.vagas.length-ob} ${s.vagas.length-ob>1?'opcionais':'opcional'}`:''}; ${gar?(HAB[gar]?`${HAB[gar]} militares podem ser ${lc(gar)}`:`ninguém está habilitado como ${lc(gar)} ainda`):''}`;
  const hab=f=>HAB[f]/REG;
  return `<div class="c det entra ${UI.an2?'an2':''}" style="--d:.1s"><div class="det-h"><div class="nm"><span class="ib">${ic(s.ic)}</span><div><span class="r">${({mov:'Guarnição móvel',nmov:'Guarnição não móvel',adm:'Administrativo'})[s.cat]} · ${s.nat}</span><h2>${s.nome}</h2></div></div>
  <div class="chps">${s.guarda?chip('gera quarto de hora','relogio','br'):''}${chip(s.exp?'expediente':'24h · troca 08:00','relogio','')}</div></div>
@@ -549,10 +554,10 @@ function rDetalhe(){const s=setor(),ob=s.vagas.filter(v=>v[1]).length,gar=s.vaga
  ${s.baixa?`<div class="baixa">${ic('chave','s')}<span><b>Baixado: ${s.baixa[0]}</b>, ${s.baixa[1]}. O gerador não escala ninguém aqui.</span><button class="btn pq" data-a="reativar">Reativar</button></div>`:''}
  ${pend&&pend.id===s.id?`<div class="vig">${ic('escala','s')}<span><b>Guarnição alterada.</b> Vale a partir de:</span><span class="acs"><button class="chp ${pend.q==='c2'?'br':''}" data-vig="c2">ciclo 2 · 16/12</button><button class="chp ${pend.q==='ja'?'br':''}" data-vig="ja">já, refazendo o ciclo 1</button></span></div>`:''}
  <span class="r">Guarnição · ${s.vagas.length} vagas em ordem</span>
- <div class="vagas">${s.vagas.map(([f,o],i)=>`<div class="vg ${o?'ob':'op'} ${UI.novo===i?'novo':''}"><span class="ord">${i+1}</span><b>${f}</b><span class="hab">${ic('militares')}${HAB[f]} habilitados · ${n1(hab(f))}/dia</span>
+ <div class="vagas">${s.vagas.map(([f,o],i)=>`<div class="vg ${o?'ob':'op'} ${UI.novo===i?'novo':''}"><span class="ord">${i+1}</span><b>${f}</b><span class="hab">${ic('militares')}${HAB[f]?`${HAB[f]} habilitados · ${n1(hab(f))}/dia`:'função nova · ninguém habilitado ainda'}</span>
   <span class="ctl"><button data-mv="${i}:-1" ${i===0?'disabled':''} aria-label="Subir ${f}">${ic('cima','s')}</button><button data-mv="${i}:1" ${i===s.vagas.length-1?'disabled':''} aria-label="Descer ${f}">${ic('baixo','s')}</button><button data-rm="${i}" aria-label="Tirar ${f}">${ic('lixo','s')}</button>
   <label class="obg">obrigatória<button class="tg ${o?'on':''}" data-ob="${i}" aria-pressed="${!!o}" aria-label="${f} obrigatória"></button></label></span></div>`).join('')}
-  ${UI.add?`<div class="vg add" style="align-items:flex-start;justify-content:flex-start"><b style="padding:0">Qual função?</b><div class="fsel">${Object.keys(HAB).filter(f=>!(s.exp^['Chefe da seção','Auxiliar'].includes(f))).map(f=>`<button class="chp" data-add="${f}">${f}</button>`).join('')}</div></div>`:`<button class="vg add" data-a="add">${ic('mais')}Vaga</button>`}</div>
+  ${UI.add?`<div class="vg add" style="align-items:flex-start;justify-content:flex-start"><b style="padding:0">Qual função?</b><div class="nova"><input id="fNova" placeholder="Digite ou escolha: “condutor de AR”, “resgateiro”…" autocomplete="off" aria-label="Nome da função"><button class="btn br pq" data-a="criar">${ic('mais','s')}Adicionar</button></div><div class="fsel" id="fSel">${Object.keys(HAB).filter(f=>!(s.exp^ADM.includes(f))).map(f=>`<button class="chp" data-add="${f}">${f}${HAB0[f]===undefined?' · nova':''}</button>`).join('')}</div></div>`:`<button class="vg add" data-a="add">${ic('mais')}Vaga</button>`}</div>
  <span class="r">Funcionamento</span>
  ${s.exp?`<div class="sem7">${['seg','ter','qua','qui','sex','sáb','dom'].map((d,i)=>`<span class="${i<5?'on':''}">${d}</span>`).join('')}</div>`:''}
  <div class="dia24"><div class="bar"><i style="left:${s.h[0]/24*100}%;width:${(s.h[1]-s.h[0])/24*100}%"></i></div><div class="eixo"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
@@ -568,15 +573,21 @@ function shell(b){return `<div class="app"><nav class="lat" aria-label="Menu"><d
  <div class="tabbar">${[['painel','Início'],['escala','Escala'],['sino','Avisos'],['menu','Mais']].map(([k,t],i)=>`<button class="ic ${i===3?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}</button>`).join('')}</div>`}
 function render(){const y=scrollY;$('#app').innerHTML=shell(tela());document.querySelector('.app').classList.toggle('an',UI.an);scrollTo(0,y);UI.novo=null;UI.an2=false}
 function anima(){UI.an=true;render();setTimeout(()=>{UI.an=false},1500)}
-const guarda=()=>{snap=JSON.stringify({S,sel,pend})};
+const guarda=()=>{snap=JSON.stringify({S,sel,pend,HAB})};
+const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function criar(v){v=v.trim().replace(/\s+/g,' ');if(!v){$('#fNova').focus();return}const s=setor();
+ const ex=Object.keys(HAB).find(f=>f.toLowerCase()===v.toLowerCase());const nome=ex||cap1(v);guarda();
+ if(!ex)HAB[nome]=0;s.vagas.push([nome,1]);UI.add=false;mudou();UI.novo=s.vagas.length-1;UI.an2=true;UI.an=true;render();setTimeout(()=>{UI.an=false},900);
+ toast(ex?`${nome} entrou em ${s.nome}.`:`${nome}: função nova criada no catálogo da unidade e colocada em ${s.nome}. Habilite os militares no cadastro.`)}
 const mudou=()=>{pend={id:sel,q:'c2'}};
 function acao(a){const [k,p]=a.split(':');const s=setor();
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
- if(k==='anim'){anima();return}if(k==='reset'){S=base();sel='abt12';pend=null;anima();return}
- if(k==='add'){UI.add=true;render();return}
+ if(k==='anim'){anima();return}if(k==='reset'){HAB={...HAB0};S=base();sel='abt12';pend=null;anima();return}
+ if(k==='add'){UI.add=true;render();setTimeout(()=>{const i=$('#fNova');i&&i.focus({preventScroll:true})},30);return}
+ if(k==='criar'){criar($('#fNova').value);return}
  if(k==='baixar'){guarda();s.baixa=['manutenção','03 a 05/12'];render();toast(`${s.nome} baixado. O gerador tira as vagas dele.`);return}
  if(k==='reativar'){guarda();s.baixa=null;render();toast(`${s.nome} reativado.`);return}
- if(k==='falta'){guarda();sel='ur03';const u=setor();u.vagas.splice(1,0,['Chefe de guarnição',1]);mudou();UI.novo=1;UI.an2=true;UI.an=true;render();setTimeout(()=>{UI.an=false},1200);return}}
+ if(k==='falta'){guarda();sel='ur03';const u=setor();u.vagas.splice(1,0,['Comandante da equipe',1]);mudou();UI.novo=1;UI.an2=true;UI.an=true;render();setTimeout(()=>{UI.an=false},1200);return}}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-sel],[data-mv],[data-rm],[data-ob],[data-add],[data-vig],button[data-tema],[data-fecha]');if(!t||t.disabled)return;const D=t.dataset,s=setor();
  if(D.a){acao(D.a);return}
  if(D.sel){sel=D.sel;UI.add=false;render();if(innerWidth<900)document.querySelector('.det').scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -587,8 +598,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-s
  if(D.vig){pend.q=D.vig;render();toast(D.vig==='c2'?'A nova guarnição vale a partir do ciclo 2, 16/12.':'Vale já: o ciclo 1 será refeito a partir de amanhã, mantendo os ajustes manuais.',false);return}
  if(D.tema){TEMA=TEMA==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=TEMA;try{localStorage.setItem('em-tema',TEMA)}catch(x){}render();return}
  if(D.fecha){fecha();return}});
-$('#tDes').addEventListener('click',()=>{if(snap){const o=JSON.parse(snap);S=o.S;sel=o.sel;pend=o.pend;snap=null;render();$('#toast').classList.remove('on')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.add){UI.add=false;render()}fecha()}});
+$('#tDes').addEventListener('click',()=>{if(snap){const o=JSON.parse(snap);S=o.S;HAB=o.HAB||HAB;sel=o.sel;pend=o.pend;snap=null;render();$('#toast').classList.remove('on')}});
+document.addEventListener('input',e=>{if(e.target.id!=='fNova')return;const q=e.target.value.trim().toLowerCase();document.querySelectorAll('#fSel .chp').forEach(b=>b.hidden=q&&!b.dataset.add.toLowerCase().includes(q))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='fNova'){e.preventDefault();criar(e.target.value);return}if(e.key==='Escape'){if(UI.add){UI.add=false;render()}fecha()}});
 $('#veu').addEventListener('click',fecha);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){UI.an=false;render()}else anima();
 

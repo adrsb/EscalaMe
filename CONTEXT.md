@@ -198,9 +198,9 @@ _Avoid_: Horário nobre
 Critérios ordenáveis, que ligam e desligam, que decidem quem fica com os melhores horários.
 _Avoid_: Ordem de antiguidade
 
-**Xerife do dia**:
-Militar responsável pelo plantão do dia. Não é perfil de acesso.
-_Avoid_: Chefe do dia
+**Adjunto do oficial**:
+Militar responsável pelo plantão do dia, ajudando o oficial de dia. Não é perfil de acesso.
+_Avoid_: Adjunto do oficial, chefe do dia
 
 **Prazo de ajuste**:
 Horário até o qual os militares do dia trocam o quarto de hora sem autorização (padrão 10:00). Depois dele, correções do escalante exigem justificativa.

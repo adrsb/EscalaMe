@@ -548,10 +548,10 @@ Object.assign(I,{enter:'<path d="M20 4v7a4 4 0 0 1-4 4H4M9 10l-5 5 5 5"/>',ciclo
 const HOJE=1,DS=['Ter','Qua','Qui','Sex','Sáb','Dom','Seg'],DL=['terça','quarta','quinta','sexta','sábado','domingo','segunda'];
 const wd=d=>DS[(d-1)%7],wl=d=>DL[(d-1)%7],dd=d=>String(d).padStart(2,'0'),fds=d=>[5,6].includes((d-1)%7+1)&&((d-1)%7===4||(d-1)%7===5);
 /* nome, função, setor, 1º dia (24x96: a cada 5 dias), horas no mês, habilitações */
-const MIL=[['Cb BM Rocha','Condutor','ABT-12',2,148,['Condutor']],['Sd BM Costa','Combatente','ABT-12',1,152,['Combatente']],['Sd BM Cunha','Combatente','UR-03',3,136,['Combatente','Condutor']],
- ['Sgt BM Melo','Chefe de guarnição','ABT-12',4,144,['Chefe de guarnição','Condutor']],['Sd BM Barros','Socorrista','UR-03',5,96,['Socorrista']],['Cb BM Freitas','Condutor','UR-03',2,140,['Condutor']],
- ['Sd BM Lima','Guarita','Guarita',1,158,['Guarita']],['Sd BM Ramos','Socorrista','UR-03',4,132,['Socorrista','Condutor']],['Sd BM Nunes','Combatente','ABT-12',3,150,['Combatente','Socorrista']],
- ['Cb BM Teles','Guarita','Guarita',5,146,['Guarita']],['Sgt BM Viana','Chefe de guarnição','ABT-12',2,154,['Chefe de guarnição']],['Sd BM Prado','Combatente','UR-03',5,138,['Combatente','Socorrista']]];
+const MIL=[['Cb BM Rocha','Condutor','ABT-005',2,148,['Condutor']],['Sd BM Costa','Combatente','ABT-005',1,152,['Combatente']],['Sd BM Cunha','Combatente','USB-021',3,136,['Combatente','Condutor']],
+ ['Sgt BM Melo','Chefe de guarnição','ABT-005',4,144,['Chefe de guarnição','Condutor']],['Sd BM Barros','Socorrista','USB-021',5,96,['Socorrista']],['Cb BM Freitas','Condutor','USB-021',2,140,['Condutor']],
+ ['Sd BM Lima','Guarita','Guarita',1,158,['Guarita']],['Sd BM Ramos','Socorrista','USB-021',4,132,['Socorrista','Condutor']],['Sd BM Nunes','Combatente','ABT-005',3,150,['Combatente','Socorrista']],
+ ['Cb BM Teles','Guarita','Guarita',5,146,['Guarita']],['Sgt BM Viana','Chefe de guarnição','ABT-005',2,154,['Chefe de guarnição']],['Sd BM Prado','Combatente','USB-021',5,138,['Combatente','Socorrista']]];
 const dias=m=>[m[3],m[3]+5,m[3]+10];
 const AFAST={'Sd BM Barros':[1,15]};
 const afast=(n,d)=>{const a=AFAST[n];return a&&d>=a[0]&&d<=a[1]};
@@ -641,7 +641,7 @@ function prev(it){if(!it)return '';const m=it.m;
  return ''}
 function vazio(){const fu=dias(MIL[4]).filter(d=>d>=HOJE).length;
  return `<div class="vazio"><span class="r">Boa noite · terça, 01/12</span><h3>2 coisas pedem você hoje</h3>
- <div class="hoje18" style="width:100%"><button class="it" data-q="sabado">${'<span class="ib cr">'+ic('alerta')+'</span>'}<span class="tx"><b>Cobrir ${fu} furos da UR-03</b><small>Barros afastado até 15/12</small></span>${mini15(MIL[4])}</button>
+ <div class="hoje18" style="width:100%"><button class="it" data-q="sabado">${'<span class="ib cr">'+ic('alerta')+'</span>'}<span class="tx"><b>Cobrir ${fu} furos da USB-021</b><small>Barros afastado até 15/12</small></span>${mini15(MIL[4])}</button>
  <button class="it" data-q="gerar">${'<span class="ib br">'+ic('escala')+'</span>'}<span class="tx"><b>Gerar escala do ciclo 2</b><small>prazo em 4 dias</small></span></button></div>
  <span class="r">Recentes</span><div class="chps">${['rocha','sábado','ciclo 2','afastar ro'].map(q=>`<button class="chp" data-q="${q}">${ic('hist','s')}${q}</button>`).join('')}</div>
  <span class="r">Ir para</span><div class="ir" style="width:100%">${TELAS.slice(0,6).map(t=>`<button data-q="${norm(t[1])}">${ic(t[2])}${t[1]}</button>`).join('')}</div></div>`}

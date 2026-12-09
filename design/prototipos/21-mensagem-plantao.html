@@ -512,14 +512,14 @@ function fecha(){$('#gav').classList.remove('on');$('#veu').classList.remove('on
 const cab=(ey,tit)=>`<div class="gh"><div><span class="r">${ey}</span><h2>${tit}</h2></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>`;
 /* ---------- dados fictícios ---------- */
 const AGORA='22:23';
-const POOL=[['ABT-12',[['Chefe de guarnição',['1º Sgt BM Lima','2º Sgt BM Teixeira','2º Sgt BM Prado']],['Condutor',['3º Sgt BM Souza','Cb BM Rocha','Cb BM Braga']],['Combatente',['Sd BM Reis','Sd BM Nunes','Sd BM Dias']],['Socorrista',['Sd BM Costa','Sd BM Lopes','Sd BM Freitas']]]],
- ['UR-03',[['Condutor',['Cb BM Melo','Cb BM Silveira','Cb BM Cunha']],['Socorrista',['Sd BM Teles','Sd BM Gomes','Sd BM Barros']]]],
+const POOL=[['ABT-005',[['Chefe de guarnição',['1º Sgt BM Lima','2º Sgt BM Teixeira','2º Sgt BM Prado']],['Condutor',['3º Sgt BM Souza','Cb BM Rocha','Cb BM Braga']],['Combatente',['Sd BM Reis','Sd BM Nunes','Sd BM Dias']],['Socorrista',['Sd BM Costa','Sd BM Lopes','Sd BM Freitas']]]],
+ ['USB-021',[['Condutor',['Cb BM Melo','Cb BM Silveira','Cb BM Cunha']],['Socorrista',['Sd BM Teles','Sd BM Gomes','Sd BM Barros']]]],
  ['Rádio',[['Rádio-operador',['Sd BM Vaz','Sd BM Moura','Sd BM Lacerda']]]],['Guarita',[['Sentinela',['Sd BM Almeida','Sd BM Pires','Sd BM Ramos']]]]];
 const SOB=['Sd BM Barros','Sd BM Freitas','Sd BM Dias'];
 const DSEM=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],DSEMX=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const dd2=n=>String(n).padStart(2,'0');
 const wd=d=>new Date(2026,11,d).getDay();
-const TROCA={'02|ABT-12|Condutor':['Cb BM Cunha','Cb BM Rocha']};
+const TROCA={'02|ABT-005|Condutor':['Cb BM Cunha','Cb BM Rocha']};
 const curto=n=>n.replace(/^\d+º /,'').replace(' BM','');
 function dia(d){return POOL.map(([g,S])=>[g,S.map(([f,L])=>{const base=L[(d-1)%3],t=TROCA[`${dd2(d)}|${g}|${f}`];return {f,n:t?t[0]:base,sub:t?t[1]:null}})])}
 const PER={prox:['Próximo plantão',2,2],d3:['3 dias',2,4],sem:['Semana',2,8],cic:['Ciclo 1',2,15]};
@@ -529,7 +529,7 @@ let E=novoEstado(),snap=null;
 const UI={sim:'atrasado',semMud:false,dig:true,an:true};
 /* ---------- texto da mensagem ---------- */
 function texto(){const [,a,b]=PER[E.per],I=E.inc,L=[];
- if(a===b){const d=a,D=dia(d);L.push(`*Plantão de ${DSEMX[wd(d)]}, ${dd2(d)}/12 · 08:00 → 08:00*`,`Xerife do dia: ${D[0][1][0].n}`,'');
+ if(a===b){const d=a,D=dia(d);L.push(`*Plantão de ${DSEMX[wd(d)]}, ${dd2(d)}/12 · 08:00 → 08:00*`,`Adjunto do oficial: ${D[0][1][0].n}`,'');
   if(I.gu)D.forEach(([g,S])=>{L.push(`*${g}*`);S.forEach(s=>L.push(`• ${s.n} (${s.f.toLowerCase()}${s.sub&&!UI.semMud?`, no lugar do ${s.sub}`:''})`));L.push('')});
   if(I.qh)L.push('*Quarto de hora:* diurno 08:00–00:00 e noturno 00:00–08:00, cada um no app. Trocas até 10:00.');
   if(I.sa)L.push(`*Sobreaviso:* ${SOB[(d-1)%3]}`);
@@ -550,10 +550,10 @@ function etapas(){const env=E.enviada,at=UI.sim==='atrasado'&&!env;
 function titulo(){if(E.enviada)return [`Enviada às ${E.enviada}. ${E.lidos} de ${E.total} já viram no app`,`Os outros ${E.total-E.lidos} ficam sabendo pelo grupo.`];
  const per=E.per==='prox'?'de amanhã':`de ${PER[E.per][0].toLowerCase()}`;
  if(UI.semMud)return [`A mensagem ${per} está pronta, sem mudanças`,'Ela repete a escala divulgada.'];
- return [`A mensagem ${per} está pronta, com 1 mudança`,`Cunha cobre Rocha no ABT-12. ${E.total-E.lidos} militares ainda não abriram o app e só vão saber pelo grupo.`]}
+ return [`A mensagem ${per} está pronta, com 1 mudança`,`Cunha cobre Rocha no ABT-005. ${E.total-E.lidos} militares ainda não abriram o app e só vão saber pelo grupo.`]}
 function rTopo(){const [t,s]=titulo();return `<section class="c hero21 entra"><div><span class="r">Quarta, 02/12 · plantão de amanhã</span><h2>${t}</h2><span class="small">${s}</span></div>${etapas()}</section>`}
 function rMud(){if(UI.semMud)return `<div class="mud vazio">${ic('check','s')}<span>Nada mudou desde a mensagem de ontem.</span></div>`;
- return `<div class="mud"><span class="mud-q">${ic('troca','s')}</span><div class="mud-p"><span class="pes sai">${av('Cb BM Rocha')}<span><b>Rocha</b><small>afastado</small></span></span><span class="mud-ar">→</span><span class="pes ent">${av('Cb BM Cunha')}<span><b>Cunha</b><small>assume</small></span></span></div><span class="chp">ABT-12 · condutor</span></div>`}
+ return `<div class="mud"><span class="mud-q">${ic('troca','s')}</span><div class="mud-p"><span class="pes sai">${av('Cb BM Rocha')}<span><b>Rocha</b><small>afastado</small></span></span><span class="mud-ar">→</span><span class="pes ent">${av('Cb BM Cunha')}<span><b>Cunha</b><small>assume</small></span></span></div><span class="chp">ABT-005 · condutor</span></div>`}
 function rCtrl(){return `<div class="c ctrl entra" style="--d:.08s"><span class="r">O que a mensagem cobre</span>
  <div class="seg3" role="radiogroup">${Object.entries(PER).map(([k,v])=>`<button class="${E.per===k?'on':''}" data-per="${k}" role="radio" aria-checked="${E.per===k}"><b>${v[0]}</b><small>${v[1]===v[2]?'02/12':`${dd2(v[1])}–${dd2(v[2])}/12`}</small></button>`).join('')}</div>
  <span class="r">Incluir</span><div class="incs">${INC.map(([k,t,i])=>`<button class="inc ${E.inc[k]?'on':''}" data-inc="${k}" aria-pressed="${!!E.inc[k]}">${ic(i,'s')}${t}${E.inc[k]?ic('check','s'):''}</button>`).join('')}</div>
