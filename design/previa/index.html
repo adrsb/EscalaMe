@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prévia do EscalaMe</title>
+<meta name="claude:search" content="Prévia navegável de todas as telas do EscalaMe, app de escala de serviço de bombeiros militares. Um menu lateral agrupa as telas por área; cada uma abre ao lado no formato de computador ou de celular, no tema escuro ou claro, marcada como nova, aprovada ou versão anterior.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE work: prévia do app inteiro para o Adrian revisar (design system Brasa do EscalaMe)
+   IDEA o próprio app, com um menu de bastidor: cada tela abre como abriria de verdade
+   PICTURE a tela escolhida ocupa o palco; no início, um anel com quantas telas já estão no padrão novo
+   COLOUR carvão + laranja brasa; verde só para aprovada; cinza para versão anterior
+   LAYOUT menu à esquerda, palco à direita; celular: menu em gaveta, palco em tela cheia */
+:root{color-scheme:dark;--fundo:#121013;--cartao:#1d1a1e;--cartao2:#242026;--linha:#2f2a30;--tinta:#f4eff1;--suave:#b5aab0;--carvao:#09080a;--brasa:#f06e28;--brasa-t:#ff8f52;--brasa-s:#3a1c0c;--ok:#5cc48a;--ok-s:#14301f;--sobre:#1d0d04}
+:root[data-tema="claro"]{color-scheme:light;--fundo:#f6f2f0;--cartao:#fff;--cartao2:#f1ebe8;--linha:#e4dcd8;--tinta:#1d1a1e;--suave:#6b5f66;--carvao:#1d1a1e;--brasa:#cc500d;--brasa-t:#9e3d08;--brasa-s:#fde6da;--ok:#1f7345;--ok-s:#dff3e6;--sobre:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:300px minmax(0,1fr);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}
+aside{background:var(--carvao);color:#f4eff1;display:flex;flex-direction:column;height:100vh;border-right:1px solid var(--linha)}
+.marca{display:flex;gap:10px;align-items:center;padding:18px 18px 10px;font:700 18px Sora,sans-serif}.marca svg{width:30px;height:30px}.marca em{font-style:normal;color:#f06e28}
+.marca small{display:block;font:500 11.5px Inter,sans-serif;color:#b5aab0}
+.busca{margin:6px 14px 8px;padding:10px 12px;border-radius:12px;border:1px solid #2f2a30;background:#1d1a1e;color:#f4eff1;font:500 14px Inter,sans-serif;width:calc(100% - 28px)}
+nav{overflow-y:auto;padding:0 8px 16px;flex:1}
+.gr{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8d8188;padding:14px 10px 4px}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:7px 10px;border-radius:12px;text-align:left;color:#d9d0d4;font-size:13.5px}
+.it:hover{background:#1d1a1e}.it.on{background:#3a1c0c;color:#fff}
+.it .n{font:500 11px "JetBrains Mono",monospace;color:#8d8188}.it.on .n{color:#ff8f52}
+.it .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{width:8px;height:8px;border-radius:50%;background:#4a4349}.st.nova{background:#f06e28}.st.ok{background:#5cc48a}.st.v2{background:none;outline:1.5px dashed #6b5f66;outline-offset:-1.5px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;padding:10px 18px 16px;border-top:1px solid #2f2a30;font-size:11.5px;color:#b5aab0}.leg span{display:inline-flex;gap:6px;align-items:center}
+main{display:flex;flex-direction:column;height:100vh}
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--linha);background:var(--fundo)}
+.barra h1{margin:0;font:600 19px/1.2 Sora,sans-serif;flex:1 1 200px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.barra h1 .n{font:500 13px "JetBrains Mono",monospace;color:var(--suave)}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:999px;font:600 11.5px Inter,sans-serif;background:var(--cartao2);color:var(--suave)}
+.chip.nova{background:var(--brasa-s);color:var(--brasa-t)}.chip.ok{background:var(--ok-s);color:var(--ok)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--cartao2);border:1px solid var(--linha)}
+.seg button{padding:7px 13px;border-radius:999px;font:600 12.5px Inter,sans-serif;color:var(--suave);min-height:34px}.seg button.on{background:var(--cartao);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.bt{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cartao);border:1px solid var(--linha)}
+.bt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu-b{display:none}
+.palco{flex:1;overflow:auto;position:relative;background:var(--cartao2)}
+.palco.pc iframe.vivo{width:100%;height:100%;border:0;display:block;background:var(--fundo)}
+.esc{transform-origin:0 0;position:absolute;left:0;top:0}.esc iframe{width:1440px;height:900px;border:0;display:block}
+.fone{margin:24px auto;width:414px;height:868px;border-radius:52px;border:12px solid var(--carvao);overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);background:var(--fundo)}
+.fone iframe{width:390px;height:844px;border:0;display:block}
+.aviso{position:sticky;top:0;z-index:2;display:flex;gap:10px;align-items:center;padding:8px 18px;font-size:12.5px;background:var(--cartao);border-bottom:1px solid var(--linha);color:var(--suave)}
+.aviso b{color:var(--tinta)}
+/* início */
+.ini{max-width:1080px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px);display:flex;flex-direction:column;gap:24px}
+.ini-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.ini-h svg{width:150px;height:150px}.ini-h circle{fill:none;stroke-width:12}.ini-h .b{stroke:var(--linha)}.ini-h .f{stroke:var(--brasa);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;animation:anel 1s cubic-bezier(.2,.8,.2,1) both}.ini-h .a{stroke:var(--ok);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+@keyframes anel{from{stroke-dasharray:0 999}}
+.ini-h text{font:700 30px Sora,sans-serif;fill:var(--tinta);text-anchor:middle}.ini-h text.s{font:500 11px Inter,sans-serif;fill:var(--suave)}
+.ini h2{margin:0 0 8px;font:700 clamp(24px,3.2vw,34px)/1.12 Sora,sans-serif;text-wrap:balance}
+.ini p{margin:0;color:var(--suave);max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--cartao);border:1px solid var(--linha);text-align:left}
+.card b{font:600 15px Sora,sans-serif}.card .pts{display:flex;gap:4px;flex-wrap:wrap}.card .pts i{width:10px;height:10px;border-radius:3px;background:var(--linha)}.card .pts i.nova{background:var(--brasa)}.card .pts i.ok{background:var(--ok)}
+.card small{color:var(--suave);font-size:12.5px}
+.card:hover{border-color:var(--brasa)}
+.passo{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:11px 18px;border-radius:999px;background:var(--brasa);color:var(--sobre);font:600 14px Inter,sans-serif;min-height:44px}
+.btn.s{background:var(--cartao);color:var(--tinta);border:1px solid var(--linha)}
+.veu{display:none}
+@media (max-width:860px){
+ body{grid-template-columns:1fr}
+ aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:20;transform:translateX(-105%);transition:transform .3s}
+ body.menu aside{transform:none}body.menu .veu{display:block;position:fixed;inset:0;z-index:19;background:rgba(0,0,0,.5)}
+ .menu-b{display:grid}.so-pc{display:none}
+ .barra{padding:10px 12px}.barra h1{font-size:16px;flex-basis:100%;order:-1}
+ .fone{margin:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none}.fone iframe{width:100%;height:100%}
+ .ini-h{grid-template-columns:1fr;justify-items:start}.ini-h svg{width:120px;height:120px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<aside aria-label="Telas">
+ <div class="marca"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="10" fill="#1d1a1e" stroke="#f06e28" stroke-width="1.5"/><path d="M16 16V7.5" stroke="#f06e28" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg><div>Escala<em>Me</em><small>Prévia do aplicativo</small></div></div>
+ <input class="busca" id="busca" placeholder="Buscar tela ou número" aria-label="Buscar tela">
+ <nav id="nav"></nav>
+ <div class="leg"><span><i class="st ok"></i>aprovada</span><span><i class="st nova"></i>nova, para revisar</span><span><i class="st"></i>versão anterior</span><span><i class="st v2"></i>v2</span></div>
+</aside>
+<div class="veu" id="veu"></div>
+<main>
+ <div class="barra">
+  <button class="bt menu-b" id="menuB" aria-label="Abrir menu de telas"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <h1 id="tit"></h1>
+  <button class="bt" id="ant" aria-label="Tela anterior"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="bt" id="prox" aria-label="Próxima tela"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="seg so-pc" role="group" aria-label="Aparelho"><button data-d="pc">Computador</button><button data-d="cel">Celular</button></div>
+  <div class="seg" role="group" aria-label="Tema"><button data-t="escuro">Escuro</button><button data-t="claro">Claro</button></div>
+ </div>
+ <div class="palco" id="palco"></div>
+</main>
+<script>
+{
+/* número, nome, grupo, situação (ok | nova | ant | v2), arquivo novo (telas/..) ou id da versão anterior */
+const G=[['Acesso',[['01','Entrar e primeiro acesso','ok','telas/01.html']]],
+ ['Escalante · dia a dia',[['03','Painel do escalante','nova','telas/03.html#painel'],['44','Dia de serviço','nova','telas/03.html#dia-01'],['45','Pendências','nova','telas/03.html#pendencias-furos'],['18','Busca rápida','nova','telas/18.html'],['21','Mensagem do plantão','nova','telas/21.html'],['19','Quem pode cobrir','ant','19-quem-pode-cobrir'],['20','Passagem de serviço','ant','20-passagem-servico'],['36','Divulgação e leitura','ant','36-divulgacao-leitura']]],
+ ['Escala',[['05','Escala do ciclo','ant','05-escala-ciclo-v2'],['06','Gerar escala','ant','06-gerar-escala'],['39','Por que o gerador escolheu','ant','39-explicacao-gerador'],['40','Versões e rascunho','ant','40-versoes-rascunho'],['07','Histórico de gerações','ant','07-historico-geracoes'],['26','Simulação','ant','26-simulacao'],['41','Documento da escala','ant','41-documento-escala'],['16','Exportar escala','nova','telas/16.html'],['08','Sobreaviso','ant','08-sobreaviso'],['09','Quarto de hora','ant','09-quarto-de-hora-v2'],['28','Escala extra','ant','28-escala-extra'],['22','Permuta','ant','22-troca-plantao'],['37','Impedimentos','ant','37-impedimentos'],['23','Preferências e disponibilidade','ant','23-disponibilidade']]],
+ ['Militares e horas',[['10','Militares','ant','10-militares'],['11','Perfil do militar','ant','11-perfil-militar'],['12','Afastamento','ant','12-afastamento-atestado'],['30','Banco de horas','ant','30-banco-horas'],['24','Relatório mensal','ant','24-relatorio-mensal'],['33','Análises','ant','33-analises']]],
+ ['App do militar',[['04','Painel do militar','nova','telas/04.html'],['32','Avisos e aplicativo','nova','telas/32.html'],['35','Histórico pessoal','ant','35-historico-pessoal']]],
+ ['Configurações',[['13','Setores de serviço','nova','telas/13.html'],['14','Parâmetros da unidade','ant','14-config-unidade'],['25','Regras da escala','ant','25-regras-escala'],['27','Expediente','ant','27-expediente'],['38','Feriados e recesso','nova','telas/38.html'],['31','Acessos e perfis','ant','31-acessos'],['43','Organograma','ant','43-organograma'],['34','Implantação','ant','34-implantacao'],['15','Histórico de alterações','ant','15-historico']]],
+ ['Versão 2',[['29','Pedido de apoio','v2','29-pedido-apoio']]]];
+const L=G.flatMap(([g,ts])=>ts.map(t=>({n:t[0],nome:t[1],st:t[2],src:t[3],g})));
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let tema='escuro',dev=innerWidth<860?'cel':'pc',q='';
+try{tema=localStorage.getItem('em-tema')||'escuro';dev=localStorage.getItem('pv-dev')||dev}catch(e){}
+if(innerWidth<860)dev='cel';
+const ROT={ok:'aprovada',nova:'nova, para revisar',ant:'versão anterior',v2:'fica para a v2'};
+const cur=()=>L.find(t=>'t'+t.n===location.hash.slice(1));
+function nav(){const c=cur();$('#nav').innerHTML=`<button class="it ${c?'':'on'}" data-go="inicio"><span class="n">··</span><span class="tx">Início da prévia</span><span></span></button>`+G.map(([g,ts])=>{const f=ts.filter(t=>!q||(t[0]+' '+t[1]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q));
+ return f.length?`<div class="gr">${esc(g)}</div>`+f.map(t=>`<button class="it ${c&&c.n===t[0]?'on':''}" data-go="t${t[0]}" ${c&&c.n===t[0]?'aria-current="page"':''}><span class="n">${t[0]}</span><span class="tx">${esc(t[1])}</span><i class="st ${t[2]==='ant'?'':t[2]}" title="${ROT[t[2]]}"></i></button>`).join(''):''}).join('')}
+function inicio(){const tot=L.length,ok=L.filter(t=>t.st==='ok').length,nv=L.filter(t=>t.st==='nova').length,C=2*Math.PI*62;
+ $('#tit').innerHTML='Início da prévia';
+ $('#palco').className='palco';$('#palco').innerHTML=`<div class="ini"><div class="ini-h"><svg viewBox="0 0 150 150" role="img" aria-label="${ok+nv} de ${tot} telas no padrão novo"><circle cx="75" cy="75" r="62" class="b"/><circle cx="75" cy="75" r="62" class="f" stroke-dasharray="${(C*(ok+nv)/tot).toFixed(1)} ${C.toFixed(1)}"/><circle cx="75" cy="75" r="62" class="a" stroke-dasharray="${(C*ok/tot).toFixed(1)} ${C.toFixed(1)}"/><text x="75" y="82">${ok+nv}/${tot}</text><text x="75" y="102" class="s">no padrão novo</text></svg>
+ <div><h2>O app inteiro em um lugar: ${tot} telas, ${ok+nv} já no padrão visual novo</h2><p>Escolha uma tela no menu ou use as setas para passar uma por uma. Cada tela abre como no app, no computador ou no celular, no tema escuro ou claro. As marcadas como versão anterior ainda usam o desenho antigo e serão refeitas no padrão novo depois da sua revisão.</p></div></div>
+ <div class="passo"><button class="btn" data-go="t${L[0].n}">Começar pela primeira tela</button><button class="btn s" data-go="t${(L.find(t=>t.st==='nova')||L[0]).n}">Ir direto às telas novas</button></div>
+ <div class="cards">${G.map(([g,ts])=>`<button class="card" data-go="t${ts[0][0]}"><b>${esc(g)}</b><span class="pts">${ts.map(t=>`<i class="${t[2]==='ant'||t[2]==='v2'?'':t[2]}" title="${t[0]} ${esc(t[1])}"></i>`).join('')}</span><small>${ts.length} ${ts.length>1?'telas':'tela'} · ${ts.filter(t=>t[2]!=='ant'&&t[2]!=='v2').length} no padrão novo</small></button>`).join('')}</div></div>`}
+function tela(t){const novo=t.src.startsWith('telas/');
+ $('#tit').innerHTML=`<span class="n">${t.n}</span>${esc(t.nome)}<span class="chip ${t.st==='ant'?'':t.st}">${ROT[t.st]}</span>`;
+ const p=$('#palco'),d=innerWidth<860?'cel':dev;p.className='palco '+d;
+ const src=novo?t.src:`antigas/tela.html#${t.src}/${tema}/${d}`;
+ const avs=novo?'':`<div class="aviso"><span>Desenho anterior, ainda sem interação. Será refeito no padrão novo.</span></div>`;
+ if(d==='cel'){p.innerHTML=avs+`<div class="fone"><iframe title="${esc(t.nome)}" src="${src}"></iframe></div>`;return}
+ if(novo){p.innerHTML=`<iframe class="vivo" title="${esc(t.nome)}" src="${src}"></iframe>`;return}
+ p.innerHTML=avs+`<div style="position:relative" id="caixa"><div class="esc" id="esc"><iframe title="${esc(t.nome)}" src="${src}"></iframe></div></div>`;escala()}
+function escala(){const e=$('#esc');if(!e)return;const w=$('#palco').clientWidth,s=Math.min(1,w/1440);e.style.transform=`scale(${s})`;$('#caixa').style.height=900*s+'px'}
+function mostra(){nav();const t=cur();t?tela(t):inicio();document.querySelectorAll('[data-d]').forEach(b=>b.classList.toggle('on',b.dataset.d===dev));document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tema));document.documentElement.dataset.tema=tema;document.body.classList.remove('menu');
+ const on=$('.it.on');on&&on.scrollIntoView({block:'nearest'})}
+function vai(k){const t=cur(),i=t?L.indexOf(t):-1,j=Math.max(0,Math.min(L.length-1,i+k));location.hash='t'+L[j].n}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-d],[data-t]');if(!b)return;
+ if(b.dataset.go){location.hash=b.dataset.go;return}
+ if(b.dataset.d){dev=b.dataset.d;try{localStorage.setItem('pv-dev',dev)}catch(x){}mostra();return}
+ if(b.dataset.t){tema=b.dataset.t;try{localStorage.setItem('em-tema',tema)}catch(x){}mostra()}});
+$('#ant').onclick=()=>vai(-1);$('#prox').onclick=()=>vai(1);
+$('#menuB').onclick=()=>document.body.classList.add('menu');$('#veu').onclick=()=>document.body.classList.remove('menu');
+$('#busca').addEventListener('input',e=>{q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();nav()});
+document.addEventListener('keydown',e=>{if(/INPUT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')vai(1);if(e.key==='ArrowLeft')vai(-1)});
+addEventListener('hashchange',mostra);const ro=new ResizeObserver(escala);ro.observe($('#palco'));
+mostra();
+}
+</script></body></html>
