@@ -13,3 +13,11 @@ Usa os cinco rótulos padrão: `needs-triage`, `needs-info`, `ready-for-agent`, 
 ### Domain docs
 
 Single-context: um `CONTEXT.md` e `docs/adr/` na raiz do repositório. See `docs/agents/domain.md`.
+
+## Princípios de interface (Adrian, 10/12/2026)
+
+- O mais intuitivo e fácil de usar possível.
+- Visual, mas limpo: extremamente bonito e sofisticado.
+- Nada desnecessário ou redundante; cada área mostra só o que é dela (Configurações = só ajustes).
+- Sempre que ajudar, gráficos ou diagramas apropriados, sem prejudicar a intuição e a facilidade de uso.
+- Storytelling nas telas de acompanhamento: título que já dá a conclusão e o que acontece depois.
