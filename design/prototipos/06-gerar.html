@@ -1,0 +1,57 @@
+<title>EscalaMe Gerar escala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 06, gerar a escala do ciclo (escalante)
+   IDEA uma faixa dos dias do ciclo mostra o que fica travado e o que o gerador vai mexer; depois, as etapas acendem
+   PICTURE dias passados com cadeado, ajustes manuais com alfinete, dias livres; etapas em sequência e resultado em anéis
+   LAYOUT computador: configuração à esquerda, faixa e resultado à direita; celular: uma coluna */
+.dz{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
+.dz i{height:46px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 10.5px var(--m);font-style:normal;background:var(--brasa-s);color:var(--brasa-t)}
+.dz i.pas{background:var(--cartao2);color:var(--suave)}.dz i.aj{background:var(--noite-s);color:var(--noite-t)}.dz i .i{width:12px;height:12px}
+.dz i.nv{background:var(--brasa);color:#fff}
+.an .dz i.nv{animation:pingaK .35s both;animation-delay:calc(var(--i)*.05s)}@keyframes pingaK{from{transform:scale(.5);opacity:.2}}
+.et{display:flex;flex-direction:column;gap:6px}
+.et div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--cartao2);font-size:12.5px}
+.et .bo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cartao);color:var(--suave)}
+.et div.ok .bo{background:var(--ok-s);color:var(--ok)}.et div.vai .bo{background:var(--brasa);color:#fff;animation:giraK 1s linear infinite}
+@keyframes giraK{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.et div.vai .bo{animation:none}}
+.ops{display:flex;flex-direction:column;gap:8px}.ops .op2{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.md2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.md2 button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--cartao2);border:1.5px solid transparent;text-align:left;font:600 13px var(--t);color:var(--tinta)}
+.md2 button small{font:500 11px var(--t);color:var(--suave)}.md2 button.on{border-color:var(--brasa);background:var(--brasa-s)}
+@media (max-width:760px){.dz{grid-template-columns:repeat(8,minmax(0,1fr))}.md2{grid-template-columns:1fr}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const HOJE=1,AJ=[5,9,12];
+const ETP=['Regras rígidas e impedimentos','Composição de cada guarnição','Faixa de horas de cada militar','Equilíbrio (noturnos, fins de semana)','Preferências','Sobreaviso e quarto de hora'];
+let tm=null;
+boot({titulo:'Gerar escala',nav:1,tab:1,
+ novo:()=>({modo:'mantem',rot:1,fds:1,setr:0,flex:1,sob:1,qh:1,fase:-1,res:null}),
+ tela(){const m=E.modo,livres=15-HOJE-(m==='mantem'?AJ.length:0);
+  const tit=E.res?`Geração nº 5 pronta: <em class="ok">${E.res.cob}% de cobertura</em>, ${E.res.pref}% das preferências e ${pl(E.res.al,'alerta')}`:E.fase>=0?`Gerando… <em class="br">${ETP[Math.min(E.fase,ETP.length-1)].toLowerCase()}</em>`:`Gerar de 02 a 15/12 ${m==='mantem'?`mantém seus <em class="br">${AJ.length} ajustes</em>`:'<em class="am">descarta os ajustes</em>'}; dias passados não mudam`;
+  return `${hero('Ciclo 1 · 01 a 15/12 · rascunho',tit,
+   chip(`${livres} dias para gerar`,'raio','br')+chip(`hoje e antes: travados`,'cadeado','')+chip('a geração atual fica guardada','hist','ok'),
+   E.res?anel(E.res.cob,100,'ok',E.res.cob+'%','cobertura'):anel(Math.max(0,E.fase),ETP.length,'br',`${Math.max(0,E.fase)}/${ETP.length}`,'etapas'))}
+  <div class="g2">
+  <div style="display:flex;flex-direction:column;gap:16px">
+  ${cartao('O que fazer com os ajustes',`<div class="md2"><button class="${m==='mantem'?'on':''}" data-x="modo:mantem">${ic('lapis','s')}Manter meus ${AJ.length} ajustes<small>refaz só o resto</small></button><button class="${m==='zero'?'on':''}" data-x="modo:zero">${ic('volta','s')}Refazer do início<small>a partir de amanhã</small></button></div>`,.06)}
+  ${cartao('Distribuição neste ciclo',`<div class="ops">${[['rot','Plantões rotativos (não fixos pelo regime)'],['fds','Rodízio de fins de semana'],['setr','Rodízio entre setores'],['flex','Alocação flexível (dobra com folga equivalente)']].map(([k,t])=>`<div class="op2"><span>${t}</span>${tg('t:'+k,E[k],t)}</div>`).join('')}</div>
+   <span class="r">Também gerar</span><div class="ops">${[['sob','Sobreaviso (do ciclo 2)'],['qh','Quarto de hora']].map(([k,t])=>`<div class="op2"><span>${t}</span>${tg('t:'+k,E[k],t)}</div>`).join('')}</div>
+   <small style="color:var(--suave);font-size:12px">Mudar aqui vale só para este ciclo. Para todos, use Regras da escala.</small>`,.1)}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+  ${cartao('Dias do ciclo',`<div class="dz">${Array.from({length:15},(_,d)=>{const n=d+1,pas=n<=HOJE,aj=m==='mantem'&&AJ.includes(n);return `<i class="${pas?'pas':aj?'aj':E.res?'nv':''}" style="--i:${d}">${dd(n)}${pas?ic('cadeado'):aj?ic('lapis'):E.res?ic('check'):''}</i>`}).join('')}</div>
+   ${leg([['var(--cartao2)','travado'],['var(--noite-s)','ajuste mantido'],['var(--brasa-s)','o gerador refaz']])}`,.08)}
+  ${cartao(E.res?'Resultado':'Etapas',`<div class="et">${ETP.map((t,i)=>`<div class="${E.fase>i||E.res?'ok':E.fase===i?'vai':''}"><span class="bo">${E.fase>i||E.res?ic('check','s'):i+1}</span><span>${t}</span><small style="color:var(--suave);font:500 11px var(--m)">${E.fase>i||E.res?['0 quebras','28/28 vagas','41 de 42 na faixa','diferença ≤ 1','81% atendidas','pronto'][i]:''}</small></div>`).join('')}</div>
+   ${E.res?dep('<b>Depois:</b> a nº 5 vira o rascunho em uso; a nº 4 continua em Gerações e você compara as duas.')+`<div class="rowx"><a class="btn br" href="#">${ic('escala','s')}Ver escala</a><button class="btn" data-a="soon:pq">${ic('info','s')}Por que assim?</button><button class="btn" data-x="reset">${ic('volta','s')}Gerar de novo</button></div>`:`<div class="rowx"><button class="btn br" data-x="gera" ${E.fase>=0?'disabled':''}>${ic('raio','s')}Gerar escala</button></div>`}`,.12)}
+  </div></div>`},
+ x(k,p){if(k==='modo'){E.modo=p;render()}if(k==='t'){E[p]=E[p]?0:1;render()}
+  if(k==='gera'){E.fase=0;render();clearInterval(tm);tm=setInterval(()=>{E.fase++;if(E.fase>=ETP.length){clearInterval(tm);E.res={cob:100,pref:81,al:1};UI.an=true;render();setTimeout(()=>UI.an=false,900);toast('Geração nº 5 pronta.',false)}else render()},450)}
+  if(k==='reset'){E.fase=-1;E.res=null;render()}},
+ sims:[]});
+}
+</script>

@@ -1,0 +1,52 @@
+<title>EscalaMe Simular mudança</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 26, simular uma mudança antes de aplicar (escalante)
+   IDEA uma balança do antes e depois: cada indicador mostra para onde a mudança empurra
+   PICTURE opções lado a lado com nota, barras de antes → depois por indicador, semana dos dois militares
+   LAYOUT computador: opções à esquerda, efeito à direita; celular: uma coluna */
+.opc{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--cartao2);border:1.5px solid transparent;width:100%;text-align:left;color:var(--tinta)}
+.opc.on{border-color:var(--brasa)}.opc.no{opacity:.5}.opc .av-m{width:34px;height:34px;font-size:11px}.opc b{font:600 13px var(--t);display:block}.opc small{font:500 11px var(--t);color:var(--suave)}
+.ef{display:grid;grid-template-columns:140px minmax(0,1fr) 90px;gap:10px;align-items:center;font-size:12.5px}
+.ef .bb{position:relative;height:22px;border-radius:8px;background:var(--cartao2)}
+.ef .bb .a{position:absolute;top:4px;bottom:4px;left:0;border-radius:6px;background:var(--suave);opacity:.35}
+.ef .bb .d{position:absolute;top:8px;bottom:8px;left:0;border-radius:4px;background:var(--ok);transition:width .5s}.ef .bb .d.pi{background:var(--crit)}.ef .bb .d.ig{background:var(--suave)}
+.ef span:last-child{font:500 11.5px var(--m);text-align:right}
+.wk{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));gap:3px;align-items:center;font-size:12px}
+.wk small{font:500 10px var(--m);color:var(--suave);text-align:center}.wk i{height:28px;border-radius:7px;background:var(--cartao2);display:grid;place-items:center;font:700 10px var(--m);font-style:normal}
+.wk i.o{background:var(--brasa);color:#fff}.wk i.sai{background:none;border:2px dashed var(--crit);color:var(--crit)}.wk i.ent{background:var(--ok);color:#06210f}
+@media (max-width:760px){.ef{grid-template-columns:100px minmax(0,1fr) 74px}.wk{grid-template-columns:70px repeat(7,minmax(0,1fr))}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* indicador, antes, depois por opção, melhor=maior? , máximo da escala */
+const IND=[['Cobertura do dia',[100,100,100,92],true,100,'%'],['Alertas no ciclo',[2,2,3,2],false,6,''],['Fora da faixa',[0,0,1,0],false,4,''],['Fins de semana',[3,3,4,3],false,6,''],['Dobras no ciclo',[0,0,0,0],false,4,'']];
+const OP=[{n:'Sd BM Teles',s:'0 alertas novos · equidade mantida',v:1,ok:1},{n:'Sd BM Pires',s:'passa da faixa · fim de semana a mais',v:2,ok:1},{n:'Sd BM Lopes',s:'não pode · férias',v:3,ok:0}];
+const SEM=['Ter 01','Qua 02','Qui 03','Sex 04','Sáb 05','Dom 06','Seg 07'];
+boot({titulo:'Simular mudança',nav:1,tab:1,
+ novo:()=>({op:0,ap:false}),
+ tela(){const o=OP[E.op],v=o.v;
+  const piora=IND.filter(([,x,m])=>m!==null&&(m?x[v]<x[0]:x[v]>x[0])).length;
+  const tit=E.ap?`<em class="ok">Aplicado:</em> ${sob(o.n)} entra no lugar de Nunes na sexta`:!o.ok?`${sob(o.n)} <em class="cr">não pode</em>: está de férias`:piora?`Com ${sob(o.n)}, a escala <em class="am">piora em ${pl(piora,'ponto')}</em>`:`Com ${sob(o.n)}, <em class="ok">nada piora</em>: dá para aplicar`;
+  return `${hero('Ciclo 1 · Sex 04/12 · ABT-005 · Nunes pediu impedimento',tit,
+   chip('o rascunho do ciclo 2 não muda','cadeado','')+chip(`${OP.filter(x=>x.ok).length} opções possíveis`,'check','ok')+chip('nada é salvo até aplicar','info',''),
+   anel(IND.length-piora,IND.length,piora?'am':'ok',`${IND.length-piora}/${IND.length}`,'sem piora'))}
+  <div class="g2 dr">
+  ${cartao('Quem entra no lugar de Nunes',`<div class="lst">${OP.map((x,i)=>`<button class="opc ${E.op===i?'on':''} ${x.ok?'':'no'}" data-x="op:${i}">${av(x.n)}<span><b>${x.n}</b><small>${x.s}</small></span>${i===0?chip('melhor','estrela','ok'):x.ok?'':chip('não pode','x','cr')}</button>`).join('')}</div>
+   <div class="rowx"><button class="btn" data-a="soon:mais">${ic('mais','s')}Somar outra mudança</button></div>`,.06)}
+  ${cartao('Efeito · antes e depois',`${IND.map(([n,x,m,mx,u])=>{const d=x[v]-x[0],c=d===0||m===null?'ig':(m?d>0:d<0)?'':'pi';return `<div class="ef"><b>${n}</b><span class="bb"><span class="a" style="width:${x[0]/mx*100}%"></span><span class="d ${c}" style="width:${x[v]/mx*100}%"></span></span><span>${x[0]}${u} → ${x[v]}${u}</span></div>`}).join('')}
+   ${leg([['color-mix(in srgb,var(--suave) 40%,transparent)','antes'],['var(--ok)','melhora'],['var(--crit)','piora'],['var(--suave)','igual']])}
+   <span class="r">Semana dos dois</span>
+   <div class="wk"><span></span>${SEM.map(d=>`<small>${d}</small>`).join('')}
+    <b>Nunes</b>${SEM.map((_,i)=>`<i class="${i===3?'sai':i===0||i===5?'o':''}">${i===3?'sai':i===0||i===5?'24h':''}</i>`).join('')}
+    <b>${sob(o.n)}</b>${SEM.map((_,i)=>`<i class="${i===3&&o.ok?'ent':(i===1||i===6)?'o':''}">${i===3&&o.ok?'entra':(i===1||i===6)?'24h':''}</i>`).join('')}</div>
+   ${dep(E.ap?'<b>Depois:</b> a escala divulgada ganha a versão 5; Nunes e o substituto foram avisados.':`<b>Depois:</b> aplicando, ${sob(o.n)} recebe o aviso, o impedimento de Nunes é aprovado e a escala ganha uma nova versão.`)}
+   <div class="rowx"><button class="btn br" data-x="ap" ${o.ok&&!E.ap?'':'disabled'}>${ic('check','s')}${E.ap?'Aplicado':'Aplicar'}</button><button class="btn" data-a="soon:desc">${ic('x','s')}Descartar</button></div>`,.1)}
+  </div>`},
+ x(k,p){if(k==='op'&&!E.ap){E.op=+p;render()}if(k==='ap')muda(()=>{E.ap=true},'Mudança aplicada. Escala divulgada na versão 5.')},
+ sims:[]});
+}
+</script>

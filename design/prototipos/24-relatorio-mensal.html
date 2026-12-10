@@ -1,0 +1,55 @@
+<title>EscalaMe Relatório mensal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 24, relatório mensal (escalante, comandante)
+   IDEA uma cascata do previsto ao cumprido: cada degrau é um motivo de diferença
+   PICTURE cascata de horas, pontos dos militares na faixa, selo do visto, envio ao comando
+   LAYOUT computador: cascata larga, depois militares e envio; celular: uma coluna */
+.cq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:220px;align-items:stretch;position:relative}
+.cq .d{position:relative;display:flex;flex-direction:column;align-items:center}
+.cq .d i{position:absolute;left:12%;right:12%;border-radius:6px}.cq .d i.t{background:var(--brasa)}.cq .d i.m{background:var(--crit)}.cq .d i.p{background:var(--ok)}
+.cq .d b{position:absolute;font:600 11.5px var(--m);left:0;right:0;text-align:center}
+.cq .d small{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font:500 11px var(--t);color:var(--suave);line-height:1.2}
+.an .cq .d i{animation:cresceK .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.12s + .1s)}
+.pts{position:relative;height:70px;border-radius:14px;background:var(--cartao2)}
+.pts .fx{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 14%,transparent);border-left:1px dashed var(--ok);border-right:1px dashed var(--ok)}
+.pts i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--tinta)}.pts i.fo{background:var(--crit)}
+.pts small{position:absolute;bottom:-18px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%)}
+.vs{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--cartao2)}.vs .ib{width:40px;height:40px}
+@media (max-width:760px){.cq{gap:4px;height:180px}.cq .d small{font-size:9.5px}.cq .d b{font-size:9.5px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* cascata: previsto, afastamentos, faltas e atrasos, escala extra, sobreaviso acionado, cumprido */
+const CQ=[['Previsto',6552,'t'],['Afastamentos',-312,'m'],['Faltas e atrasos',-26,'m'],['Escala extra',212,'p'],['Sobreaviso acionado',48,'p']];
+const HR=[164,152,148,156,132,160,144,150,158,146,152,170,148,150,140,156,152,144,148,160,138,150,152,146,154,148,150,156,142,148,152,160,146,150,148,154,144,150,152,156,148,150];
+boot({titulo:'Relatório mensal',nav:5,tab:3,
+ novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0}}),
+ tela(){const cum=CQ.reduce((a,c)=>a+c[1],0),mx=6800,mn=6000;
+  let acc=0;const bars=CQ.map(([n,v,c])=>{const a=c==='t'?0:acc;acc+=v;return [n,v,c,a,acc]});bars.push(['Cumprido',cum,'t',0,cum]);
+  const y=v=>(v-mn)/(mx-mn)*100;
+  const fora=HR.filter(h=>h<140||h>160);
+  const tit=`Novembro fechou com <em class="ok">${n1(cum/6552*100)}% do previsto</em>; afastamentos levaram ${-CQ[1][1]}h e a escala extra devolveu ${CQ[3][1]}h`;
+  return `${hero('Relatório de novembro · 1º GBM · gerado sozinho em 01/12 às 08:00',tit,
+   chip('99,1% de cobertura','check','ok')+chip(`${fora.length} fora da faixa`,'alerta',fora.length?'am':'ok')+chip(E.visto?'visto do comandante':'aguarda visto',E.visto?'check':'relogio',E.visto?'ok':'am')+chip('atestado aparece só como afastado','cadeado',''),
+   anel(cum,6552,'ok',`${Math.round(cum/6552*100)}%`,'cumprido'))}
+  ${cartao('Do previsto ao cumprido · horas da unidade',`<div class="cq" role="img" aria-label="Cascata do previsto ao cumprido">${bars.map(([n,v,c,a,b],i)=>{const lo=Math.min(a,b),hi=Math.max(a,b),bot=c==='t'?0:y(lo),top=y(hi);return `<div class="d"><i class="${c}" style="bottom:${c==='t'?0:bot}%;height:${c==='t'?top:Math.max(1.5,top-bot)}%;--i:${i}"></i><b style="bottom:calc(${top}% + 4px)">${c==='t'?v.toLocaleString('pt-BR'):(v>0?'+':'')+v}h</b><small>${n}</small></div>`}).join('')}</div>
+   <div style="height:34px"></div>
+   ${leg([['var(--brasa)','total'],['var(--crit)','tirou horas'],['var(--ok)','somou horas']])}`,.04)}
+  <div class="g2">
+  ${cartao('Horas de cada militar',`<h3>${fora.length?`<em class="am">${pl(fora.length,'militar','militares')}</em> fora da faixa: ${fora.filter(h=>h<140).length} abaixo e ${fora.filter(h=>h>160).length} acima`:'Todos dentro da faixa'}</h3>
+   <div class="pts" role="img" aria-label="Horas de cada militar frente à faixa"><span class="fx" style="left:${(140-120)/60*100}%;width:${20/60*100}%"></span>${HR.map((h,i)=>`<i class="${h<140||h>160?'fo':''}" style="left:${(h-120)/60*100}%;top:${12+(i*37%46)}px" title="${h}h"></i>`).join('')}${[120,140,160,180].map(v=>`<small style="left:${(v-120)/60*100}%">${v}h</small>`).join('')}</div>
+   <div style="height:12px"></div>
+   ${nums([['424','plantões'],['1','falta'],['6','atrasos'],['14','permutas']])}`,.08)}
+  ${cartao('Visto e envio',`<div class="vs">${ibx(E.visto?'check':'relogio',E.visto?'ok':'am')}<span><b>${E.visto?'Visto dado por Maj BM Andrade':'Aguardando o visto do comandante'}</b><br><small style="color:var(--suave)">${E.visto?'01/12 às 10:12':'visto por relatório, como a unidade definiu'}</small></span></div>
+   <span class="r">Seções</span><div class="chps">${chip('resumo','check','')}${chip('horas por militar','check','')}${chip('faltas e atrasos','check','')}${bchip('equidade','sec:eq',!!E.sec.eq)}${bchip('comparar com outubro','sec:cmp',!!E.sec.cmp)}</div>
+   ${dep(E.env?'<b>Depois:</b> enviado ao comando; se alguém corrigir novembro, sai uma retificação e o visto é pedido de novo.':'<b>Depois:</b> com o visto, você envia ao comando; PDF e planilha ficam no histórico do mês.')}
+   <div class="rowx">${E.visto?'':`<button class="btn" data-x="visto">${ic('check','s')}Simular visto</button>`}<button class="btn br" data-x="env" ${!E.visto||E.env?'disabled':''}>${ic('envia','s')}${E.env?'Enviado':'Enviar ao comando'}</button><button class="btn" data-a="soon:pdf">${ic('down','s')}PDF</button><button class="btn" data-a="soon:csv">${ic('down','s')}CSV</button></div>`,.12)}
+  </div>`},
+ x(k,p){if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado.');if(k==='env')muda(()=>{E.env=true},'Relatório de novembro enviado ao comando.');if(k==='sec'){E.sec[p]=E.sec[p]?0:1;render()}},
+ sims:[]});
+}
+</script>

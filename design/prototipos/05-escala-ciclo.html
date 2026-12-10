@@ -1,0 +1,62 @@
+<title>EscalaMe Escala do ciclo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 05, escala do ciclo (escalante)
+   IDEA cada dia é um anel que fecha quando todas as vagas têm alguém; os furos piscam até serem cobertos
+   PICTURE anéis por dia no topo, grade vaga x dia com iniciais, furos tracejados, trilha do militar escolhido
+   LAYOUT computador: grade larga com coluna de vagas fixa; celular: grade rola na horizontal */
+.gw{overflow-x:auto;border-radius:14px}
+.gd{display:grid;grid-template-columns:170px repeat(15,minmax(42px,1fr));gap:3px;align-items:center;min-width:820px}
+.gd .hd{display:flex;flex-direction:column;align-items:center;gap:2px;font:500 10px var(--m);color:var(--suave);padding-bottom:4px}
+.gd .hd.hj{color:var(--brasa);font-weight:700}.gd .hd.fds{color:var(--noite-t)}
+.gd .hd svg{width:30px;height:30px}
+.gd .vg{position:sticky;left:0;z-index:2;background:var(--cartao);display:flex;flex-direction:column;font:600 12px var(--t);padding:4px 6px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gd .vg small{font:500 10.5px var(--t);color:var(--suave)}
+.gd .st{grid-column:1/-1;font:700 11px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.gd button.c5{height:34px;border-radius:9px;display:grid;place-items:center;font:700 10.5px var(--t);color:#fff;border:0;padding:0;transition:opacity .25s,transform .25s}
+.gd button.c5.fu{background:none!important;border:2px dashed var(--crit);color:var(--crit);animation:piscaK 1.6s ease-in-out 2}
+@keyframes piscaK{50%{background:var(--crit-s)}}
+.gd button.c5.apag{opacity:.22}.gd button.c5.eu{outline:2px solid var(--tinta);outline-offset:1px;transform:scale(1.06)}
+.gd button.c5.pas{filter:saturate(.45)}
+.an .gd button.c5{animation:pingaK .35s both;animation-delay:calc(var(--i)*.004s + .1s)}@keyframes pingaK{from{transform:scale(.4);opacity:0}}
+.mil{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const HOJE=1,N=15,FDS=[5,6,12,13];
+const VAG=[['ABT-005','Comandante da equipe'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista']];
+const NM=[['1º Sgt BM Lima','3º Sgt BM Souza','Sd BM Nunes','Sd BM Costa','Cb BM Rocha','Sd BM Almeida','Sd BM Teles'],
+ ['2º Sgt BM Prado','Cb BM Moura','Sd BM Reis','Sd BM Barros','Cb BM Melo','Sd BM Pires','Sd BM Gomes'],
+ ['1º Sgt BM Sales','Sd BM Vale','Sd BM Dias','Sd BM Leal','Sd BM Freitas','Sd BM Ramos','Sd BM Bento'],
+ ['3º Sgt BM Otero','Cb BM Paiva','Sd BM Neves','Sd BM Abreu','Sd BM Brito','Sd BM Campos','Sd BM Viana'],
+ ['2º Sgt BM Rangel','Sd BM Tavares','Sd BM Uchoa','Sd BM Xavier','Sd BM Zanin','Sd BM Duarte','Sd BM Esteves']];
+const base=()=>{const G=VAG.map((_,v)=>Array.from({length:N},(_,d)=>NM[d%5][v]));G[4][5]=null;G[4][10]=null;G[5][8]=null;return G};
+/* candidatos para cada furo: [nome, motivo] */
+const CAND={'4-5':[['Sd BM Freitas','folga · condutor de USB · 128h'],['Sd BM Brito','folga · 140h']],'4-10':[['Sd BM Zanin','folga · 136h'],['Sd BM Freitas','folga · 152h']],'5-8':[['Sd BM Pires','folga · 144h'],['Sd BM Campos','folga · 148h']]};
+const ring=(f,t)=>{const r=11,C=2*Math.PI*r,p=f/t;return `<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="${r}" fill="none" stroke="var(--cartao2)" stroke-width="4"/><circle cx="15" cy="15" r="${r}" fill="none" stroke="${p>=1?'var(--ok)':'var(--crit)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 15 15)"/></svg>`};
+boot({titulo:'Escala do ciclo',nav:1,tab:1,
+ topo:()=>`<button class="btn" data-a="soon:gerar">${ic('raio','s')}Gerar</button><button class="btn br" data-a="soon:div">${ic('envia','s')}Divulgar</button>`,
+ novo:()=>({G:base(),eu:null}),
+ tela(){const G=E.G,fur=[];G.forEach((r,v)=>r.forEach((n,d)=>{if(!n)fur.push([v,d])}));
+  const tot=VAG.length*N,ok=tot-fur.length,eu=E.eu;
+  const meus=eu?G.flatMap((r,v)=>r.map((n,d)=>n===eu?d:null)).filter(x=>x!==null):[];
+  const tit=fur.length?`O ciclo 1 cobre ${ok} de ${tot} vagas; <em class="cr">${pl(fur.length,'furo','furos')}</em> no USB-021 em ${[...new Set(fur.map(f=>f[1]+1))].sort((a,b)=>a-b).map(dd).join(', ')}/12`:`<em class="ok">Ciclo 1 sem furos</em>: ${tot} vagas cobertas, pronto para divulgar`;
+  return `${hero('Ciclo 1 · 01 a 15/12 · rascunho · geração nº 4',tit,
+   chip(`${fur.length} furos`,'alerta',fur.length?'cr':'ok')+chip('35 militares em 5 equipes','militares','')+chip('24x96','repete','br')+chip('toque num nome para ver os plantões dele','info',''),
+   anel(ok,tot,fur.length?'br':'ok',`${Math.round(ok/tot*100)}%`,'cobertas'))}
+  ${cartao('Vagas por dia · toque num furo para cobrir',`<div class="gw"><div class="gd">
+   <span></span>${Array.from({length:N},(_,d)=>{const f=G.filter(r=>r[d]).length;return `<span class="hd ${d+1===HOJE?'hj':''} ${FDS.includes(d+1)?'fds':''}">${ring(f,VAG.length)}${dd(d+1)}</span>`}).join('')}
+   ${VAG.map(([s,f],v)=>`${v===0||VAG[v-1][0]!==s?`<span class="st">${s}</span>`:''}<span class="vg">${f}</span>${G[v].map((n,d)=>n?`<button class="c5 ${eu&&n!==eu?'apag':''} ${n===eu?'eu':''} ${d+1<=HOJE?'pas':''}" style="background:${corDe(n)};--i:${v*N+d}" data-x="eu:${n}" title="${n}">${ini(n)}</button>`:`<button class="c5 fu" data-x="furo:${v}-${d}" aria-label="Furo: ${f} em ${dd(d+1)}/12">${ic('mais','s')}</button>`).join('')}`).join('')}
+  </div></div>
+  ${leg([['var(--ok)','dia completo'],['var(--crit)','furo'],['var(--noite-t)','fim de semana']])}
+  ${eu?`<div class="mil">${av(eu)}<b>${eu}</b>${chip(`${pl(meus.length,'plantão','plantões')} · ${meus.length*24}h no ciclo`,'escala','br')}${chip(meus.map(d=>dd(d+1)).join(', '),'','')}<button class="btn" data-x="eu:">${ic('x','s')}Limpar</button></div>`:''}
+  ${dep(fur.length?'<b>Depois:</b> cobrindo os furos, o ciclo fica 100% e você pode divulgar; a prévia vai para os militares confirmarem em 48h.':'<b>Depois:</b> divulgando, os militares recebem a prévia e têm 48h para confirmar ou avisar impedimento.')}`,.06)}`},
+ x(k,p){if(k==='eu'){E.eu=p&&E.eu!==p?p:null;render()}
+  if(k==='furo'){const [v,d]=p.split('-').map(Number),c=CAND[p]||[];abreGav(`${cab(`${VAG[v][0]} · ${dd(d+1)}/12`,`Quem cobre ${VAG[v][1].replace(/^\S+/,w=>w.toLowerCase())}`)}<div class="lst">${c.map(([n,m],i)=>lr(av(n),n,m,`<button class="btn ${i?'':'br'}" data-x="cobre:${p}|${n}">${ic('check','s')}Escalar</button>`)).join('')}</div>${dep('<b>Depois:</b> escalando, o furo fecha e as horas do militar são somadas no ciclo.')}`)}
+  if(k==='cobre'){const [vd,n]=p.split('|'),[v,d]=vd.split('-').map(Number);fecha();muda(()=>{E.G[v][d]=n;E.eu=n},`${sob(n)} escalado no ${VAG[v][0]} em ${dd(d+1)}/12.`)}},
+ sims:[['sem furos',()=>{const c=CAND;Object.keys(c).forEach(k=>{const [v,d]=k.split('-').map(Number);E.G[v][d]=c[k][0][0]});render()}]]});
+}
+</script>

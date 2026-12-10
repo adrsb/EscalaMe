@@ -1,0 +1,54 @@
+<title>EscalaMe Documento da escala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 41, documento oficial da escala do dia (escalante, comandante)
+   IDEA a folha oficial sai pronta da escala; mudanças aparecem marcadas como retificação
+   PICTURE folha branca com chefia, guarnições, permutas e alterações destacadas; interruptores do que entra
+   LAYOUT computador: folha à esquerda, opções à direita; celular: folha e depois opções */
+.folha{background:#fbf8f6;color:#2a2224;border-radius:10px;padding:26px 28px;font:12px/1.45 Inter,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+.folha h4{margin:0;font:700 13px Sora,sans-serif;text-align:center;letter-spacing:.02em}.folha .sub{text-align:center;color:#6b5d60;font-size:11px}
+.folha table{width:100%;border-collapse:collapse}.folha th{font:700 10.5px Inter;text-transform:uppercase;letter-spacing:.04em;text-align:left;background:#efe7e3;padding:5px 8px}
+.folha td{padding:5px 8px;border-bottom:1px solid #e6dcd7}.folha td.m{font:500 11px 'JetBrains Mono',monospace;color:#6b5d60}
+.folha tr.ret td{background:#fff1d6}.folha tr.ret td:first-child{box-shadow:inset 3px 0 0 #d88a00}
+.folha .gt{font:700 11.5px Sora;margin-top:4px}
+.folha .rod{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #e6dcd7;padding-top:10px;font-size:10.5px;color:#6b5d60}
+.folha .qr{width:54px;height:54px;background:repeating-conic-gradient(#2a2224 0 25%,#fbf8f6 0 50%) 0 0/10px 10px;border-radius:4px}
+.an .folha{animation:folhaK .6s cubic-bezier(.2,.8,.2,1) both .1s}@keyframes folhaK{from{transform:translateY(18px) rotate(-1deg);opacity:0}}
+.op{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding:6px 0}
+@media (max-width:760px){.folha{padding:16px;font-size:11px}.folha td,.folha th{padding:4px 5px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const GU=[['Chefia do dia',[['Oficial de dia','1º Ten BM Dias','1098.221'],['Adjunto do oficial','2º Sgt BM Prado','1102.334']]],
+ ['ABT-005 · combate a incêndio e salvamento',[['Comandante da equipe','1º Sgt BM Lima','1120.410'],['Condutor de ABT','3º Sgt BM Souza','1182.013'],['Chefe da 1ª linha','Sd BM Nunes','1255.907'],['Auxiliar da 1ª linha','Sd BM Teles','1260.441',1]]],
+ ['USB-021 · atendimento pré-hospitalar',[['Condutor de USB','Cb BM Melo','1230.118',1],['Socorrista','Sd BM Almeida','1248.302'],['Socorrista','Sd BM Costa','1271.556']]]];
+const OP0={chef:1,det:1,perm:1,mat:1,cod:1};
+const OPN=[['chef','Chefia do dia (oficial e adjunto)'],['det','Determinações do dia'],['perm','Permutas do dia'],['mat','Matrícula dos militares'],['cod','Código de verificação']];
+boot({titulo:'Documento da escala',nav:1,tab:1,
+ topo:()=>`<button class="btn br" data-a="soon:pdf">${ic('down','s')}Baixar PDF</button>`,
+ novo:()=>({op:{...OP0},dia:2,visto:false}),
+ tela(){const o=E.op,ret=GU.flatMap(g=>g[1]).filter(x=>x[3]).length;
+  const tit=`Escala de ${dd(E.dia)}/12 pronta; <em class="am">retificação 1</em> marca ${pl(ret,'mudança','mudanças')} desde a divulgação`;
+  return `${hero('1º GBM · documento oficial do dia · versão 4',tit,
+   chip('gerado da escala divulgada','check','ok')+chip(E.visto?'visto do comandante':'visto por documento: aguardando',E.visto?'check':'relogio',E.visto?'ok':'am')+chip('código de verificação','escudo',''),
+   anel(E.visto?1:0,1,E.visto?'ok':'am',E.visto?'✓':'—','visto'))}
+  <div class="g2 l">
+  ${cartao('Prévia da folha',`<div class="rowx">${[1,2,3,4].map(d=>bchip(`${['Ter','Qua','Qui','Sex'][d-1]} ${dd(d)}`,'dia:'+d,E.dia===d)).join('')}</div>
+   <div class="folha" role="document"><h4>CORPO DE BOMBEIROS MILITAR · 1º GBM</h4><span class="sub">Escala de serviço de ${['terça','quarta','quinta','sexta'][E.dia-1]}, ${dd(E.dia)}/12/2026 · 08:00 às 08:00 · versão 4 (retificação 1)</span>
+    ${GU.filter((g,i)=>i||o.chef).map(([t,L])=>`<div class="gt">${t}</div><table><tr><th>Função</th><th>Militar</th>${o.mat?'<th>Matrícula</th>':''}</tr>${L.map(([f,n,m,r])=>`<tr class="${r?'ret':''}"><td>${f}</td><td>${n}</td>${o.mat?`<td class="m">${m}</td>`:''}</tr>`).join('')}</table>`).join('')}
+    ${o.perm?`<div><b>Permutas do dia:</b> Sd BM Reis ⇄ Sd BM Teles (aprovada 30/11).</div>`:''}
+    ${o.det?`<div><b>Determinações:</b> instrução de APH às 14:00 no pátio.</div>`:''}
+    <div><b>Alterações desta retificação:</b> USB-021, condutor: Cb BM Rocha (afastado) → Cb BM Melo; ABT-005, auxiliar da 1ª linha: Sd BM Reis → Sd BM Teles (permuta).</div>
+    <div class="rod"><span>Gerado pelo EscalaMe em 01/12 09:14${o.cod?' · código 7KQ-2M9-XA4':''}<br>${E.visto?'Visto: Maj BM Andrade, 01/12 10:02':'Aguardando visto do comandante'}</span>${o.cod?'<span class="qr" aria-label="Código para conferir"></span>':''}</div></div>`,.06)}
+  ${cartao('O que entra no documento',`${OPN.map(([k,t])=>`<div class="op"><span>${t}</span>${tg('op:'+k,o[k],t)}</div>`).join('')}
+   <div class="priv">${ic('cadeado','s')}<span>Afastamento sai como "afastado", nunca o motivo.</span></div>
+   ${dep(E.visto?'<b>Depois:</b> qualquer mudança no dia gera a retificação 2 e pede visto de novo.':'<b>Depois:</b> com o visto, a folha fica oficial e vai para o grupo da escala; quem confere usa o código.')}
+   <div class="rowx">${E.visto?'':`<button class="btn" data-x="visto">${ic('check','s')}Simular visto</button>`}<button class="btn" data-a="soon:wa">${ic('wa','s')}Mandar ao grupo</button></div>`,.1)}
+  </div>`},
+ x(k,p){if(k==='op'){E.op[p]=E.op[p]?0:1;render()}if(k==='dia'){E.dia=+p;UI.an=true;render();UI.an=false}if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado no documento.')},
+ sims:[]});
+}
+</script>
