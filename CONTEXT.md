@@ -21,7 +21,7 @@ Integrante da corporação que é escalado e tem as horas contadas. Vê a escala
 _Avoid_: Servidor, funcionário, bombeiro, usuário
 
 **Setor de serviço**:
-Onde o serviço é cumprido, em três categorias: **guarnição móvel** (viaturas, embarcações), **guarnição não móvel** (guarita, sala de rádio) e **administrativo**.
+Onde o serviço é cumprido, em três categorias: **guarnição móvel** (viaturas, embarcações), **guarnição não móvel** (guarita, sala de rádio) e **administrativo**. O prefixo é o tipo + 3 dígitos (ex.: ABT-005, USB-021, AR-052).
 _Avoid_: Posto, viatura (como termo geral)
 
 **Função**:
@@ -200,7 +200,7 @@ _Avoid_: Ordem de antiguidade
 
 **Adjunto do oficial**:
 Militar responsável pelo plantão do dia, ajudando o oficial de dia. Não é perfil de acesso.
-_Avoid_: Adjunto do oficial, chefe do dia
+_Avoid_: Xerife, xerife do dia, chefe do dia
 
 **Prazo de ajuste**:
 Horário até o qual os militares do dia trocam o quarto de hora sem autorização (padrão 10:00). Depois dele, correções do escalante exigem justificativa.
@@ -262,7 +262,7 @@ Dia em que o militar não pode ser escalado, com motivo. Aprovado, vira regra r�
 _Avoid_: Indisponibilidade, folga
 
 **Afastamento**:
-Período em que o militar não pode ser escalado, de um tipo e motivo do catálogo único da corporação (férias, licença, atestado, curso...).
+Período em que o militar não pode ser escalado, de um tipo e motivo do catálogo único da corporação (férias, licença para tratamento de saúde, curso...). Na escala aparece só como "afastado".
 _Avoid_: Ausência, falta
 
 **Feriado**:
@@ -278,7 +278,7 @@ _Avoid_: Evento, campanha
 
 **Substituição**:
 Troca do militar de um plantão por outro, lançada pelo escalante.
-_Avoid_: Permuta
+_Avoid_: Permuta, troca
 
 **Permuta**:
 Troca recíproca de plantões entre dois militares: um propõe, o outro aceita e o escalante aprova.
@@ -289,7 +289,7 @@ Passagem de um plantão a outro militar sem contrapartida.
 _Avoid_: Doação, cobertura
 
 **Plantão passado**:
-Plantão já terminado, que só aceita substituição e atestado, com justificativa.
+Plantão já terminado, que só aceita substituição e afastamento, com justificativa.
 _Avoid_: Escala fechada
 
 **Passagem de serviço**:
@@ -303,6 +303,14 @@ _Avoid_: Ponto, frequência, presença
 **Aviso de alteração**:
 Notificação ao militar quando um plantão dele muda (app, e-mail, calendário, WhatsApp).
 _Avoid_: Alerta (que é sobre regra violada)
+
+**Pedido**:
+Solicitação do militar que o escalante decide: permuta, cessão, impedimento antecipado, folga pelo banco de horas ou recesso. Todos chegam a uma caixa única, já checados pelo app.
+_Avoid_: Requerimento, solicitação
+
+**Furo**:
+Vaga obrigatória de um plantão sem militar.
+_Avoid_: Buraco, falta (que é do militar)
 
 **Relatório mensal**:
 Documento do mês para o comando, com horas, faltas, permutas e afastamentos.

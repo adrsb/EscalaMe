@@ -1,7 +1,0 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="v2.css"><link rel="stylesheet" id="mcss" href="mobile.css" disabled><link rel="stylesheet" href="motion.css"></head><body><script src="screens.js"></script><script src="screens-v2.js"></script><script src="screens-mobile.js"></script><script>
-{const [id,t,d]=location.hash.slice(1).split('/');document.documentElement.dataset.theme=t==='claro'?'light':'dark';
-const cel=d==='cel'&&M[id.replace(/-v\d$/,'')];if(cel)document.getElementById('mcss').disabled=false;
-const sc=cel?M[id.replace(/-v\d$/,'')]:S[id];if(sc&&sc.cheio)document.body.classList.add('cheio');document.body.innerHTML=sc?sc.html():'<p style="padding:40px">Tela não encontrada</p>';}
-</script><script src="motion.js"></script></body></html>
