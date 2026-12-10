@@ -137,7 +137,7 @@ $('#ant').onclick=()=>vai(-1);$('#prox').onclick=()=>vai(1);
 $('#menuB').onclick=()=>document.body.classList.add('menu');$('#veu').onclick=()=>document.body.classList.remove('menu');
 $('#busca').addEventListener('input',e=>{q=e.target.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();nav()});
 document.addEventListener('keydown',e=>{if(/INPUT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')vai(1);if(e.key==='ArrowLeft')vai(-1)});
-addEventListener('hashchange',mostra);const ro=new ResizeObserver(escala);ro.observe($('#palco'));
+addEventListener('message',e=>{const n=e.data&&e.data.emTela;if(n&&L.some(t=>t.n===n))location.hash='t'+n});addEventListener('hashchange',mostra);const ro=new ResizeObserver(escala);ro.observe($('#palco'));
 mostra();
 }
 </script></body></html>
