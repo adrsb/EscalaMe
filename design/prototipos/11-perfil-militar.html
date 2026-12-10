@@ -1,0 +1,64 @@
+<title>EscalaMe Perfil do militar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 11, perfil do militar (visto pelo escalante)
+   IDEA uma ampulheta de horas do mês: enche até a faixa e mostra quanto falta para a meta da função
+   PICTURE ampulheta, régua faixa/meta, funções habilitadas com validade, mini-ano, próximos plantões
+   LAYOUT computador: cartão do militar + ampulheta no topo, 3 colunas; celular: uma coluna */
+.id{display:flex;gap:16px;align-items:center}.id .av-g{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font:700 24px var(--d);color:#fff;flex:none}
+.id h2{margin:0}.id .chps{margin-top:6px}
+.amp{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center}
+.amp svg{width:110px;height:150px}
+.amp .rg{position:relative;height:40px;margin-top:8px}
+.amp .rg .tr3{position:absolute;left:0;right:0;top:14px;height:12px;border-radius:999px;background:var(--cartao2)}
+.amp .rg .fx{position:absolute;top:14px;height:12px;background:color-mix(in srgb,var(--ok) 30%,transparent)}
+.amp .rg .me{position:absolute;top:6px;height:28px;width:2px;background:var(--brasa)}
+.amp .rg .eu{position:absolute;top:12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--tinta);border:3px solid var(--cartao);transition:left .6s}
+.amp .rg small{position:absolute;top:-6px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%)}
+.areia{transform-origin:center bottom}.an .areia{animation:cresceK 1s cubic-bezier(.2,.8,.2,1) both .2s}
+.hbl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13px}
+.hbl b{font:600 13px var(--t)}.hbl .v{font:500 11px var(--m);color:var(--suave)}
+.prx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.prx div{padding:12px;border-radius:16px;background:var(--cartao2);display:flex;flex-direction:column;gap:3px;font:700 18px var(--d)}.prx div small{font:500 11px var(--t);color:var(--suave)}.prx div:first-child{background:var(--brasa-s)}
+@media (max-width:760px){.amp{grid-template-columns:80px minmax(0,1fr)}.amp svg{width:80px;height:110px}.prx{grid-template-columns:1fr 1fr 1fr}.prx div{font-size:15px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const MIL={n:'Sd BM Costa',mat:'123.456-7',ciclo:1,set:'ABT-005',fp:'Auxiliar da 1ª linha',ant:'38º de 42',des:'03/2024',tel:1};
+const FX=[140,160],META=180;
+const HAB=[['Auxiliar da 1ª linha','principal',null],['Chefe da 1ª linha','',null],['Socorrista','APH · vence 03/2027',14],['Sentinela','',null],['Condutor de ABT','CNH D · vence 01/2027',2]];
+const PRX=[['06/12','ABT-005','24h'],['11/12','ABT-005','24h'],['12/12','permuta com Pires','24h']];
+boot({titulo:'Perfil do militar',nav:2,tab:2,
+ novo:()=>({h:132,ciclo:1}),
+ tela(){const h=E.h,falta=FX[0]-h,pf=Math.min(1,h/META);
+  const tit=h<FX[0]?`A escala de dezembro dá ${h}h a Costa: <em class="am">faltam ${falta}h para a faixa</em>`:h>FX[1]?`Costa passou do máximo: <em class="cr">${h-FX[1]}h de hora extra</em>`:`Costa está <em class="ok">dentro da faixa</em> com ${h}h`;
+  const pos=v=>(v-100)/(200-100)*100;
+  return `<section class="c hero entra"><div class="id"><span class="av-g" style="background:${corDe(MIL.n)}">${ini(MIL.n)}</span><div><span class="r">Mat. ${MIL.mat} · desde ${MIL.des} · antiguidade ${MIL.ant}</span><h2>${MIL.n}</h2>
+   <div class="chps">${chip('Ciclo '+E.ciclo,'repete','br')}${chip(MIL.set,'setores','')}${chip(MIL.fp,'pessoa','')}${chip('de serviço hoje','escala','ok')}</div></div></div>
+   <div class="rowx"><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa','s')}WhatsApp</a><button class="btn" data-x="ciclo">${ic('troca','s')}Mudar de ciclo</button><button class="btn br" data-a="soon:afast">${ic('afast','s')}Lançar afastamento</button></div></section>
+  ${cartao('Horas escaladas em dezembro',`<h3>${tit}</h3>
+   <div class="amp"><svg viewBox="0 0 110 150" aria-hidden="true"><path d="M15 6h80M15 144h80" stroke="var(--suave)" stroke-width="3" stroke-linecap="round"/><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z" fill="var(--cartao2)" stroke="var(--linha)" stroke-width="2"/>
+    <clipPath id="cp"><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z"/></clipPath>
+    <g clip-path="url(#cp)"><rect class="areia" x="0" y="${142-134*pf}" width="110" height="${134*pf}" fill="${h>FX[1]?'var(--crit)':h>=FX[0]?'var(--ok)':'var(--brasa)'}" opacity=".9"/></g>
+    <text x="55" y="80" text-anchor="middle" font-family="Sora" font-weight="700" font-size="20" fill="var(--tinta)">${h}h</text></svg>
+    <div><div class="rg"><span class="tr3"></span><span class="fx" style="left:${pos(FX[0])}%;width:${pos(FX[1])-pos(FX[0])}%"></span><span class="me" style="left:${pos(META)}%"></span><span class="eu" style="left:${pos(h)}%"></span><small style="left:${pos(FX[0])}%">${FX[0]}</small><small style="left:${pos(FX[1])}%">${FX[1]}</small><small style="left:${pos(META)}%;color:var(--brasa)">meta ${META}</small></div>
+     ${leg([['var(--tinta)','agora'],['color-mix(in srgb,var(--ok) 40%,transparent)','faixa da unidade'],['var(--brasa)','meta da função']])}
+     ${nums([['5','plantões'],['0','atrasos'],['8h','sobreaviso']])}</div></div>
+   ${dep(`<b>Depois:</b> ${h<FX[0]?'na próxima geração o app sugere um plantão a mais ou um sobreaviso para fechar a faixa.':h>FX[1]?'as horas acima do máximo entram como hora extra no relatório do mês.':'nada a fazer; se ele for afastado, o app avisa se cair abaixo da faixa.'}`)}`,.06)}
+  <div class="g3">
+  ${cartao('Próximos plantões',`<div class="prx">${PRX.map(p=>`<div>${p[0]}<small>${p[1]} · ${p[2]}</small></div>`).join('')}</div>
+   ${tl([['ok','check','30/11','cumprido'],['ok','troca','28/11','permuta'],['br','escala','01/12','hoje'],['','escala','06/12','próximo']])}`,.1)}
+  ${cartao('Habilitado para',`<div style="display:flex;flex-direction:column;gap:10px">${HAB.map(([f,s,dv])=>`<div class="hbl"><span><b>${f}</b>${s?`<span class="v"> · ${s}</span>`:''}</span>${dv!==null&&dv<=3?chip(`vence em ${dv} meses`,'alerta','am'):chip('ok','check','ok')}</div>`).join('')}</div>
+   ${dep('<b>Depois:</b> 30 dias antes de vencer a CNH, o app avisa o escalante e o militar.')}`,.14)}
+  ${cartao('Preferências de janeiro',`${kv([['Ritmo','24x96'],['Recesso','semana do Natal'],['Impedimentos','08 e 22/01']])}
+   <div class="chps">${['1º Auxiliar da 1ª linha','2º Socorrista','3º Chefe da 1ª linha'].map(f=>chip(f,'','')).join('')}</div>
+   ${barRow('Atendidas em dez',75,'3 de 4','ok',null,1)}
+   <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>`,.18)}
+  </div>`},
+ x(k){if(k==='ciclo')muda(()=>{E.ciclo=E.ciclo===1?2:1},`Costa foi para o ciclo ${E.ciclo===1?2:1}. Canga sugerida: Sd BM Nunes volta para o ciclo ${E.ciclo===1?1:2}.`)},
+ sims:[['dentro da faixa',()=>{E.h=148;anima()}],['hora extra',()=>{E.h=172;anima()}]]});
+}
+</script>

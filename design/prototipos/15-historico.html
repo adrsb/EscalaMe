@@ -1,0 +1,67 @@
+<title>EscalaMe Histórico de alterações</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 15, histórico de alterações (escalante, comandante)
+   IDEA nada some: cada mudança é um cartão com antes e depois, quem fez e por quê
+   PICTURE barras por dia, linha do tempo com antes riscado → depois, selo para retroativa e admin geral
+   LAYOUT computador: linha do tempo à esquerda, detalhe à direita; celular: uma coluna */
+.dia7{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:80px}
+.dia7 button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font:500 9.5px var(--m);color:var(--suave);padding:0}
+.dia7 button i{width:100%;max-width:22px;border-radius:5px 5px 2px 2px;background:var(--brasa);transform-origin:bottom}.dia7 button i.r{background:var(--ambar)}
+.dia7 button.on i{outline:2px solid var(--tinta)}
+.an .dia7 button i{animation:cresceK .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.03s + .1s)}
+.ev2{display:grid;grid-template-columns:46px 30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--cartao2);text-align:left;width:100%;border:1.5px solid transparent;color:var(--tinta)}
+.ev2.on{border-color:var(--brasa)}.ev2 small{font:500 11px var(--m);color:var(--suave)}.ev2 .ib{width:30px;height:30px;border-radius:9px}
+.ev2 b{font:600 13px var(--t);display:block}.ev2 .df{font-size:12px;color:var(--suave)}.ev2 .df s{color:var(--crit);text-decoration-thickness:1.5px}.ev2 .df ins{text-decoration:none;color:var(--ok);font-weight:600}
+.g2>.c:last-child{position:sticky;top:16px}@media (max-width:1000px){.g2>.c:last-child{position:static}}
+.dg{font:600 11px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 0}
+.ad{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px;align-items:center}
+.ad>div{padding:12px;border-radius:14px;background:var(--cartao2);display:flex;flex-direction:column;gap:4px;font:600 13px var(--t)}.ad>div small{font:500 11px var(--t);color:var(--suave)}
+.ad .a{background:var(--crit-s)}.ad .d{background:var(--ok-s)}.ad>.i{color:var(--suave)}
+@media (max-width:760px){.ev2{grid-template-columns:40px 28px minmax(0,1fr)}.ev2>span:last-child{grid-column:3}.dia7{height:64px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* [dia, hora, tipo, quem, título, antes, depois, retro, justificativa] */
+const EV=[
+ [1,'09:12','escala','Cap BM Ferreira','Substituição no ABT-005','Sd BM Rocha','Sd BM Souza',0,'Rocha afastado (atestado).'],
+ [1,'08:40','afast','Cap BM Ferreira','Afastamento lançado','—','Rocha · 01–03/12',0,''],
+ [1,'07:40','escala','Cap BM Ferreira','Escala divulgada','versão 2','versão 3',0,''],
+ [30,'21:40','perm','Sd BM Pires','Permuta aceita pelo colega','Costa 12/12','Pires 12/12',0,''],
+ [30,'16:05','cump','Cap BM Ferreira','Correção de cumprimento','chegou 08:00','chegou 08:12',1,'Atraso informado pelo adjunto do oficial depois do prazo de ajuste.'],
+ [29,'10:31','acesso','Maj BM Andrade','Permissão avulsa','—','Sgt Lima: aprovar permutas até 31/12',0,'Férias do escalante.'],
+ [28,'14:20','cad','Cap BM Ferreira','Setor alterado','ABT-005: 5 vagas','ABT-005: 6 vagas',0,''],
+ [27,'11:02','quarto','Sd BM Melo','Quarto de hora trocado','Melo 02:00–03:00','Melo 04:00–05:00',0,''],
+ [26,'19:45','admin','Ten Cel BM Admin','Correção pelo administrador geral','Teles · ciclo 2','Teles · ciclo 1',1,'Lotação errada na transferência.']];
+const TIP={escala:['escala','br','Escala'],afast:['afast','cr','Afastamentos'],perm:['troca','ok','Permutas'],cump:['check','am','Cumprimento'],acesso:['chave','nt','Acessos'],cad:['setores','','Cadastros'],quarto:['relogio','','Quarto de hora'],admin:['escudo','cr','Admin geral']};
+const POR=[2,4,1,3,0,5,2,6,3,2,4,3,1,3];/* alterações por dia, 18/11 a 01/12 */
+const DIAS=Array.from({length:14},(_,i)=>{const d=18+i;return d>30?d-30:d});
+boot({titulo:'Histórico de alterações',nav:5,tab:3,
+ novo:()=>({f:'tudo',sel:0,q:''}),
+ tela(){const L=EV.map((e,i)=>[...e,i]).filter(e=>(E.f==='tudo'||(E.f==='retro'?e[7]:e[2]===E.f))&&(!E.q||(e[3]+e[4]+e[5]+e[6]).toLowerCase().includes(E.q.toLowerCase())));
+  const tot=POR.reduce((a,b)=>a+b,0),ret=EV.filter(e=>e[7]).length,s=EV[E.sel];
+  const grp={};L.forEach(e=>{(grp[e[0]]=grp[e[0]]||[]).push(e)});
+  return `${hero('Últimos 14 dias · 1º GBM',`${tot} alterações, <em class="ok">todas com autor</em>; ${pl(ret,'foi retroativa','foram retroativas')} e ${ret===1?'trouxe':'trouxeram'} justificativa`,
+   chip(`${ret} retroativas`,'volta','am')+chip('1 pelo admin geral','escudo','cr')+chip('nada é apagado','cadeado','ok'),
+   `<div class="dia7" role="img" aria-label="Alterações por dia">${POR.map((v,i)=>`<button style="--i:${i}" aria-label="${DIAS[i]}: ${v}"><i class="${[12,8].includes(i)?'r':''}" style="height:${v/6*60+2}px"></i>${dd(DIAS[i])}</button>`).join('')}</div>`)}
+  <div class="g2">
+  ${cartao('Linha do tempo',`<div class="rowx"><input class="inp" id="q" placeholder="Buscar militar, setor ou ação" value="${esc(E.q)}" style="flex:1;min-width:0"></div>
+   <div class="chps">${[['tudo','Tudo'],['retro','Retroativas'],['escala','Escala'],['perm','Permutas'],['afast','Afastamentos'],['cump','Cumprimento'],['acesso','Acessos'],['admin','Admin geral']].map(([k,t])=>bchip(t,'f:'+k,E.f===k)).join('')}</div>
+   ${L.length?Object.entries(grp).sort((a,b)=>(b[0]<15?b[0]+31:b[0])-(a[0]<15?a[0]+31:a[0])).map(([d,es])=>`<span class="dg">${dd(d)}/${d<15?'12':'11'}</span>${es.map(e=>{const t=TIP[e[2]];return `<button class="ev2 ${E.sel===e[9]?'on':''}" data-x="sel:${e[9]}"><small>${e[1]}</small>${ibx(t[0],t[1])}<span><b>${e[4]}</b><span class="df"><s>${e[5]}</s> → <ins>${e[6]}</ins></span></span><span>${e[7]?chip('retroativa','volta','am'):''}</span></button>`}).join('')}`).join(''):`<div class="vazio">${ic('busca')}Nada com esse filtro.</div>`}`,.06)}
+  ${cartao(`${dd(s[0])}/${s[0]<15?'12':'11'} às ${s[1]} · ${TIP[s[2]][2]}`,`<h3>${s[4]}</h3>
+   <div class="ad"><div class="a"><small>Antes</small>${s[5]}</div>${ic('seta')}<div class="d"><small>Depois</small>${s[6]}</div></div>
+   ${kv([['Quem fez',s[3]],['Quando',`${dd(s[0])}/${s[0]<15?'12':'11'} ${s[1]}`],['Tipo',s[7]?'retroativa':'no prazo']])}
+   ${s[8]?`<div class="priv ${s[7]?'am':''}">${ic('info','s')}<span><b>Justificativa:</b> ${s[8]}</span></div>`:''}
+   ${s[2]==='admin'?`<div class="priv cr">${ic('escudo','s')}<span>Feita pelo administrador geral fora da unidade. O escalante e o comandante foram avisados.</span></div>`:''}
+   ${dep(s[7]?'<b>Depois:</b> o relatório de novembro já tinha visto; ele ganha uma retificação e volta para o comandante dar visto de novo.':'<b>Depois:</b> nada a fazer; o registro fica para sempre e entra nas análises.')}
+   <div class="rowx">${s[2]==='escala'||s[2]==='cad'?`<button class="btn" data-x="volta">${ic('volta','s')}Voltar ao antes</button>`:''}<button class="btn" data-a="soon:pdf">${ic('down','s')}Exportar histórico</button></div>`,.1)}
+  </div>`},
+ depois(){const q=$('#q');if(q&&!q.dataset.ok){q.dataset.ok=1;q.oninput=()=>{E.q=q.value;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)}}},
+ x(k,p){if(k==='f'){E.f=p;render()}if(k==='sel'){E.sel=+p;render()}
+  if(k==='volta'){const s=EV[E.sel];toast(`Voltou para "${s[5]}". Isso também fica registrado no histórico.`)}},
+ sims:[]});
+}
+</script>

@@ -10,5 +10,6 @@ def termos(t):
     t=re.sub(r'\b[Xx]erife do dia\b','Adjunto do oficial',t);t=re.sub(r'\bXerife\b','Adjunto do oficial',t);return re.sub(r'\bxerife\b','adjunto do oficial',t)
 for f in ['screens.js','screens-v2.js','screens-mobile.js','base.css','v2.css','mobile.css','motion.css','motion.js']:
     open(f'{O}/antigas/{f}','w').write(termos(open(f'{D}/../fontes/{f}').read()))
+shutil.copytree(D+'/../prototipos/kit',O+'/telas/kit')
 shutil.copy(D+'/tela.html',O+'/antigas/tela.html');shutil.copy(D+'/index.html',O+'/index.html')
 print(sorted(os.listdir(O+'/telas')))

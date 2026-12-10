@@ -1,0 +1,72 @@
+<title>EscalaMe Meu histórico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 35, meu histórico (militar)
+   IDEA o ano do militar numa parede: cada dia um quadradinho
+   PICTURE parede do ano, horas de cada mês frente à faixa, equidade comigo x média da unidade
+   LAYOUT computador: parede no topo, 2 colunas abaixo; celular: uma coluna */
+.parede{display:grid;grid-template-columns:34px repeat(31,minmax(0,1fr));gap:2px;align-items:center}
+.parede small{font:600 10px var(--t);color:var(--suave);text-transform:uppercase}
+.parede i{display:block;aspect-ratio:1;border-radius:3px;background:var(--cartao2)}
+.parede i.p{background:var(--brasa)}.parede i.s{background:var(--ambar)}.parede i.a{background:var(--crit)}.parede i.x{background:var(--ok)}.parede i.n{background:none}.parede i.fut{opacity:.35}
+.parede i.sel{outline:2px solid var(--tinta);outline-offset:1px}
+.an .parede i.p,.an .parede i.s,.an .parede i.a,.an .parede i.x{animation:pingaK .4s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--m)*.06s + .1s)}
+@keyframes pingaK{from{transform:scale(0)}}
+.hm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:150px;align-items:end;position:relative;padding-top:8px}
+.hm .fx{position:absolute;left:0;right:0;border-top:1px dashed var(--ok);border-bottom:1px dashed var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent);pointer-events:none}
+.hm .b span{height:14px}.hm .b{display:flex;line-height:14px;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font:500 10px var(--m);color:var(--suave);position:relative;z-index:1}
+.hm .b i{width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:var(--brasa);transform-origin:bottom}.hm .b i.fora{background:var(--crit)}.hm .b i.fut{background:var(--linha)}
+.an .hm .b i{animation:cresceK .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.04s + .2s)}
+.eq{display:flex;flex-direction:column;gap:12px}
+.eqr{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:12.5px}
+.eqr b{font:600 12.5px var(--t)}.eqr .esc{position:relative;height:22px;border-radius:999px;background:var(--cartao2)}
+.eqr .esc .md{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--suave);border-radius:2px}
+.eqr .esc .eu{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--brasa);border:3px solid var(--cartao)}
+.eqr span:last-child{font:500 11.5px var(--m);text-align:right}
+.ev{display:grid;grid-template-columns:54px 28px minmax(0,1fr);gap:10px;align-items:start;font-size:12.5px}
+.ev small{font:500 11px var(--m);color:var(--suave);padding-top:6px}.ev .ib{width:28px;height:28px;border-radius:9px}.ev .ib .i{width:14px;height:14px}
+.ev b{font:600 13px var(--t);display:block}.ev span span{color:var(--suave)}
+.priv{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--cartao2);font-size:12.5px;color:var(--suave)}.priv .i{color:var(--ok);flex:none}
+@media (max-width:760px){.parede{grid-template-columns:24px repeat(31,minmax(0,1fr));gap:1px}.parede i{border-radius:2px}.eqr{grid-template-columns:96px minmax(0,1fr) 58px}.hm{height:120px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const ANO=2026,MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],ND=[31,28,31,30,31,30,31,31,30,31,30,31];
+/* 24x96: Costa trabalha a cada 5 dias; atestado 14–17/03; licença 08–11/09; extra em 3 dias; sobreaviso a cada 10 dias */
+function dia(m,d){const k=ND.slice(0,m).reduce((a,b)=>a+b,0)+d;if(m===11&&d>1)return k%5===1?'p fut':'fut';
+ if(m===2&&d>=14&&d<=17)return 'a';if(m===8&&d>=8&&d<=11)return 'a';if([40,133,301].includes(k))return 'x';if(k%5===1)return 'p';if(k%10===6)return 's';return ''}
+const HM=[152,144,148,156,152,148,156,160,132,152,156,24],FX=[140,160];
+const EQ=[['Quartos noturnos',16,16,8,24],['Fins de semana',21,20,12,28],['Feriados',3,3,0,6],['Dobras',2,4,0,8]];
+const EV=[['01/12','escala','br','Plantão de hoje','ABT-005 · auxiliar da 1ª linha · 08:00'],['28/11','troca','ok','Permuta aprovada','com Pires: sáb 12 ⇄ qui 10'],['18/11','mais','ok','Escala extra','24h remuneradas, cobrindo o Rocha'],['08/09','afast','cr','Licença','4 dias · não abateu horas'],['14/03','afast','cr','Afastado','4 dias · documento só para o escalante']];
+boot({titulo:'Meu histórico',perfil:'mil',nav:2,tab:3,
+ novo:()=>({sel:null,vis:'ano'}),
+ tela(){const plt=Array.from({length:11},(_,m)=>Array.from({length:ND[m]},(_,d)=>dia(m,d+1))).flat().filter(c=>c==='p'||c==='x').length;
+  const fora=HM.slice(0,11).filter(h=>h<FX[0]||h>FX[1]).length,eqok=EQ.filter(e=>Math.abs(e[1]-e[2])<=2).length;
+  const sel=E.sel;
+  return `${hero('Sd BM Costa · desde 03/2024',`Em 2026 você cumpriu <em class="ok">${plt} de ${plt} plantões</em> e ficou dentro da faixa em ${11-fora} de 11 meses`,
+   chip(`${plt} plantões`,'escala','br')+chip('3 escalas extras','mais','ok')+chip('8 dias afastado','afast','cr')+chip(`${eqok} de ${EQ.length} iguais à média`,'check',''),
+   `<div class="parede" role="img" aria-label="Cada dia de 2026: plantões, sobreavisos, extras e afastamentos">${MES.map((m,i)=>`<small>${m}</small>${Array.from({length:31},(_,d)=>d<ND[i]?`<i class="${dia(i,d+1)} ${sel===i?'sel':''}" style="--m:${i}" title="${dd(d+1)}/${dd(i+1)}"></i>`:'<i class="n"></i>').join('')}`).join('')}</div>
+   ${leg([['var(--brasa)','plantão'],['var(--ambar)','sobreaviso'],['var(--ok)','extra'],['var(--crit)','afastado']])}`)}
+  <div class="g2">
+  ${cartao('Horas por mês',`<h3>${(()=>{const f=HM.slice(0,11).map((h,i)=>[h,i]).filter(([h])=>h<FX[0]||h>FX[1]);return f.length===1?`Só <em class="cr">${['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][f[0][1]]}</em> ficou fora da faixa: ${f[0][0]}h, com 4 dias de licença`:f.length?`${f.length} meses fora da faixa`:'Todos os meses dentro da faixa'})()}</h3>
+   <div class="hm" role="img" aria-label="Horas por mês frente à faixa de ${FX[0]} a ${FX[1]}h"><span class="fx" style="bottom:calc(18px + (100% - 44px)*${FX[0]/200});height:calc((100% - 44px)*${(FX[1]-FX[0])/200})"></span>${HM.map((h,i)=>`<button class="b" data-x="mes:${i}" aria-label="${MES[i]}: ${h}h" style="--i:${i}"><span>${i<11?h:''}</span><i class="${i===11?'fut':h<FX[0]||h>FX[1]?'fora':''}" style="height:calc((100% - 36px)*${h/200})"></i>${MES[i]}</button>`).join('')}</div>
+   ${leg([['var(--brasa)','dentro'],['var(--crit)','fora da faixa'],['color-mix(in srgb,var(--ok) 30%,transparent)',`faixa ${FX[0]}–${FX[1]}h`]])}
+   ${sel!==null?dep(`<b>${MES[sel]}:</b> ${HM[sel]}h, ${Array.from({length:ND[sel]},(_,d)=>dia(sel,d+1)).filter(c=>c.startsWith('p')).length} plantões${Array.from({length:ND[sel]},(_,d)=>dia(sel,d+1)).includes('a')?', com afastamento':''}.`):''}`,.06)}
+  ${cartao('Equidade comigo',`<h3>Você está <em class="ok">na média da unidade</em> em quase tudo; fez metade das dobras</h3>
+   <div class="eq">${EQ.map(([n,eu,md,a,b])=>`<div class="eqr"><b>${n}</b><span class="esc" role="img" aria-label="${n}: você ${eu}, média ${md}"><span class="md" style="left:${(md-a)/(b-a)*100}%"></span><span class="eu" style="left:${(eu-a)/(b-a)*100}%"></span></span><span>${eu} · ${md}</span></div>`).join('')}</div>
+   ${leg([['var(--brasa)','você'],['var(--suave)','média da unidade']])}`,.1)}
+  </div>
+  <div class="g2">
+  ${cartao('Linha do tempo',`<div class="lst">${EV.map(([d,i,c,b,s])=>`<div class="ev"><small>${d}</small><span class="ib ${c}">${ic(i)}</span><span><b>${b}</b><span>${s}</span></span></div>`).join('')}</div>`,.14)}
+  ${cartao('Meus documentos',`${nums([[String(plt),'plantões'],['5','permutas'],['36h','extras'],['3','atrasos']])}
+   <div class="priv">${ic('cadeado','s')}<span>Seus atestados só são vistos por você, pelo escalante e pelo comandante.</span></div>
+   <div class="rowx"><button class="btn br" data-a="ficha">${ic('down','s')}Baixar minha ficha em PDF</button><button class="btn" data-a="pdfp">${ic('doc','s')}Meus plantões em PDF</button></div>`,.18)}
+  </div>`},
+ x(k,p){if(k==='mes'){E.sel=E.sel===+p?null:+p;render()}},
+ acao(k){if(k==='ficha')toast('Ficha de 2026 gerada: plantões, horas, permutas e afastamentos.',false);if(k==='pdfp')toast('PDF com os seus plantões de dezembro gerado.',false)},
+ sims:[]});
+}
+</script>

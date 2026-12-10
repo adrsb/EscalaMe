@@ -1,0 +1,51 @@
+<title>EscalaMe Divulgação e leitura</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 36, divulgação e leitura (escalante)
+   IDEA cada militar é um ponto que acende quando confirma a prévia e quando lê a escala divulgada
+   PICTURE trilha rascunho → prévia → divulgada, mural de pontos, barras por ciclo, quem falta
+   LAYOUT computador: mural à esquerda, quem falta à direita; celular: uma coluna */
+.mural{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.mural button{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:700 10px var(--t);color:#fff;border:2px solid transparent;padding:0;position:relative}
+.mural button.no{background:var(--cartao2)!important;color:var(--suave);border-color:var(--linha)}
+.mural button.im{border-color:var(--crit)}
+.mural button.on{outline:2px solid var(--tinta);outline-offset:2px}
+.an .mural button{animation:pingaK .35s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.015s + .1s)}
+@keyframes pingaK{from{transform:scale(0)}}
+.fase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fase div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:14px;background:var(--cartao2);font:600 12.5px var(--t);position:relative;overflow:hidden}
+.fase div small{font:500 11px var(--m);color:var(--suave)}.fase div.ok{background:var(--ok-s)}.fase div.ok small{color:var(--ok)}.fase div.at{background:var(--brasa-s);box-shadow:inset 0 0 0 1.5px var(--brasa)}
+@media (max-width:760px){.fase{grid-template-columns:repeat(2,minmax(0,1fr))}.mural{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const NOMES=['Costa','Pires','Rocha','Melo','Reis','Viana','Nunes','Barros','Teles','Lima','Souza','Cunha','Freitas','Lopes','Prado','Ramos','Alves','Bento','Dias','Farias','Gomes','Honorato','Ivo','Jesus','Leal','Moura','Neves','Otero','Paiva','Queiroz','Rangel','Sales','Tavares','Uchoa','Vale','Xavier','Zanin','Abreu','Brito','Campos','Duarte','Esteves'];
+const M=NOMES.map((n,i)=>({n:(i%7===0?'Cb BM ':i%11===0?'3º Sgt BM ':'Sd BM ')+n,c:(i%2)+1,lido:![3,9,17,26,31,38].includes(i),wa:[9,31].includes(i),hora:i<20?'01/12 '+dd(8+(i%5))+':'+dd(i*7%60):'01/12 '+dd(14+(i%6))+':'+dd(i*11%60)}));
+boot({titulo:'Divulgação e leitura',nav:1,tab:1,
+ novo:()=>({M:M.map(m=>({...m})),sel:null,f:'todos',lemb:0}),
+ tela(){const L=E.M,lid=L.filter(m=>m.lido).length,falt=L.filter(m=>!m.lido),pct=Math.round(lid/L.length*100);
+  const vis=E.f==='todos'?L:L.filter(m=>m.c===+E.f.slice(1));
+  const tit=falt.length?`${lid} de ${L.length} já leram a escala; <em class="${falt.length>4?'am':'ok'}">${pl(falt.length,'ainda não viu','ainda não viram')}</em>`:`<em class="ok">Todos os ${L.length} leram</em> a escala divulgada`;
+  const sel=E.sel!==null?L[E.sel]:null;
+  return `${hero('Escala de dezembro · versão 3 divulgada 01/12 07:40',tit,
+   chip('prévia: 40 confirmaram','check','ok')+chip('2 impedimentos tratados','afast','')+chip(`${pct}% leram`,'olho',falt.length?'am':'ok'),
+   anel(lid,L.length,falt.length?'br':'ok',`${pct}%`,'leram'))}
+  ${cartao('Caminho da escala',`<div class="fase">${[['Rascunho','gerado 22/11','ok'],['Prévia','24–26/11 · 48h','ok'],['Divulgada','01/12 07:40','ok'],['Leitura',`${lid}/${L.length} até agora`,'at']].map(([t,s,c])=>`<div class="${c}">${t}<small>${s}</small></div>`).join('')}</div>`,.04)}
+  <div class="g2 l">
+  ${cartao('Quem leu · cada ponto é um militar',`<div class="rowx">${seg('f',[['todos','Todos'],['c1','Ciclo 1'],['c2','Ciclo 2']],E.f)}</div>
+   <div class="mural">${vis.map(m=>{const i=L.indexOf(m);return `<button class="${m.lido?'':'no'} ${E.sel===i?'on':''}" style="background:${corDe(m.n)};--i:${i}" data-x="sel:${i}" aria-label="${m.n}: ${m.lido?'leu':'não leu'}" title="${sob(m.n)}">${ini(m.n)}</button>`}).join('')}</div>
+   ${leg([['var(--brasa)','leu (cor do militar)'],['var(--cartao2)','ainda não leu']])}
+   ${[1,2].map(c=>{const g=L.filter(m=>m.c===c),l=g.filter(m=>m.lido).length;return barRow('Ciclo '+c,l/g.length*100,`${l}/${g.length}`,l===g.length?'ok':'',null,c)}).join('')}
+   ${sel?dep(`<b>${sel.n}:</b> ${sel.lido?`leu em ${sel.hora}`:sel.wa?'avisado no app e no WhatsApp, ainda não abriu':'avisado no app, ainda não abriu'}.`):''}`,.08)}
+  ${cartao('Ainda não leram · '+falt.length,`${falt.length?`<div class="lst">${falt.map(m=>lr(av(m.n),m.n,m.wa?'app + WhatsApp':'só no app',`<a class="bt" href="https://wa.me/?text=${encodeURIComponent('Escala de dezembro divulgada. Confira no EscalaMe.')}" target="_blank" rel="noopener" aria-label="Mandar no WhatsApp">${ic('wa','s')}</a>`)).join('')}</div>
+   ${dep(`<b>Depois:</b> o app lembra sozinho quem não leu a cada 12h até o primeiro plantão de cada um${E.lemb?`; você já reforçou ${pl(E.lemb,'vez','vezes')}`:''}.`)}
+   <div class="rowx"><button class="btn br" data-x="lembra">${ic('sino','s')}Lembrar os ${falt.length} agora</button><button class="btn" data-a="soon:grupo">${ic('wa','s')}Mensagem para o grupo</button></div>`:`<div class="vazio">${ic('check')}Ninguém faltando.</div>`}`,.12)}
+  </div>`},
+ x(k,p,el){if(k==='sel'){E.sel=E.sel===+p?null:+p;render()}if(k==='f'){E.f=p;render()}
+  if(k==='lembra')muda(()=>{E.lemb++;E.M.filter(m=>!m.lido).slice(0,2).forEach(m=>m.lido=true)},'Lembrete enviado. 2 militares já abriram a escala.')},
+ sims:[['todos leram',()=>{E.M.forEach(m=>m.lido=true);render()}]]});
+}
+</script>

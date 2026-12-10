@@ -1,0 +1,79 @@
+<title>EscalaMe Permutas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 22, permutas (escalante)
+   IDEA cada permuta é uma troca de cartões entre dois militares; o app já checou tudo
+   PICTURE dois cartões de plantão com setas cruzadas, checagens como anéis, horas antes/depois
+   LAYOUT computador: fila à esquerda, troca à direita; celular: fila e depois a troca */
+.pz{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:10px;align-items:stretch}
+.pc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--cartao2);position:relative}
+.pc .d{font:700 22px var(--d)}.pc .d small{font:500 12px var(--t);color:var(--suave);margin-left:6px}
+.pc .q{display:flex;gap:8px;align-items:center;font:600 13px var(--t)}
+.pc .s{font:500 11.5px var(--m);color:var(--suave)}
+.an .pc.a{animation:vaiK .7s cubic-bezier(.2,.8,.2,1) both .2s}.an .pc.b{animation:vemK .7s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes vaiK{from{transform:translateX(40%);opacity:0}}@keyframes vemK{from{transform:translateX(-40%);opacity:0}}
+.xz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--brasa)}
+.xz .i{width:26px;height:26px}.xz small{font:600 10.5px var(--t);color:var(--suave);text-align:center}
+.pck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pck div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:var(--cartao2);text-align:center;font:600 11.5px var(--t)}
+.pck div small{font:500 10.5px var(--t);color:var(--suave)}
+.pck .bo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok)}.pck .no .bo{background:var(--crit-s);color:var(--crit)}.pck .am .bo{background:var(--ambar-s);color:var(--ambar-t)}
+.ha{display:grid;grid-template-columns:90px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:12.5px}
+.ha .tr2{position:relative;height:22px;border-radius:999px;background:var(--cartao2)}
+.ha .fx{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 18%,transparent);border-left:1px dashed var(--ok);border-right:1px dashed var(--ok)}
+.ha .o{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:2px solid var(--suave);background:var(--cartao)}
+.ha .n{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--brasa);border:3px solid var(--cartao);transition:left .6s}
+.ha span:last-child{font:500 11.5px var(--m);text-align:right}
+.fila .lr .av-m{width:28px;height:28px;font-size:10px}.par{display:flex;align-items:center}.par .av-m+.av-m{margin-left:-8px;box-shadow:0 0 0 2px var(--cartao)}
+@media (max-width:760px){.pz{grid-template-columns:1fr;gap:6px}.xz{flex-direction:row}.xz .i{transform:rotate(90deg)}.pck{grid-template-columns:repeat(2,minmax(0,1fr))}.ha{grid-template-columns:70px minmax(0,1fr) 80px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const FX=[140,160];
+/* tipo p = permuta (troca dois dias), c = cessão (um passa o plantão, sem volta) */
+const base=()=>[
+ {id:1,t:'p',a:'Sd BM Costa',b:'Sd BM Pires',da:12,db:10,dsa:'sáb',dsb:'qui',set:'ABT-005',fu:'Auxiliar da 1ª linha',ha:[156,156],hb:[148,148],ped:'30/11 19:02',aceite:'30/11 21:40',vence:'hoje 18:00',pck:[1,1,1,1],st:'esp'},
+ {id:2,t:'p',a:'Cb BM Rocha',b:'Sd BM Melo',da:18,db:20,dsa:'sex',dsb:'dom',set:'USB-021',fu:'Socorrista',ha:[152,152],hb:[160,160],ped:'01/12 07:15',aceite:'01/12 08:02',vence:'03/12',pck:[1,1,0,1],st:'esp',motivo:'Melo não tem 24h de folga depois do dia 18: sai do plantão do dia 17 às 08:00.'},
+ {id:3,t:'c',a:'Sd BM Reis',b:'Sd BM Viana',da:24,db:null,dsa:'qui',set:'AR-052',fu:'Condutor de AR',ha:[148,124],hb:[144,168],ped:'01/12 09:30',aceite:'01/12 10:05',vence:'05/12',pck:[1,1,1,2],st:'esp',motivo:'Viana passa do máximo (168h) e vira 8h de hora extra.'}];
+const FEITAS=[['Sd BM Nunes','Sd BM Barros','aprovada','ok'],['Sd BM Teles','Sd BM Reis','aprovada','ok'],['Sd BM Lima','Sd BM Souza','recusada pelo colega','cr'],['Cb BM Cunha','Sd BM Freitas','aprovada','ok']];
+const CKN=[['Habilitação','pode ocupar a função'],['Antecedência','mais de 48h'],['Descanso','24h depois do plantão'],['Horas','dentro da faixa']];
+const pos=h=>(h-110)/(200-110)*100;
+boot({titulo:'Permutas',nav:1,tab:1,
+ novo:()=>({L:base(),sel:1,F:FEITAS.slice()}),
+ tela(){const L=E.L.filter(p=>p.st==='esp'),p=E.L.find(q=>q.id===E.sel&&q.st==='esp')||L[0];
+  const lim=L.filter(q=>q.pck.every(c=>c===1)).length,prob=L.length-lim;
+  const tit=L.length?`${pl(L.length,'permuta espera','permutas esperam')} você; <em class="${lim?'ok':'cr'}">${lim?pl(lim,'está limpa','estão limpas'):'nenhuma está limpa'}</em>${prob?`, ${prob} com alerta`:''}`:`Nenhuma permuta esperando: <em class="ok">fila vazia</em>`;
+  const ap=E.F.filter(f=>f[3]==='ok').length;
+  return `${hero('Ciclo 1 · dezembro · 1º GBM',tit,
+   chip(`${ap} aprovadas no ciclo`,'check','ok')+chip('colega aceita, depois você','troca','')+(L.some(q=>q.vence.startsWith('hoje'))?chip('1 vence hoje','relogio','am'):''),
+   anel(ap,ap+L.length,'ok',`${ap}/${ap+L.length}`,'decididas'))}
+  <div class="g2 dr">
+  ${cartao('Fila · '+L.length,`<div class="lst fila">${L.length?L.map(q=>lr(`<span class="par">${av(q.a)}${av(q.b)}</span>`,`${sob(q.a)} ${q.t==='p'?'⇄':'→'} ${sob(q.b)}`,`${q.t==='p'?'permuta':'cessão'} · ${dd(q.da)}/12${q.db?' ⇄ '+dd(q.db)+'/12':''} · vence ${q.vence}`,q.pck.every(c=>c===1)?chip('limpa','check','ok'):chip('alerta','alerta',q.pck.includes(0)?'cr':'am'),'sel:'+q.id,p&&q.id===p.id)).join(''):`<div class="vazio">${ic('check')}Tudo decidido.</div>`}</div>
+   <span class="r" style="margin-top:6px">Decididas neste ciclo</span>
+   <div class="lst">${E.F.map(f=>lr(`<span class="par">${av(f[0])}${av(f[1])}</span>`,`${sob(f[0])} ⇄ ${sob(f[1])}`,'',chip(f[2],'',f[3]))).join('')}</div>`,.06)}
+  ${p?cartao(`${p.t==='p'?'Permuta':'Cessão'} · pedida por ${sob(p.a)} em ${p.ped}`,`<h3>${p.pck.every(c=>c===1)?`Tudo confere: <em class="ok">pode aprovar</em>`:p.pck.includes(0)?`<em class="cr">Não fecha:</em> ${CKN[p.pck.indexOf(0)][0].toLowerCase()}`:`Fecha, mas <em class="am">gera hora extra</em>`}</h3>
+   <div class="pz">
+    <div class="pc a"><span class="d">${dd(p.da)}/12<small>${p.dsa}</small></span><span class="q">${av(p.a)}${sob(p.a)} sai</span><span class="s">${p.set} · ${p.fu}</span></div>
+    <div class="xz">${ic('troca')}<small>${p.t==='p'?'trocam':'passa'}</small></div>
+    <div class="pc b">${p.db?`<span class="d">${dd(p.db)}/12<small>${p.dsb}</small></span><span class="q">${av(p.b)}${sob(p.b)} sai</span><span class="s">${p.set} · ${p.fu}</span>`:`<span class="d">—</span><span class="q">${av(p.b)}${sob(p.b)} assume o dia ${dd(p.da)}</span><span class="s">sem dia de volta</span>`}</div>
+   </div>
+   <div class="pck">${CKN.map((c,i)=>`<div class="${p.pck[i]===1?'':p.pck[i]===0?'no':'am'}"><span class="bo">${ic(p.pck[i]===1?'check':'alerta','s')}</span>${c[0]}<small>${p.pck[i]===1?c[1]:p.pck[i]===0?'não confere':'hora extra'}</small></div>`).join('')}</div>
+   ${p.motivo?`<div class="priv ${p.pck.includes(0)?"cr":"am"}">${ic("info","s")}<span>${p.motivo}</span></div>`:''}
+   <span class="r">Horas no mês · antes ○ e depois ●</span>
+   ${[[p.a,p.ha],[p.b,p.hb]].map(([n,h])=>`<div class="ha"><b>${sob(n)}</b><span class="tr2"><span class="fx" style="left:${pos(FX[0])}%;width:${pos(FX[1])-pos(FX[0])}%"></span><span class="o" style="left:${pos(h[0])}%"></span><span class="n" style="left:${pos(h[1])}%"></span></span><span>${h[0]===h[1]?h[1]+'h igual':h[0]+'→'+h[1]+'h'}</span></div>`).join('')}
+   ${kv([['Colega aceitou',p.aceite],['Vence',p.vence],['Escala oficial','v3 → v4']])}
+   ${dep(`<b>Depois:</b> aprovando, ${sob(p.a)} e ${sob(p.b)} recebem aviso, a escala divulgada ganha a versão 4 com a permuta e o PDF oficial é refeito.`)}
+   <div class="rowx"><button class="btn br" data-x="apr:${p.id}" ${p.pck.includes(0)?'disabled':''}>${ic('check','s')}Aprovar</button><button class="btn" data-x="rec:${p.id}">${ic('x','s')}Recusar</button>${p.pck.includes(0)?`<button class="btn" data-a="soon:sugerir">${ic('busca','s')}Sugerir outro dia</button>`:''}</div>`,.1):''}
+  </div>
+  ${cartao('Regras de permuta do 1º GBM',`<div class="chps">${chip('colega aceita primeiro','check','')}${chip('escalante aprova','check','')}${chip('48h de antecedência','relogio','')}${chip('2 por ciclo por militar','repete','')}${chip('cessão permitida','check','')}${chip('mesmo setor','setores','')}</div>
+   <div class="rowx"><button class="btn" data-a="soon:regras">${ic("ajuste","s")}Mudar regras</button></div>`,.14)}`},
+ x(k,p){const q=E.L.find(z=>z.id===+p);
+  if(k==='sel'){E.sel=+p;UI.an=true;render();UI.an=false}
+  if(k==='apr')muda(()=>{q.st='ok';E.F.unshift([q.a,q.b,'aprovada','ok']);const n=E.L.find(z=>z.st==='esp');E.sel=n?n.id:null},`Permuta aprovada. ${sob(q.a)} e ${sob(q.b)} foram avisados.`);
+  if(k==='rec')muda(()=>{q.st='no';E.F.unshift([q.a,q.b,'recusada por você','cr']);const n=E.L.find(z=>z.st==='esp');E.sel=n?n.id:null},`Permuta recusada. Os dois recebem o motivo.`)},
+ sims:[['fila vazia',()=>{E.L.forEach(q=>q.st='ok');render()}]]});
+}
+</script>
