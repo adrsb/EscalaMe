@@ -1,0 +1,67 @@
+<title>EscalaMe Impedimentos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 37, impedimentos antecipados (escalante)
+   IDEA um mapa de calor do mês mostra onde os pedidos apertam a composição antes de aprovar
+   PICTURE calendário de janeiro com intensidade por dia e alerta onde falta função, fila de pedidos
+   LAYOUT computador: calor à esquerda, fila à direita; celular: uma coluna */
+.hc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.hc small{font:600 10.5px var(--t);color:var(--suave);text-align:center;text-transform:uppercase}
+.hc button{aspect-ratio:1.4;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px var(--m);color:var(--tinta);padding:0;border:1.5px solid transparent;background:var(--cartao2)}
+.hc button span{font:700 10px var(--t);color:var(--suave)}
+.hc button.h1{background:color-mix(in srgb,var(--brasa) 22%,var(--cartao2))}.hc button.h2{background:color-mix(in srgb,var(--brasa) 45%,var(--cartao2))}.hc button.h3{background:color-mix(in srgb,var(--brasa) 75%,var(--cartao2));color:#fff}.hc button.h3 span{color:#fff}
+.hc button.risco{border-color:var(--crit)}.hc button.on{outline:2px solid var(--tinta);outline-offset:1px}.hc .v{visibility:hidden}
+.an .hc button{animation:pingaK .35s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.012s + .1s)}
+@keyframes pingaK{from{transform:scale(.4);opacity:0}}
+.pd{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--cartao2)}
+.pd .av-m{width:32px;height:32px;font-size:11px}.pd b{font:600 13px var(--t);display:block}.pd small{font:500 11px var(--t);color:var(--suave)}
+.pd .bs{display:flex;gap:6px}.pd .dts{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.pd .dts i{font:600 10.5px var(--m);font-style:normal;padding:2px 6px;border-radius:6px;background:var(--cartao)}.pd .dts i.r{background:var(--crit-s);color:var(--crit)}
+@media (max-width:760px){.hc{gap:3px}.hc button{border-radius:9px;font-size:11px}.pd{grid-template-columns:32px minmax(0,1fr)}.pd .bs{grid-column:1/-1}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const PRI=4,LIM=6;
+/* pedidos: militar, função, dias, motivo (só escalante vê) */
+const P0=[{m:'Sd BM Costa',f:'Auxiliar da 1ª linha',d:[8,22],mo:'Consulta médica marcada',st:'esp'},
+ {m:'Cb BM Melo',f:'Condutor de USB',d:[5,6],mo:'Compromisso familiar',st:'esp'},
+ {m:'Sd BM Freitas',f:'Condutor de USB',d:[5],mo:'Curso ou prova',st:'esp'},
+ {m:'Sd BM Nunes',f:'Socorrista',d:[2,3,9,16,23,24,30],mo:'Compromisso familiar',st:'esp'},
+ {m:'Sd BM Reis',f:'Auxiliar da 1ª linha',d:[2],mo:'Outro',st:'esp'},
+ {m:'3º Sgt BM Prado',f:'Comandante da equipe',d:[14],mo:'Consulta médica marcada',st:'ok'}];
+/* base: impedimentos já aprovados por dia e condutores de USB disponíveis por dia */
+const BASE={2:3,3:2,9:1,12:1,19:2,26:1};
+const CONDUSB=d=>3,MINUSB=2;
+boot({titulo:'Impedimentos',nav:4,tab:3,
+ novo:()=>({P:P0.map(p=>({...p,d:p.d.slice()})),dia:5}),
+ tela(){const P=E.P,esp=P.filter(p=>p.st==='esp');
+  const cont=d=>(BASE[d]||0)+P.filter(p=>p.st!=='no'&&p.d.includes(d)).length;
+  const usb=d=>CONDUSB(d)-P.filter(p=>p.st!=='no'&&p.f==='Condutor de USB'&&p.d.includes(d)).length;
+  const risco=Array.from({length:31},(_,i)=>i+1).filter(d=>usb(d)<MINUSB);
+  const acima=p=>p.d.length>LIM,ri=p=>p.d.some(d=>risco.includes(d))&&p.f==='Condutor de USB';
+  const limpos=esp.filter(p=>!acima(p)&&!ri(p));
+  const tit=esp.length?`${pl(esp.length,'pedido','pedidos')} de janeiro; ${risco.length?`aprovar tudo deixa <em class="cr">USB-021 sem condutor em ${risco.map(dd).join(' e ')}/01</em>`:'<em class="ok">dá para aprovar tudo</em> sem furar a composição'}`:'<em class="ok">Fila vazia</em>: janeiro pronto para gerar';
+  const dsel=E.dia,quem=P.filter(p=>p.st!=='no'&&p.d.includes(dsel));
+  return `${hero('Janeiro de 2027 · prazo dos militares 20/12',tit,
+   chip(`${limpos.length} sem problema`,'check','ok')+(esp.some(acima)?chip(`1 acima de ${LIM} dias`,'alerta','am'):'')+(risco.length?chip(`${pl(risco.length,"dia","dias")} em risco`,'alerta','cr'):'')+chip('aprovado vira regra rígida','cadeado',''),
+   anel(P.filter(p=>p.st==='ok').length,P.length,'ok',`${P.filter(p=>p.st==='ok').length}/${P.length}`,'decididos'))}
+  <div class="g2">
+  ${cartao('Janeiro · quantos impedidos por dia',`<div class="hc">${['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<small>${d}</small>`).join('')}${Array.from({length:PRI},()=>'<button class="v" tabindex="-1"></button>').join('')}${Array.from({length:31},(_,i)=>{const d=i+1,n=cont(d);return `<button class="${n>=4?'h3':n>=2?'h2':n?'h1':''} ${risco.includes(d)?'risco':''} ${dsel===d?'on':''}" data-x="dia:${d}" style="--i:${i}" aria-label="${d}/01: ${n} impedidos">${d}${n?`<span>${n}</span>`:''}</button>`}).join('')}</div>
+   ${leg([['color-mix(in srgb,var(--brasa) 30%,transparent)','1'],['color-mix(in srgb,var(--brasa) 55%,transparent)','2–3'],['var(--brasa)','4 ou mais'],['var(--crit)','falta função']])}
+   <span class="r">${dd(dsel)}/01 · ${pl(quem.length+(BASE[dsel]||0),'impedido','impedidos')}</span>
+   ${quem.length?`<div class="chps">${quem.map(p=>chip(sob(p.m)+' · '+p.f.replace(/^\S+/,w=>w.toLowerCase()),'',p.st==='ok'?'ok':'')).join('')}</div>`:''}
+   ${risco.includes(dsel)?dep(`<b>Depois:</b> se aprovar Melo e Freitas, sobra ${usb(dsel)} condutor de USB para ${MINUSB} vagas. Aprove um e recuse o outro, ou o gerador chama alguém de outro ciclo.`):dep('<b>Depois:</b> o gerador já monta janeiro sem esses militares nesses dias.')}`,.06)}
+  ${cartao('Pedidos · '+esp.length,`${esp.length?`<div class="lst">${esp.map(p=>{const i=P.indexOf(p);return `<div class="pd">${av(p.m)}<span><b>${p.m}</b><small>${p.f} · ${p.mo}</small><span class="dts">${p.d.map(d=>`<i class="${risco.includes(d)&&p.f==='Condutor de USB'?'r':''}">${dd(d)}</i>`).join('')}</span>${acima(p)?chip(`${p.d.length} dias: acima do limite de ${LIM}`,'alerta','am'):''}</span><span class="bs"><button class="btn" data-x="rec:${i}">${ic('x','s')}Recusar</button><button class="btn br" data-x="apr:${i}" ${acima(p)?'disabled':''}>${ic('check','s')}Aprovar</button></span></div>`}).join('')}</div>
+   <div class="rowx"><button class="btn br" data-x="limpos" ${limpos.length?'':'disabled'}>${ic('check','s')}Aprovar os ${limpos.length} sem problema</button></div>`:`<div class="vazio">${ic('check')}Tudo decidido.</div>`}
+   <div class="chps">${chip('prazo dia 20','relogio','')}${chip(`até ${LIM} dias por mês`,'escala','')}${chip('depois do prazo: pedido de impedimento','seta','')}</div>`,.1)}
+  </div>`},
+ x(k,p){const q=E.P[+p];
+  if(k==='dia'){E.dia=+p;render()}
+  if(k==='apr')muda(()=>{q.st='ok'},`Impedimento de ${sob(q.m)} aprovado. Ele foi avisado.`);
+  if(k==='rec')muda(()=>{q.st='no'},`Impedimento de ${sob(q.m)} recusado. Ele recebe o motivo.`);
+  if(k==='limpos'){const L=E.P.filter(z=>z.st==='esp'&&z.d.length<=LIM&&!(z.f==='Condutor de USB'&&z.d.some(d=>d===5)));muda(()=>L.forEach(z=>{E.P.find(y=>y.m===z.m).st='ok'}),`${pl(L.length,'pedido aprovado','pedidos aprovados')}.`)}},
+ sims:[]});
+}
+</script>

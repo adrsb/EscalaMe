@@ -444,3 +444,4 @@ button.lr:hover{border-color:var(--linha)}.lr.on{background:var(--brasa-s);borde
 @media (max-width:1000px){.hero,.g2,.g2.l,.g2.dr,.g3{grid-template-columns:1fr}}
 @media (max-width:760px){.hero{padding:18px}.hero h2{font-size:19px}.br-r{grid-template-columns:var(--lwm,90px) minmax(0,1fr) var(--rw,52px)}}
 .priv{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--cartao2);font-size:12.5px;color:var(--suave)}.priv .i{color:var(--ok);flex:none}.priv.am .i{color:var(--ambar)}.priv.cr .i{color:var(--crit)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:saturate(.4)}

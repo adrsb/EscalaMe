@@ -1,0 +1,72 @@
+<title>EscalaMe Quarto de hora</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 09, quarto de hora (escalante e militares do dia)
+   IDEA um relógio de 24h: cada militar ocupa uma fatia de dia e uma de noite
+   PICTURE mostrador com fatias coloridas por militar, ponteiro do agora, lista com o critério que decidiu
+   LAYOUT computador: mostrador à esquerda, lista e prioridades à direita; celular: uma coluna */
+.dial{display:grid;place-items:center}.dial svg{width:min(100%,380px);height:auto}
+.dial path{cursor:pointer;transition:opacity .3s,transform .3s;transform-origin:190px 190px}
+.dial path.apag{opacity:.25}.dial path.on{transform:scale(1.04)}
+.an .dial path{animation:fatiaK .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.04s + .1s)}
+@keyframes fatiaK{from{opacity:0;transform:scale(.85)}}
+.qm{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--cartao2);width:100%;text-align:left;color:var(--tinta);border:1.5px solid transparent}
+.qm.on{border-color:var(--brasa)}.qm.tr{border-color:var(--ambar);border-style:dashed}
+.qm .av-m{width:30px;height:30px;font-size:10.5px}.qm b{font:600 13px var(--t);display:block}.qm small{font:500 11px var(--t);color:var(--suave)}
+.qm .hh{font:600 11.5px var(--m);padding:4px 8px;border-radius:8px;background:var(--cartao)}.qm .hh.n{color:var(--noite-t)}
+.pri{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;background:var(--cartao2);font-size:12.5px}
+.pri .n{font:700 12px var(--m);color:var(--brasa)}.pri.off{opacity:.5}.pri.off .n{color:var(--suave)}
+@media (max-width:760px){.qm{grid-template-columns:30px minmax(0,1fr) auto}.qm .hh:last-child{grid-column:3}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const AGORA=9.25,PRAZO='10:00';
+const MIL=[['Sd BM Costa','ABT-005'],['3º Sgt BM Souza','ABT-005 · dobra'],['Sd BM Nunes','ABT-005'],['Sd BM Barros','USB-021'],['Cb BM Melo','USB-021'],['Sd BM Reis','AR-052'],['Sd BM Teles','Guarita'],['1º Sgt BM Lima','ABT-005']];
+const CRI=[['Dobra ou triplica',1],['Pior quarto no plantão anterior',1],['Alternar entre viaturas',1],['Antiguidade',1],['Menos quartos no ciclo',0],['Adjunto do oficial em turno fixo',1]];
+/* diurno 08–24 (16h, 2h cada) e noturno 00–08 (8h, 1h cada); D[i]=índice da fatia diurna, N[i]=da noturna */
+const D0=[3,0,2,4,5,6,7,1],N0=[2,0,5,6,4,7,3,1];
+const POR=['Antiguidade','Dobra ou triplica','Alternar entre viaturas','Pior quarto no plantão anterior','Alternar entre viaturas','Antiguidade','Pior quarto no plantão anterior','Adjunto do oficial em turno fixo'];
+const hr=h=>dd(Math.floor(h)%24)+':'+dd(Math.round((h%1)*60));
+const di=k=>[8+k*2,10+k*2],no=k=>[k,k+1];
+function arco(a,b,r1,r2){const p=h=>{const t=(h/24)*2*Math.PI-Math.PI/2;return t};const P=(r,t)=>`${190+r*Math.cos(t)} ${190+r*Math.sin(t)}`;const t1=p(a),t2=p(b),lg=(b-a)>12?1:0;return `M${P(r2,t1)} A${r2} ${r2} 0 ${lg} 1 ${P(r2,t2)} L${P(r1,t2)} A${r1} ${r1} 0 ${lg} 0 ${P(r1,t1)}Z`}
+boot({titulo:'Quarto de hora',nav:1,tab:1,
+ novo:()=>({D:D0.slice(),N:N0.slice(),sel:null,tr:null,cri:CRI.map(c=>c.slice()),trocas:0}),
+ tela(){const S=E.sel,dono=h=>{if(h>=8){const k=Math.floor((h-8)/2);return E.D.indexOf(k)}return E.N.indexOf(Math.floor(h))};
+  const ag=dono(AGORA),prox=dono(AGORA+2>=24?AGORA+2-24:Math.floor(AGORA/2)*2+2);
+  const tit=`Agora é a vez de <em class="br">${sob(MIL[ag][0])}</em> até ${hr(di(E.D[ag])[1])}; depois entra ${sob(MIL[prox][0])}`;
+  const sl=[];MIL.forEach((m,i)=>{const [a,b]=di(E.D[i]),[c,d]=no(E.N[i]);sl.push([a,b,i,'d'],[c,d,i,'n'])});
+  return `${hero(`Plantão de terça, 01/12 · ${MIL.length} militares no revezamento`,tit,
+   chip(`trocas até ${PRAZO}`,'relogio','am')+chip('1 diurno + 1 noturno cada','repete','')+chip(E.trocas?`${E.trocas} troca hoje`:'nenhuma troca hoje','troca',''),
+   (()=>{const r=Math.round((di(E.D[ag])[1]-AGORA)*60);return anel(r,120,'br',String(r),'min p/ trocar')})())}
+  <div class="g2">
+  ${cartao('Relógio do dia · toque numa fatia',`<div class="dial"><svg viewBox="0 0 380 380" role="img" aria-label="Quartos de hora em 24 horas">
+    <circle cx="190" cy="190" r="178" fill="var(--cartao2)"/><circle cx="190" cy="190" r="92" fill="var(--cartao)"/>
+    ${sl.map(([a,b,i,t],k)=>`<path d="${arco(a+.04,b-.04,t==='d'?112:112,t==='d'?172:150)}" fill="${corDe(MIL[i][0])}" class="${S!==null&&S!==i?'apag':''} ${S===i?'on':''}" data-x="sel:${i}" style="--i:${k}"><title>${MIL[i][0]} ${hr(a)}–${hr(b)}</title></path>`).join('')}
+    ${sl.map(([a,b,i])=>{const t=((a+b)/2/24)*2*Math.PI-Math.PI/2,r=(b-a)>1.5?142:131;return `<text x="${190+r*Math.cos(t)}" y="${194+r*Math.sin(t)}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="10.5" fill="#fff" pointer-events="none">${ini(MIL[i][0])}</text>`}).join('')}
+    ${[0,6,12,18].map(h=>{const t=(h/24)*2*Math.PI-Math.PI/2;return `<text x="${190+100*Math.cos(t)}" y="${194+100*Math.sin(t)}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="var(--suave)">${dd(h)}</text>`}).join('')}
+    <line x1="190" y1="190" x2="${190+176*Math.cos(AGORA/24*2*Math.PI-Math.PI/2)}" y2="${190+176*Math.sin(AGORA/24*2*Math.PI-Math.PI/2)}" stroke="var(--brasa)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="190" cy="190" r="6" fill="var(--brasa)"/>
+    <text x="190" y="176" text-anchor="middle" font-family="Sora" font-weight="700" font-size="22" fill="var(--tinta)">${S!==null?sob(MIL[S][0]):hr(AGORA)}</text>
+    <text x="190" y="214" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--suave)">${S!==null?`${hr(di(E.D[S])[0])} e ${hr(no(E.N[S])[0])}`:'agora'}</text></svg></div>
+   ${leg([['var(--suave)','fora: diurno 08–24 (2h)'],['var(--suave)','dentro: noturno 00–08 (1h)'],['var(--brasa)','agora']])}`,.06)}
+  <div style="display:flex;flex-direction:column;gap:16px">
+  ${cartao('Quem fica com cada horário',`${E.tr!==null?`<div class="priv am">${ic('troca','s')}<span>Escolha com quem ${sob(MIL[E.tr][0])} troca.</span></div>`:''}
+   <div class="lst">${MIL.map((m,i)=>`<button class="qm ${S===i?'on':''} ${E.tr===i?'tr':''}" data-x="${E.tr!==null&&E.tr!==i?'com':'sel'}:${i}">${av(m[0])}<span><b>${m[0]}</b><small>${m[1]} · ${POR[i].toLowerCase()}</small></span><span class="hh">${hr(di(E.D[i])[0])}</span><span class="hh n">${hr(no(E.N[i])[0])}</span></button>`).join('')}</div>
+   ${S!==null?dep(`<b>${sob(MIL[S][0])}</b> ficou com esses horários por <b>${POR[S].toLowerCase()}</b>. Qualquer militar do dia troca até ${PRAZO}, sem autorização; a troca fica registrada.`)+`<div class="rowx"><button class="btn br" data-x="troca:${S}">${ic('troca','s')}Trocar com alguém</button></div>`:''}`,.1)}
+  ${cartao('Prioridade dos melhores horários',`<div class="lst">${E.cri.map(([c,on],k)=>`<div class="pri ${on?'':'off'}"><span class="n">${on?k+1:'–'}</span><span>${c}</span><span style="display:flex;gap:4px"><button class="bt" data-x="sobe:${k}" aria-label="Subir" ${k?'':'disabled'}>${ic('cima','s')}</button></span>${tg('liga:'+k,on,c)}</div>`).join('')}</div>
+   ${dep('<b>Depois:</b> a ordem vale para os próximos plantões; o de hoje só muda se você redistribuir.')}
+   <div class="rowx"><button class="btn" data-x="redist">${ic('volta','s')}Redistribuir hoje</button></div>`,.14)}
+  </div></div>`},
+ x(k,p){const i=+p;
+  if(k==='sel'){E.sel=E.sel===i?null:i;E.tr=null;render()}
+  if(k==='troca'){E.tr=i;render()}
+  if(k==='com'){const a=E.tr;muda(()=>{[E.D[a],E.D[i]]=[E.D[i],E.D[a]];[E.N[a],E.N[i]]=[E.N[i],E.N[a]];E.tr=null;E.sel=a;E.trocas++},`${sob(MIL[a][0])} e ${sob(MIL[i][0])} trocaram os quartos.`)}
+  if(k==='sobe'){muda(()=>{const c=E.cri;[c[i-1],c[i]]=[c[i],c[i-1]]},'Prioridade alterada.')}
+  if(k==='liga'){muda(()=>{E.cri[i][1]=E.cri[i][1]?0:1},'Critério '+(E.cri[i][1]?'desligado':'ligado')+'.')}
+  if(k==='redist'){muda(()=>{E.D=D0.slice();E.N=N0.slice();E.trocas=0},'Quartos de hoje redistribuídos pela ordem atual.');anima()}},
+ sims:[]});
+}
+</script>

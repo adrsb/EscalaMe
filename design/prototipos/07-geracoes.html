@@ -1,0 +1,57 @@
+<title>EscalaMe Gerações da escala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 07, gerações da escala (escalante)
+   IDEA cada geração é uma foto da escala; comparar duas mostra só o que mudou
+   PICTURE pilha de gerações com nota de qualidade, grade de diferenças (+ entrou, − saiu), métricas lado a lado
+   LAYOUT computador: pilha à esquerda, comparação à direita; celular: uma coluna */
+.gen{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--cartao2);border:1.5px solid transparent;width:100%;text-align:left;color:var(--tinta)}
+.gen.on{border-color:var(--brasa)}.gen .nr{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 15px var(--d);background:var(--cartao);color:var(--suave)}.gen.at .nr{background:var(--brasa);color:#fff}
+.gen b{font:600 13px var(--t);display:block}.gen small{font:500 11px var(--t);color:var(--suave)}
+.df{display:grid;grid-template-columns:90px repeat(10,minmax(0,1fr));gap:3px;align-items:center;font-size:11.5px}
+.df small{font:500 10px var(--m);color:var(--suave);text-align:center}.df b{font:600 12px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.df i{height:26px;border-radius:6px;background:var(--cartao2);display:grid;place-items:center;font:700 12px var(--m);font-style:normal}
+.df i.p{background:color-mix(in srgb,var(--brasa) 55%,var(--cartao2))}.df i.mais{background:var(--ok-s);color:var(--ok);box-shadow:inset 0 0 0 1.5px var(--ok)}.df i.menos{background:var(--crit-s);color:var(--crit);box-shadow:inset 0 0 0 1.5px var(--crit)}
+.an .df i.mais,.an .df i.menos{animation:pingaK .4s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.008s + .2s)}
+@keyframes pingaK{from{transform:scale(0)}}
+.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mt div{padding:12px;border-radius:16px;background:var(--cartao2);display:flex;flex-direction:column;gap:4px;font:600 12px var(--t)}.mt .vv{font:700 22px var(--d);color:var(--tinta)}.mt small{font:500 11px var(--m)}.mt .up{color:var(--ok)}.mt .dn{color:var(--crit)}
+@media (max-width:760px){.df{grid-template-columns:64px repeat(10,minmax(0,1fr));gap:2px}.df i{height:22px;font-size:10px}.mt{grid-template-columns:1fr 1fr 1fr}.mt b{font-size:16px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* qualidade: cobertura %, equidade 0-100, preferências atendidas % */
+const G0=[{n:1,q:'28/11 09:30',p:'1º Ten BM Dias',k:'primeira geração',m:[97,71,62],aj:0},
+ {n:2,q:'30/11 10:12',p:'1º Ten BM Dias',k:'manteve 1 ajuste',m:[98,78,70],aj:1},
+ {n:3,q:'hoje 18:05',p:'Cap BM Ferreira',k:'refeita do início',m:[100,84,74],aj:0},
+ {n:4,q:'hoje 21:40',p:'Cap BM Ferreira',k:'manteve 3 ajustes',m:[100,86,81],aj:3}];
+const MIL=['Lima','Souza','Nunes','Costa','Reis','Pires'];
+/* plantões de cada militar em 10 dias para cada geração (base 5 dias de ciclo) */
+const plan=(g,i)=>Array.from({length:10},(_,d)=>((d+i+(g<3?(i%2?1:0):0)+(g===1&&i===3?2:0))%5===0)?1:0);
+const MET=['Cobertura','Equidade','Preferências'];
+boot({titulo:'Gerações da escala',nav:1,tab:1,
+ novo:()=>({G:G0.map(g=>({...g})),at:4,cmp:2}),
+ tela(){const at=E.G.find(g=>g.n===E.at),c=E.G.find(g=>g.n===E.cmp);
+  let mais=0,menos=0;const rows=MIL.map((m,i)=>{const A=plan(E.at,i),B=plan(E.cmp,i);return [m,A.map((x,d)=>{const y=B[d];if(x&&!y){mais++;return 'mais'}if(!x&&y){menos++;return 'menos'}return x?'p':''})]});
+  const melhor=MET.map((_,k)=>at.m[k]-c.m[k]);
+  const tit=E.cmp===E.at?'Esta é a geração em uso':`A geração ${at.n} ${melhor.every(v=>v>=0)?'<em class="ok">é melhor em tudo</em>':'<em class="am">perde em algum ponto</em>'} que a ${c.n}: ${mais+menos} plantões mudaram`;
+  return `${hero('Ciclo 1 · 01 a 15 de dezembro · rascunho',`${pl(E.G.length,'geração','gerações')}; a ${at.n} está em uso com <em class="ok">${at.m[0]}% de cobertura</em> e ${at.m[2]}% das preferências atendidas`,
+   chip(`em uso: nº ${at.n}`,'check','br')+chip(`${at.aj} ajustes manuais guardados`,'lapis','')+chip('dias passados não mudam','cadeado',''),
+   anel(at.m[2],100,'ok',at.m[2]+'%','preferências'))}
+  <div class="g2 dr">
+  ${cartao('Gerações · toque para comparar',`<div class="lst">${E.G.slice().reverse().map(g=>`<button class="gen ${g.n===E.at?'at':''} ${g.n===E.cmp?'on':''}" data-x="cmp:${g.n}"><span class="nr">${g.n}</span><span><b>${g.k}</b><small>${g.q} · ${g.p}</small></span>${g.n===E.at?chip('em uso','check','br'):chip(g.m[2]+'%','estrela','')}</button>`).join('')}</div>
+   <div class="rowx"><button class="btn" data-a="soon:gerar">${ic('raio','s')}Gerar de novo</button></div>`,.06)}
+  ${cartao(`Comparando nº ${at.n} (em uso) com nº ${c.n}`,`<h3>${tit}</h3>
+   <div class="mt">${MET.map((t,k)=>`<div>${t}<span class="vv">${c.m[k]}${k===1?'':'%'}</span><small class="${melhor[k]>0?'dn':melhor[k]<0?'up':''}">${melhor[k]===0?'igual':melhor[k]>0?`${melhor[k]} a menos que a ${at.n}`:`${-melhor[k]} a mais que a ${at.n}`}</small></div>`).join('')}</div>
+   <div class="df" role="img" aria-label="Diferenças de plantão entre as gerações"><span></span>${Array.from({length:10},(_,d)=>`<small>${dd(d+1)}</small>`).join('')}${rows.map(([m,r],i)=>`<b>${m}</b>${r.map((x,d)=>`<i class="${x}" style="--i:${i*10+d}">${x==='mais'?'+':x==='menos'?'−':''}</i>`).join('')}`).join('')}</div>
+   ${leg([['var(--ok)','só na nº '+at.n],['var(--crit)','só na nº '+c.n],['color-mix(in srgb,var(--brasa) 55%,transparent)','igual nas duas']])}
+   ${E.cmp!==E.at?dep(`<b>Depois:</b> restaurando a nº ${c.n}, ela vira a geração em uso; ${at.aj?`os ${at.aj} ajustes manuais da nº ${at.n} ficam guardados nela e`:'a nº '+at.n} pode voltar a qualquer momento.`)+`<div class="rowx"><button class="btn br" data-x="rest">${ic('volta','s')}Usar a nº ${c.n}</button><button class="btn" data-a="soon:ver">${ic('olho','s')}Ver escala completa</button></div>`:''}`,.1)}
+  </div>`},
+ x(k,p){if(k==='cmp'){E.cmp=+p;UI.an=true;render();UI.an=false}
+  if(k==='rest'){const o=E.at;muda(()=>{E.at=E.cmp;E.cmp=o},`A geração nº ${E.cmp} está em uso agora.`)}},
+ sims:[]});
+}
+</script>

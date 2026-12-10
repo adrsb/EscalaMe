@@ -1,0 +1,67 @@
+<title>EscalaMe Sobreaviso</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 08, sobreaviso (escalante)
+   IDEA uma fita de 15 dias com quem está de prontidão; o acionamento acende e vira horas
+   PICTURE grade militar x dia com SA e raio no acionado, horas de sobreaviso x acionadas, regras em chips
+   LAYOUT computador: grade larga em cima, horas e regras embaixo; celular: grade rola na horizontal */
+.sg{display:grid;grid-template-columns:130px repeat(15,minmax(26px,1fr));gap:3px;align-items:center;font-size:12px}
+.sgw{overflow-x:auto}.sgw .sg{min-width:620px}
+.sg small{font:500 10px var(--m);color:var(--suave);text-align:center}.sg small.hj{color:var(--brasa);font-weight:700}
+.sg .nm{display:flex;gap:8px;align-items:center;font:600 12.5px var(--t);white-space:nowrap;overflow:hidden}.sg .nm .av-m{width:24px;height:24px;font-size:9.5px;flex:none}
+.sg button{height:30px;border-radius:8px;background:var(--cartao2);display:grid;place-items:center;font:700 10px var(--m);color:var(--suave);padding:0;border:0}
+.sg button.sa{background:var(--ambar-s);color:var(--ambar-t)}.sg button.ac{background:var(--ambar);color:#1a1208}.sg button.ac .i{width:14px;height:14px}
+.sg button.on{outline:2px solid var(--tinta);outline-offset:1px}
+.an .sg button.sa,.an .sg button.ac{animation:pingaK .35s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.01s + .1s)}
+@keyframes pingaK{from{transform:scale(.3);opacity:0}}
+.hz{display:grid;grid-template-columns:96px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:12.5px}
+.hz .tk{display:flex;height:18px;border-radius:999px;overflow:hidden;background:var(--cartao2)}.hz .tk i{height:100%}.hz .tk .a{background:var(--ambar)}.hz .tk .f{background:color-mix(in srgb,var(--ambar) 35%,transparent)}
+.hz span:last-child{font:500 11.5px var(--m);text-align:right}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const HOJE=7,FR0=0;
+const M=[['Sd BM Pires','Socorrista'],['Cb BM Melo','Condutor de USB'],['Sd BM Reis','Auxiliar da 1ª linha'],['3º Sgt BM Prado','Comandante da equipe']];
+const sa=(i,d)=>(d+i)%3===0;
+boot({titulo:'Sobreaviso',nav:1,tab:1,
+ novo:()=>({ac:{'0-6':{h:8,ini:'14:00',fim:'22:00',oc:'2026-11873'}},fr:FR0,orig:'ant',sel:null}),
+ tela(){const fr=E.fr,acs=Object.entries(E.ac);
+  const H=M.map((m,i)=>{const dias=Array.from({length:15},(_,d)=>d+1).filter(d=>sa(i,d)),ac=acs.filter(([k])=>+k.split('-')[0]===i).reduce((a,[,v])=>a+v.h,0);return {dias:dias.length,ac,cont:ac+Math.round((dias.length*24-ac)*fr)}});
+  const tot=acs.length,hac=acs.reduce((a,[,v])=>a+v.h,0);
+  const tit=tot?`${pl(tot,'acionamento','acionamentos')} no ciclo: <em class="am">${hac}h contam inteiras</em>; o resto do sobreaviso ${fr?`conta ${fr===1/3?'1/3':'metade'}`:'<em>não conta</em> horas'}`:'Ninguém acionado no ciclo ainda';
+  return `${hero(`Ciclo 1 · 01 a 15/12 · vem do ${E.orig==='ant'?'ciclo 2 (anterior)':E.orig==='mes'?'mesmo ciclo':'ciclo 2 (seguinte)'}`,tit,
+   chip('4 militares no rodízio','repete','am')+chip('24h · 08:00 → 08:00','relogio','')+chip(`fração ${fr?fr===1/3?'1/3':'1/2':'0'}`,'grafico',''),
+   anel(tot,15,'am',String(tot),'acionados'))}
+  ${cartao('Quem está de sobreaviso · toque num dia para lançar acionamento',`<div class="sgw"><div class="sg"><span></span>${Array.from({length:15},(_,d)=>`<small class="${d+1===HOJE?'hj':''}">${dd(d+1)}</small>`).join('')}
+   ${M.map(([n,f],i)=>`<span class="nm">${av(n)}${sob(n)}</span>${Array.from({length:15},(_,d)=>{const k=i+'-'+(d+1),a=E.ac[k];return sa(i,d+1)?`<button class="${a?'ac':'sa'} ${E.sel===k?'on':''}" data-x="dia:${k}" style="--i:${i*15+d}" aria-label="${sob(n)} ${dd(d+1)}/12 ${a?'acionado':'sobreaviso'}" title="${a?`acionado ${a.ini}–${a.fim} · ocorrência ${a.oc}`:''}">${a?ic('raio'):'SA'}</button>`:'<button tabindex="-1" aria-hidden="true"></button>'}).join('')}`).join('')}</div></div>
+   ${leg([['var(--ambar-s)','sobreaviso'],['var(--ambar)','acionado']])}`,.04)}
+  <div class="g2">
+  ${cartao('Horas de sobreaviso no ciclo',`<h3>${fr?'O sobreaviso já soma horas':'Só o acionamento vira hora'}; ${(()=>{const i=H.reduce((b,h,k)=>h.cont>H[b].cont?k:b,0);return `${sob(M[i][0])} lidera com ${H[i].cont}h`})()}</h3>
+   ${M.map(([n],i)=>{const h=H[i],t=h.dias*24;return `<div class="hz"><b>${sob(n)}</b><span class="tk"><i class="a" style="width:${h.ac/t*100}%"></i><i class="f" style="width:${(h.cont-h.ac)/t*100}%"></i></span><span>${h.cont}h de ${t}h</span></div>`}).join('')}
+   ${leg([['var(--ambar)','acionado (conta inteiro)'],['color-mix(in srgb,var(--ambar) 35%,transparent)','fração do sobreaviso']])}
+   ${dep('<b>Depois:</b> essas horas entram na faixa do mês de cada um e no relatório mensal.')}`,.08)}
+  ${cartao('Regras do sobreaviso',`<span class="r">Militares vêm do</span><div class="chps">${[['mes','mesmo ciclo'],['ant','ciclo anterior'],['seg','ciclo seguinte']].map(([k,t])=>bchip(t,'orig:'+k,E.orig===k)).join('')}</div>
+   <span class="r">Quanto o sobreaviso conta nas horas</span><div class="chps">${[[0,'não conta'],[1/3,'1/3'],[1/2,'metade']].map(([v,t])=>bchip(t,'fr:'+v,fr===v)).join('')}</div>
+   ${kv([['Por dia','1 a 2 militares'],['Duração','24h'],['Acionado','conta inteiro']])}
+   ${dep('<b>Depois:</b> mudar a regra vale a partir do próximo ciclo; o atual continua como foi gerado.')}`,.12)}
+  </div>`},
+ x(k,p){
+  if(k==='orig'){muda(()=>{E.orig=p},'Origem do sobreaviso alterada. Vale a partir do próximo ciclo.')}
+  if(k==='fr'){muda(()=>{E.fr=+p},'Fração do sobreaviso alterada.')}
+  if(k==='dia'){E.sel=p;const a=E.ac[p],[i,d]=p.split('-'),n=M[+i][0];render();
+   abreGav(`${cab(`${dd(d)}/12 · ${M[+i][1]}`,`${a?'Acionamento de':'Acionar'} ${sob(n)}`)}
+    <div class="campo"><label>Das</label><div class="chps">${['08:00','14:00','20:00','02:00'].map(h=>bchip(h,'hi:'+h,a?a.ini===h:h==='14:00')).join('')}</div></div>
+    <div class="campo"><label>Por quantas horas</label><div class="chps">${[4,6,8,12].map(h=>bchip(h+'h','hh:'+h,a?a.h===h:h===8)).join('')}</div></div>
+    <div class="campo"><label>Código da ocorrência (do outro sistema)</label><input class="inp" value="${a?a.oc:''}" placeholder="2026-00000"></div>
+    ${dep(`<b>Depois:</b> as horas acionadas contam inteiras para ${sob(n)} e entram no relatório do mês.`)}
+    <div class="rowx"><button class="btn br" data-x="salva:${p}">${ic('raio','s')}${a?'Salvar':'Lançar acionamento'}</button>${a?`<button class="btn" data-x="tira:${p}">${ic('lixo','s')}Tirar</button>`:''}</div>`)}
+  if(k==='hi'||k==='hh'){[...document.querySelectorAll(`#gav [data-x^="${k}:"]`)].forEach(b=>{b.classList.toggle('on',b.dataset.x===k+':'+p)})}
+  if(k==='salva'){const g=$('#gav'),hi=g.querySelector('[data-x^="hi:"].on'),hh=g.querySelector('[data-x^="hh:"].on'),oc=g.querySelector('input').value||'sem código';const ini=hi?hi.dataset.x.slice(3):'14:00',h=hh?+hh.dataset.x.slice(3):8;
+   fecha();muda(()=>{E.ac[p]={h,ini,fim:dd((+ini.slice(0,2)+h)%24)+':00',oc};E.sel=null},`Acionamento lançado: ${h}h contam inteiras.`)}
+  if(k==='tira'){fecha();muda(()=>{delete E.ac[p];E.sel=null},'Acionamento removido.')}},
+ sims:[]});
+}
+</script>

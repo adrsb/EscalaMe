@@ -1,0 +1,50 @@
+<title>EscalaMe Escala extra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 28, escala extra (escalante)
+   IDEA cada vaga extra enche como um copo; quem tem menos horas extras entra primeiro
+   PICTURE cartões de vaga com bolinhas de inscritos, candidatos com barra de horas extras frente ao limite
+   LAYOUT computador: vagas à esquerda, escolha à direita; celular: uma coluna */
+.vx{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;background:var(--cartao2);border:1.5px solid transparent;text-align:left;width:100%;color:var(--tinta)}
+.vx.on{border-color:var(--brasa)}.vx b{font:600 13.5px var(--t)}.vx small{font:500 11px var(--t);color:var(--suave)}
+.vx .bo{display:flex;gap:3px;flex-wrap:wrap}.vx .bo em{display:block;width:12px;height:12px;flex:none;border-radius:50%;background:var(--linha)}.vx .bo em.v{background:none;border:1.5px dashed var(--brasa)}.vx .bo em.cc{background:var(--brasa)}
+.cx{display:grid;grid-template-columns:22px 32px minmax(0,1fr) minmax(0,.9fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--cartao2)}
+.cx.esc{box-shadow:inset 0 0 0 1.5px var(--ok)}.cx.no{opacity:.55}
+.cx .pos{font:700 13px var(--d);color:var(--suave)}.cx .av-m{width:32px;height:32px;font-size:11px}.cx b{font:600 13px var(--t);display:block}.cx small{font:500 11px var(--t);color:var(--suave)}
+.cx .ln{position:relative;height:10px;border-radius:999px;background:var(--cartao)}.cx .ln i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--ambar)}.cx .ln s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--crit)}
+@media (max-width:760px){.cx{grid-template-columns:22px 32px minmax(0,1fr) auto}.cx .ln{grid-column:2/-1;grid-row:2}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const LIM=48;
+const V=[{t:'Operação Verão',d:'Sáb 19/12 · 08:00–20:00 · Orla',h:12,rem:1,n:3,ate:'15/12',C:[['Sd BM Pires',0],['Sd BM Teles',0],['Sd BM Lopes',12],['Sd BM Vaz',24],['Sd BM Reis',40],['Sd BM Costa',0,'plantão em 19/12'],['Cb BM Melo',12]]},
+ {t:'Réveillon',d:'Qui 31/12 · 18:00–06:00',h:12,rem:1,n:6,ate:'20/12',C:[['Sd BM Nunes',0],['Sd BM Barros',12],['Sd BM Souza',0],['Sd BM Lima',24],['Sd BM Viana',12]]},
+ {t:'Apoio à Defesa Civil',d:'Qui 10/12 · 08:00–14:00',h:6,rem:0,n:2,ate:'08/12',C:[['Sd BM Freitas',0],['Sd BM Ramos',6]]}];
+boot({titulo:'Escala extra',nav:1,tab:1,
+ topo:()=>`<button class="btn br" data-a="soon:vaga">${ic('mais','s')}Abrir vaga</button>`,
+ novo:()=>({sel:0,conf:{}}),
+ tela(){const v=V[E.sel],ok=c=>!c[2]&&c[1]+v.h<=LIM;
+  const L=v.C.map(c=>[...c]).sort((a,b)=>(ok(b)-ok(a))||(a[1]-b[1]));const esc=L.filter(ok).slice(0,v.n),res=L.filter(ok).slice(v.n);
+  const conf=E.conf[E.sel];
+  const falta=v.n-esc.length;
+  const tit=conf?`<em class="ok">${v.t} fechada</em>: ${esc.map(c=>sob(c[0])).join(', ')}`:falta>0?`${v.t}: <em class="cr">faltam ${pl(falta,'voluntário','voluntários')}</em> para ${pl(v.n,'vaga','vagas')}`:`${v.t}: ${pl(v.C.length,'inscrito','inscritos')} para ${v.n}; <em class="ok">entram os ${v.n} com menos horas extras</em>`;
+  const totx=212,remx=140;
+  return `${hero('Escala extra · dezembro · limite de 48h por militar',tit,
+   chip(`${totx}h extras no mês`,'mais','')+chip(`${remx}h remuneradas`,'dinheiro','ok')+chip('não remunerada conta na faixa','check','')+chip(`${V.length} vagas abertas`,'escala','br'),
+   anel(remx,totx,'ok',`${Math.round(remx/totx*100)}%`,'remuneradas'))}
+  <div class="g2 dr">
+  ${cartao('Vagas abertas',`<div class="lst">${V.map((x,i)=>{const k=x.C.filter(c=>!c[2]&&c[1]+x.h<=LIM).length;return `<button class="vx ${E.sel===i?'on':''}" data-x="sel:${i}"><b>${x.t}</b><small>${x.d} · ${x.rem?'remunerada':'não remunerada'}</small><span class="bo">${Array.from({length:Math.max(x.n,x.C.length)},(_,j)=>`<em class="${j<Math.min(x.n,k)?'cc':j<x.n?'v':''}"></em>`).join('')}</span><small>${x.n} vagas · ${x.C.length} inscritos · até ${x.ate}${E.conf[i]?' · fechada':''}</small></button>`}).join('')}</div>
+   <div class="rowx"><button class="btn" data-a="soon:pag">${ic('down','s')}Relatório para pagamento</button></div>`,.06)}
+  ${cartao(`${v.t} · ${v.d}`,`<div class="chps">${chip('ordem: menos horas extras no mês','check','')}${chip(`limite ${LIM}h`,'alerta','')}${chip('soma ordinária e extra nas regras','check','')}</div>
+   <div class="lst">${L.map((c,i)=>{const e=esc.includes(c),r=res.includes(c);return `<div class="cx ${e?'esc':''} ${ok(c)?'':'no'}"><span class="pos">${i+1}</span>${av(c[0])}<span><b>${c[0]}</b><small>${c[2]||(c[1]+v.h>LIM?`passaria de ${LIM}h`:e?'escolhido':'reserva')}</small></span><span class="ln" title="${c[1]}h extras no mês"><i style="width:${c[1]/LIM*100}%"></i><s style="left:${(LIM-v.h)/LIM*100}%"></s></span><span style="font:500 11.5px var(--m)">${c[1]}h</span></div>`}).join('')}</div>
+   ${leg([['var(--ambar)','horas extras no mês'],['var(--crit)',`acima daqui passa de ${LIM}h`]])}
+   ${dep(conf?'<b>Depois:</b> escolhidos e reservas foram avisados; se alguém desistir, o primeiro reserva entra sozinho.':`<b>Depois:</b> confirmando, ${esc.map(c=>sob(c[0])).join(', ')} recebem o aviso; ${res.length?`${pl(res.length,'reserva fica','reservas ficam')} na fila`:'não há reservas'}.`)}
+   <div class="rowx"><button class="btn br" data-x="conf" ${conf||!esc.length?'disabled':''}>${ic('check','s')}${conf?'Confirmada':`Confirmar ${esc.length}`}</button><button class="btn" data-a="soon:aviso">${ic('wa','s')}Divulgar a vaga</button></div>`,.1)}
+  </div>`},
+ x(k,p){if(k==='sel'){E.sel=+p;render()}if(k==='conf')muda(()=>{E.conf[E.sel]=1},'Escala extra confirmada. Escolhidos e reservas avisados.')},
+ sims:[]});
+}
+</script>
