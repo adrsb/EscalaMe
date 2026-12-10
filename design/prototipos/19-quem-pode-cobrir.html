@@ -4,7 +4,7 @@
 <style>
 /* VOICE work: tela 19, quem pode cobrir uma vaga (escalante)
    IDEA a vaga é um encaixe vazio; o cartão do escolhido voa até ela
-   PICTURE guarnição com o encaixe tracejado, candidatos em ordem com 4 sinais (folga, descanso, horas, habilitação)
+   PICTURE guarnição com o encaixe tracejado, candidatos em ordem com 4 sinais (folga, descanso, horas, qualificação)
    LAYOUT computador: guarnição em cima, candidatos embaixo; celular: uma coluna */
 .gu{display:flex;gap:8px;flex-wrap:wrap}
 .gu .ss{display:flex;flex-direction:column;gap:4px;min-width:150px;flex:1;padding:12px;border-radius:16px;background:var(--cartao2);font:600 13px var(--t)}
@@ -25,13 +25,13 @@
 {
 const VAGA={set:'USB-021',fu:'Condutor de USB',dia:'Ter 01/12',sai:'Cb BM Rocha',mot:'afastado até 03/12'};
 const GU=[['3º Sgt BM Souza','Comandante da equipe'],['Sd BM Almeida','Socorrista'],['Sd BM Teles','Socorrista']];
-/* sinais: folga, descanso, horas, habilitação → 1 ok, 2 alerta, 0 impede */
+/* sinais: folga, descanso, horas, qualificação → 1 ok, 2 alerta, 0 impede */
 const C0=[{n:'Cb BM Melo',sub:'folga hoje · 128h no mês',s:[1,1,1,1],h:128,why:'está de folga e 12h abaixo da faixa'},
  {n:'Sd BM Freitas',sub:'folga hoje · 146h no mês',s:[1,1,1,1],h:146,why:'está de folga e dentro da faixa'},
  {n:'Sd BM Pires',sub:'sobreaviso hoje · 152h',s:[1,1,2,1],h:152,why:'está de sobreaviso; passaria a 176h'},
  {n:'Sd BM Viana',sub:'saiu do plantão às 08:00',s:[1,0,1,1],h:144,why:'acabou de sair de 24h de serviço'},
  {n:'Sd BM Lopes',sub:'afastado (férias)',s:[0,1,1,1],h:48,why:'está afastado'}];
-const SN=[['folga','escala'],['descanso','lua'],['horas','relogio'],['habilitação','check']];
+const SN=[['folga','escala'],['descanso','lua'],['horas','relogio'],['qualificação','check']];
 boot({titulo:'Quem pode cobrir',nav:1,tab:1,
  novo:()=>({esc:null,modo:null}),
  tela(){const L=C0.map(c=>({...c,ok:!c.s.includes(0)})).sort((a,b)=>(b.ok-a.ok)||(a.s.filter(x=>x===2).length-b.s.filter(x=>x===2).length)||(a.h-b.h));
@@ -44,7 +44,7 @@ boot({titulo:'Quem pode cobrir',nav:1,tab:1,
    ${e?dep(E.modo==='conv'?`<b>Depois:</b> ${sob(e.n)} já recebeu o aviso no app e no WhatsApp; a escala divulgada ganha uma nova versão e a mensagem do plantão é refeita.`:`<b>Depois:</b> se ${sob(e.n)} não responder em 1h, o app chama o próximo da lista sozinho.`):''}`,.04)}
   ${cartao('Candidatos em ordem',`<div class="lst">${L.map((c,i)=>`<div class="cd ${i===0&&!e?'um':''} ${c.ok?'':'no'}"><span class="pos">${i+1}</span>${av(c.n)}<span><b>${c.n}</b><small>${c.sub}</small></span><span class="sn">${c.s.map((x,k)=>`<span class="${x===1?'':x===2?'am':'cr'}" title="${SN[k][0]}: ${x===1?'ok':x===2?'atenção':'impede'}">${ic(x===0?'x':SN[k][1])}</span>`).join('')}</span>${c.ok&&!e?`<span class="rowx"><button class="btn" data-x="conv:${c.n}">${ic('envia','s')}Convidar</button><button class="btn ${i===0?'br':''}" data-x="cv:${c.n}">${ic('raio','s')}Convocar</button></span>`:`<span>${c.ok?'':chip(c.why,'','cr')}</span>`}</div>`).join('')}</div>
    ${leg([['var(--ok)','ok'],['var(--ambar)','atenção'],['var(--crit)','impede']])}
-   <small style="color:var(--suave);font-size:12px">Sinais: folga no dia, descanso depois do último plantão, faixa de horas, habilitação na função.</small>`,.08)}`},
+   <small style="color:var(--suave);font-size:12px">Sinais: folga no dia, descanso depois do último plantão, faixa de horas, qualificação na função.</small>`,.08)}`},
  x(k,p){if(k==='conv'||k==='cv'){UI.an=true;muda(()=>{E.esc=p;E.modo=k==='cv'?'conv':'convite'},k==='cv'?`${sob(p)} convocado para o ${VAGA.set}.`:`Convite enviado para ${sob(p)}.`);setTimeout(()=>UI.an=false,900)}},
  sims:[]});
 }

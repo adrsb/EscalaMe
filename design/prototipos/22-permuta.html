@@ -39,7 +39,7 @@ const base=()=>[
  {id:2,t:'p',a:'Cb BM Rocha',b:'Sd BM Melo',da:18,db:20,dsa:'sex',dsb:'dom',set:'USB-021',fu:'Socorrista',ha:[152,152],hb:[160,160],ped:'01/12 07:15',aceite:'01/12 08:02',vence:'03/12',pck:[1,1,0,1],st:'esp',motivo:'Melo não tem 24h de folga depois do dia 18: sai do plantão do dia 17 às 08:00.'},
  {id:3,t:'c',a:'Sd BM Reis',b:'Sd BM Viana',da:24,db:null,dsa:'qui',set:'AR-052',fu:'Condutor de AR',ha:[148,124],hb:[144,168],ped:'01/12 09:30',aceite:'01/12 10:05',vence:'05/12',pck:[1,1,1,2],st:'esp',motivo:'Viana passa do máximo (168h) e vira 8h de hora extra.'}];
 const FEITAS=[['Sd BM Nunes','Sd BM Barros','aprovada','ok'],['Sd BM Teles','Sd BM Reis','aprovada','ok'],['Sd BM Lima','Sd BM Souza','recusada pelo colega','cr'],['Cb BM Cunha','Sd BM Freitas','aprovada','ok']];
-const CKN=[['Habilitação','pode ocupar a função'],['Antecedência','mais de 48h'],['Descanso','24h depois do plantão'],['Horas','dentro da faixa']];
+const CKN=[['Qualificação','pode ocupar a função'],['Antecedência','mais de 48h'],['Descanso','24h depois do plantão'],['Horas','dentro da faixa']];
 const pos=h=>(h-110)/(200-110)*100;
 boot({titulo:'Permutas',nav:1,tab:1,
  novo:()=>({L:base(),sel:1,F:FEITAS.slice()}),

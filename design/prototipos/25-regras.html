@@ -20,7 +20,7 @@
 <script>
 {
 /* regra, valor, bloqueia?, alterada na unidade?, ocorrências no ciclo */
-const R0=[['Descanso mínimo entre plantões','24h',1,0,0],['Dobra (2 plantões seguidos)','só com liberação',1,0,1],['Triplica','proibida',1,0,0],['Folga equivalente após dobra','2x2 · 3x2',0,1,0],['Plantões em 7 dias','máx. 3',0,1,1],['Faixa de horas (todos)','140h a 160h',0,1,3],['Meta de horas da função','condutor 180h',0,0,0],['Composição mínima do setor','funções obrigatórias',1,0,1],['Militares por ciclo, por função','diferença máx. 1',1,0,0],['Habilitação vencida','—',1,0,0],['Horas extras no mês','máx. 48h',0,1,0],['Cota operacional do expediente','2 de 24h',0,0,2]];
+const R0=[['Descanso mínimo entre plantões','24h',1,0,0],['Dobra (2 plantões seguidos)','só com liberação',1,0,1],['Triplica','proibida',1,0,0],['Folga equivalente após dobra','2x2 · 3x2',0,1,0],['Plantões em 7 dias','máx. 3',0,1,1],['Faixa de horas (todos)','140h a 160h',0,1,3],['Meta de horas da função','condutor 180h',0,0,0],['Composição mínima do setor','funções obrigatórias',1,0,1],['Militares por ciclo, por função','diferença máx. 1',1,0,0],['Qualificação vencida','—',1,0,0],['Horas extras no mês','máx. 48h',0,1,0],['Cota operacional do expediente','2 de 24h',0,0,2]];
 const LIB0=[['Cb BM Melo','dobra 01–02/12 · cobre afastamento','Cap BM Ferreira'],['3º Sgt BM Souza','4 plantões em 7 dias','2º Ten BM Araújo']];
 boot({titulo:'Regras da escala',nav:9,tab:3,
  topo:()=>`<button class="btn" data-x="padrao">${ic('volta','s')}Padrão da corporação</button>`,
@@ -42,7 +42,7 @@ boot({titulo:'Regras da escala',nav:9,tab:3,
  x(k,p){if(k==='f'){E.f=p;render()}
   if(k==='m'){const [i,b]=p.split('|').map(Number);if(E.R[i][2]===b)return;muda(()=>{E.R[i][2]=b;E.R[i][3]=1},`${E.R[i][0]}: agora ${b?'bloqueia':'só alerta'}. Vale a partir do ciclo 2.`)}
   if(k==='padrao')muda(()=>{E.R=R0.map(r=>[r[0],r[1],r[2],0,r[4]])},'Regras voltaram ao padrão da corporação.');
-  if(k==='lib')abreGav(`${cab('Liberar bloqueio','Cb BM Melo · dobra 03–04/12')}<div class="priv cr">${ic('alerta','s')}<span>Dobra só com liberação. Ele cobriria o Rocha de novo.</span></div><div class="campo"><label>Motivo</label><div class="chps">${['Cobertura de afastamento','Falta de habilitado','Operação'].map((m,i)=>bchip(m,'x',i===0)).join('')}</div></div><div class="campo"><label>Justificativa</label><input class="inp" value="Único condutor de USB disponível."></div>${dep('<b>Depois:</b> a liberação vale só para esses dias e fica no histórico com o seu nome.')}<div class="rowx"><button class="btn br" data-x="libok">${ic('check','s')}Liberar e registrar</button></div>`);
+  if(k==='lib')abreGav(`${cab('Liberar bloqueio','Cb BM Melo · dobra 03–04/12')}<div class="priv cr">${ic('alerta','s')}<span>Dobra só com liberação. Ele cobriria o Rocha de novo.</span></div><div class="campo"><label>Motivo</label><div class="chps">${['Cobertura de afastamento','Falta de qualificado','Operação'].map((m,i)=>bchip(m,'x',i===0)).join('')}</div></div><div class="campo"><label>Justificativa</label><input class="inp" value="Único condutor de USB disponível."></div>${dep('<b>Depois:</b> a liberação vale só para esses dias e fica no histórico com o seu nome.')}<div class="rowx"><button class="btn br" data-x="libok">${ic('check','s')}Liberar e registrar</button></div>`);
   if(k==='libok'){fecha();muda(()=>{E.lib.unshift(['Cb BM Melo','dobra 03–04/12 · cobre afastamento','Cap BM Ferreira'])},'Bloqueio liberado e registrado.')}},
  sims:[]});
 }

@@ -316,7 +316,7 @@ _Avoid_: Buraco, falta (que é do militar)
 Documento do mês para o comando, com horas, faltas, permutas e afastamentos.
 _Avoid_: Boletim, resumo
 
-## Emergência (proposta, ADR 0007)
+## Emergência (ADR 0007)
 
 **Baixa do ciclo**:
 Suspensão dos plantões ordinários por emergência na localidade, sem apagá-los.

@@ -43,9 +43,9 @@
 /* t: pe = permuta, im = impedimento antecipado, bh = folga do banco de horas
    ck: [nome, estado, explicação]; estado 1 = confere, 2 = alerta (pode aprovar), 0 = não confere */
 const P0=[
- {id:1,t:'pe',a:'Sd BM Costa',b:'Sd BM Pires',tit:'Costa ⇄ Pires',d:[12,10],mes:'dez',set:'ABT-005 · Auxiliar da 1ª linha',vence:'hoje 18:00',urg:1,ck:[['Habilitação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',1,'os dois ficam com 156h e 148h']]},
- {id:2,t:'pe',a:'Cb BM Rocha',b:'Sd BM Melo',tit:'Rocha ⇄ Melo',d:[18,20],mes:'dez',set:'USB-021 · Socorrista',vence:'03/12',ck:[['Habilitação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',0,'Melo sai do plantão do dia 17 às 08:00 e não teria 24h de folga'],['Horas',1,'dentro da faixa']]},
- {id:3,t:'pe',a:'Sd BM Reis',b:'Sd BM Viana',tit:'Reis → Viana (cessão)',d:[24],mes:'dez',set:'AR-052 · Condutor de AR',vence:'05/12',ck:[['Habilitação',1,'Viana é condutor de AR'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',2,'Viana chega a 168h: 8h de hora extra']]},
+ {id:1,t:'pe',a:'Sd BM Costa',b:'Sd BM Pires',tit:'Costa ⇄ Pires',d:[12,10],mes:'dez',set:'ABT-005 · Auxiliar da 1ª linha',vence:'hoje 18:00',urg:1,ck:[['Qualificação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',1,'os dois ficam com 156h e 148h']]},
+ {id:2,t:'pe',a:'Cb BM Rocha',b:'Sd BM Melo',tit:'Rocha ⇄ Melo',d:[18,20],mes:'dez',set:'USB-021 · Socorrista',vence:'03/12',ck:[['Qualificação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',0,'Melo sai do plantão do dia 17 às 08:00 e não teria 24h de folga'],['Horas',1,'dentro da faixa']]},
+ {id:3,t:'pe',a:'Sd BM Reis',b:'Sd BM Viana',tit:'Reis → Viana (cessão)',d:[24],mes:'dez',set:'AR-052 · Condutor de AR',vence:'05/12',ck:[['Qualificação',1,'Viana é condutor de AR'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',2,'Viana chega a 168h: 8h de hora extra']]},
  {id:4,t:'im',a:'Sd BM Costa',tit:'Costa · consulta médica marcada',d:[8,22],mes:'jan',set:'Auxiliar da 1ª linha',vence:'15/12'},
  {id:5,t:'im',a:'Cb BM Melo',tit:'Melo · compromisso familiar',d:[5,6],mes:'jan',set:'Condutor de USB',vence:'15/12'},
  {id:6,t:'im',a:'Sd BM Freitas',tit:'Freitas · curso ou prova',d:[5],mes:'jan',set:'Condutor de USB',vence:'15/12'},

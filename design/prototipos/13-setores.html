@@ -4,7 +4,7 @@
 <style>
 /* VOICE work: tela 13, setores de serviço (design system Brasa do EscalaMe)
    IDEA cada vaga que você cria precisa de gente: veja na hora se o efetivo cobre
-   PICTURE barras por função (habilitados por dia x vagas), lista de setores com assentos, guarnição como quadro de vagas ordenadas
+   PICTURE barras por função (qualificados por dia x vagas), lista de setores com assentos, guarnição como quadro de vagas ordenadas
    LAYOUT computador: lista à esquerda, detalhe à direita; celular: uma coluna */
 :root{color-scheme:dark;--fundo:#121013;--cartao:#1d1a1e;--cartao2:#242026;--linha:#2f2a30;--tinta:#f4eff1;--suave:#b5aab0;--fraco:#4a4349;--carvao:#09080a;
 --brasa:#f06e28;--brasa-t:#ff8f52;--brasa-s:#3a1c0c;--sobre:#1d0d04;--ambar:#e8b04c;--ambar-s:#38290d;--ambar-t:#f0c06a;--ok:#5cc48a;--ok-s:#14301f;--crit:#ff8f87;--crit-s:#3d1513;
@@ -528,7 +528,7 @@ let S=base(),sel='abt12',snap=null,pend=null;const UI={an:true,an2:false,add:fal
 const chip=(t,ic0='',c='')=>`<span class="chp ${c}">${ic0?ic(ic0,'s'):''}${t}</span>`;
 const dep=t=>`<div class="dep">${ic('seta','s')}<span>${t}</span></div>`;
 const setor=()=>S.find(s=>s.id===sel);
-/* ---------- contas: vagas obrigatórias por dia x militares habilitados por dia ---------- */
+/* ---------- contas: vagas obrigatórias por dia x militares qualificados por dia ---------- */
 function porFuncao(){const m={};S.filter(s=>!s.baixa&&!s.exp).forEach(s=>s.vagas.forEach(([f,o])=>{if(o)m[f]=(m[f]||0)+1}));
  return Object.entries(m).map(([f,n])=>{const cap=HAB[f]/REG;return {f,n,cap,folga:cap-n}}).sort((a,b)=>a.folga-b.folga)}
 const vagasDia=()=>S.filter(s=>!s.baixa&&!s.exp).reduce((a,s)=>a+s.vagas.filter(v=>v[1]).length,0);
@@ -540,13 +540,13 @@ function rTopo(){const P=porFuncao(),g=P[0],vd=vagasDia(),cap=EFETIVO/REG,falta=
  const mx=Math.max(...P.map(p=>Math.max(p.n,p.cap)));
  return `<section class="c hero13 entra"><div><span class="r">Setores de serviço · 1º GBM</span><h2>${tit}</h2>
  <div class="chps">${chip(`${S.filter(s=>!s.baixa).length} setores ativos`,'setores','')}${chip(`${vd} vagas obrigatórias por dia`,'militares','br')}${chip(`${EFETIVO} militares em 24x96 = ${n1(cap)} por dia`,'relogio','')}${S.some(s=>s.baixa)?chip(`${S.filter(s=>s.baixa).length} baixado`,'chave','cr'):''}</div></div>
- <div class="fun" role="img" aria-label="Vagas obrigatórias por dia frente aos militares habilitados por dia, por função">${P.map((p,i)=>`<div class="fr" style="--i:${i}"><b>${p.f}</b><span class="tr"><i class="${p.folga<0?'cr':p.folga<.5?'am':''}" style="width:${p.cap/mx*100}%"></i><s style="left:${p.n/mx*100}%"></s></span><span class="q">${p.n} de ${n1(p.cap)}</span></div>`).join('')}
- <div class="leg13"><span><i style="background:var(--ok)"></i>habilitados por dia</span><span><i style="background:var(--tinta);width:3px"></i>vagas obrigatórias</span></div></div></section>`}
+ <div class="fun" role="img" aria-label="Vagas obrigatórias por dia frente aos militares qualificados por dia, por função">${P.map((p,i)=>`<div class="fr" style="--i:${i}"><b>${p.f}</b><span class="tr"><i class="${p.folga<0?'cr':p.folga<.5?'am':''}" style="width:${p.cap/mx*100}%"></i><s style="left:${p.n/mx*100}%"></s></span><span class="q">${p.n} de ${n1(p.cap)}</span></div>`).join('')}
+ <div class="leg13"><span><i style="background:var(--ok)"></i>qualificados por dia</span><span><i style="background:var(--tinta);width:3px"></i>vagas obrigatórias</span></div></div></section>`}
 function rLista(){let h='';Object.entries(CAT).forEach(([k,[t,i]])=>{const ss=S.filter(s=>s.cat===k);if(!ss.length)return;h+=`<div class="cat">${ic(i,'s')}${t}</div>`;
  ss.forEach(s=>{h+=`<button class="st ${s.id===sel?'on':''} ${s.baixa?'bx':''}" data-sel="${s.id}" aria-pressed="${s.id===sel}"><span class="ib">${ic(s.ic)}</span><span class="tx"><b>${s.nome}</b><small>${s.baixa?`baixado · ${s.baixa[0]}`:s.tipo}</small></span><span class="assentos" aria-label="${s.vagas.length} vagas">${s.vagas.map(v=>`<i class="${v[1]?'':'op'}"></i>`).join('')}</span></button>`})});
  return `<div class="c entra" style="--d:.06s;gap:2px">${h}<button class="btn" style="margin-top:8px;justify-content:center" data-a="soon:Novo setor (a partir de um modelo)">${ic('mais','s')}Novo setor</button></div>`}
 function rDetalhe(){const s=setor(),ob=s.vagas.filter(v=>v[1]).length,gar=s.vagas.filter(v=>v[1]).map(v=>v[0]).sort((a,b)=>HAB[a]-HAB[b])[0];
- const tit=s.baixa?`${s.nome} está <em class="cr">baixado</em>: ${s.vagas.filter(v=>v[1]).length} militares vão para outros setores`:`${s.nome} sai com <em>${ob} ${ob>1?'obrigatórios':'obrigatório'}</em>${s.vagas.length>ob?` e ${s.vagas.length-ob} ${s.vagas.length-ob>1?'opcionais':'opcional'}`:''}; ${gar?(HAB[gar]?`${HAB[gar]} militares podem ser ${lc(gar)}`:`ninguém está habilitado como ${lc(gar)} ainda`):''}`;
+ const tit=s.baixa?`${s.nome} está <em class="cr">baixado</em>: ${s.vagas.filter(v=>v[1]).length} militares vão para outros setores`:`${s.nome} sai com <em>${ob} ${ob>1?'obrigatórios':'obrigatório'}</em>${s.vagas.length>ob?` e ${s.vagas.length-ob} ${s.vagas.length-ob>1?'opcionais':'opcional'}`:''}; ${gar?(HAB[gar]?`${HAB[gar]} militares podem ser ${lc(gar)}`:`ninguém está qualificado como ${lc(gar)} ainda`):''}`;
  const hab=f=>HAB[f]/REG;
  return `<div class="c det entra ${UI.an2?'an2':''}" style="--d:.1s"><div class="det-h"><div class="nm"><span class="ib">${ic(s.ic)}</span><div><span class="r">${({mov:'Guarnição móvel',nmov:'Guarnição não móvel',adm:'Administrativo'})[s.cat]} · ${s.nat}</span><h2>${s.nome}</h2></div></div>
  <div class="chps">${s.guarda?chip('gera quarto de hora','relogio','br'):''}${chip(s.exp?'expediente':'24h · troca 08:00','relogio','')}</div></div>
@@ -554,7 +554,7 @@ function rDetalhe(){const s=setor(),ob=s.vagas.filter(v=>v[1]).length,gar=s.vaga
  ${s.baixa?`<div class="baixa">${ic('chave','s')}<span><b>Baixado: ${s.baixa[0]}</b>, ${s.baixa[1]}. O gerador não escala ninguém aqui.</span><button class="btn pq" data-a="reativar">Reativar</button></div>`:''}
  ${pend&&pend.id===s.id?`<div class="vig">${ic('escala','s')}<span><b>Guarnição alterada.</b> Vale a partir de:</span><span class="acs"><button class="chp ${pend.q==='c2'?'br':''}" data-vig="c2">ciclo 2 · 16/12</button><button class="chp ${pend.q==='ja'?'br':''}" data-vig="ja">já, refazendo o ciclo 1</button></span></div>`:''}
  <span class="r">Guarnição · ${s.vagas.length} vagas em ordem</span>
- <div class="vagas">${s.vagas.map(([f,o],i)=>`<div class="vg ${o?'ob':'op'} ${UI.novo===i?'novo':''}"><span class="ord">${i+1}</span><b>${f}</b><span class="hab">${ic('militares')}${HAB[f]?`${HAB[f]} habilitados · ${n1(hab(f))}/dia`:'função nova · ninguém habilitado ainda'}</span>
+ <div class="vagas">${s.vagas.map(([f,o],i)=>`<div class="vg ${o?'ob':'op'} ${UI.novo===i?'novo':''}"><span class="ord">${i+1}</span><b>${f}</b><span class="hab">${ic('militares')}${HAB[f]?`${HAB[f]} qualificados · ${n1(hab(f))}/dia`:'função nova · ninguém qualificado ainda'}</span>
   <span class="ctl"><button data-mv="${i}:-1" ${i===0?'disabled':''} aria-label="Subir ${f}">${ic('cima','s')}</button><button data-mv="${i}:1" ${i===s.vagas.length-1?'disabled':''} aria-label="Descer ${f}">${ic('baixo','s')}</button><button data-rm="${i}" aria-label="Tirar ${f}">${ic('lixo','s')}</button>
   <label class="obg">obrigatória<button class="tg ${o?'on':''}" data-ob="${i}" aria-pressed="${!!o}" aria-label="${f} obrigatória"></button></label></span></div>`).join('')}
   ${UI.add?`<div class="vg add" style="align-items:flex-start;justify-content:flex-start"><b style="padding:0">Qual função?</b><div class="nova"><input id="fNova" placeholder="Digite ou escolha: “condutor de AR”, “resgateiro”…" autocomplete="off" aria-label="Nome da função"><button class="btn br pq" data-a="criar">${ic('mais','s')}Adicionar</button></div><div class="fsel" id="fSel">${Object.keys(HAB).filter(f=>!(s.exp^ADM.includes(f))).map(f=>`<button class="chp" data-add="${f}">${f}${HAB0[f]===undefined?' · nova':''}</button>`).join('')}</div></div>`:`<button class="vg add" data-a="add">${ic('mais')}Vaga</button>`}</div>

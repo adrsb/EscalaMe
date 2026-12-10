@@ -4,7 +4,7 @@
 <style>
 /* VOICE work: tela 11, perfil do militar (visto pelo escalante)
    IDEA uma ampulheta de horas do mês: enche até a faixa e mostra quanto falta para a meta da função
-   PICTURE ampulheta, régua faixa/meta, funções habilitadas com validade, mini-ano, próximos plantões
+   PICTURE ampulheta, régua faixa/meta, funções qualificadas com validade, mini-ano, próximos plantões
    LAYOUT computador: cartão do militar + ampulheta no topo, 3 colunas; celular: uma coluna */
 .id{display:flex;gap:16px;align-items:center}.id .av-g{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font:700 24px var(--d);color:#fff;flex:none}
 .id h2{margin:0}.id .chps{margin-top:6px}
@@ -51,7 +51,7 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
   <div class="g3">
   ${cartao('Próximos plantões',`<div class="prx">${PRX.map(p=>`<div>${p[0]}<small>${p[1]} · ${p[2]}</small></div>`).join('')}</div>
    ${tl([['ok','check','30/11','cumprido'],['ok','troca','28/11','permuta'],['br','escala','01/12','hoje'],['','escala','06/12','próximo']])}`,.1)}
-  ${cartao('Habilitado para',`<div style="display:flex;flex-direction:column;gap:10px">${HAB.map(([f,s,dv])=>`<div class="hbl"><span><b>${f}</b>${s?`<span class="v"> · ${s}</span>`:''}</span>${dv!==null&&dv<=3?chip(`vence em ${dv} meses`,'alerta','am'):chip('ok','check','ok')}</div>`).join('')}</div>
+  ${cartao('Qualificado para',`<div style="display:flex;flex-direction:column;gap:10px">${HAB.map(([f,s,dv])=>`<div class="hbl"><span><b>${f}</b>${s?`<span class="v"> · ${s}</span>`:''}</span>${dv!==null&&dv<=3?chip(`vence em ${dv} meses`,'alerta','am'):chip('ok','check','ok')}</div>`).join('')}</div>
    ${dep('<b>Depois:</b> 30 dias antes de vencer a CNH, o app avisa o escalante e o militar.')}`,.14)}
   ${cartao('Preferências de janeiro',`${kv([['Ritmo','24x96'],['Recesso','semana do Natal'],['Impedimentos','08 e 22/01']])}
    <div class="chps">${['1º Auxiliar da 1ª linha','2º Socorrista','3º Chefe da 1ª linha'].map(f=>chip(f,'','')).join('')}</div>

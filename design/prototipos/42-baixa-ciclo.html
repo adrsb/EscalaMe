@@ -1,0 +1,111 @@
+<title>EscalaMe Baixa do ciclo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* tela 42, Baixa do ciclo (ADR 0007, aprovada 10/12): aba "Emergência" da área Escala.
+   IDEA em emergência o ciclo é suspenso (nunca apagado), uma escala pronta entra no lugar e o app acompanha quem se apresentou
+   PICTURE trilha de 4 etapas; faixa do ciclo com dias suspensos; modelos como barras de 24h; mural de convocados por estado
+   LAYOUT computador: etapa atual larga + painel lateral; celular: uma coluna */
+.tri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tri div{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--cartao2);font:600 12.5px var(--t);color:var(--suave)}
+.tri .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--linha);font:700 12px var(--m);flex:none}
+.tri .on{color:var(--tinta);background:var(--brasa-s)}.tri .on .n{background:var(--brasa);border-color:var(--brasa);color:var(--sobre)}
+.tri .ok .n{background:var(--ok-s);border-color:transparent;color:var(--ok)}
+.fx{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.fx div{height:34px;border-radius:9px;background:var(--cartao2);display:grid;place-items:center;font:600 11px var(--m);color:var(--suave)}
+.fx .p{background:var(--ok-s);color:var(--ok)}
+.fx .s{background:repeating-linear-gradient(135deg,var(--crit-s) 0 5px,transparent 5px 10px);color:var(--crit);border:1px solid var(--crit-s)}
+.fx .h{outline:2px solid var(--brasa);outline-offset:1px}
+.mod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mod button{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;border:1.5px solid var(--linha);background:var(--cartao2);text-align:left}
+.mod button.on{border-color:var(--brasa);box-shadow:0 0 0 3px var(--brasa-s)}
+.mod b{font:600 15px var(--d)}.mod small{font-size:12px;color:var(--suave)}
+.br24{display:flex;flex-direction:column;gap:4px}
+.br24 i{display:flex;gap:2px}.br24 i span{flex:1;height:10px;border-radius:3px;background:var(--fraco)}
+.br24 i span.t1{background:var(--brasa)}.br24 i span.t2{background:var(--noite-t)}
+.mur{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px}
+.mur span{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--t);color:#fff;transition:opacity .4s,box-shadow .4s}
+.mur span.sr{opacity:.35}.mur span.ci{box-shadow:0 0 0 3px var(--ambar)}.mur span.ap{box-shadow:0 0 0 3px var(--ok)}
+.mur span.af::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px dashed var(--suave)}
+.fun{display:flex;flex-direction:column;gap:8px}
+.fun div{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:12.5px}
+.fun .tr{height:14px;border-radius:999px;background:var(--cartao2);overflow:hidden}
+.fun .tr i{display:block;height:100%;border-radius:999px;transition:width .6s}
+.fun b{font:600 13px var(--m);text-align:right}
+@media (max-width:760px){.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.mod{grid-template-columns:1fr}.fx div{height:26px;font-size:9.5px}.fun div{grid-template-columns:84px minmax(0,1fr) 40px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const NOMES=['Ferreira','Prado','Lima','Souza','Costa','Pires','Rocha','Melo','Reis','Viana','Nunes','Barros','Teles','Cunha','Freitas','Lopes','Ramos','Alves','Brito','Dias','Gomes','Moura','Neves','Paiva','Queiroz','Sales','Tavares','Vidal','Xavier','Bastos','Campos','Duarte','Esteves','Fontes','Galvão'];
+const MOT=[['enchente','Enchente'],['incendio','Incêndio florestal'],['decreto','Estado de emergência'],['outro','Outro']];
+const MODS=[['prontidao','Prontidão total','todos no quartel, revezando descanso',[[1,24]]],['12x12','12x12','duas turmas, 12h cada',[[1,12],[2,12]]],['2x24','Duas turmas de 24h','turma A hoje, turma B amanhã',[[1,24]]]];
+const AF=['Lopes','Alves'];
+const ETAPAS=['Acionar','Escala de emergência','Convocação','Retomar o ciclo'];
+/* estado de cada militar: sr = sem resposta, ci = ciente, ap = me apresentei */
+const base=()=>({fase:0,mot:'enchente',dec:'',fim:'aberto',mod:'12x12',hora:0,susp:false,M:NOMES.map(n=>({n,st:'sr'})),ret:'onde'});
+function avanca(h){/* simula as respostas ao longo das horas */
+ const ord=[3,9,17,25,31,34];E.M.forEach((m,i)=>{if(AF.includes(m.n)&&!E.susp)return;const k=(i*7)%35;if(h>=1&&k<ord[Math.min(5,h)]*0.9+3)m.st='ci';if(h>=2&&k<ord[Math.min(5,h-1)]*0.85)m.st='ap'})}
+const fld=(r,h)=>`<div class="campo"><span class="r">${r}</span>${h}</div>`;
+const cnt=s=>E.M.filter(m=>m.st===s).length;
+boot({titulo:'Baixa do ciclo',nav:1,tab:1,eyebrow:'Quarta, 10 de dezembro · 1º GBM · escalante',
+ novo:base,
+ tela(){const f=E.fase,ap=cnt('ap'),ci=cnt('ci')+ap,sr=E.M.length-ci-(E.susp?0:AF.length),conv=E.M.length-(E.susp?0:AF.length);
+  const titulo=[`Ciclo 1 segue <em class="ok">normal</em>: nenhuma emergência ativa`,
+   `Baixa acionada: <em class="br">escolha a escala de emergência</em> e convoque`,
+   E.hora?`Emergência há ${E.hora}h: <em class="${ap>=conv*0.8?'ok':'am'}">${ap} de ${conv} se apresentaram</em>${sr?`; ${pl(sr,'ainda sem resposta','ainda sem resposta')}`:''}`:`Convocação enviada a ${conv} militares: <em class="am">aguardando respostas</em>`,
+   `Emergência encerrada: <em class="ok">${ap} militares, ${ap*(E.hora||6)}h</em>; ciclo retomado`][f];
+  const fig=f===2?anel(ap,conv,ap>=conv*0.8?'ok':'',`${ap}/${conv}`,'apresentados'):f===3?anel(1,1,'ok','✓','retomado'):anel(f,3,'',`${f}/3`,'etapas');
+  const chips=f===0?chip('ciclo 1 · 01 a 15/12','escala','')+chip('regras: bloqueiam','cadeado','')
+   :chip(MOT.find(m=>m[0]===E.mot)[1],'alerta','cr')+chip(E.dec?'decreto '+E.dec:'sem decreto','doc','')+(f<3?chip('plantões suspensos, não apagados','pausa','am'):'')+(f===3?chip('regras voltaram a bloquear','cadeado','ok'):chip('descanso e dobra viram alerta','info','am'));
+  return `${hero('Escala · emergência · 1º GBM',titulo,chips,fig)}
+  ${cartao('',`<div class="tri">${ETAPAS.map((e,i)=>`<div class="${i<f||f===3?'ok':i===f?'on':''}"><span class="n">${i<f||f===3?ic('check','s'):i+1}</span>${e}</div>`).join('')}</div>`,.04)}
+  <div class="g2 dr">
+   ${[f0,f1,f2,f3][f]()}
+   ${cartao('Ciclo 1 · dezembro',`<div class="fx">${Array.from({length:15},(_,i)=>{const d=i+1,s=f>=1&&f<3&&d>=10,h=d===10;return `<div class="${d<10||f===3?'p':s?'s':'p'} ${h?'h':''}" title="${s?'suspenso':'previsto'}">${dd(d)}</div>`}).join('')}</div>
+    ${leg([['var(--ok)','previsto'],['var(--crit)','suspenso na baixa'],['var(--brasa)','hoje']])}
+    ${kv([['Plantões suspensos',f>=1&&f<3?'36':'0'],['Afastados',AF.length+(E.susp?' (suspensos)':' (mantidos)')],['Quem pode acionar','escalante; senão comandante ou admin. geral']])}`,.1)}
+  </div>`},
+ x(k,v){
+  if(k==='mot'){E.mot=v;render()}
+  if(k==='fim'){E.fim=v;render()}
+  if(k==='mod'){E.mod=v;render()}
+  if(k==='susp'){E.susp=!E.susp;avanca(E.hora);render()}
+  if(k==='acionar')muda(()=>{E.fase=1},'Baixa acionada. Os plantões de 10 a 15/12 ficaram suspensos, não apagados.');
+  if(k==='gerar')muda(()=>{E.fase=2;E.hora=0},'Escala de emergência gerada e convocação enviada por app, e-mail e WhatsApp.');
+  if(k==='hora'){E.hora++;avanca(E.hora);UI.an=false;render()}
+  if(k==='lembra')toast(`Lembrete urgente reenviado a ${E.M.filter(m=>m.st==='sr').length} militares.`,false);
+  if(k==='encerrar')gav();
+  if(k==='ret'){E.ret=v;gav()}
+  if(k==='fecha2'){fecha();muda(()=>{E.fase=3},'Baixa encerrada. Ciclo retomado e documento retificado (versão 5).')}},
+ sims:[['acionada',()=>{E=base();E.fase=1;render()}],['6h depois',()=>{E=base();E.fase=2;E.hora=6;avanca(6);render()}]]});
+function f0(){return cartao('Acionar baixa do ciclo',`${fld('Motivo',`<div class="chps">${MOT.map(([k,t])=>bchip(t,'mot:'+k,E.mot===k)).join('')}</div>`)}
+  ${fld('Decreto (se houver)',`<input class="inp" placeholder="ex.: 1.234/2026" value="${E.dec}" oninput="E.dec=this.value">`)}
+  ${fld('Até quando',seg('fim',[['aberto','Em aberto'],['data','Data prevista']],E.fim))}
+  ${dep('<b>Depois:</b> os plantões de hoje até o fim (ou até a data) ficam suspensos, sem apagar; você escolhe um modelo e convoca. Dá para desfazer.')}
+  <div class="rowx"><button class="btn br" data-x="acionar">${ic('alerta','s')}Acionar baixa</button></div>`,.08)}
+function f1(){return cartao('Escala de emergência · modelo',`<div class="mod">${MODS.map(([k,t,s,tu])=>`<button class="${E.mod===k?'on':''}" data-x="mod:${k}" aria-pressed="${E.mod===k}"><b>${t}</b><small>${s}</small>
+   <span class="br24">${['A','B'].slice(0,k==='prontidao'?1:2).map((x,j)=>`<i>${Array.from({length:24},(_,h)=>`<span class="${k==='12x12'?(j===0?(h<12?'t1':''):(h>=12?'t2':'')):k==='2x24'?(j===0?'t1':'t2'):'t1'}"></span>`).join('')}</i>`).join('')}</span>
+   <small>${k==='prontidao'?'35 no quartel':k==='12x12'?'≈17 por turma':'≈17 por dia'}</small></button>`).join('')}</div>
+  ${fld('Férias e licenças',lr(`<span class="ib">${ic('afast')}</span>`,`${E.susp?'Suspender':'Manter'} os ${AF.length} afastamentos`,`${AF.join(' e ')} · os dias suspensos voltam a eles depois`,tg('susp',E.susp,'Suspender afastamentos')))}
+  ${dep(`<b>Depois:</b> o app gera a escala pelo modelo e convoca ${E.M.length-(E.susp?0:AF.length)} militares com aviso urgente; cada um responde "ciente" e "me apresentei".`)}
+  <div class="rowx"><button class="btn br" data-x="gerar">${ic('envia','s')}Gerar e convocar</button></div>`,.08)}
+function f2(){const conv=E.M.length-(E.susp?0:AF.length),ci=cnt('ci')+cnt('ap'),ap=cnt('ap');
+ return cartao(`Convocação · ${E.mod==='12x12'?'12x12':E.mod==='2x24'?'duas turmas de 24h':'prontidão total'}`,`<div class="fun">${[['Convocados',conv,'var(--fraco)'],['Ciente',ci,'var(--ambar)'],['Me apresentei',ap,'var(--ok)']].map(([t,n,c])=>`<div><span>${t}</span><span class="tr"><i style="width:${(n/E.M.length*100).toFixed(0)}%;background:${c}"></i></span><b>${n}</b></div>`).join('')}</div>
+  <div class="mur">${E.M.map(m=>{const af=AF.includes(m.n)&&!E.susp;return `<span class="${af?'sr af':m.st}" style="background:${corDe(m.n)}" title="${m.n}: ${af?'afastado (mantido)':m.st==='ap'?'se apresentou':m.st==='ci'?'ciente':'sem resposta'}">${m.n.slice(0,2).toUpperCase()}</span>`}).join('')}</div>
+  ${leg([['var(--ok)','me apresentei'],['var(--ambar)','ciente'],['var(--fraco)','sem resposta'],['transparent','afastado (tracejado)']])}
+  ${dep(`<b>Depois:</b> ${ap<conv?`quem não responder recebe novo aviso; `:''}ao encerrar, você escolhe retomar o ciclo de onde parou ou recalcular o resto do mês.`)}
+  <div class="rowx"><button class="btn" data-x="hora">${ic('relogio','s')}Simular +1h</button><button class="btn" data-x="lembra">${ic('sino','s')}Reenviar aos sem resposta</button><button class="btn br" data-x="encerrar">${ic('check','s')}Encerrar baixa</button></div>`,.08)}
+function f3(){const ap=cnt('ap');return cartao('Relatório da emergência',`${nums([[ap,'militares empregados'],[E.hora||6,'horas de baixa'],[E.susp?AF.length:0,'afastamentos suspensos']])}
+  <div class="chps">${chip('horas marcadas com a emergência','grafico','')}${chip('excedente vai ao banco de horas','dinheiro','')}${chip('documento retificado · v5','doc','ok')}${chip('folga compensatória mínima: 24h','relogio','')}</div>
+  ${dep('<b>Depois:</b> o relatório vai ao comandante para visto, e a análise mostra as horas da emergência separadas.')}
+  <div class="rowx"><button class="btn" data-a="soon:relatório">${ic('doc','s')}Abrir relatório</button></div>`,.08)}
+function gav(){abreGav(`${cab('Encerrar baixa do ciclo','Como o ciclo <em class="br">volta</em>?')}
+  <div class="opc">${[['onde','De onde parou','os plantões suspensos voltam a partir de amanhã'],['recalc','Recalcular o resto','o gerador refaz de amanhã até 15/12 com as horas da emergência']].map(([k,t,s])=>`<button class="${E.ret===k?'on':''}" data-x="ret:${k}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>
+  <div class="priv">${ic('info','s')}<span>Quem trabalhou na emergência tem pelo menos 24h de folga antes do próximo plantão (padrão da unidade).</span></div>
+  ${dep('<b>Depois:</b> sai a retificação do documento da escala, todos recebem aviso e o relatório da emergência fica pronto para o visto.')}
+  <div class="rowx"><button class="btn br" data-x="fecha2">${ic('check','s')}Encerrar e retomar</button></div>`)}
+}
+</script>
+<link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

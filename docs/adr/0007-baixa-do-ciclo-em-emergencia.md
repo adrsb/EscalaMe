@@ -1,6 +1,6 @@
 # 0007 - Baixa do ciclo em emergência: suspender, não apagar
 
-Em emergências ou estado de emergência na localidade, o ciclo ordinário é interrompido (proposta de 01/12/2026, aguardando a confirmação de Adrian). Decidimos que a baixa do ciclo **suspende** os plantões ordinários do período em vez de apagá-los ou reescrevê-los, e que uma **escala de emergência** gerada de um modelo pronto passa a valer até o encerramento.
+Em emergências ou estado de emergência na localidade, o ciclo ordinário é interrompido (proposta em 01/12/2026, aprovada por Adrian em 10/12/2026). Decidimos que a baixa do ciclo **suspende** os plantões ordinários do período em vez de apagá-los ou reescrevê-los, e que uma **escala de emergência** gerada de um modelo pronto passa a valer até o encerramento.
 
 ## Por quê
 
