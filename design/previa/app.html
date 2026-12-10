@@ -139,7 +139,7 @@ const ESC=[
  ['pedidos','Pedidos','caixa',9,[['cx','Caixa de entrada','46'],['pe','Permutas','22'],['im','Impedimentos','37']],'Uma caixa só para tudo que os militares pediram',[['Pedido em nome de um militar','cx']]],
  ['efetivo','Efetivo','militares',0,[['mil','Militares','10'],['per','Perfil do militar','11'],['afa','Afastamentos','12'],['bh','Banco de horas','30']],'Quem está na unidade, horas, afastamentos e saldos',[['Cadastrar militar','mil'],['Registrar afastamento','afa']]],
  ['relatorios','Relatórios','grafico',0,[['men','Relatório mensal','24'],['ana','Análises','33'],['his','Histórico de alterações','15']],'Fechamento do mês, tendências e tudo que mudou'],
- ['config','Configurações','config',0,[['uni','Unidade e parâmetros','14'],['org','Organograma','43'],['set','Setores e funções','13'],['reg','Regras da escala','25'],['exp','Expediente','27'],['fer','Feriados e recesso','38'],['ace','Acessos e perfis','31'],['avi','Avisos e aplicativo','32'],['imp','Implantação','34']],'Como a unidade funciona; cada mudança vale a partir de uma data',[['Setor de serviço','set'],['Feriado ou recesso','fer'],['Perfil de acesso','ace']],1]];
+ ['config','Configurações','config',0,[['uni','Unidade e parâmetros','47#unidade'],['org','Organograma','47#organograma'],['set','Setores e funções','47#setores'],['reg','Regras da escala','47#regras'],['exp','Expediente','47#expediente'],['fer','Feriados e recesso','47#feriados'],['ace','Acessos e perfis','47#acessos'],['avi','Avisos','47#avisos'],['imp','Implantação','47#implantacao']],'Só ajustes; cada mudança vale a partir de uma data',[['Setor de serviço','set'],['Feriado ou recesso','fer'],['Perfil de acesso','ace']],1]];
 const MIL=[
  ['inicio','Início','painel',0,[['hoje','Hoje','04']],'Seu próximo plantão e o que falta fazer'],
  ['escala','Minha escala','escala',0,[['cal','Calendário','04#escala'],['his','Meu histórico','35']],'Seus plantões, permutas e o ano inteiro'],
@@ -147,7 +147,7 @@ const MIL=[
  ['perfil','Perfil','pessoa',2,[['avi','Avisos e aplicativo','32']],'Seus avisos, dados e aparelho']];
 const CEL=/[?&]cel=1/.test(location.search);
 const $=s=>document.querySelector(s);
-let perfil='esc',tema='escuro',aberta=innerWidth>=1280;
+let forca=false,perfil='esc',tema='escuro',aberta=innerWidth>=1280;
 try{perfil=localStorage.getItem('em-perfil')||'esc';tema=localStorage.getItem('em-tema')||'escuro';const s=localStorage.getItem('em-lat');if(s)aberta=s==='1'}catch(e){}
 const A=()=>perfil==='mil'?MIL:ESC;
 function rota(){const [a,b,c]=location.hash.slice(1).split('/');const ar=A().find(x=>x[0]===a)||A()[0];const ab=ar[4].find(x=>x[0]===b)||ar[4][0];
@@ -168,8 +168,12 @@ function tela(){const {ar,ab,sub}=rota();
  $('#abas').innerHTML=cfg||ar[4].length<2?'':ar[4].map(x=>`<button role="tab" class="${x===ab?'on':''}" aria-selected="${x===ab}" data-ab="${x[0]}">${x[1]}${ar[0]==='pedidos'&&x[0]==='cx'&&perfil!=='mil'?'<span class="n">9</span>':''}</button>`).join('');
  $('#abas').style.display=$('#abas').innerHTML?'':'none';
  $('#sub').innerHTML=sub?ab[2].map(([t,n])=>`<button class="${t===sub?'on':''}" data-sub="${t}">${n}</button>`).join(''):'';$('#sub').style.display=sub?'':'none';
- const alvo=sub||ab[2],s=src(alvo);
- $('#cp').innerHTML=(cfg?`<div class="sm" role="tablist">${ar[4].map(x=>`<button class="${x===ab?'on':''}" data-ab="${x[0]}" role="tab" aria-selected="${x===ab}">${x[1]}</button>`).join('')}</div>`:'')+`<iframe class="fr" title="${ab[1]}" src="${s}"></iframe>`;
+ const alvo=sub||ab[2],s=src(alvo),base=s.split('#')[0],hh=s.split('#')[1]||'';
+ const smH=cfg?`<div class="sm" role="tablist">${ar[4].map(x=>`<button class="${x===ab?'on':''}" data-ab="${x[0]}" role="tab" aria-selected="${x===ab}">${x[1]}</button>`).join('')}</div>`:'';
+ const cur=$('#cp .fr');
+ if(cur&&!forca&&cur.dataset.base===base&&!!$('#cp .sm')===!!cfg){if(cfg)$('#cp .sm').outerHTML=smH;cur.title=ab[1];try{cur.contentWindow.location.hash=hh}catch(e){}}
+ else $('#cp').innerHTML=smH+`<iframe class="fr" data-base="${base}" title="${ab[1]}" src="${s}"></iframe>`;
+ forca=false;
  const nv=ar[6];$('#nv').style.display=nv?'':'none';$('#nvm').innerHTML=nv?nv.map(([t,k])=>`<button role="menuitem" data-novo="${k}">${t}</button>`).join(''):'';$('#nv').classList.remove('on');
  $('#tema').innerHTML=ic(tema==='escuro'?'sol':'lua','i s');document.documentElement.dataset.tema=tema;
  const o=$('.sm .on');o&&o.scrollIntoView({block:'nearest',inline:'nearest'});const o2=$('#abas .on');o2&&o2.scrollIntoView({block:'nearest',inline:'nearest'})}
@@ -178,7 +182,7 @@ function vai(a,b,c){location.hash=[a,b,c].filter(Boolean).join('/')}
 function alterna(){aberta=!aberta;try{localStorage.setItem('em-lat',aberta?'1':'0')}catch(e){}menu()}
 function busca(){$('#mof').src='telas/18.html?em=1';$('#mo').classList.add('on')}
 function mais(){const {ar}=rota();$('#mso').innerHTML=A().slice(4).map(a=>`<button class="${a===ar?'on':''}" data-ar="${a[0]}">${ic(a[2])}${a[1]}</button>`).join('')+`<button data-perfil="1">${ic('troca')}Ver como ${perfil==='mil'?'escalante':'militar'}</button><button data-tm="1">${ic(tema==='escuro'?'sol':'lua')}Tema ${tema==='escuro'?'claro':'escuro'}</button><button data-lista="1">${ic('lista')}Lista de telas</button>`;$('#ms').classList.add('on')}
-function trocaTema(){tema=tema==='escuro'?'claro':'escuro';try{localStorage.setItem('em-tema',tema)}catch(e){}tela()}
+function trocaTema(){forca=true;tema=tema==='escuro'?'claro':'escuro';try{localStorage.setItem('em-tema',tema)}catch(e){}tela()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(e.target.id==='ms'){$('#ms').classList.remove('on');return}
  if(e.target.id==='mo'){$('#mo').classList.remove('on');return}
@@ -195,7 +199,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(D.sub)return vai(ar[0],ab[0],D.sub);
  if(D.novo)return vai(ar[0],D.novo);
  if(D.mais)return mais();
- if(D.perfil){perfil=perfil==='mil'?'esc':'mil';try{localStorage.setItem('em-perfil',perfil)}catch(x){}location.hash='inicio';return mostra()}
+ if(D.perfil){forca=true;perfil=perfil==='mil'?'esc':'mil';try{localStorage.setItem('em-perfil',perfil)}catch(x){}location.hash='inicio';return mostra()}
  if(D.cel){$('#qdf').src='index.html?cel=1'+location.hash;$('#qd').classList.add('on');return}
  if(D.lista){location.href='lista.html';return}
  if(!b.closest('#nv'))$('#nv').classList.remove('on')});
