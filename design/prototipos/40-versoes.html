@@ -1,0 +1,55 @@
+<title>EscalaMe Versões do rascunho</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 40, versões e ajustes do rascunho (escalante)
+   IDEA uma fita do tempo do rascunho com o cursor de desfazer: andar para trás e para frente sem medo
+   PICTURE fita com um ponto por ajuste e losangos nas versões salvas, cursor laranja, lista com antes → depois
+   LAYOUT computador: fita no topo, lista e efeito embaixo; celular: uma coluna */
+.ft{position:relative;height:64px;margin:8px 6px 0}
+.ft .ln{position:absolute;left:0;right:0;top:26px;height:4px;border-radius:4px;background:var(--cartao2)}
+.ft .fe{position:absolute;left:0;top:26px;height:4px;border-radius:4px;background:var(--brasa);transition:width .4s}
+.ft button{position:absolute;top:18px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--cartao);border:3px solid var(--brasa);padding:0}
+.ft button.fut{border-color:var(--linha)}.ft button.sv{border-radius:5px;transform:rotate(45deg);background:var(--brasa)}.ft button.sv.fut{background:var(--cartao2)}
+.ft button.cur{box-shadow:0 0 0 5px color-mix(in srgb,var(--brasa) 35%,transparent)}
+.ft small{position:absolute;top:46px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%);white-space:nowrap}
+.vr{display:grid;grid-template-columns:44px 28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--cartao2)}
+.vr.fut{opacity:.45}.vr small{font:500 11px var(--m);color:var(--suave)}.vr .ib{width:28px;height:28px;border-radius:9px}
+.vr b{font:600 13px var(--t);display:block}.vr .q{font:500 11px var(--t);color:var(--suave)}
+kbd{font:600 11px var(--m);padding:2px 6px;border-radius:6px;background:var(--cartao2);border:1px solid var(--linha)}
+@media (max-width:760px){.vr{grid-template-columns:40px 28px minmax(0,1fr)}.vr>span:last-child{grid-column:3}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* hora, quem, o quê, tipo (a ajuste, g geração/versão salva), efeito */
+const V=[['30/11','Gerador','Geração nº 3 · refeita do início','g','cobertura 100%'],
+ ['19:05','2º Ten BM Araújo','Ajustou o sobreaviso de 20/12','a','Melo → Pires'],
+ ['21:40','Gerador','Geração nº 4 · manteve 3 ajustes','g','preferências 81%'],
+ ['22:30','Você','Trocou o condutor do USB-021 em 17/12','a','Freitas → Melo'],
+ ['22:38','Você','Liberou dobra do Cb BM Melo','a','cobre o furo de 18/12'],
+ ['22:41','Você','Moveu Sd BM Reis de 18 para 19/12','a','Reis fica 8h abaixo da faixa']];
+boot({titulo:'Versões do rascunho',nav:1,tab:1,
+ novo:()=>({cur:V.length-1,salvas:[0,2]}),
+ tela(){const c=E.cur,aj=V.slice(0,c+1).filter((v,i)=>v[3]==='a'&&i>2).length;
+  const tit=c===V.length-1?`${pl(aj,'ajuste','ajustes')} seus desde a geração nº 4; <em class="am">o último deixa Reis abaixo da faixa</em>`:`Você voltou ${pl(V.length-1-c,'passo','passos')}: <em class="ok">${V[c][2].toLowerCase()}</em> é o estado atual`;
+  return `${hero('Rascunho do ciclo 2 · 16 a 31/12',tit,
+   chip('desfazer: Ctrl+Z','volta','')+chip('refazer: Ctrl+Shift+Z','volta','')+chip('nada se perde','cadeado','ok'),
+   anel(c+1,V.length,'br',`${c+1}/${V.length}`,'passos'))}
+  ${cartao('Linha do tempo do rascunho · toque num ponto',`<div class="ft"><span class="ln"></span><span class="fe" style="width:${c/(V.length-1)*100}%"></span>${V.map((v,i)=>`<button class="${v[3]==='g'?'sv':''} ${i>c?'fut':''} ${i===c?'cur':''}" style="left:${i/(V.length-1)*100}%" data-x="ir:${i}" aria-label="${v[2]}"></button><small style="left:${i/(V.length-1)*100}%">${v[0]}</small>`).join('')}</div>
+   <div class="rowx"><button class="btn" data-x="des" ${c?'':'disabled'}>${ic('volta','s')}Desfazer</button><button class="btn" data-x="ref" ${c<V.length-1?'':'disabled'}>${ic('volta','s')}Refazer</button><button class="btn br" data-x="salva">${ic('check','s')}Salvar versão</button></div>`,.04)}
+  <div class="g2">
+  ${cartao('Ajustes e versões',`<div class="lst">${V.map((v,i)=>`<div class="vr ${i>c?'fut':''}"><small>${v[0]}</small>${ibx(v[3]==='g'?'raio':'lapis',v[3]==='g'?'br':'')}<span><b>${v[2]}</b><span class="q">${v[1]} · ${v[4]}</span></span>${v[3]==='g'&&i!==c?`<button class="btn" data-x="ir:${i}">Voltar</button>`:i===c?chip('agora','','br'):''}</div>`).join('')}</div>`,.08)}
+  ${cartao('Como está agora',`${kv([['Cobertura',c>=4?'100%':'99%'],['Fora da faixa',c===5?'1 (Reis)':'0'],['Ajustes manuais',String(aj)]])}
+   ${dep(c===5?'<b>Depois:</b> divulgando assim, Reis fecha dezembro com 132h. Desfaça o último passo ou dê a ele o plantão de 22/12.':'<b>Depois:</b> voltar a uma versão cria uma versão nova; os passos à frente continuam aqui até você fazer outro ajuste.')}
+   <div class="priv">${ic('info','s')}<span>Atalhos: <kbd>Ctrl</kbd>+<kbd>Z</kbd> desfaz e <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> refaz.</span></div>`,.12)}
+  </div>`},
+ depois(){if(!window._kz){window._kz=1;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();T.x(e.shiftKey?'ref':'des')}})}},
+ x(k,p){if(k==='ir'){E.cur=+p;UI.an=false;render()}
+  if(k==='des'&&E.cur>0){E.cur--;render();toast('Desfeito: '+V[E.cur+1][2].toLowerCase(),false)}
+  if(k==='ref'&&E.cur<V.length-1){E.cur++;render();toast('Refeito: '+V[E.cur][2].toLowerCase(),false)}
+  if(k==='salva')toast('Versão salva. Ela aparece como losango na linha do tempo.',false)},
+ sims:[]});
+}
+</script>

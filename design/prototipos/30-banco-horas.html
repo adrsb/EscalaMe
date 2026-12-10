@@ -1,0 +1,55 @@
+<title>EscalaMe Banco de horas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 30, banco de horas (militar)
+   IDEA o saldo é um nível de água entre −48h e +48h; cada mês empurra para cima ou para baixo
+   PICTURE régua vertical do saldo, barras +/− por mês, horas que vencem em fila
+   LAYOUT computador: régua + barras no topo, extrato e regras abaixo; celular: uma coluna */
+.bh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:170px;position:relative;align-items:stretch}
+.bh .zero{position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--suave);opacity:.5}
+.bh .m{position:relative;display:flex;flex-direction:column;align-items:center;font:500 10.5px var(--m);color:var(--suave)}
+.bh .m i{position:absolute;left:50%;width:60%;max-width:34px;transform:translateX(-50%);border-radius:6px}
+.bh .m i.p{background:var(--ok);bottom:50%}.bh .m i.n{background:var(--crit);top:50%}
+.bh .m b{position:absolute;font:600 11px var(--m)}.bh .m small{position:absolute;bottom:-18px}
+.an .bh .m i.p{animation:cresceK .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.06s + .1s)}
+.nv{display:flex;gap:16px;align-items:center}
+.nv .tb{position:relative;width:46px;height:170px;border-radius:14px;background:var(--cartao2);overflow:hidden;flex:none}
+.nv .tb i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(var(--ok),color-mix(in srgb,var(--ok) 60%,transparent));transition:height .8s}
+.nv .tb s{position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--cartao)}
+.vc{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--cartao2);font-size:12.5px}
+.vc small{font:600 11px var(--m)}.vc .tr4{height:10px;border-radius:999px;background:var(--ok)}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const LIM=48;
+const MES=[['jul',0],['ago',8],['set',-4],['out',12],['nov',4],['dez',0]];
+const EXT=[['30/11','Fechou novembro com 164h','+4h','ok'],['31/10','Fechou outubro com 172h','+12h','ok'],['30/09','Fechou setembro com 136h','−4h','cr'],['31/08','Fechou agosto com 168h','+8h','ok']];
+const VEN=[['28/02',8,'de agosto'],['31/03',12,'de outubro']];
+boot({titulo:'Banco de horas',perfil:'mil',nav:2,tab:3,
+ novo:()=>({sal:20,ped:null}),
+ tela(){const s=E.sal,usa=E.ped?8:0;
+  const tit=E.ped?`Folga de ${E.ped} pedida: <em class="ok">usa as 8h que venceriam</em> em fevereiro`:`Você tem <em class="ok">+${s}h</em> no banco; <em class="am">8h vencem em 28/02</em> se não virarem folga`;
+  return `${hero('Sd BM Costa · 1º GBM · limite ±48h · prazo de 3 meses',tit,
+   chip(`+${s-usa}h de saldo`,'check','ok')+chip('8h vencem 28/02','relogio','am')+chip('folga aprovada pelo escalante','check',''),
+   `<div class="nv"><span class="tb" aria-hidden="true"><i style="height:${(s-usa+LIM)/(2*LIM)*100}%"></i><s></s></span><div>${nums([[`+${s-usa}h`,'saldo'],['+48h','limite'],['−48h','mínimo']])}</div></div>`)}
+  <div class="g2">
+  ${cartao('O que cada mês deixou no banco',`<h3>Outubro foi o mês que mais encheu: <em class="ok">+12h</em></h3>
+   <div class="bh" role="img" aria-label="Saldo de cada mês"><span class="zero"></span>${MES.map(([m,v],i)=>`<div class="m"><i class="${v>=0?'p':'n'}" style="height:${Math.abs(v)/16*42}%;--i:${i}"></i><b style="${v>=0?`bottom:calc(50% + ${Math.abs(v)/16*42}% + 4px)`:`top:calc(50% + ${Math.abs(v)/16*42}% + 4px)`};color:${v>0?'var(--ok)':v<0?'var(--crit)':'var(--suave)'}">${v>0?'+':''}${v}h</b><small>${m}</small></div>`).join('')}</div>
+   <div style="height:14px"></div>
+   ${dep('<b>Depois:</b> dezembro está em 132h; se fechar acima de 160h, o excedente entra no banco; abaixo de 140h, sai dele.')}`,.06)}
+  ${cartao('Vencem primeiro',`<div class="lst">${VEN.map(([d,h,o],i)=>`<div class="vc"><small>${d}</small><span><span class="tr4" style="display:block;width:${h/12*100}%;${i===0&&E.ped?'opacity:.3':''}"></span></span><b>${i===0&&E.ped?'usadas':h+'h '+o}</b></div>`).join('')}</div>
+   ${dep('<b>Depois:</b> hora que vence zera o saldo e fica registrada no extrato.')}
+   <div class="rowx"><button class="btn br" data-x="ped" ${E.ped?'disabled':''}>${ic('escala','s')}${E.ped?'Folga pedida':'Pedir folga de compensação'}</button></div>`,.1)}
+  </div>
+  <div class="g2">
+  ${cartao('Extrato',`<div class="lst">${(E.ped?[[E.ped,'Folga de compensação pedida','−8h','am']]:[]).concat(EXT).map(([d,t,v,c])=>lr(ibx(c==='ok'?'cima':'baixo',c),t,d,`<b style="font:600 13px var(--m);color:var(--${c==='ok'?'ok':c==='am'?'ambar':'crit'})">${v}</b>`)).join('')}</div>`,.14)}
+  ${cartao('Regras do 1º GBM',`<div class="chps">${chip('limite ±48h','alerta','')}${chip('compensar em 3 meses','relogio','')}${chip('vencido zera e fica registrado','cadeado','')}${chip('folga aprovada pelo escalante','check','')}</div>`,.18)}
+  </div>`},
+ x(k,p){if(k==="ped")abreGav(`${cab('Folga de compensação','Escolha o dia')}<div class="chps">${['14/12','19/12','24/12','29/12'].map(d=>bchip(d,'dia:'+d)).join('')}</div><small style="color:var(--suave)">Só aparecem dias em que você está escalado e a guarnição fecha sem você.</small>${dep('<b>Depois:</b> o escalante aprova; aprovado, o gerador chama alguém para a sua vaga.')}`);
+  if(k==='dia'){fecha();muda(()=>{E.ped=p},`Pedido de folga em ${p} enviado ao escalante.`)}},
+ sims:[]});
+}
+</script>

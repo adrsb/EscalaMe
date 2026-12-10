@@ -1,0 +1,62 @@
+<title>EscalaMe Parâmetros da unidade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 14, parâmetros da unidade (escalante)
+   IDEA cada número mexe no mês: o app mostra na hora quantos plantões e horas o regime dá frente à faixa
+   PICTURE mês dividido em ciclos, régua de horas com faixa e metas, fita do regime, grade de módulos
+   LAYOUT computador: 2 colunas de cartões; celular: uma coluna */
+.cl{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}.cl i{height:26px;border-radius:4px}
+.an .cl i{animation:pingaK .3s both;animation-delay:calc(var(--i)*.012s + .1s)}@keyframes pingaK{from{transform:scaleY(0)}}
+.rf{position:relative;height:58px}
+.rf .tr5{position:absolute;left:0;right:0;top:24px;height:12px;border-radius:999px;background:var(--cartao2)}
+.rf .fx{position:absolute;top:24px;height:12px;background:color-mix(in srgb,var(--ok) 35%,transparent);border-radius:4px;transition:left .4s,width .4s}
+.rf .mt2{position:absolute;top:16px;height:28px;width:2px;background:var(--brasa)}.rf .mt2 small{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font:600 10px var(--m);color:var(--brasa);white-space:nowrap}
+.rf .pv{position:absolute;top:20px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--tinta);border:3px solid var(--cartao);transition:left .4s}
+.rf .lb{position:absolute;top:42px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%)}
+.fta{display:flex;gap:4px}.fta i{height:34px;border-radius:9px;display:grid;place-items:center;font:700 11px var(--m);font-style:normal}.fta i.s{background:var(--brasa);color:#fff}.fta i.f{background:var(--cartao2);color:var(--suave)}
+.md{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.md button{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--cartao2);font:600 12.5px var(--t);color:var(--suave);border:1.5px solid transparent;text-align:left}
+.md button.on{color:var(--tinta);border-color:color-mix(in srgb,var(--brasa) 50%,transparent)}.md button .i{color:var(--suave)}.md button.on .i{color:var(--brasa)}
+.stp{display:flex;align-items:center;gap:8px}.stp b{font:700 18px var(--d);min-width:60px;text-align:center}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const DM=31,REG={'24x96':[1,4],'24x72':[1,3],'24x48':[1,2],'12x12x12x72':[.5,.5,.5,3]};
+const META=[['Condutor de ABT',180],['Comandante da equipe',170],['Socorrista',160]];
+const MOD=[['Sobreaviso','alerta',1],['Quarto de hora','relogio',1],['Preferências','estrela',1],['Impedimento antecipado','afast',1],['Expediente','maleta',1],['Escala extra','mais',1],['Permuta','troca',1],['Cessão de plantão','seta',1],['Banco de horas','dinheiro',1],['Distribuição por setor','setores',0]];
+boot({titulo:'Parâmetros da unidade',nav:9,tab:3,
+ novo:()=>({nc:2,mn:140,mx:160,reg:'24x96',mod:MOD.map(m=>m[2]),vale:'prox'}),
+ tela(){const nc=E.nc,cic=Array.from({length:nc},(_,i)=>{const a=Math.floor(i*DM/nc),b=Math.floor((i+1)*DM/nc);return [a+1,b]});
+  const r=REG[E.reg],per=r.reduce((a,b)=>a+b,0),serv=r.filter((_,i)=>i%2===0).reduce((a,b)=>a+b,0),h=Math.round(DM/per*serv*24);
+  const pos=v=>(v-100)/(200-100)*100;
+  const dentro=h>=E.mn&&h<=E.mx;
+  const tit=`Com ${nc===1?'1 ciclo':nc+' ciclos'} e ${E.reg}, cada militar faz cerca de <em class="${dentro?'ok':h<E.mn?'am':'cr'}">${h}h no mês</em>, ${dentro?'dentro da faixa':h<E.mn?`${E.mn-h}h abaixo da faixa`:`${h-E.mx}h acima do máximo`}`;
+  const cor=['var(--brasa)','var(--noite-t)','var(--ok)','var(--ambar)'];
+  return `${hero('Configurações · 1º GBM · valem a partir do próximo ciclo',tit,
+   chip(`faixa ${E.mn}–${E.mx}h`,'relogio','ok')+chip(`regime ${E.reg}`,'repete','br')+chip(`${E.mod.filter(Boolean).length} de ${MOD.length} módulos`,'ajuste','')+chip('histórico de cada mudança','hist',''),
+   anel(Math.min(h,200),200,dentro?'ok':'am',h+'h','no mês'))}
+  <div class="g2">
+  ${cartao('Ciclos',`<div class="stp"><button class="bt" data-x="nc:-1" ${nc<=1?'disabled':''} aria-label="Menos">${ic('baixo','s')}</button><b>${nc}</b><button class="bt" data-x="nc:1" ${nc>=4?'disabled':''} aria-label="Mais">${ic('cima','s')}</button><span style="color:var(--suave);font-size:12.5px">${nc===1?'ciclo mensal':'ciclos no mês'}</span></div>
+   <div class="cl">${Array.from({length:DM},(_,d)=>{const k=cic.findIndex(([a,b])=>d+1>=a&&d+1<=b);return `<i style="background:${cor[k]};--i:${d}" title="${d+1}: ciclo ${k+1}"></i>`}).join('')}</div>
+   ${leg(cic.map(([a,b],i)=>[cor[i],`ciclo ${i+1} · ${dd(a)}–${dd(b)} (${b-a+1} dias)`]))}
+   ${dep(`<b>Depois:</b> cada militar fica num ciclo e o app mantém os ciclos equilibrados por função (diferença máxima 1).`)}`,.06)}
+  ${cartao('Horas no mês',`<div class="rf" role="img" aria-label="Faixa de horas"><span class="tr5"></span><span class="fx" style="left:${pos(E.mn)}%;width:${pos(E.mx)-pos(E.mn)}%"></span>${META.map(([f,v])=>`<span class="mt2" style="left:${pos(v)}%" title="${f}"><small>${v}</small></span>`).join('')}<span class="pv" style="left:${pos(Math.min(h,199))}%" title="previsto ${h}h"></span>${[100,140,160,200].map(v=>`<span class="lb" style="left:${pos(v)}%">${v}</span>`).join('')}</div>
+   <div class="rowx"><span style="font-size:12.5px;color:var(--suave)">Mínimo</span><button class="bt" data-x="mn:-4">${ic('baixo','s')}</button><b>${E.mn}h</b><button class="bt" data-x="mn:4">${ic('cima','s')}</button><span style="font-size:12.5px;color:var(--suave);margin-left:12px">Máximo</span><button class="bt" data-x="mx:-4">${ic('baixo','s')}</button><b>${E.mx}h</b><button class="bt" data-x="mx:4">${ic('cima','s')}</button></div>
+   ${leg([['color-mix(in srgb,var(--ok) 40%,transparent)','faixa de todos'],['var(--brasa)','metas por função'],['var(--tinta)','previsto pelo regime']])}
+   <div class="chps">${META.map(([f,v])=>chip(`${f} · ${v}h`,'','')).join('')}</div>`,.1)}
+  ${cartao('Regime padrão',`<div class="chps">${Object.keys(REG).map(k=>bchip(k,'reg:'+k,E.reg===k)).join('')}</div>
+   <div class="fta">${r.map((x,i)=>`<i class="${i%2?'f':'s'}" style="flex:${x}">${x*24}h ${i%2?'folga':'serviço'}</i>`).join('')}</div>
+   ${kv([['Troca de serviço','08:00'],['Descanso mínimo','24h'],['Vira o mês','conta no início']])}`,.14)}
+  ${cartao('Módulos ligados',`<div class="md">${MOD.map(([n,i0],k)=>`<button class="${E.mod[k]?'on':''}" data-x="mod:${k}" aria-pressed="${!!E.mod[k]}">${ic(i0,'s')}${n}</button>`).join('')}</div>
+   <span class="r">A mudança vale</span><div class="chps">${bchip('a partir do próximo ciclo','vale:prox',E.vale==='prox')}${bchip('já, refazendo o rascunho','vale:ja',E.vale==='ja')}</div>
+   ${dep('<b>Depois:</b> escalas já divulgadas não mudam; o histórico guarda o valor antigo e a data em que o novo começou.')}`,.18)}
+  </div>`},
+ x(k,p){if(k==='nc'){E.nc=Math.max(1,Math.min(4,E.nc+ +p));UI.an=true;render();UI.an=false}
+  if(k==='mn'){E.mn=Math.max(100,Math.min(E.mx-4,E.mn+ +p));render()}if(k==='mx'){E.mx=Math.min(200,Math.max(E.mn+4,E.mx+ +p));render()}
+  if(k==='reg'){E.reg=p;render()}if(k==='mod'){E.mod[+p]=E.mod[+p]?0:1;render()}if(k==='vale'){E.vale=p;render()}},
+ sims:[]});
+}
+</script>

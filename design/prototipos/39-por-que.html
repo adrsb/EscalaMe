@@ -1,0 +1,51 @@
+<title>EscalaMe Por que o gerador escolheu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 39, por que o gerador escolheu (escalante, militar)
+   IDEA um funil: a cada regra da ordem de prioridade sobram menos candidatos, até ficar um
+   PICTURE funil com barras que encolhem, quem caiu em cada etapa, o escolhido no fim
+   LAYOUT computador: funil à esquerda, quem mais podia à direita; celular: uma coluna */
+.fn{display:flex;flex-direction:column;gap:6px}
+.fn button{display:grid;grid-template-columns:28px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:0;background:none;border:0;color:var(--tinta);text-align:left}
+.fn .bar{height:40px;border-radius:12px;background:color-mix(in srgb,var(--brasa) calc(var(--k)*14% + 18%),var(--cartao2));display:flex;align-items:center;padding:0 12px;font:600 12.5px var(--t);margin:0 auto;transform-origin:center;transition:width .5s;color:var(--tinta);white-space:nowrap;overflow:hidden}
+.fn .bar small{font:500 11px var(--t);color:var(--suave);margin-left:8px}
+.fn button.on .bar{outline:2px solid var(--tinta)}
+.fn .st{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok)}.fn .st.am{background:var(--ambar-s);color:var(--ambar-t)}
+.fn .nn{font:700 14px var(--m);text-align:right}
+.an .fn .bar{animation:funilK .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*.08s + .1s)}
+@keyframes funilK{from{transform:scaleX(.3);opacity:0}}
+.fim{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--ok-s)}.fim .av-m{width:44px;height:44px;font-size:14px}.fim b{font:700 16px var(--d)}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* etapa, tom, quantos sobram, quem caiu (exemplos), frase */
+const ET=[['Regras rígidas','',38,['Sd BM Lopes · afastado','Sd BM Viana · saiu do plantão às 08:00'],'descanso, afastamentos e impedimentos'],
+ ['Composição do ABT-005','',12,['Sd BM Nunes · não é auxiliar da 1ª linha','Cb BM Melo · condutor'],'faltava 1 auxiliar da 1ª linha'],
+ ['Ciclo 1','',7,['Sd BM Pires · ciclo 2'],'só quem está no ciclo do dia'],
+ ['Faixa de horas','',3,['Sd BM Reis · já com 156h','Sd BM Teles · já com 152h'],'quem está mais longe do mínimo'],
+ ['Equilíbrio','',2,['Sd BM Barros · 3 fins de semana no ciclo'],'menos fins de semana no ciclo'],
+ ['Preferência','am',1,['Sd BM Ramos · pediu ritmo 24x96 e manteve'],'Costa pediu folga às sextas: não deu']];
+boot({titulo:'Por que o gerador escolheu',nav:1,tab:1,
+ novo:()=>({sel:3}),
+ tela(){const s=ET[E.sel];
+  return `${hero('Geração nº 4 · ciclo 1 · Sex 04/12 · ABT-005 · auxiliar da 1ª linha',`De 42 militares, <em class="br">sobrou Costa</em>: estava 8h abaixo da faixa e com menos fins de semana`,
+   chip('6 etapas na ordem da unidade','lista','')+chip('1 preferência não atendida','alerta','am')+chip('sem regra quebrada','check','ok'),
+   anel(1,42,'br','1','de 42'))}
+  <div class="g2 l">
+  ${cartao('Funil · toque numa etapa',`<div class="fn"><button data-x="sel:-1" class="${E.sel===-1?'on':''}" style="--k:0"><span class="st">${ic('militares','s')}</span><span class="bar" style="width:100%;--k:0">Todos do 1º GBM</span><span class="nn">42</span></button>
+   ${ET.map(([t,c,n],k)=>`<button data-x="sel:${k}" class="${E.sel===k?'on':''}"><span class="st ${c}">${ic(c?'alerta':'check','s')}</span><span class="bar" style="width:${Math.max(26,n/42*100)}%;--k:${k+1}">${t}</span><span class="nn">${n}</span></button>`).join('')}</div>
+   <div class="fim">${av('Sd BM Costa')}<span><b>Sd BM Costa</b><br><small style="color:var(--suave)">escolhido · 24h · 132h no mês</small></span></div>`,.06)}
+  <div style="display:flex;flex-direction:column;gap:16px">
+  ${cartao(E.sel>=0?`Etapa ${E.sel+1} · ${s[0]}`:'Ordem de prioridade',E.sel>=0?`<h3>${s[4]}: ficaram ${s[2]}</h3>
+   <span class="r">Quem caiu aqui</span><div class="lst">${s[3].map(x=>{const [n,m]=x.split(' · ');return lr(av(n),n,m)}).join('')}</div>
+   ${s[1]==='am'?dep('<b>Depois:</b> a preferência é o último critério; se quiser atender, troque o Costa com o Ramos e o app confere as outras regras.'):dep('<b>Depois:</b> mudar a ordem das etapas vale para a próxima geração.')}`:
+   `<div class="lst">${ET.map(([t],k)=>lr(`<span class="ib">${k+1}</span>`,t,'')).join('')}</div>${dep('<b>Depois:</b> regras rígidas nunca são quebradas; as outras etapas seguem a ordem da unidade.')}`)}
+  ${cartao('O que fazer',`<div class="rowx"><button class="btn br" data-a="soon:sim">${ic('troca','s')}Simular troca com Ramos</button><button class="btn" data-a="soon:aj">${ic('lapis','s')}Ajustar à mão</button></div>
+   <div class="priv">${ic('olho','s')}<span>O militar vê esta explicação para o próprio plantão, sem os nomes dos outros.</span></div>`,.14)}</div></div>`},
+ x(k,p){if(k==='sel'){E.sel=+p;render()}},
+ sims:[]});
+}
+</script>

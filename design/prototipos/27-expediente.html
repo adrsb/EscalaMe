@@ -1,0 +1,47 @@
+<title>EscalaMe Expediente</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 27, escala de expediente (administrativo)
+   IDEA a semana útil em blocos e, ao lado, quantos plantões da cota operacional cada um já tem
+   PICTURE grade seg–sex com expediente, plantão da cota e folga pós-plantão; anéis de cota por militar
+   LAYOUT computador: grade à esquerda, cota e configuração à direita; celular: uma coluna */
+.ex{display:grid;grid-template-columns:130px repeat(5,minmax(0,1fr)) 54px;gap:4px;align-items:center;font-size:12px}
+.ex small{font:500 10.5px var(--m);color:var(--suave);text-align:center}.ex small.fer{color:var(--ambar)}
+.ex .nm{display:flex;gap:8px;align-items:center;font:600 12.5px var(--t);white-space:nowrap;overflow:hidden}.ex .nm .av-m{width:24px;height:24px;font-size:9.5px;flex:none}
+.ex i{height:34px;border-radius:9px;display:grid;place-items:center;font:600 10px var(--t);font-style:normal;background:var(--cartao2);color:var(--suave)}
+.ex i.e{background:var(--apoio-s);color:var(--apoio-t)}.ex i.o{background:var(--brasa);color:#fff}.ex i.f{background:repeating-linear-gradient(45deg,var(--cartao2) 0 5px,transparent 5px 10px);color:var(--suave)}.ex i.x{background:var(--ambar-s);color:var(--ambar-t)}
+.ex .ct{display:flex;justify-content:center}
+.an .ex i.o{animation:pingaK .35s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.03s + .2s)}
+@keyframes pingaK{from{transform:scale(.4);opacity:0}}
+.exw{overflow-x:auto}.exw .ex{min-width:520px}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const DIAS=['Seg 07','Ter 08','Qua 09','Qui 10','Sex 11'],FER=1;/* 08/12 feriado municipal */
+const COTA=2;
+/* e expediente, o plantão operacional, f folga pós-plantão */
+const M0=[['2º Sgt BM Dias','Chefe da seção',['e','x','e','o','f'],1],['Sd BM Silva','Auxiliar',['e','x','e','e','e'],0],['Cb BM Moura','Auxiliar',['o','x','f','e','e'],2],['Sd BM Neves','Auxiliar',['e','x','o','f','e'],1],['3º Sgt BM Otero','Auxiliar',['e','x','e','e','o'],2],['Sd BM Paiva','Auxiliar',['e','x','e','e','e'],0]];
+boot({titulo:'Expediente',nav:1,tab:1,
+ novo:()=>({M:M0.map(m=>[m[0],m[1],m[2].slice(),m[3]]),ger:false}),
+ tela(){const M=E.M,sem=M.filter(m=>m[3]===0),ok=M.filter(m=>m[3]>=COTA).length,falt=M.reduce((a,m)=>a+Math.max(0,COTA-m[3]),0);
+  const tit=E.ger?`<em class="ok">Cota fechada</em>: o ciclo 2 já tem os ${falt} plantões que faltavam`:`${ok} de ${M.length} já fecharam a cota; <em class="${sem.length?'am':'ok'}">${sem.length?sem.map(m=>sob(m[0])).join(' e ')+' ainda sem plantão':'todos com plantão'}</em>`;
+  return `${hero('Seção de pessoal · seg a sex, 08:00–14:00 · só administrativo',tit,
+   chip(`cota: ${COTA} plantões de 24h por mês`,'escala','br')+chip(`faltam ${E.ger?0:falt} no mês`,'alerta',falt&&!E.ger?'am':'ok')+chip('08/12 sem expediente','estrela','am'),
+   (()=>{const v=E.ger?M.length*COTA:M.reduce((a,m)=>a+Math.min(COTA,m[3]),0);return anel(v,M.length*COTA,'br',`${v}/${M.length*COTA}`,'da cota')})())}
+  <div class="g2 l">
+  ${cartao('Semana de 07 a 11/12',`<div class="exw"><div class="ex"><span></span>${DIAS.map((d,i)=>`<small class="${i===FER?'fer':''}">${d}</small>`).join('')}<small>cota</small>
+   ${M.map(([n,f,d,c],r)=>`<span class="nm">${av(n)}${sob(n)}</span>${d.map((x,i)=>`<i class="${x}" style="--i:${r*5+i}" title="${{e:'expediente 08–14',o:'plantão operacional 24h',f:'folga pós-plantão',x:'feriado: sem expediente'}[x]}">${{e:'08–14',o:'24h',f:'folga',x:'feriado'}[x]}</i>`).join('')}<span class="ct">${anel(E.ger?COTA:Math.min(c,COTA),COTA,c>=COTA||E.ger?'ok':c?'am':'cr',`${E.ger?COTA:c}/${COTA}`,'',40)}</span>`).join('')}</div></div>
+   ${leg([['var(--apoio-s)','expediente'],['var(--brasa)','plantão da cota'],['var(--cartao2)','folga pós-plantão'],['var(--ambar-s)','feriado']])}`,.06)}
+  ${cartao('Cota operacional · dezembro',`<h3>${E.ger?'Todos fecham a cota no ciclo 2':`Faltam ${pl(falt,'plantão','plantões')}; o gerador pode pôr no ciclo 2`}</h3>
+   ${M.map(([n,,,c],i)=>barRow(sob(n),(E.ger?COTA:Math.min(c,COTA))/COTA*100,`${E.ger?COTA:c}/${COTA}`,(c>=COTA||E.ger)?'ok':'',null,i)).join('')}
+   ${dep(E.ger?'<b>Depois:</b> os plantões aparecem no rascunho do ciclo 2, evitando a véspera de dia útil e com a folga pós-plantão.':'<b>Depois:</b> o gerador coloca os que faltam em rodízio, evitando véspera de dia útil, e dá a folga pós-plantão no dia seguinte.')}
+   <div class="rowx"><button class="btn br" data-x="ger" ${E.ger?'disabled':''}>${ic('raio','s')}${E.ger?'Colocado no ciclo 2':'Pôr no ciclo 2'}</button></div>
+   ${kv([['Horário','seg–sex 08–14'],['Feriado','sem expediente'],['Organiza','2º Sgt BM Dias']])}`,.1)}
+  </div>`},
+ x(k){if(k==='ger')muda(()=>{E.ger=true},'Plantões da cota colocados no rascunho do ciclo 2.')},
+ sims:[]});
+}
+</script>
