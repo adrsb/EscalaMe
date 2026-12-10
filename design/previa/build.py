@@ -11,5 +11,5 @@ def termos(t):
 for f in ['screens.js','screens-v2.js','screens-mobile.js','base.css','v2.css','mobile.css','motion.css','motion.js']:
     open(f'{O}/antigas/{f}','w').write(termos(open(f'{D}/../fontes/{f}').read()))
 shutil.copytree(D+'/../prototipos/kit',O+'/telas/kit')
-shutil.copy(D+'/tela.html',O+'/antigas/tela.html');shutil.copy(D+'/index.html',O+'/index.html')
+shutil.copy(D+'/tela.html',O+'/antigas/tela.html');shutil.copy(D+'/app.html',O+'/index.html');shutil.copy(D+'/index.html',O+'/lista.html')
 print(sorted(os.listdir(O+'/telas')))

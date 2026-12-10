@@ -4,6 +4,15 @@
    sem estado salvo, começa aberta em telas largas (>= 1280px).
    Dentro da prévia (iframe) pede à prévia para trocar de tela; fora dela, abre o arquivo NN.html. */
 (function(){
+/* Modo encaixado (?em=1): a tela aparece dentro do app de 7 áreas, que já tem menu, abas e tema. */
+if(/[?&]em=1/.test(location.search)){document.documentElement.classList.add('em');
+ const st=document.createElement('style');st.textContent='html.em nav.lat,html.em .tabbar,html.em .top .eyebrow,html.em .top h1,html.em .top [data-tema],html.em .top .av,html.em .amostra .lk[data-sim=anim]{display:none!important}html.em .app{padding-top:6px!important;padding-bottom:24px!important;max-width:none!important}html.em body{background-image:none}html.em .top:not(:has(.acoes-top>*:not([data-tema]):not(.av))){display:none}';
+ document.head?document.head.appendChild(st):document.documentElement.appendChild(st);
+ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;const k=(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'?'k':!e.ctrlKey&&!e.metaKey&&(e.key==='['||e.key==='/')?e.key:'';
+  if(k&&window.parent!==window){e.preventDefault();e.stopPropagation();window.parent.postMessage({emTecla:k},'*')}},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)window.parent.postMessage({emTecla:'esc'},'*')});
+ const h=location.hash.slice(1);if(/^[a-z]+$/.test(h))setTimeout(()=>{const el=document.getElementById(h);el&&el.scrollIntoView({block:'start'})},500);
+ return}
 const P={painel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
  escala:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  militares:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-5-6.7"/>',

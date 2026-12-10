@@ -1,0 +1,108 @@
+<title>EscalaMe Pedidos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* tela 46, Pedidos (escalante): caixa única de permutas, impedimentos e folgas do banco de horas.
+   IDEA tudo que alguém pediu fica numa fila só; o app já checou cada pedido e diz o que dá para aprovar agora
+   PICTURE linhas com tipo, pessoas, dias como chips, sinais de checagem como pontos, aprovar/recusar na própria linha
+   LAYOUT lista ocupa a tela; detalhe abre na gaveta lateral */
+.pd{display:grid;grid-template-columns:40px minmax(0,1.3fr) minmax(0,1fr) 120px auto;gap:14px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--cartao2);border:1px solid transparent;transition:border-color .2s,opacity .3s}
+.pd:hover{border-color:var(--linha)}
+.pd .ab{display:flex;flex-direction:column;gap:3px;text-align:left}
+.pd .ab b{font:600 14px var(--t)}.pd .ab small{font:500 12px var(--t);color:var(--suave)}
+.pd .ds{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dia{display:inline-grid;place-items:center;min-width:34px;height:30px;padding:0 6px;border-radius:10px;background:var(--cartao);border:1px solid var(--linha);font:600 12px var(--m)}
+.dia.x{background:var(--brasa-s);color:var(--brasa-t);border-color:transparent}
+.sn{display:flex;gap:6px;align-items:center}
+.sn i{width:10px;height:10px;border-radius:50%;background:var(--ok)}.sn i.am{background:var(--ambar)}.sn i.cr{background:var(--crit)}
+.pd .bs{display:flex;gap:6px}
+.pd .bs .bt{width:36px;height:36px}
+.pd .bs .bt.ok{background:var(--ok-s);color:var(--ok);border-color:transparent}
+.pd .bs .bt.ok:disabled{opacity:.35;cursor:not-allowed}
+.pd.sai{opacity:0}
+.tipo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
+.tipo.pe{background:var(--apoio-s);color:var(--apoio-t)}.tipo.im{background:var(--noite-s);color:var(--noite-t)}.tipo.bh{background:var(--ambar-s);color:var(--ambar-t)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fl .cnt{font:600 11px var(--m);opacity:.7;margin-left:2px}
+.lst2{display:flex;flex-direction:column;gap:8px}
+.ckl{display:flex;flex-direction:column;gap:8px}
+.ckl div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--cartao2)}
+.ckl .bo{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok)}
+.ckl .am .bo{background:var(--ambar-s);color:var(--ambar-t)}.ckl .cr .bo{background:var(--crit-s);color:var(--crit)}
+.ckl b{font:600 13px var(--t)}.ckl small{display:block;font:500 12px var(--t);color:var(--suave)}
+.gpe{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+@media (max-width:760px){
+ .pd{grid-template-columns:40px minmax(0,1fr) auto;row-gap:8px}
+ .pd .ds{grid-column:2/4}.pd .sn{grid-column:2/3}.pd .bs{grid-column:3/4;grid-row:1}
+}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* t: pe = permuta, im = impedimento antecipado, bh = folga do banco de horas
+   ck: [nome, estado, explicação]; estado 1 = confere, 2 = alerta (pode aprovar), 0 = não confere */
+const P0=[
+ {id:1,t:'pe',a:'Sd BM Costa',b:'Sd BM Pires',tit:'Costa ⇄ Pires',d:[12,10],mes:'dez',set:'ABT-005 · Auxiliar da 1ª linha',vence:'hoje 18:00',urg:1,ck:[['Habilitação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',1,'os dois ficam com 156h e 148h']]},
+ {id:2,t:'pe',a:'Cb BM Rocha',b:'Sd BM Melo',tit:'Rocha ⇄ Melo',d:[18,20],mes:'dez',set:'USB-021 · Socorrista',vence:'03/12',ck:[['Habilitação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',0,'Melo sai do plantão do dia 17 às 08:00 e não teria 24h de folga'],['Horas',1,'dentro da faixa']]},
+ {id:3,t:'pe',a:'Sd BM Reis',b:'Sd BM Viana',tit:'Reis → Viana (cessão)',d:[24],mes:'dez',set:'AR-052 · Condutor de AR',vence:'05/12',ck:[['Habilitação',1,'Viana é condutor de AR'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',2,'Viana chega a 168h: 8h de hora extra']]},
+ {id:4,t:'im',a:'Sd BM Costa',tit:'Costa · consulta médica marcada',d:[8,22],mes:'jan',set:'Auxiliar da 1ª linha',vence:'15/12'},
+ {id:5,t:'im',a:'Cb BM Melo',tit:'Melo · compromisso familiar',d:[5,6],mes:'jan',set:'Condutor de USB',vence:'15/12'},
+ {id:6,t:'im',a:'Sd BM Freitas',tit:'Freitas · curso ou prova',d:[5],mes:'jan',set:'Condutor de USB',vence:'15/12'},
+ {id:7,t:'im',a:'Sd BM Nunes',tit:'Nunes · compromisso familiar',d:[2,3,9,16,23,24,30],mes:'jan',set:'Socorrista',vence:'15/12'},
+ {id:8,t:'im',a:'Sd BM Reis',tit:'Reis · outro motivo',d:[2],mes:'jan',set:'Auxiliar da 1ª linha',vence:'15/12'},
+ {id:9,t:'bh',a:'Sd BM Costa',tit:'Costa · folga de 12h pelo banco',d:[19],mes:'dez',set:'saldo de 20h',vence:'10/12',ck:[['Saldo',1,'tem 20h; fica com 8h'],['Cobertura',1,'ABT-005 continua completo no dia 19'],['Antecedência',1,'mais de 72h']]}];
+const TIPO={pe:['Permuta','troca','pe'],im:['Impedimento','afast','im'],bh:['Banco de horas','relogio','bh']};
+const USB=3,MIN=2,LIM=6;
+/* checagens dos impedimentos dependem dos outros pedidos (dia 5 de janeiro só cabe um condutor de USB fora) */
+function cks(p){if(p.t!=='im')return p.ck;
+ const out=[['Antecedência',1,'pedido antes do prazo de 15/12']];
+ if(p.set==='Condutor de USB'&&p.d.includes(5)){const ap=E.P.filter(q=>q.id!==p.id&&q.st==='ok'&&q.set==='Condutor de USB'&&q.d.includes(5)).length,es=E.P.filter(q=>q.id!==p.id&&q.st==='esp'&&q.set==='Condutor de USB'&&q.d.includes(5));
+  if(USB-ap-1<MIN)out.push(['Cobertura',0,`dia 05: o USB-021 ficaria com ${USB-ap-1} condutor (mínimo ${MIN})`]);
+  else if(es.length)out.push(['Cobertura',2,`dia 05: ${sob(es[0].a)} também pediu; só cabe um dos dois`]);
+  else out.push(['Cobertura',1,'condutores de USB suficientes']);}
+ else out.push(['Cobertura',1,'a função continua coberta']);
+ out.push(p.d.length>LIM?['Limite do mês',2,`${p.d.length} dias; o limite é ${LIM}`]:['Limite do mês',1,`${p.d.length} de ${LIM} dias`]);
+ return out}
+const est=p=>{const c=cks(p);return c.some(x=>x[1]===0)?0:c.some(x=>x[1]===2)?2:1};
+const dot=s=>s===1?'':s===2?'am':'cr';
+const diasH=p=>p.t==='pe'&&p.d.length===2?`<span class="dia x">${dd(p.d[0])}</span>${ic('troca','s')}<span class="dia x">${dd(p.d[1])}</span>`:p.d.slice(0,5).map(d=>`<span class="dia x">${dd(d)}</span>`).join('')+(p.d.length>5?`<span class="dia">+${p.d.length-5}</span>`:'');
+boot({titulo:'Pedidos',nav:0,tab:0,
+ novo:()=>({P:P0.map(p=>({...p,st:'esp'})),f:'todos',lim:false,dec:[]}),
+ tela(){const esp=E.P.filter(p=>p.st==='esp'),lim=esp.filter(p=>est(p)===1),cnt=t=>esp.filter(p=>p.t===t).length;
+  const L=esp.filter(p=>(E.f==='todos'||p.t===E.f)&&(!E.lim||est(p)===1));
+  const urg=esp.filter(p=>p.urg).length,dec=E.P.length-esp.length;
+  const tit=esp.length?`${pl(esp.length,'pedido espera','pedidos esperam')} você; <em class="${lim.length?'ok':'am'}">${lim.length?pl(lim.length,'dá','dão')+' para aprovar agora':'nenhum está limpo'}</em>`:`Caixa vazia: <em class="ok">tudo decidido</em>`;
+  const sobra=esp.filter(p=>est(p)!==1);
+  return `${hero('Pedidos · 1º GBM',tit,
+   (urg?chip(pl(urg,'vence hoje','vencem hoje'),'relogio','am'):'')+chip(`${cnt('pe')} permutas`,'troca','')+chip(`${cnt('im')} impedimentos`,'afast','')+chip(`${cnt('bh')} folga do banco`,'relogio','')+(lim.length?`<button class="btn br pq" data-x="todos">${ic('check','s')}Aprovar os ${lim.length} limpos</button>`:''),
+   anel(dec,E.P.length,'ok',`${dec}/${E.P.length}`,'decididos'))}
+  ${cartao('',`<div class="fl">${[['todos','Todos',esp.length],['pe','Permutas',cnt('pe')],['im','Impedimentos',cnt('im')],['bh','Banco de horas',cnt('bh')]].map(([k,t,n])=>bchip(`${t}<span class="cnt">${n}</span>`,'f:'+k,E.f===k)).join('')}<span style="flex:1"></span>${bchip('só os limpos','lim',E.lim,'check')}</div>
+   <div class="lst2">${L.length?L.map(p=>{const c=cks(p),s=est(p),T=TIPO[p.t];return `<div class="pd" data-pid="${p.id}">
+    <span class="tipo ${T[2]}" title="${T[0]}">${ic(T[1])}</span>
+    <button class="ab" data-x="ver:${p.id}"><b>${p.tit}</b><small>${T[0]} · ${p.set} · vence ${p.vence}</small></button>
+    <span class="ds">${diasH(p)}<small style="color:var(--suave);font-size:11.5px">${p.mes==='jan'?'jan':'dez'}</small></span>
+    <span class="sn" title="${c.map(x=>x[0]+': '+x[2]).join(' · ')}">${c.map(x=>`<i class="${dot(x[1])}"></i>`).join('')}<small style="color:var(--suave);font-size:11.5px">${s===1?'limpo':s===2?'alerta':'não fecha'}</small></span>
+    <span class="bs"><button class="bt ok" data-x="apr:${p.id}" aria-label="Aprovar" title="Aprovar" ${s===0?'disabled':''}>${ic('check','s')}</button><button class="bt" data-x="rec:${p.id}" aria-label="Recusar" title="Recusar">${ic('x','s')}</button></span></div>`}).join(''):`<div class="vazio">${ic('check')}Nada aqui${E.lim||E.f!=='todos'?' com esse filtro':''}.</div>`}</div>
+   ${E.dec.length?`<span class="r" style="margin-top:10px">Decididos agora</span><div class="lst">${E.dec.slice(0,4).map(([p,o])=>lr(av(p.a),p.tit,TIPO[p.t][0],chip(o==='ok'?'aprovado':'recusado','',o==='ok'?'ok':'cr'))).join('')}</div>`:''}
+   ${esp.length?dep(`<b>Depois:</b> ${lim.length?`aprovando os ${lim.length} limpos, cada militar recebe aviso e a escala ganha uma nova versão`:'decida os pedidos com alerta'}${sobra.length?`; ${pl(sobra.length,'pedido fica','pedidos ficam')} para você olhar com calma`:''}.`):dep('<b>Depois:</b> novos pedidos chegam aqui e no sino; o militar vê a resposta na hora.')}`,.06)}
+  ${cartao('Quem decide',`<div class="chps">${chip('permuta: colega aceita, depois você','troca','')}${chip('impedimento: até 15/12 para janeiro','afast','')}${chip('banco de horas: 72h antes','relogio','')}${chip('pedido do escalante vai ao comandante','militares','')}</div>`,.1)}`},
+ x(k,v){const p=E.P.find(q=>q.id===+v);
+  if(k==='f'){E.f=v;render()}
+  if(k==='lim'){E.lim=!E.lim;render()}
+  if(k==='ver')gav(p);
+  if(k==='apr'||k==='rec'){fecha();const r=document.querySelector(`.pd[data-pid="${p.id}"]`);r&&r.classList.add('sai');
+   setTimeout(()=>muda(()=>{p.st=k==='apr'?'ok':'no';E.dec.unshift([p,p.st])},k==='apr'?`Aprovado. ${sob(p.a)}${p.b?' e '+sob(p.b):''} ${p.b?'foram avisados':'foi avisado'}.`:`Recusado. ${sob(p.a)} recebe o motivo.`),220)}
+  if(k==='todos')muda(()=>{let n=0;for(const q of E.P){if(q.st==='esp'&&est(q)===1){q.st='ok';E.dec.unshift([q,'ok']);n++}}E.n=n},`Pedidos limpos aprovados. Todos foram avisados.`)},
+ sims:[['caixa vazia',()=>{E.P.forEach(p=>p.st='ok');render()}]]});
+function gav(p){const c=cks(p),s=est(p),T=TIPO[p.t];
+ abreGav(`${cab(T[0]+' · vence '+p.vence,s===1?`Tudo confere: <em class="ok">pode aprovar</em>`:s===2?`Fecha, mas <em class="am">com alerta</em>`:`<em class="cr">Não fecha</em>`)}
+  <div class="lr">${av(p.a)}${p.b?av(p.b):''}<span class="tx"><b>${p.tit}</b><small>${p.set}</small></span></div>
+  <span class="r">Dias${p.mes==='jan'?' de janeiro':' de dezembro'}</span><div class="ds" style="display:flex;gap:6px;flex-wrap:wrap">${p.d.map(d=>`<span class="dia x">${dd(d)}</span>`).join('')}</div>
+  <span class="r">O que o app checou</span>
+  <div class="ckl">${c.map(x=>`<div class="${dot(x[1])}"><span class="bo">${ic(x[1]===1?'check':'alerta','s')}</span><span><b>${x[0]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
+  ${dep(`<b>Depois:</b> ${s===0?'para aprovar, primeiro resolva o que não confere ou recuse com o motivo':'aprovando, '+sob(p.a)+(p.b?' e '+sob(p.b):'')+' recebem aviso e a escala é atualizada'}.`)}
+  <div class="gpe"><button class="btn br" data-x="apr:${p.id}" ${s===0?'disabled':''}>${ic('check','s')}Aprovar</button><button class="btn" data-x="rec:${p.id}">${ic('x','s')}Recusar</button></div>`)}
+}
+</script>
+<link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>
