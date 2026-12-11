@@ -74,7 +74,75 @@ html.em .nvs{display:none}
 .exb p{font-size:12.5px;color:var(--suave);padding:8px 0 4px;line-height:1.45}.exb p b{color:var(--tinta);font-weight:600}
 .lg2{display:flex;gap:14px;font-size:11.5px;color:var(--suave)}.lg2 span{display:flex;align-items:center;gap:6px}.lg2 i{width:10px;height:10px;border-radius:3px;background:var(--cartao2)}.lg2 i.s{background:var(--brasa)}.lg2 i.fs{box-shadow:inset 0 -3px 0 rgba(255,255,255,.35)}
 @media (prefers-reduced-motion:reduce){.dias span{transition:none}}
+.hi{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:4px;border-radius:7px;vertical-align:-5px;color:var(--suave);opacity:0;transition:opacity .2s}
+.ln:hover .hi,.hi:focus-visible{opacity:.8}.hi:hover{opacity:1;background:var(--cartao2);color:var(--tinta)}
+@media (hover:none){.hi{opacity:.45}}
+.ln.er .lt b{color:var(--crit)}.ln.er .stp,.ln.er select{border-color:var(--crit)}.erm{color:var(--crit)!important;font-weight:500}
+.ln.acha{animation:acha 1s ease}@keyframes acha{0%,40%{background:var(--brasa-s);box-shadow:0 0 0 8px var(--brasa-s)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.bu{position:relative;display:flex;align-items:center;gap:8px;width:300px;max-width:100%;padding:0 14px;height:40px;border-radius:999px;background:var(--cartao);border:1px solid var(--linha);color:var(--suave)}
+.bu:focus-within{border-color:var(--brasa)}.bu input{flex:1;min-width:0;border:0;background:none;color:var(--tinta);font:500 13.5px var(--t);outline:0}
+.bur{display:none;position:absolute;top:46px;left:0;right:0;z-index:40;padding:6px;border-radius:16px;background:var(--cartao);border:1px solid var(--linha);box-shadow:var(--sombra-el);flex-direction:column}
+.bur.on{display:flex}.bur button{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;text-align:left;font:500 13px var(--t);color:var(--tinta)}
+.bur button:hover,.bur button:focus{background:var(--cartao2);outline:0}.bur small{color:var(--suave);font-size:11.5px;flex:none}.bur .vz{padding:10px;font-size:12.5px}
+.dg{cursor:grab}.pega{color:var(--suave);opacity:.45;font-size:13px;letter-spacing:-2px;padding:0 2px;flex:none}.dg:hover .pega{opacity:1}
+.arr{opacity:.45}.sobre{box-shadow:inset 0 0 0 2px var(--brasa);border-radius:12px}
+.rg2{padding:24px 0 34px;position:relative}
+.gp.w2{grid-column:span 2}
+.rt{position:relative;height:14px;border-radius:999px;background:var(--cartao2)}
+.rt .fx{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--brasa);transition:left .6s,width .6s}
+.rt .ex{position:absolute;top:0;bottom:0;right:0;border-radius:0 999px 999px 0;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--brasa) 45%,transparent) 0 5px,transparent 5px 10px);transition:left .6s}
+.rt i{position:absolute;top:-7px;bottom:0;width:2px;margin-left:-1px;background:var(--tinta);border-radius:2px}
+.rmt span{position:absolute;top:2px;transform:translateX(-50%);font:600 11px var(--t);color:var(--tinta);white-space:nowrap}
+.rl span{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--suave);transition:left .6s}.rl b{font:600 13px var(--m);color:var(--tinta)}
+.rl .rx{bottom:8px;color:var(--brasa-t);font-weight:600}
+.tl{list-style:none;display:flex;margin:8px 0 14px;padding:0;position:relative}
+.tl::before{content:'';position:absolute;left:10%;right:10%;top:7px;height:2px;background:var(--linha)}
+.tl li{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;position:relative}
+.tl i{width:16px;height:16px;border-radius:50%;background:var(--cartao);border:3px solid var(--brasa);margin-bottom:6px}
+.tl .fim i{background:var(--brasa)}.tl b{font:600 15px var(--m)}.tl span{font:500 12.5px var(--t)}.tl small{font-size:11.5px;color:var(--suave)}
+.qdial{display:flex;gap:24px;align-items:center}.qrows{flex:1;min-width:0}
+.dial{width:220px;height:220px;flex:none}.dial .db{fill:none;stroke:var(--cartao2);stroke-width:18}
+.dial .dd{fill:none;stroke:var(--brasa);stroke-width:18;stroke-linecap:butt}.dial .dn{fill:none;stroke:color-mix(in srgb,var(--brasa) 38%,var(--cartao2));stroke-width:18}
+.dial .dp{fill:var(--tinta);stroke:var(--cartao);stroke-width:3}.dial .dt{font:600 11px var(--m);fill:var(--suave);text-anchor:middle;dominant-baseline:middle}
+.dial .dc{font:700 20px var(--d);fill:var(--tinta);text-anchor:middle}.dial .ds2{font:500 11px var(--t);fill:var(--suave);text-anchor:middle}
+.lg2 i.n{background:color-mix(in srgb,var(--brasa) 38%,var(--cartao2))}.lg2 i.p{background:var(--tinta);border-radius:50%}
+.ano{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px 22px;padding:6px 0 12px}
+.mm>b{display:block;font:600 12.5px var(--t);margin-bottom:6px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.mg span{height:20px;display:grid;place-items:center;font:500 10.5px var(--m);color:var(--suave);border-radius:6px;position:relative}
+.mg .wd{font:600 9.5px var(--t);opacity:.6}
+.mg .fn{background:var(--brasa);color:#fff;font-weight:700}.mg .fm{background:color-mix(in srgb,var(--brasa) 40%,transparent);color:var(--tinta)}
+.mg .fp{box-shadow:inset 0 0 0 1.5px var(--brasa);color:var(--tinta)}.mg .fc{background:var(--tinta);color:var(--fundo);font-weight:700}
+.mg .rc{background:color-mix(in srgb,var(--tinta) 14%,transparent);color:var(--tinta)}
+.mg .fn.rc{background:var(--brasa);color:#fff}.mg .fc.rc{background:var(--tinta);color:var(--fundo)}
+.mg .op::after{content:'';position:absolute;left:3px;right:3px;bottom:1px;height:2px;border-radius:2px;background:#e0a23a}
+.lgc{flex-wrap:wrap;gap:8px 16px}.lgc i.fn{background:var(--brasa)}.lgc i.fm{background:color-mix(in srgb,var(--brasa) 40%,transparent)}.lgc i.fp{background:none;box-shadow:inset 0 0 0 1.5px var(--brasa)}.lgc i.fc{background:var(--tinta)}.lgc i.rc{background:color-mix(in srgb,var(--tinta) 20%,transparent)}.lgc i.op{height:3px;background:#e0a23a}
+.mx{overflow-x:auto;margin:0 -4px}.mx table{width:100%;border-collapse:collapse;font-size:13px}
+.mx th,.mx td{padding:10px 8px;border-top:1px solid var(--linha);text-align:center;vertical-align:middle}
+.mx thead th{border-top:0;font:600 12px var(--t);color:var(--suave);white-space:nowrap}.mx thead th span{vertical-align:middle}.mx thead .ib2{display:inline-grid;width:24px;height:24px;vertical-align:middle}
+.mx tbody th{text-align:left;font:500 13.5px var(--t);min-width:180px}.mx tbody th small{display:block;font-size:11.5px;color:var(--suave)}
+.mx td .tg{margin:auto}.fix{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;color:var(--suave);background:var(--cartao2)}.fix.on{color:var(--brasa-t);background:var(--brasa-s)}
+.avs{display:flex}.avs>*{margin-left:-8px;box-shadow:0 0 0 2px var(--cartao);border-radius:50%}
+.wa{padding:14px;border-radius:16px;margin:4px 0 10px;background:color-mix(in srgb,#25d366 7%,var(--cartao2))}
+.wab{position:relative;max-width:92%;padding:10px 12px 18px;border-radius:12px 12px 12px 4px;background:var(--cartao);font:400 12.5px/1.5 var(--t);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.wab small{position:absolute;right:10px;bottom:4px;font-size:10.5px;color:var(--suave)}
+.sil{position:relative;height:12px;margin:12px 0 26px;border-radius:999px;background:var(--cartao2)}
+.sil span{position:absolute;top:0;bottom:0;background:var(--tinta);opacity:.55;border-radius:999px}.sil i{position:absolute;top:18px;font:500 10.5px var(--m);color:var(--suave);font-style:normal;transform:translateX(-2px)}
+.pronto{display:flex;gap:28px;align-items:center;padding:6px 0}
+.stp2{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+.stp2 li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--linha)}.stp2 li:first-child{border-top:0}
+.stp2 .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--m);background:var(--cartao2);color:var(--suave);flex:none}
+.stp2 .tx{flex:1;min-width:0;display:flex;flex-direction:column}.stp2 .tx b{font:500 14px var(--t)}.stp2 .tx small{font-size:12px;color:var(--suave)}
+.stp2 li.ok .n{background:var(--brasa);color:#fff}.stp2 li.ok .tx b{color:var(--suave)}.stp2 .ac{display:flex;gap:6px}
+.hl{list-style:none;margin:8px 0;padding:0 20px}.hl li{display:flex;gap:12px;padding:12px 0;position:relative}
+.hl .tx{display:flex;flex-direction:column;gap:1px}.hl .tx>b{font:600 14px var(--t)}.hl .tx>small{font-size:12px;color:var(--suave)}
+.hl li i{width:12px;height:12px;border-radius:50%;background:var(--cartao2);border:2px solid var(--suave);margin-top:4px;flex:none}
+.hl li.pend i{border-color:var(--brasa);background:var(--brasa)}.hl .vv{font:500 13px var(--m);margin-top:4px}.hl s{color:var(--suave)}
+.imp{padding:0 20px}
 @media (max-width:760px){
+ .gp.w2{grid-column:auto}.rmt{display:none}
+ .qdial,.pronto{flex-direction:column}.tl{flex-direction:column;gap:10px}.tl::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.tl li{flex-direction:row;text-align:left;gap:10px}.tl i{margin:0}.bu{width:100%}.ano{grid-template-columns:repeat(2,1fr);gap:14px}
  .exr{flex-direction:column;align-items:stretch;gap:4px}.exr small{width:auto}.dias span{font-size:9px;height:24px}.mesl{flex-wrap:wrap}
  .cfg{grid-template-columns:1fr}.gp{padding:4px 14px 6px}
  .ln{flex-direction:column;align-items:stretch;gap:8px}.ln .lc{justify-content:flex-start;flex-wrap:wrap}
@@ -114,6 +182,9 @@ const PAD={nome:'1º Grupamento de Bombeiros Militar',sigla:'1º GBM',sup:'CBM �
  c_app:true,c_mail:true,c_cal:true,c_wa:true,sil1:'22:00',sil2:'06:00',wa:'ciclo',lembesc:'18:00',a_mud:true,a_prev:true,a_div:true,a_ped:true,
  qd1:'08:00',qd2:'00:00',qn1:'00:00',qn2:'08:00',qpz:'10:00',qdiv:'igual',qadj:true,
  qc:[['Evita quem dobra ou triplica',true],['Quem teve o pior horário na última vez',true],['Alterna entre viaturas',true],['Antiguidade',true],['Quem tem menos quartos no mês',false]],
+ pri:['Regras obrigatórias','Composição mínima das guarnições','Faixa de horas do mês','Equilíbrio entre militares','Preferências dos militares'],
+ ops:[{n:'Operação Verão',de:'2026-12-15',ate:'2027-02-28'},{n:'Operação Carnaval',de:'2027-02-12',ate:'2027-02-17'}],
+ av:{mud:{app:true,mail:true,cal:true,wa:false},prev:{app:true,mail:true,cal:false,wa:true},div:{app:true,mail:true,cal:true,wa:true},ped:{app:true,mail:false,cal:false,wa:false}},impm:false,
  mod:'2c',demo:true};
 PAD.org.forEach(n=>{if(n.t==='Setor')n.si=PAD.set.findIndex(x=>x.pf===n.n)});
 const PERM=[['ver','Ver a escala da unidade'],['gerar','Gerar e ajustar a escala'],['divulgar','Enviar prévia e divulgar'],['aprovar','Aprovar pedidos'],['efetivo','Cadastrar militares e afastamentos'],['config','Mudar configurações'],['visto','Dar o visto']];
@@ -121,12 +192,54 @@ const cl=o=>JSON.parse(JSON.stringify(o));
 const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 function sp(o,p,v){const k=p.split('.'),l=k.pop();gp(o,k.join('.')||'')===undefined;const t=k.reduce((a,x)=>a[x],o);t[l]=v}
 const sec=()=>{let h=location.hash.slice(1);h=ALIAS[h]||h;return SECS.find(s=>s[0]===h)?h:'unidade'};
-const JA=/^(nome|sigla|sup|mun|org|niv|perf|dois|deleg|c_|sil|wa|lembesc|a_|mod|demo)/;const MES=[['jan','janeiro de 2027 (próxima escala)'],['fev','fevereiro de 2027'],['mar','março de 2027']];
+const JA=/^(nome|sigla|sup|mun|org|niv|perf|dois|deleg|c_|sil|wa|lembesc|a_|av|impm|mod|demo|m_)/;const MES=[['jan','janeiro de 2027 (próxima escala)'],['fev','fevereiro de 2027'],['mar','março de 2027']];
 const mud=()=>Object.keys(E.v).filter(k=>JSON.stringify(E.v[k])!==JSON.stringify(E.s[k]));
 const fmt=v=>v===true?'ligado':v===false?'desligado':Array.isArray(v)?'':String(v);
+const mi=x=>{const[a,b]=String(x).split(':').map(Number);return a*60+b},dmi=(a,b)=>{let x=mi(b)-mi(a);if(x<=0)x+=1440;return x};
+function erros(){const v=E.v,R={};
+ if(v.fmin>=v.fmax)R.fmax='O máximo precisa ser maior que o mínimo.';
+ if(v.resp>v.prev*24)R.resp='As respostas terminariam depois do início do ciclo.';
+ if(v.lemb>=v.resp)R.lemb='O lembrete precisa sair antes do fim do prazo.';
+ if(dmi(v.qd1,v.qd2)+dmi(v.qn1,v.qn2)>1440)R.qn1='O noturno começa antes de o diurno terminar.';
+ if(v.sil1===v.sil2)R.sil2='O silêncio precisa ter alguma duração.';
+ if(mi(v.exi)>=mi(v.exf))R.exf='O fim precisa ser depois do início.';
+ return R}
+const secs=()=>SECS.filter(([k])=>!(k==='quarto'&&!E.s.m_qh)&&!(k==='expediente'&&!E.s.m_exp));
+function hist(k){const b=document.querySelector(`#k-${k} .lt b`),lb=b?b.firstChild.textContent:k,f=x=>Array.isArray(x)||typeof x==='object'?'lista':fmt(x),E2=[];
+ if(JSON.stringify(E.v[k])!==JSON.stringify(E.s[k]))E2.push(['Você','agora · ainda não salvo',f(E.s[k]),f(E.v[k]),'pend']);
+ if(JSON.stringify(E.s[k])!==JSON.stringify(PAD[k]))E2.push(['Cap BM Ferreira','hoje, 19:42 · vale desde 1º/12',f(PAD[k]),f(E.s[k]),'']);
+ E2.push(['Administrador geral','01/03/2026 · implantação','',f(PAD[k]),'ini']);
+ abreGav(`${cab('Histórico',lb)}<ol class="hl">${E2.map(([q,w,de,pa,c])=>`<li class="${c}"><i></i><span class="tx"><b>${q}</b><small>${w}</small><span class="vv">${de?`<s>${de}</s> → `:''}<b>${pa}</b></span></span></li>`).join('')}</ol><p class="nota" style="padding:0 20px">Tudo fica guardado: quem mudou, quando e de quanto para quanto.</p>`)}
+let IDX=null;
+function indice(){if(IDX)return IDX;IDX=[];const sv=[UI.st,UI.pf];secs().forEach(([s,t])=>{const h=S[s]().join('');const re=/id="k-([^"]+)"[\s\S]*?<b>([^<]+)/g;let m;while(m=re.exec(h))IDX.push([s,t,m[1],m[2].trim()])});[UI.st,UI.pf]=sv;return IDX}
+const nrm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function busca(q){const r=document.getElementById('bur');if(!r)return;q=nrm(q.trim());if(!q){r.innerHTML='';r.classList.remove('on');return}
+ const R=indice().filter(x=>nrm(x[3]).includes(q)||nrm(x[1]).includes(q)).slice(0,8);r.classList.add('on');
+ r.innerHTML=R.length?R.map(([s,t,k,l])=>`<button data-x="vai:${s}:${k}"><b>${l}</b><small>${t}</small></button>`).join(''):'<span class="vz">Nenhum ajuste com esse nome.</span>'}
+function acha(){if(!UI.alvo)return false;const el=document.getElementById('k-'+UI.alvo);UI.alvo=null;if(!el)return false;el.scrollIntoView({block:'center'});el.classList.remove('acha');void el.offsetWidth;el.classList.add('acha');return true}
+function fora(){return Math.max(0,Math.round((E.v.fmin-E.s.fmin)/4))*2+Math.max(0,Math.round((E.s.fmax-E.v.fmax)/4))*3}
+function impacto(ks){const t=MES.find(x=>x[0]===E.vale)[1].replace(' (próxima escala)',''),L=[];
+ if(ks.includes('cic'))L.push(['militares',`${Math.abs(E.v.cic-E.s.cic)*12} militares mudam de ciclo`,'o gerador refaz a divisão e sugere as cangas']);
+ if(ks.some(k=>k==='fmin'||k==='fmax'))L.push(['relogio',`${fora()} militares ficariam fora da nova faixa`,'pelo rascunho atual de '+t.split(' ')[0]]);
+ if(ks.includes('set')||ks.includes('fun'))L.push(['setores','Guarnições e metas mudam','as vagas novas entram no rascunho']);
+ if(ks.includes('rg')||ks.includes('pri'))L.push(['check','Regras do gerador mudam','o rascunho é conferido de novo']);
+ if(ks.includes('dist')||ks.includes('fds')||ks.includes('rset'))L.push(['troca','Distribuição muda','os dias de cada militar podem mudar']);
+ L.push(['escala',`Vale para todos os ciclos de ${t}`,'dezembro continua como foi divulgado']);return L}
+function salvar(){const ks=mud(),n=ks.length,m=ks.some(k=>!JA.test(k)),t=MES.find(x=>x[0]===E.vale)[1].replace(' (próxima escala)','');
+ muda(()=>{E.s=cl(E.v)},`${pl(n,'alteração salva','alterações salvas')}; ${m?`vale a partir de 1º de ${t}, igual para todos os ciclos do mês`:'já vale'}.`);IDX=null;
+ if(window.parent!==window)try{parent.postMessage({emMod:{quarto:!!E.s.m_qh,exp:!!E.s.m_exp}},'*')}catch(e){}}
+/* arrastar: estrutura (mover nó) e listas ordenadas */
+function desc(a,b){let n=E.v.org.find(x=>x.id===b);while(n&&n.p){if(n.p===a)return true;n=E.v.org.find(x=>x.id===n.p)}return false}
+function alvoDg(el){const d=UI.dg;if(!d||!el.closest)return null;if(d.org!=null){const t=el.closest('[data-drop]');if(!t)return null;const id=+t.dataset.drop;return id===d.org||desc(d.org,id)?null:t}const t=el.closest('[data-ordp]');return t&&t.dataset.ordp===d.p?t:null}
+document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('[data-drag],[data-ordp]');if(!r)return;UI.dg=r.dataset.drag?{org:+r.dataset.drag}:{p:r.dataset.ordp,i:+r.dataset.ordi};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','x')}catch(_){}r.classList.add('arr')});
+document.addEventListener('dragover',e=>{const t=alvoDg(e.target);document.querySelectorAll('.sobre').forEach(x=>x!==t&&x.classList.remove('sobre'));if(t){e.preventDefault();t.classList.add('sobre')}});
+document.addEventListener('dragend',()=>{document.querySelectorAll('.sobre,.arr').forEach(x=>x.classList.remove('sobre','arr'));UI.dg=null});
+document.addEventListener('drop',e=>{const t=alvoDg(e.target),d=UI.dg;if(!t||!d)return;e.preventDefault();UI.dg=null;
+ if(d.org!=null){const n=E.v.org.find(x=>x.id===d.org),pai=E.v.org.find(x=>x.id===+t.dataset.drop);if(n.p===pai.id)return render();muda(()=>{n.p=pai.id},`${n.si>-1&&n.si!=null?E.v.set[n.si].pf:n.n} agora fica abaixo de ${pai.n}.`)}
+ else{const A=gp(E.v,d.p),j=+t.dataset.ordi;if(j===d.i||(d.p==='pri'&&j===0))return render();const[x]=A.splice(d.i,1);A.splice(j,0,x);render()}});
 /* ---------- linhas ---------- */
-function ln(k,l,h,ctrl,o={}){const ch=JSON.stringify(E.v[k])!==JSON.stringify(PAD[k])&&!Array.isArray(PAD[k]);
- return `<div class="ln ${o.dep&&!E.v[o.dep]?'off':''} ${JSON.stringify(E.v[k])!==JSON.stringify(E.s[k])?'mud':''}"><div class="lt"><b>${l}</b>${h?`<small>${h}</small>`:''}${ch&&!o.ro?`<button class="pd" data-x="pad:${k}">padrão: ${o.pf?o.pf(PAD[k]):fmt(PAD[k])}${o.u?' '+o.u:''}</button>`:''}</div><div class="lc">${ctrl}</div></div>`}
+function ln(k,l,h,ctrl,o={}){const ch=JSON.stringify(E.v[k])!==JSON.stringify(PAD[k])&&!Array.isArray(PAD[k]),er=erros()[k];
+ return `<div class="ln ${o.dep&&!E.v[o.dep]?'off':''} ${JSON.stringify(E.v[k])!==JSON.stringify(E.s[k])?'mud':''} ${er?'er':''}" id="k-${k}"><div class="lt"><b>${l}<button class="hi" data-x="hist:${k}" aria-label="Histórico: ${l}" title="Última mudança: ${JSON.stringify(E.s[k])!==JSON.stringify(PAD[k])?'Cap BM Ferreira, hoje':'padrão da corporação, 01/03/2026'}">${ic('relogio','s')}</button></b>${er?`<small class="erm">${er}</small>`:''}${h?`<small>${h}</small>`:''}${ch&&!o.ro?`<button class="pd" data-x="pad:${k}">padrão: ${o.pf?o.pf(PAD[k]):fmt(PAD[k])}${o.u?' '+o.u:''}</button>`:''}</div><div class="lc">${ctrl}</div></div>`}
 const num=(p,u,mn=0,mx=999,st=1)=>`<span class="stp"><button data-x="n:${p}:${-st}:${mn}:${mx}" aria-label="Menos">−</button><input data-p="${p}" inputmode="numeric" value="${gp(E.v,p)}" aria-label="Valor"><span>${u}</span><button data-x="n:${p}:${st}:${mn}:${mx}" aria-label="Mais">+</button></span>`;
 const tgl=p=>`<button class="tg ${gp(E.v,p)?'on':''}" data-x="t:${p}" aria-pressed="${!!gp(E.v,p)}" aria-label="Ligar ou desligar"></button>`;
 const sg=(p,o)=>`<div class="seg2" role="group">${o.map(([v,t])=>`<button class="${gp(E.v,p)===v?'on':''}" data-x="s:${p}:${v}" aria-pressed="${gp(E.v,p)===v}">${t}</button>`).join('')}</div>`;
@@ -140,9 +253,9 @@ const S={
  unidade:()=>{const fil=p=>E.v.org.filter(n=>n.p===p),si=Math.min(UI.st||0,E.v.set.length-1),cat={movel:'Guarnição móvel',naomovel:'Guarnição não móvel',adm:'Administrativo'};
   const ix=n=>n;
   const rows=(p,d)=>fil(p).map(n=>{const k=n.t==='Setor'?(n.si??-1):-1,x=E.v.set[k];
-   return `<div class="it2 ${k>-1&&k===si?'sel':''}" style="padding-left:${d*22+(k>-1&&k===si?12:0)}px">${k>-1?`<span class="pf">${x.pf}</span>`:ibx(n.t==='Unidade'?'arvore':'militares')}${k>-1?`<button class="tx" data-x="ss:${k}" style="text-align:left"><b>${x.n}</b><small>${cat[x.cat]}${x.at?'':' · desativado'}</small></button>`:`<span class="tx"><b>${n.n}</b><small>${n.t}${n.r?' · '+n.r:''}</small></span>`}${k>-1?'':`<button class="ib2" data-x="on:${n.id}" aria-label="Editar">${ic('lapis','s')}</button><button class="ib2" data-x="oa:${n.id}" aria-label="Adicionar abaixo">${ic('mais','s')}</button>`}</div>`+rows(n.id,d+1)}).join('');
+   return `<div class="it2 ${k>-1&&k===si?'sel':''} ${n.p?'dg':''}" style="padding-left:${d*22+(k>-1&&k===si?12:0)}px" ${n.p?`draggable="true" data-drag="${n.id}"`:''} ${n.t!=='Setor'?`data-drop="${n.id}"`:''}>${k>-1?`<span class="pf">${x.pf}</span>`:ibx(n.t==='Unidade'?'arvore':'militares')}${k>-1?`<button class="tx" data-x="ss:${k}" style="text-align:left"><b>${x.n}</b><small>${cat[x.cat]}${x.at?'':' · desativado'}</small></button>`:`<span class="tx"><b>${n.n}</b><small>${n.t}${n.r?' · '+n.r:''}</small></span>`}${k>-1?'':`<button class="ib2" data-x="on:${n.id}" aria-label="Editar">${ic('lapis','s')}</button><button class="ib2" data-x="oa:${n.id}" aria-label="Adicionar abaixo">${ic('mais','s')}</button>`}${n.p?'<span class="pega" aria-hidden="true">⋮⋮</span>':''}</div>`+rows(n.id,d+1)}).join('');
   const s=E.v.set[si],i=si;
-  return [g('Estrutura',rows(0,0)+`<button class="mais" data-x="ns">${ic('mais','s')}Novo setor</button>`,'','toque num setor para ver a guarnição'),
+  return [g('Estrutura',rows(0,0)+`<button class="mais" data-x="ns">${ic('mais','s')}Novo setor</button>`,'','arraste para mover; toque num setor para ver a guarnição'),
    g(s.pf+' · guarnição',`<div class="ln"><div class="lt"><b>Ativo</b></div><div class="lc">${tgl(`set.${i}.at`)}</div></div>
     <div class="ln"><div class="lt"><b>Prefixo</b><small>tipo + 3 dígitos</small></div><div class="lc">${tx(`set.${i}.pf`,'s')}</div></div>
     <div class="ln"><div class="lt"><b>Nome</b></div><div class="lc">${tx(`set.${i}.n`)}</div></div>
@@ -150,11 +263,10 @@ const S={
     <div class="ln"><div class="lt"><b>Funciona</b></div><div class="lc">${sg(`set.${i}.fx`,[['24h','24 horas'],['exp','No expediente']])}</div></div>
     <h3 style="font:600 14px var(--d);padding:16px 0 4px">Vagas <small style="font:500 12px var(--t);color:var(--suave)">na ordem do documento</small></h3>
     ${s.g.map((v,j)=>`<div class="it2"><span class="ord">${j+1}</span>${sl(`set.${i}.g.${j}.0`,FUN,'w')}<span style="flex:1"></span><small style="color:var(--suave);font-size:12px">obrigatória</small>${tgl(`set.${i}.g.${j}.1`)}${j?`<button class="ib2" data-x="gu:${i}:${j}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}<button class="ib2" data-x="gr:${i}:${j}" aria-label="Remover">${ic('x','s')}</button></div>`).join('')}
-    <button class="mais" data-x="gn:${i}">${ic('mais','s')}Adicionar vaga</button>`),
+    <button class="mais" data-x="gn:${i}">${ic('mais','s')}Adicionar vaga</button>`,'w2'),
    g('Funções',E.v.fun.map((f,j)=>`<div class="ln"><div class="lt"><b>${f.n}</b><small>${f.q?'exige '+f.q:'sem qualificação exigida'}${f.ac?' · acumulável':''}</small></div><div class="lc"><small style="color:var(--suave);font-size:12px">meta</small>${num(`fun.${j}.meta`,'h',100,240,4)}</div></div>`).join('')+`<button class="mais" data-x="nf">${ic('mais','s')}Nova função</button>`,'','meta de horas no mês; pode passar do máximo'),
   g('Identificação',ln('nome','Nome','',tx('nome','w',1),{ro:1})+ln('sigla','Sigla','',tx('sigla','s',1),{ro:1})+ln('sup','Unidade superior','',tx('sup','w',1),{ro:1})+ln('mun','Município','',tx('mun'))),
-   g('Níveis do organograma',E.v.niv.map((n,i)=>`<div class="it2"><span class="ord">${i+1}</span><span class="tx"><b>${n}</b></span>${i&&i<E.v.niv.length-1?`<button class="ib2" data-x="nu:${i}" aria-label="Subir">${ic('cima','s')}</button>`:''}</div>`).join('')+`<button class="mais" data-x="nn">${ic('mais','s')}Adicionar nível</button>`),
-  g('Módulos',[['m_sob','Sobreaviso'],['m_qh','Quarto de hora'],['m_ext','Escala extra'],['m_exp','Expediente'],['m_perm','Permuta e cessão'],['m_rec','Recesso'],['m_apoio','Militar de apoio'],['m_ana','Análises']].map(([k,t])=>ln(k,t,'',tgl(k))).join('').replace(/^/,'<div class="cols">')+'</div>','lg')]},
+  g('Módulos',[['m_sob','Sobreaviso'],['m_qh','Quarto de hora'],['m_ext','Escala extra'],['m_exp','Expediente'],['m_perm','Permuta e cessão'],['m_rec','Recesso'],['m_apoio','Militar de apoio'],['m_ana','Análises']].map(([k,t])=>ln(k,t,'',tgl(k))).join('').replace(/^/,'<div class="cols">')+'</div>','lg','desligado, some do app inteiro')]},
  ciclos:()=>{const c=E.v.cic,T=31,tam=[...Array(c)].map((_,i)=>Math.floor(T/c)+(i<T%c?1:0)),ini=tam.map((_,i)=>tam.slice(0,i).reduce((a,b)=>a+b,0)+1);
   const fds=d=>[0,6].includes((d+1)%7);/* dez/2026: dia 1 é terça */
   const mes=`<div class="mes">${[...Array(T)].map((_,d)=>{const k=ini.filter(x=>x<=d+1).length-1;return `<span class="c${k}${fds(d+1)?' fs':''}"></span>`}).join('')}</div><div class="mesl">${ini.map((x,k)=>`<span style="flex:${tam[k]}"><i class="c${k}"></i>Ciclo ${k+1} · ${x} a ${x+tam[k]-1}</span>`).join('')}</div>`;
@@ -163,59 +275,97 @@ const S={
   const fdj=d=>[2,3,9,10,16].includes(d);/* jan/2027 */
   const ex=(lbl,dd,de,ate,fw)=>`<div class="exr"><small>${lbl}</small><div class="dias">${[...Array(16)].map((_,i)=>{const d=de+i;return d>ate?'<span class="vz"></span>':`<span class="${dd.includes(d)?'s':''}${fw(d)?' fs':''}">${d}</span>`}).join('')}</div></div>`;
   const rot=E.v.dist==='rotativa',f2=ini[1]||0;
-  const exemplo=`<div class="exb">${c>1?ex('Ciclo 1',[1,6,11,16],1,ini[1]-1,fds)+ex('Ciclo 2',rot?[18,23,28]:[21,26,31],ini[1],ini[2]?ini[2]-1:T,fds):ex('Dezembro',[1,6,11,16],1,T,fds)+ex('Janeiro',rot?[7,12]:[5,10,15],1,T,fdj)}
-   <p><b>Sd BM Costa</b> · ${rot?`${c>1?'no ciclo 2':'em janeiro'} o gerador muda os dias dele, porque já pegou o domingo 6/12 e outro colega ainda não.`+' Mais justo; o militar só sabe os dias quando a escala sai.':`segue sempre a mesma sequência, ${c>1?'ciclo após ciclo':'mês após mês'}, mesmo caindo em fim de semana. Previsível: dá para planejar a vida meses à frente.`}</p>
+  const exemplo=`<div class="exb">${c>1?ex('Ciclo 1',[1,6,11,16],1,ini[1]-1,fds)+ex('Ciclo 2',rot?[21,25,31]:[21,26,31],ini[1],ini[2]?ini[2]-1:T,fds):ex('Dezembro',[1,6,11,16],1,T,fds)+ex('Janeiro',rot?[5,11,15]:[5,10,15],1,T,fdj)}
+   <p><b>Sd BM Costa</b> · ${rot?`${c>1?'no ciclo 2 o gerador troca só o sábado 26/12':'em janeiro o gerador troca só o domingo 10/1'} dele, porque já pegou o domingo 6/12 e outro colega ainda não; o resto da sequência continua. Mais justo, mudando o mínimo.`:`segue sempre a mesma sequência, ${c>1?'ciclo após ciclo':'mês após mês'}, mesmo caindo em fim de semana. Previsível: dá para planejar a vida meses à frente.`}</p>
    <div class="lg2"><span><i class="s"></i>serviço</span><span><i class="fs"></i>fim de semana</span></div></div>`;
   return [g('Divisão do mês',ln('cic','Ciclos no mês','partes quase iguais; cada militar trabalha só no seu',num('cic','',1,4))+mes,'lg','exemplo: dezembro de 2026'),
    c===1?g('Regime',ln('reg','Regime padrão','sequência de serviço e folga, o mês inteiro',sl('reg',['24x72','24x96','24x48','12x36','12x12x12x72'],'m'))+reg+`<p class="nota">Só existe regime padrão com 1 ciclo no mês.</p>`)
     :g('Dentro do ciclo',`<div class="info">${ic('info','s')}<span>Com ${c} ciclos não há regime padrão: cada militar cumpre as horas do mês nos cerca de ${Math.round(T/c)} dias do seu ciclo, e o gerador distribui os plantões ali.</span></div>`+ln('flex','Dobra ou triplica a pedido','depois tem folga equivalente (2x2, 3x2)',tgl('flex'))),
    c>1?g('Equilíbrio',ln('dif','Diferença entre ciclos','máximo de militares a mais num ciclo, por função',num('dif','',0,3))):'',
    g('Plantão',ln('ini','Começa às','troca de serviço',hr('ini'))+ln('dur','Duração','',sg('dur',[['12','12h'],['24','24h']]))),
-   g('Distribuição',ln('dist','Plantões','como os dias de cada militar mudam entre ciclos',sg('dist',[['fixa','Fixos'],['rotativa','Rotativos']]))+exemplo+ln('fds','Rodízio de fins de semana','reparte sábados e domingos por igual',tgl('fds'))+ln('rset','Rodízio de setor','o militar alterna entre setores',tgl('rset')),'lg')]},
- escala:()=>[
-  g('Horas do mês',ln('fmin','Mínimo','igual para todos da unidade',num('fmin','h',0,300,4),{u:'h'})+ln('fmax','Máximo','acima disso é hora extra, com aviso',num('fmax','h',0,300,4),{u:'h'})+ln('meta','Alertar acima da meta da função','a meta fica em Setores e funções',tgl('meta'))+ln('vira','Plantão que vira o mês','',sg('vira',[['inicio','Conta no início'],['divide','Divide pelas horas']]),{pf:v=>v==='inicio'?'conta no início':'divide'})),
-  g('Prazos',ln('prev','Prévia sai antes do ciclo','',num('prev','dias',1,30),{u:'dias'})+ln('resp','Tempo para responder a prévia','',num('resp','h',12,168,12),{u:'h'})+ln('lemb','Lembrete antes do fim','',num('lemb','h',1,48),{u:'h'})+ln('pzpref','Preferências e impedimentos até','dia do mês anterior',num('pzpref','dia',1,28))),
-g('Regras',E.v.rg.map((r,i)=>`<div class="ln ${JSON.stringify(r)!==JSON.stringify(E.s.rg[i])?'mud':''}"><div class="lt"><b>${r.n}</b><small>${r.h}</small></div><div class="lc">${r.v!=null&&r.m!=='desligada'?num(`rg.${i}.v`,r.u,0,72):''}${sg(`rg.${i}.m`,[['desligada','Não checa'],['alerta','Alerta'],['bloqueia','Bloqueia']])}</div></div>`).join(''),'lg','alerta avisa e deixa salvar; bloqueia impede'),
-  g('Exceções',ln('libera','Liberar um bloqueio com motivo','o escalante libera caso a caso; fica no histórico',tgl('libera'))),
-  g('Banco de horas e sobreaviso',ln('bh','Banco de horas','o saldo passa para o mês seguinte',tgl('bh'))+ln('bhlim','Limite do banco','',num('bhlim','h',0,200,4),{dep:'bh',u:'h'})+ln('bhpz','Prazo para compensar','',num('bhpz','meses',1,12),{dep:'bh',u:'meses'})+ln('sob','Sobreaviso conta','se acionado, conta inteiro',num('sob','%',0,100,5),{u:'%'}))],
- quarto:()=>[g('Horários',ln('qd1','Diurno começa','',hr('qd1'))+ln('qd2','Diurno termina','',hr('qd2'))+ln('qn1','Noturno começa','',hr('qn1'))+ln('qn2','Noturno termina','',hr('qn2'))+ln('qdiv','Divisão','cada militar do dia faz um diurno e um noturno',sg('qdiv',[['igual','Partes iguais'],['livre','Livre']]))),
-  g('Ajustes no dia',ln('qpz','Trocas até','qualquer militar do dia troca até esse horário',hr('qpz'))+ln('qadj','Adjunto do oficial aprova','troca fora do prazo só com ele',tgl('qadj'))),
-  g('Quem escolhe primeiro',E.v.qc.map((c,i)=>`<div class="it2"><span class="ord">${i+1}</span><span class="tx"><b>${c[0]}</b></span>${tgl(`qc.${i}.1`)}${i?`<button class="ib2" data-x="qu:${i}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}</div>`).join(''),'lg','na ordem; o app mostra qual critério decidiu')],
- calendario:()=>[g('Datas de 2027',E.v.fer.map((f,i)=>`<div class="it2 ${f.at?'':'off'}" style="${f.at?'':'opacity:.5'}"><span class="pf">${f.d}</span><span class="tx"><b>${f.n}</b><small>${f.t}</small></span><small style="color:var(--suave);font-size:12px">rodízio</small>${tgl(`fer.${i}.rod`)}<button class="ib2" data-x="t:fer.${i}.at" aria-label="${f.at?'Desativar':'Ativar'} data">${ic(f.at?'olho':'x','s')}</button></div>`).join('')+`<button class="mais" data-x="nfer">${ic('mais','s')}Adicionar data</button>`,'','o militar não escolhe feriados'),
-  g('Recesso',ln('rec1','Semana do Natal','',tx('rec1','m'))+ln('rec2','Semana do Ano-Novo','',tx('rec2','m'))+ln('recpz','Militar escolhe até','',tx('recpz','s'))+ln('reclim','De recesso ao mesmo tempo','por função',num('reclim','%',10,100,10),{u:'%'})+`<div class="ln"><div class="lt"><b>Quando lota, decide</b><small>na ordem</small></div><div class="lc" style="flex-direction:column;align-items:stretch">${E.v.crit.map((c,i)=>`<span class="tag ${i?'':'br'}" style="display:flex;gap:6px;align-items:center;padding:6px 10px">${i+1}. ${c}${i?`<button data-x="cu:${i}" aria-label="Subir">${ic('cima','s')}</button>`:''}</span>`).join('')}</div></div>`),
-  g('Padrão para datas novas',ln('rodpad','Rodízio em feriados','o escalante liga data por data',tgl('rodpad')))],
+   g('Distribuição',ln('dist','Plantões','rotativos mudam só fins de semana e feriados',sg('dist',[['fixa','Fixos'],['rotativa','Rotativos']]),{pf:x=>x==='fixa'?'fixos':'rotativos'})+exemplo+ln('fds','Rodízio de fins de semana','reparte sábados e domingos por igual',tgl('fds'))+ln('rset','Rodízio de setor','o militar alterna entre setores',tgl('rset')),'lg')]},
+ escala:()=>{const mn=100,mx=220,X=v=>+((Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*100).toFixed(1),v=E.v;
+  const metas=[...new Set(v.fun.map(f=>f.meta))].sort((a,b)=>a-b);
+  const regua=`<div class="rg2" role="img" aria-label="Faixa de ${v.fmin} a ${v.fmax} horas no mês"><div class="rmt">${metas.map(m=>`<span style="left:${X(m)}%">meta ${m}h</span>`).join('')}</div><div class="rt"><span class="fx" style="left:${X(v.fmin)}%;width:${Math.max(0,X(v.fmax)-X(v.fmin))}%"></span><span class="ex" style="left:${X(v.fmax)}%"></span>${metas.map(m=>`<i style="left:${X(m)}%"></i>`).join('')}</div><div class="rl"><span style="left:${X(v.fmin)}%"><b>${v.fmin}h</b>mínimo</span><span style="left:${X(v.fmax)}%"><b>${v.fmax}h</b>máximo</span><span class="rx" style="left:${(X(v.fmax)+100)/2}%">hora extra</span></div></div>`;
+  const base=new Date(2027,0,1,8),pv=new Date(base-v.prev*864e5),fim=new Date(+pv+v.resp*36e5),lb=new Date(+fim-v.lemb*36e5),pf=new Date(2026,11,v.pzpref,23,59);
+  const d=x=>`${String(x.getDate()).padStart(2,'0')}/${String(x.getMonth()+1).padStart(2,'0')}`,h=x=>`${String(x.getHours()).padStart(2,'0')}h`;
+  const P=[['Preferências e impedimentos',d(pf),'até o fim do dia'],['Prévia sai',d(pv),h(pv)],['Lembrete',d(lb),h(lb)],['Respostas até',d(fim),h(fim)],['Divulgação e início',d(base),'08h']];
+  const linha=`<ol class="tl">${P.map(([t,a,b],i)=>`<li class="${i===4?'fim':''}"><i></i><b>${a}</b><span>${t}</span><small>${b}</small></li>`).join('')}</ol>`;
+  return [g('Horas do mês',regua+`<div class="cols">${ln('fmin','Mínimo','igual para todos da unidade',num('fmin','h',0,300,4),{u:'h'})+ln('fmax','Máximo','acima disso é hora extra',num('fmax','h',0,300,4),{u:'h'})+ln('meta','Alertar acima da meta','as metas ficam em Unidade, nas funções',tgl('meta'))+ln('vira','Plantão que vira o mês','',sg('vira',[['inicio','Conta no início'],['divide','Divide as horas']]),{pf:x=>x==='inicio'?'conta no início':'divide'})}</div>`,'lg'),
+   g('Prazos',linha+`<div class="cols">${ln('pzpref','Preferências até','dia do mês anterior',num('pzpref','dia',1,28))+ln('prev','Prévia sai','dias antes do ciclo',num('prev','dias',1,30),{u:'dias'})+ln('resp','Tempo para responder','',num('resp','h',12,168,12),{u:'h'})+ln('lemb','Lembrete antes do fim','',num('lemb','h',1,48),{u:'h'})}</div>`,'lg','exemplo: escala de janeiro de 2027'),
+   g('Regras',v.rg.map((r,i)=>`<div class="ln ${JSON.stringify(r)!==JSON.stringify(E.s.rg[i])?'mud':''}" id="k-rg${i}"><div class="lt"><b>${r.n}</b><small>${r.h}</small></div><div class="lc">${r.v!=null&&r.m!=='desligada'?num(`rg.${i}.v`,r.u,0,72):''}${sg(`rg.${i}.m`,[['desligada','Não checa'],['alerta','Alerta'],['bloqueia','Bloqueia']])}</div></div>`).join('')+ln('libera','Liberar um bloqueio com motivo','caso a caso; fica no histórico',tgl('libera')),'lg','alerta avisa e deixa salvar; bloqueia impede'),
+   g('Ordem do gerador',v.pri.map((p,i)=>`<div class="it2 ${i?'dg':''}" ${i?`draggable="true" data-ordp="pri" data-ordi="${i}"`:''}><span class="ord">${i+1}</span><span class="tx"><b>${p}</b>${i?'':'<small>sempre em primeiro</small>'}</span>${i>1?`<button class="ib2" data-x="mv:pri:${i}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}${i?`<span class="pega" aria-hidden="true">⋮⋮</span>`:''}</div>`).join(''),'','quando não dá para atender tudo, vale o de cima; arraste para reordenar'),
+   g('Banco de horas e sobreaviso',ln('bh','Banco de horas','o saldo passa para o mês seguinte',tgl('bh'))+ln('bhlim','Limite do banco','',num('bhlim','h',0,200,4),{dep:'bh',u:'h'})+ln('bhpz','Prazo para compensar','',num('bhpz','meses',1,12),{dep:'bh',u:'meses'})+(v.m_sob?ln('sob','Sobreaviso conta','se acionado, conta inteiro',num('sob','%',0,100,5),{u:'%'}):''))]},
+ quarto:()=>{const v=E.v,m=x=>{const[a,b]=x.split(':').map(Number);return a*60+b},du=(a,b)=>{let x=m(b)-m(a);if(x<=0)x+=1440;return x};
+  const C=110,R=80,pt=(min,r)=>{const a=min/1440*2*Math.PI-Math.PI/2;return [(C+r*Math.cos(a)).toFixed(1),(C+r*Math.sin(a)).toFixed(1)]};
+  const arco=(a,b)=>{const s=m(a),l=du(a,b),e=s+l-(l>=1440?1:0),[x1,y1]=pt(s,R),[x2,y2]=pt(e,R);return `M${x1} ${y1}A${R} ${R} 0 ${l>720?1:0} 1 ${x2} ${y2}`};
+  const [px,py]=pt(m(v.qpz),R),hd=du(v.qd1,v.qd2)/60,hn=du(v.qn1,v.qn2)/60;
+  const dial=`<svg class="dial" viewBox="0 0 220 220" role="img" aria-label="Diurno das ${v.qd1} às ${v.qd2}, noturno das ${v.qn1} às ${v.qn2}"><circle cx="110" cy="110" r="${R}" class="db"/><path d="${arco(v.qd1,v.qd2)}" class="dd"/><path d="${arco(v.qn1,v.qn2)}" class="dn"/>${[0,6,12,18].map(hh=>{const[x,y]=pt(hh*60,R+22);return `<text x="${x}" y="${y}" class="dt">${String(hh).padStart(2,'0')}</text>`}).join('')}<circle cx="${px}" cy="${py}" r="7" class="dp"/><text x="110" y="104" class="dc">${hd}h + ${hn}h</text><text x="110" y="124" class="ds2">diurno + noturno</text></svg>`;
+  return [g('Horários',`<div class="qdial">${dial}<div class="qrows">${ln('qd1','Diurno começa','',hr('qd1'))+ln('qd2','Diurno termina','',hr('qd2'))+ln('qn1','Noturno começa','',hr('qn1'))+ln('qn2','Noturno termina','',hr('qn2'))}</div></div><div class="lg2"><span><i class="s"></i>diurno</span><span><i class="n"></i>noturno</span><span><i class="p"></i>prazo das trocas</span></div>`+ln('qdiv','Divisão','cada militar do dia faz um diurno e um noturno',sg('qdiv',[['igual','Partes iguais'],['livre','Livre']])),'lg'),
+   g('Ajustes no dia',ln('qpz','Trocas até','qualquer militar do dia troca até esse horário',hr('qpz'))+ln('qadj','Adjunto do oficial aprova','troca fora do prazo só com ele',tgl('qadj'))),
+   g('Quem escolhe primeiro',v.qc.map((c,i)=>`<div class="it2 dg" draggable="true" data-ordp="qc" data-ordi="${i}"><span class="ord">${i+1}</span><span class="tx"><b>${c[0]}</b></span>${tgl(`qc.${i}.1`)}${i?`<button class="ib2" data-x="mv:qc:${i}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}<span class="pega" aria-hidden="true">⋮⋮</span></div>`).join(''),'','arraste para reordenar; o app mostra qual critério decidiu')]},
+ calendario:()=>{const v=E.v,ANO=2027,MS=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const fer={};v.fer.filter(f=>f.at&&/\d\d\/\d\d/.test(f.d)).forEach(f=>fer[f.d]=f);
+  const pr=s=>{const m=(s||'').match(/(\d\d)\/(\d\d)\D+(\d\d)\/(\d\d)/);return m?[new Date(ANO,+m[2]-1,+m[1]),new Date(+m[4]<+m[2]?ANO+1:ANO,+m[4]-1,+m[3])]:null};
+  const rc=v.m_rec?[pr(v.rec1),pr(v.rec2)].filter(Boolean):[];
+  const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+  const cls={Nacional:'fn',Estadual:'fm',Municipal:'fm','Ponto facultativo':'fp','Corporação':'fc'};
+  const mes=mm=>{const n=new Date(ANO,mm+1,0).getDate(),o=new Date(ANO,mm,1).getDay();
+   return `<div class="mm"><b>${MS[mm]}</b><div class="mg">${'DSTQQSS'.split('').map(x=>`<span class="wd">${x}</span>`).join('')}${'<span></span>'.repeat(o)}${[...Array(n)].map((_,i)=>{const dt=new Date(ANO,mm,i+1),k=`${String(i+1).padStart(2,'0')}/${String(mm+1).padStart(2,'0')}`,f=fer[k],r=rc.some(([a,b])=>dt>=a&&dt<=b),op=v.ops.some(o=>dt>=pd(o.de)&&dt<=pd(o.ate));
+    return `<span class="${f?cls[f.t]||'fn':''}${r?' rc':''}${op?' op':''}" ${f?`title="${f.n}"`:''}>${i+1}</span>`}).join('')}</div></div>`};
+  return [g('Ano de '+ANO,`<div class="ano">${MS.map((_,i)=>mes(i)).join('')}</div><div class="lg2 lgc"><span><i class="fn"></i>nacional</span><span><i class="fm"></i>estadual ou municipal</span><span><i class="fp"></i>ponto facultativo</span><span><i class="fc"></i>corporação</span>${v.m_rec?'<span><i class="rc"></i>recesso</span>':''}<span><i class="op"></i>operação</span></div>`,'lg'),
+   g('Datas',v.fer.map((f,i)=>`<div class="it2" style="${f.at?'':'opacity:.5'}"><span class="pf">${f.d}</span><span class="tx"><b>${f.n}</b><small>${f.t}</small></span><small style="color:var(--suave);font-size:12px">rodízio</small>${tgl(`fer.${i}.rod`)}<button class="ib2" data-x="t:fer.${i}.at" aria-label="${f.at?'Desativar':'Ativar'} data">${ic(f.at?'olho':'x','s')}</button></div>`).join('')+`<button class="mais" data-x="nfer">${ic('mais','s')}Adicionar data</button>`+ln('rodpad','Rodízio em datas novas','o escalante liga data por data',tgl('rodpad')),'','o militar não escolhe feriados'),
+   g('Operações',v.ops.map((o,i)=>`<div class="it2">${ibx('alerta')}<span class="tx"><b>${o.n}</b><small>${o.de.split('-').reverse().slice(0,2).join('/')} a ${o.ate.split('-').reverse().slice(0,2).join('/')}</small></span><button class="ib2" data-x="rop:${i}" aria-label="Remover">${ic('x','s')}</button></div>`).join('')+`<button class="mais" data-x="nop">${ic('mais','s')}Nova operação</button>`,'','período com reforço; o gerador considera'),
+   v.m_rec?g('Recesso',ln('rec1','Semana do Natal','',tx('rec1','m'))+ln('rec2','Semana do Ano-Novo','',tx('rec2','m'))+ln('recpz','Militar escolhe até','',tx('recpz','s'))+ln('reclim','De recesso ao mesmo tempo','por função',num('reclim','%',10,100,10),{u:'%'})+`<div class="ln"><div class="lt"><b>Quando lota, decide</b><small>na ordem; arraste</small></div><div class="lc" style="flex-direction:column;align-items:stretch">${v.crit.map((c,i)=>`<span class="tag ${i?'':'br'} dg" draggable="true" data-ordp="crit" data-ordi="${i}" style="display:flex;gap:6px;align-items:center;padding:6px 10px">${i+1}. ${c}${i?`<button data-x="mv:crit:${i}" aria-label="Subir">${ic('cima','s')}</button>`:''}</span>`).join('')}</div></div>`):'']},
  expediente:()=>[g('Horário',ln('exd','Dias','',`<span class="ds">${'STQQSSD'.split('').map((d,i)=>`<button class="${E.v.exd[i]?'on':''}" data-x="t:exd.${i}" aria-pressed="${!!E.v.exd[i]}" aria-label="${['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'][i]}">${d}</button>`).join('')}</span>`)+ln('exi','Início','',hr('exi'))+ln('exf','Fim','',hr('exf'))),
   g('Militares do expediente',ln('cota','Cota operacional','plantões operacionais por mês',num('cota','plantões',0,8),{u:'plantões'})+ln('cotad','Duração desses plantões','',sg('cotad',[['12','12h'],['24','24h']]))+ln('fpos','Folga depois do plantão','dias de expediente dispensados',num('fpos','dias',0,4),{u:'dias'}))],
- acessos:()=>{const i=Math.min(UI.pf||0,E.v.perf.length-1),p=E.v.perf[i];
-  return [g('Perfis',E.v.perf.map((x,j)=>`<div class="it2 ${j===i?'sel':''}">${ibx(x.pd?'chave':'militares')}<button class="tx" data-x="sp:${j}" style="text-align:left"><b>${x.n}</b><small>${x.pd?'padrão':'próprio da unidade'} · ${x.p.length===1&&x.p[0]==='todo o efetivo'?'todo o efetivo':pl(x.p.length,'pessoa')}</small></button></div>`).join('')+`<button class="mais" data-x="np">${ic('mais','s')}Novo perfil</button>`),
-   g(p.n,PERM.map(([k,t])=>`<div class="ln"><div class="lt"><b>${t}</b></div><div class="lc">${p.pd&&i<2&&k!=='visto'?`<span class="tag">${p.pm[k]?'sempre':'nunca'}</span>`:tgl(`perf.${i}.pm.${k}`)}</div></div>`).join('')+`<h3 style="font:600 14px var(--d);padding:16px 0 4px">Pessoas</h3>${p.p.map(n=>`<div class="it2">${n==='todo o efetivo'?ibx('militares'):av(n)}<span class="tx"><b>${n}</b></span></div>`).join('')}${p.p[0]!=='todo o efetivo'?`<button class="mais" data-a="soon:Adicionar pessoa">${ic('mais','s')}Adicionar pessoa</button>`:''}`,'',p.pd?'perfil padrão, não pode ser apagado':''),
-   g('Segurança',ln('dois','Verificação em duas etapas','obrigatória para quem gerencia',tgl('dois'))+ln('deleg','Delegação com data de fim','o escalante cede o papel por um período',tgl('deleg'))+`<div class="it2">${av('1º Sgt BM Lima')}<span class="tx"><b>1º Sgt BM Lima</b><small>permissão avulsa: lançar faltas · até 31/12</small></span><button class="ib2" data-a="soon:Remover permissão" aria-label="Remover">${ic('x','s')}</button></div><button class="mais" data-a="soon:Nova permissão avulsa">${ic('mais','s')}Permissão avulsa</button>`)]},
- avisos:()=>[g('Canais',ln('c_app','No app','também com o app fechado',tgl('c_app'))+ln('c_mail','E-mail','',tgl('c_mail'))+ln('c_cal','Calendário pessoal','Google ou Apple',tgl('c_cal'))+ln('c_wa','Mensagem pronta para o WhatsApp','o escalante envia no grupo',tgl('c_wa'))),
-  g('Quando',ln('sil1','Silêncio começa','padrão; cada militar pode mudar',hr('sil1'))+ln('sil2','Silêncio termina','',hr('sil2'))+ln('wa','Mensagem do plantão cobre','',sg('wa',[['dia','O dia'],['ciclo','O ciclo']]),{dep:'c_wa'})+ln('lembesc','Lembrar o escalante às','de enviar a mensagem',hr('lembesc'),{dep:'c_wa'})),
-  g('O que avisa',ln('a_mud','Mudança num plantão do militar','',tgl('a_mud'))+ln('a_prev','Prévia para confirmar','',tgl('a_prev'))+ln('a_div','Escala divulgada','',tgl('a_div'))+ln('a_ped','Resposta a um pedido','',tgl('a_ped'))+`<div class="ln"><div class="lt"><b>Convocação de emergência</b><small>sempre avisa, ignora o silêncio</small></div><div class="lc"><span class="tag">sempre</span></div></div>`)],
- implantacao:()=>[g('Modelo da unidade',ln('mod','Modelo','preenche os padrões de uma vez',sl('mod',['1c','2c','exp','pa'],'m').replace(/>1c</,'>GBM, 1 ciclo (24x96)<').replace(/>2c</,'>GBM, 2 ciclos<').replace(/>exp</,'>Expediente<').replace(/>pa</,'>Posto avançado<'),{pf:v=>({'1c':'GBM, 1 ciclo','2c':'GBM, 2 ciclos',exp:'Expediente',pa:'Posto avançado'})[v]})),
-  g('Importar planilha',`<div class="it2">${ibx('militares')}<span class="tx"><b>Militares</b><small>matrícula, posto, nome, função principal, ciclo</small></span><button class="btn pq" data-a="soon:Importar militares">${ic('upload','s')}Enviar</button></div><div class="it2">${ibx('setores')}<span class="tx"><b>Setores e guarnições</b><small>prefixo, nome, vagas</small></span><button class="btn pq" data-a="soon:Importar setores">${ic('upload','s')}Enviar</button></div><div class="it2">${ibx('doc')}<span class="tx"><b>Modelo da planilha</b><small>baixe, preencha e envie</small></span><button class="btn pq" data-a="soon:Baixar modelo">${ic('down','s')}Baixar</button></div>`),
-  g('Treino',ln('demo','Unidade de demonstração','dados fictícios para treinar sem mexer na escala real',tgl('demo'))+`<div class="ln"><div class="lt"><b>Voltar tudo ao padrão</b><small>desfaz as configurações desta unidade; a escala não muda</small></div><div class="lc"><button class="btn" data-x="tudo" style="color:var(--crit)">${ic('volta','s')}Restaurar</button></div></div>`)]};
+ acessos:()=>{const P=E.v.perf;
+  const mx=`<div class="mx"><table><thead><tr><th></th>${P.map((p,j)=>`<th scope="col"><span>${p.n}</span>${p.pd?'':`<button class="ib2" data-x="rpf:${j}" aria-label="Apagar perfil ${p.n}">${ic('x','s')}</button>`}</th>`).join('')}</tr></thead><tbody>${PERM.map(([k,t])=>`<tr><th scope="row">${t}</th>${P.map((p,j)=>`<td>${p.pd&&j<2&&k!=='visto'?`<span class="fix ${p.pm[k]?'on':''}" title="fixo no perfil padrão">${p.pm[k]?ic('check','s'):'—'}</span>`:tgl(`perf.${j}.pm.${k}`)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><button class="mais" data-x="np">${ic('mais','s')}Novo perfil</button>`;
+  return [g('Permissões por perfil',mx,'lg','perfis padrão não podem ser apagados'),
+   g('Quem tem cada perfil',P.map((p,j)=>`<div class="it2"><span class="tx"><b>${p.n}</b><small>${p.p[0]==='todo o efetivo'?'todo o efetivo':pl(p.p.length,'pessoa')}</small></span><span class="avs">${p.p[0]==='todo o efetivo'?ibx('militares'):p.p.slice(0,3).map(n=>av(n)).join('')}</span>${p.p[0]==='todo o efetivo'?'<span class="ib2"></span>':`<button class="ib2" data-a="soon:Adicionar pessoa ao perfil ${p.n}" aria-label="Adicionar pessoa">${ic('mais','s')}</button>`}</div>`).join('')),
+   g('Segurança',`<div class="ln"><div class="lt"><b>Verificação em duas etapas</b><small>obrigatória para quem gerencia</small></div><div class="lc"><span class="tag br">sempre</span></div></div>`+ln('deleg','Delegação com data de fim','cede o papel por um período',tgl('deleg'))+`<div class="it2">${av('1º Sgt BM Lima')}<span class="tx"><b>1º Sgt BM Lima</b><small>avulsa: lançar faltas · até 31/12</small></span><button class="ib2" data-a="soon:Remover permissão" aria-label="Remover">${ic('x','s')}</button></div><button class="mais" data-a="soon:Nova permissão avulsa">${ic('mais','s')}Permissão avulsa</button>`)]},
+ avisos:()=>{const v=E.v,CH=[['app','No app'],['mail','E-mail'],['cal','Calendário'],['wa','WhatsApp']],EV=[['mud','Mudança num plantão'],['prev','Prévia para confirmar'],['div','Escala divulgada'],['ped','Resposta a um pedido']];
+  const grade=`<div class="mx"><table><thead><tr><th></th>${CH.map(([,t])=>`<th scope="col"><span>${t}</span></th>`).join('')}</tr></thead><tbody>${EV.map(([e,t])=>`<tr><th scope="row">${t}</th>${CH.map(([c])=>`<td>${tgl(`av.${e}.${c}`)}</td>`).join('')}</tr>`).join('')}<tr><th scope="row">Convocação de emergência<small>ignora o silêncio</small></th>${CH.map(()=>`<td><span class="fix on">${ic('check','s')}</span></td>`).join('')}</tr></tbody></table></div>`;
+  const m=x=>{const[a,b]=x.split(':').map(Number);return (a*60+b)/1440*100},s1=m(v.sil1),s2=m(v.sil2);
+  const sil=`<div class="sil" role="img" aria-label="Silêncio das ${v.sil1} às ${v.sil2}">${s2>s1?`<span style="left:${s1}%;width:${s2-s1}%"></span>`:`<span style="left:${s1}%;right:0"></span><span style="left:0;width:${s2}%"></span>`}<i style="left:0">00h</i><i style="left:25%">06h</i><i style="left:50%">12h</i><i style="left:75%">18h</i></div>`;
+  const msg=v.wa==='dia'?`<b>1º GBM · Escala de quarta, 16/12</b><br>ABT-005 · Sgt BM Lima, Cb BM Souza, Sd BM Costa<br>USB-021 · Cb BM Prado, Sd BM Nunes<br>AR-052 · Sgt BM Rocha, Sd BM Dias<br>Adjunto do oficial · 1º Sgt BM Lima<br>Troca de serviço às 08:00.`:`<b>1º GBM · Escala do ciclo 2 (16 a 31/12)</b><br>16/12 · ABT-005: Sgt Lima, Cb Souza, Sd Costa<br>17/12 · ABT-005: Sgt Rocha, Cb Prado, Sd Dias<br>… e mais 14 dias<br>Veja a sua no app.`;
+  return [g('O que avisa e por onde',grade,'lg'),
+   g('Mensagem do plantão',`<div class="wa"><div class="wab">${msg}<small>${v.lembesc} ✓✓</small></div></div>`+ln('wa','A mensagem cobre','',sg('wa',[['dia','O dia'],['ciclo','O ciclo']]))+ln('lembesc','Lembrar o escalante às','de enviar no grupo',hr('lembesc'))),
+   g('Silêncio',sil+ln('sil1','Começa','padrão; cada militar pode mudar',hr('sil1'))+ln('sil2','Termina','',hr('sil2')))]},
+ implantacao:()=>{const v=E.v,ST=[['Unidade cadastrada','nome, sigla e estrutura',true,''],['Setores e guarnições',`${v.set.filter(s=>s.at).length} setores ativos`,v.set.some(s=>s.at),''],['Militares',v.impm?'planilha importada':'importe a planilha do efetivo',!!v.impm,`<button class="btn pq" data-a="soon:Baixar modelo da planilha">${ic('doc','s')}Modelo</button><button class="btn br pq" data-x="impm">${ic('mais','s')}Importar</button>`],['Primeira escala','gere o rascunho do próximo mês',false,`<button class="btn pq" data-a="soon:Gerar a primeira escala" ${v.impm?'':'disabled'}>Gerar</button>`]],ok=ST.filter(s=>s[2]).length;
+  return [g('Pronto para usar',`<div class="pronto">${anel(ok,ST.length,'',`${ok} de ${ST.length}`,'etapas',96)}<ol class="stp2">${ST.map(([t,s,f,b],i)=>`<li class="${f?'ok':''}"><span class="n">${f?ic('check','s'):i+1}</span><span class="tx"><b>${t}</b><small>${s}</small></span>${f?'':`<span class="ac">${b}</span>`}</li>`).join('')}</ol></div><p class="nota">Esta aba sai do menu quando as quatro etapas estiverem prontas.</p>`,'lg'),
+   g('Modelo da unidade',ln('mod','Modelo','preenche os padrões de uma vez',sl('mod',['1c','2c','exp','pa'],'m').replace(/>1c</,'>GBM, 1 ciclo (24x96)<').replace(/>2c</,'>GBM, 2 ciclos<').replace(/>exp</,'>Expediente<').replace(/>pa</,'>Posto avançado<'),{pf:x=>({'1c':'GBM, 1 ciclo','2c':'GBM, 2 ciclos',exp:'Expediente',pa:'Posto avançado'})[x]})),
+   g('Treino',ln('demo','Unidade de demonstração','dados fictícios para treinar sem mexer na escala real',tgl('demo'))+`<div class="ln"><div class="lt"><b>Voltar tudo ao padrão</b><small>desfaz as configurações desta unidade; a escala não muda</small></div><div class="lc"><button class="btn" data-x="tudo" style="color:var(--crit)">${ic('volta','s')}Restaurar</button></div></div>`)]}};
 const SIMPLES=Object.keys(PAD).filter(k=>!Array.isArray(PAD[k]));
 const vale=()=>mud().some(k=>!JA.test(k))?`<label style="display:flex;gap:8px;align-items:center;font-size:12.5px">Vale a partir de <select class="inp" data-vale="1">${MES.map(([k,t])=>`<option value="${k}" ${E.vale===k?'selected':''}>${t}</option>`).join('')}</select></label>`:`<span style="font-size:12.5px;opacity:.75">Vale na hora</span>`;
-function barra(){const b=document.getElementById('barra');if(!b)return;const n=mud().length;b.classList.toggle('on',n>0);const t=b.querySelector('b');t&&(t.textContent=`${pl(n,'alteração','alterações')} sem salvar`);const v=document.getElementById('vale'),h=vale();if(v&&v.dataset.h!==h){v.innerHTML=h;v.dataset.h=h}
+function barra(){const b=document.getElementById('barra');if(!b)return;const n=mud().length;b.classList.toggle('on',n>0);const t=b.querySelector('b');t&&(t.textContent=`${pl(n,'alteração','alterações')} sem salvar`);const v=document.getElementById('vale'),h=vale();if(v&&v.dataset.h!==h){v.innerHTML=h;v.dataset.h=h}const ne=Object.keys(erros()).length,sb=b.querySelector('[data-x="salva"]');if(sb)sb.disabled=!!ne;if(ne&&t)t.textContent=`Corrija ${pl(ne,'campo','campos')} para salvar`
  document.querySelectorAll('.ln[data-k]').forEach(()=>{})}
 boot({titulo:'Configurações',nav:9,tab:3,
  novo:()=>({v:cl(PAD),s:cl(PAD),vale:'jan'}),
  tela(){const s=sec(),M=SECS.find(x=>x[0]===s);
-  return `<div class="nvs">${SECS.map(([k,t])=>`<a class="chp ${k===s?'br':''}" href="#${k}">${t}</a>`).join('')}</div>
-  <div class="sh"><div><h2>${M[1]}</h2><p>${M[2]}</p></div></div>
+  return `<div class="nvs">${secs().map(([k,t])=>`<a class="chp ${k===s?'br':''}" href="#${k}">${t}</a>`).join('')}</div>
+  <div class="sh"><div><h2>${M[1]}</h2><p>${M[2]}</p></div><label class="bu">${ic('busca','s')}<input data-busca="1" type="search" placeholder="Procurar um ajuste" aria-label="Procurar um ajuste em todas as abas" autocomplete="off"><div class="bur" id="bur" role="listbox"></div></label></div>
   <div class="cfg">${S[s]().join('')}</div>
-  <div class="bar ${mud().length?'on':''}" id="barra" role="region" aria-label="Salvar alterações"><b>${pl(mud().length,'alteração','alterações')} sem salvar</b>
+  <div class="bar ${mud().length?'on':''}" id="barra" role="region" aria-label="Salvar alterações"><b>${Object.keys(erros()).length?`Corrija ${pl(Object.keys(erros()).length,'campo','campos')} para salvar`:pl(mud().length,'alteração','alterações')+' sem salvar'}</b>
    <span id="vale">${vale()}</span>
-   <button class="btn pq" data-x="desc">Descartar</button><button class="btn br pq" data-x="salva">${ic('check','s')}Salvar</button></div>`},
+   <button class="btn pq" data-x="desc">Descartar</button><button class="btn br pq" data-x="salva" ${Object.keys(erros()).length?'disabled':''}>${ic('check','s')}Salvar</button></div>`},
  x(k,p){const a=p.split(':');
   if(k==='n'){const [pt,d,mn,mx]=a;sp(E.v,pt,Math.max(+mn,Math.min(+mx,(+gp(E.v,pt)||0)+ +d)));render()}
   if(k==='t'){sp(E.v,a[0],typeof gp(E.v,a[0])==='number'?(gp(E.v,a[0])?0:1):!gp(E.v,a[0]));render()}
   if(k==='s'){sp(E.v,a[0],a.slice(1).join(':'));render()}
   if(k==='pad'){E.v[a[0]]=cl(PAD[a[0]]);render()}
   if(k==='desc'){E.v=cl(E.s);render();toast('Alterações descartadas.',false)}
-  if(k==='salva'){const ks=mud(),n=ks.length,m=ks.some(k=>!JA.test(k)),t=MES.find(x=>x[0]===E.vale)[1].replace(' (próxima escala)','');muda(()=>{E.s=cl(E.v)},`${pl(n,'alteração salva','alterações salvas')}; ${m?`vale a partir de 1º de ${t}, igual para todos os ciclos do mês`:'já vale'}.`)}
+  if(k==='salva'){if(Object.keys(erros()).length)return;const ks=mud();if(!ks.some(k=>!JA.test(k)))return salvar();const t=MES.find(x=>x[0]===E.vale)[1].replace(' (próxima escala)','');
+   abreGav(`${cab('Antes de salvar','O que muda em '+t.split(' ')[0])}<div class="imp">${impacto(ks).map(([i2,a2,b2])=>`<div class="it2">${ibx(i2)}<span class="tx"><b>${a2}</b><small>${b2}</small></span></div>`).join('')}</div><div class="rowx"><button class="btn" data-fecha="1">Voltar</button><button class="btn br" data-fecha="1" data-x="salva2">${ic('check','s')}Salvar e valer em 1º de ${t.split(' ')[0]}</button></div>`)}
+  if(k==='salva2'){fecha();salvar()}
+  if(k==='ok'){fecha();render()}
+  if(k==='hist')hist(a[0]);
+  if(k==='vai'){UI.alvo=a[1];const i3=document.querySelector('[data-busca]');if(i3)i3.value='';if(sec()===a[0]){render();acha()}else{location.hash=a[0];if(window.parent!==window)try{parent.postMessage({emCfg:a[0]},'*')}catch(e){}}}
+  if(k==='mv'){const A=gp(E.v,a[0]),j=+a[1];[A[j-1],A[j]]=[A[j],A[j-1]];render()}
+  if(k==='rpf'){const P=E.v.perf,j=+a[0],x=P[j];muda(()=>{P.splice(j,1)},`Perfil ${x.n} apagado.`)}
+  if(k==='nop'){E.v.ops.push({n:'Nova operação',de:'2027-07-01',ate:'2027-07-31'});render()}
+  if(k==='rop'){const j=+a[0],x=E.v.ops[j];muda(()=>{E.v.ops.splice(j,1)},`${x.n} removida.`)}
+  if(k==='impm'){muda(()=>{E.v.impm=true},'Planilha de militares importada (exemplo).')}
   if(k==='tudo'){E.v=cl(PAD);render();toast('Tudo voltou ao padrão. Salve para confirmar.',false)}
   if(k==='ss'){UI.st=+a[0];render()}
   if(k==='sp'){UI.pf=+a[0];render()}
@@ -236,14 +386,16 @@ boot({titulo:'Configurações',nav:9,tab:3,
 function edOrg(id){const i=E.v.org.findIndex(n=>n.id===id),n=E.v.org[i];
  abreGav(`${cab('Organograma',n.n)}<div class="gp" style="padding:0 16px"><div class="ln" style="border:0"><div class="lt"><b>Nome</b></div><div class="lc">${tx(`org.${i}.n`)}</div></div>
   <div class="ln"><div class="lt"><b>Tipo</b></div><div class="lc">${sl(`org.${i}.t`,E.v.niv,'m')}</div></div>
-  <div class="ln"><div class="lt"><b>Responsável</b></div><div class="lc">${tx(`org.${i}.r`)}</div></div></div>
+  <div class="ln"><div class="lt"><b>Responsável</b></div><div class="lc">${tx(`org.${i}.r`)}</div></div>
+  ${n.p?`<div class="ln"><div class="lt"><b>Fica abaixo de</b></div><div class="lc"><select class="inp m" data-p="org.${i}.p" aria-label="Fica abaixo de">${E.v.org.filter(x=>x.t!=='Setor'&&x.id!==n.id&&!desc(n.id,x.id)).map(x=>`<option value="${x.id}" ${x.id===n.p?'selected':''}>${x.n}</option>`).join('')}</select></div></div>`:''}</div>
   <div class="rowx"><button class="btn br" data-fecha="1" data-x="ok">${ic('check','s')}Pronto</button></div>`)}
 /* campos de texto, número e seleção: atualizam sem redesenhar (o cursor não pula) */
-function campo(e){const t=e.target;if(t.dataset.vale){E.vale=t.value;return}const p=t.dataset.p;if(!p)return;const old=gp(E.v,p);sp(E.v,p,typeof old==='number'?(+t.value.replace(/\D/g,'')||0):t.value);barra();
+function campo(e){const t=e.target;if(t.dataset.busca!=null){if(e.type==='input')busca(t.value);return}if(t.dataset.vale){E.vale=t.value;return}const p=t.dataset.p;if(!p)return;const old=gp(E.v,p);sp(E.v,p,typeof old==='number'?(+t.value.replace(/\D/g,'')||0):t.value);barra();
  const l=t.closest('.ln');l&&l.classList.toggle('mud',JSON.stringify(gp(E.v,p))!==JSON.stringify(gp(E.s,p)))}
 document.addEventListener('input',campo);document.addEventListener('change',e=>{campo(e);if(e.target.tagName==='SELECT'&&!e.target.dataset.vale&&!document.getElementById('gav').classList.contains('on'))render()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]')&&document.querySelector('#gav'))setTimeout(render,0)});
-addEventListener('hashchange',()=>{scrollTo(0,0);render()});
+addEventListener('hashchange',()=>{render();if(!acha())scrollTo(0,0)});
+document.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.busca!=null){if(e.key==='Escape'){e.target.value='';busca('')}if(e.key==='Enter'){const b=document.querySelector('#bur button');b&&b.click()}e.stopPropagation()}},true);
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

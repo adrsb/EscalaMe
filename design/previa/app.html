@@ -159,7 +159,9 @@ const CEL=/[?&]cel=1/.test(location.search);
 const $=s=>document.querySelector(s);
 let forca=false,perfil='esc',tema='escuro',aberta=innerWidth>=1280;
 try{perfil=localStorage.getItem('em-perfil')||'esc';tema=localStorage.getItem('em-tema')||'escuro';const s=localStorage.getItem('em-lat');if(s)aberta=s==='1'}catch(e){}
-const A=()=>perfil==='mil'?MIL:ESC;
+let OFF={},CA=null;
+const A=()=>{const k=perfil+JSON.stringify(OFF);if(CA&&CA.k===k)return CA.v;const sem=t=>(t==='qh'&&OFF.quarto===false)||(t==='exp'&&OFF.exp===false);
+ const v=(perfil==='mil'?MIL:ESC).filter(a=>!(a[0]==='quarto'&&OFF.quarto===false)).map(a=>a[0]==='config'?[...a.slice(0,4),a[4].filter(t=>!sem(t[0])),...a.slice(5)]:a);CA={k,v};return v};
 function rota(){const [a,b,c]=location.hash.slice(1).split('/');const ar=A().find(x=>x[0]===a)||A()[0];const ab=ar[4].find(x=>x[0]===b)||ar[4][0];
  const sub=Array.isArray(ab[2])?(ab[2].find(x=>x[0]===c)||ab[2][0])[0]:null;return {ar,ab,sub}}
 const src=t=>{const [n,h]=t.split('#');return `telas/${n}.html?em=1${h?'#'+h:''}`};
@@ -221,7 +223,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if(/INPUT|TEXTAREA|SELE
  if(e.key==='['&&!e.ctrlKey&&!e.metaKey){e.preventDefault();alterna()}
  if(e.key==='Escape'){$('#mo').classList.remove('on');$('#ms').classList.remove('on');$('#nv').classList.remove('on')}});
 /* telas encaixadas pedem troca de área com {emTela:'NN'} */
-addEventListener('message',e=>{const k=e.data&&e.data.emTecla;if(k){if(k==='esc'){$('#mo').classList.remove('on');$('#ms').classList.remove('on')}else if(k==='['){alterna()}else busca();return}const n=e.data&&e.data.emTela;if(!n)return;for(const a of A())for(const b of a[4]){if(b[2]===n)return vai(a[0],b[0]);if(Array.isArray(b[2])&&b[2].some(x=>x[0]===n))return vai(a[0],b[0],n)}});
+addEventListener('message',e=>{const md=e.data&&e.data.emMod;if(md){OFF=md;mostra();return}const cg=e.data&&e.data.emCfg;if(cg){const T={unidade:'uni',ciclos:'cic',escala:'esc',quarto:'qh',calendario:'cal',expediente:'exp',acessos:'ace',avisos:'avi',implantacao:'imp'};if(T[cg])vai('config',T[cg]);return}const k=e.data&&e.data.emTecla;if(k){if(k==='esc'){$('#mo').classList.remove('on');$('#ms').classList.remove('on')}else if(k==='['){alterna()}else busca();return}const n=e.data&&e.data.emTela;if(!n)return;for(const a of A())for(const b of a[4]){if(b[2]===n)return vai(a[0],b[0]);if(Array.isArray(b[2])&&b[2].some(x=>x[0]===n))return vai(a[0],b[0],n)}});
 addEventListener('hashchange',mostra);
 $('#sb').classList.add('sa');mostra();
 </script></body></html>

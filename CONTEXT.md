@@ -113,7 +113,7 @@ Como as horas do militar se encaixam no ciclo: **padrão** (pelo regime) ou **fl
 _Avoid_: Descanso proporcional, escala corrida
 
 **Distribuição dos plantões**:
-**Fixa** (mesmos dias pelo regime) ou **rotativa** (dias mudam a cada ciclo).
+**Fixa** (padrão: a mesma sequência, ciclo após ciclo) ou **rotativa** (o gerador troca só os fins de semana e feriados de cada um a cada ciclo, para dividir por igual).
 _Avoid_: Plantão fixo (sozinho)
 
 **Rodízio de fim de semana**:

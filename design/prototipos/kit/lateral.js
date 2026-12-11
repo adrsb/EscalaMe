@@ -42,7 +42,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.lista}</svg>
 const ESC=[['Dia a dia',[['03','Painel','painel',0,1],['45','Pendências','alerta2',4,0],['18','Busca rápida','busca',0,0],['21','Mensagem do plantão','wa',0,0],['20','Passagem de serviço','check',0,0],['19','Quem pode cobrir','militares',0,0],['36','Divulgação e leitura','sino',0,0]]],
  ['Escala',[['05','Escala do ciclo','escala',0,1],['06','Gerar escala','raio',0,0],['07','Gerações','lista',0,0],['40','Versões do rascunho','hist',0,0],['26','Simular mudança','troca',0,0],['41','Documento do dia','doc',0,0],['16','Exportar','up',0,0],['08','Sobreaviso','alerta2',0,0],['09','Quarto de hora','relogio',0,0],['28','Escala extra','mais',0,0],['22','Permutas','troca',3,0],['37','Impedimentos','afast',5,0]]],
  ['Pessoas e horas',[['10','Militares','militares',0,1],['11','Perfil do militar','militares',0,0],['12','Afastamentos','afast',0,1],['24','Relatório mensal','doc',0,0],['33','Análises','grafico',0,0],['15','Histórico de alterações','hist',0,1]]],
- ['Configurações',[['13','Setores de serviço','setores',0,1],['14','Parâmetros da unidade','config',0,0],['25','Regras da escala','check',0,0],['27','Expediente','relogio',0,0],['38','Feriados e recesso','estrela',0,0],['31','Acessos e perfis','chave',0,0],['43','Organograma','arvore',0,0],['34','Implantação','up',0,0]]]];
+ ['Configurações',[['47','Configurações','config',0,1]]]];
 const MIL=[['Meu dia a dia',[['04','Início','painel',0,1],['04e','Minha escala','escala',0,1],['32','Avisos','sino',2,1],['35','Meu histórico','hist',0,1]]],
  ['Meus pedidos',[['23','Preferências','estrela',0,1],['30','Banco de horas','dinheiro',0,1],['22','Permutas','troca',0,0]]]];
 P.alerta2='<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>';
@@ -61,9 +61,9 @@ function monta(nav){nav.classList.add('lx','sem-anim');nav.classList.toggle('abe
  nav.innerHTML=`<div class="lx-top">${lg}<span class="lx-marca">Escala<b>Me</b></span><button type="button" class="lx-tg" data-lxtg="1" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${svg('chev')}</button></div>
   <label class="lx-busca">${svg('busca')}<input type="search" placeholder="Buscar tela" aria-label="Buscar tela" value="${filtro.replace(/"/g,'&quot;')}"><kbd>[</kbd></label>
   <div class="lx-lista">${GR.map(([g,L])=>`<span class="lx-g">${g}</span>${L.map(x=>it(...x)).join('')}`).join('')}<span class="lx-vazio">Nenhuma tela com esse nome.</span></div>
-  <div class="lx-pe">${mil?'':it('14c','Configurações','config',0,1).replace('ext','')}<div class="lx-eu"><span class="lx-av">${mil?'CO':'FE'}</span><span><b>${mil?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${mil?'militar · ciclo 1':'escalante · 1º GBM'}</small></span></div></div>`;
+  <div class="lx-pe"><div class="lx-eu"><span class="lx-av">${mil?'CO':'FE'}</span><span><b>${mil?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${mil?'militar · ciclo 1':'escalante · 1º GBM'}</small></span></div></div>`;
  /* o item ativo de "Configurações" no rodapé acende nas telas de configuração */
- if(!mil&&['13','14','25','27','38','31','43','34'].includes(aqui)){const b=nav.querySelector('[data-lx="14c"]');b&&b.classList.add('on')}
+ 
  const inp=nav.querySelector('.lx-busca input');inp.addEventListener('input',()=>{filtro=inp.value;filtra(nav)});filtra(nav);
  requestAnimationFrame(()=>nav.classList.remove('sem-anim'))}
 function filtra(nav){const q=filtro.trim().toLowerCase();let n=0;nav.querySelectorAll('.lx-lista .lx-it').forEach(b=>{const ok=!q||b.dataset.n.toLowerCase().includes(q);b.style.display=ok?'':'none';if(ok)n++});
