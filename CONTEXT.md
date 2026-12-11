@@ -35,11 +35,11 @@ Onde o serviço é cumprido, em três categorias: **guarnição móvel** (viatur
 _Avoid_: Posto, viatura (como termo geral)
 
 **Função**:
-Papel num plantão (ex.: Comandante, Condutor, Socorrista), com qualificações exigidas, posto mínimo e meta de horas.
+Papel num plantão (ex.: Comandante, Condutor, Socorrista), com qualificações exigidas e posto mínimo.
 _Avoid_: Posto, cargo, vaga
 
 **Função principal**:
-Função de referência do militar, definida na lotação, que dá a meta de horas dele.
+Função de referência do militar, definida na lotação; se for de condutor, ele pode optar pelo adicional.
 _Avoid_: Perfil de serviço, categoria
 
 **Guarnição**:
@@ -107,7 +107,7 @@ Conjunto de plantões de uma unidade num mês.
 _Avoid_: Grade, calendário, agenda
 
 **Ciclo**:
-Divisão do mês em 1 a 5 blocos iguais de dias corridos para gerar e divulgar a escala (com 5 ciclos, 7 dias cada); quando o mês não divide por igual, ciclos vizinhos dividem um dia (sobreposição). Cada militar pertence a um ciclo, e os ciclos têm o mesmo número de militares por função.
+Divisão do mês em 1 a 5 blocos iguais de dias corridos para gerar e divulgar a escala, do tamanho que caiba a meta (com 5 ciclos, 7 dias cada); quando o mês não divide por igual, ciclos vizinhos dividem dias (sobreposição). Os condutores com adicional têm ciclos próprios. Cada militar pertence a um ciclo, e os ciclos têm o mesmo número de militares por função.
 _Avoid_: Período, quinzena
 
 **Canga de ciclo**:
@@ -246,12 +246,16 @@ Se as horas de um serviço extra entram no saldo.
 ## Horas
 
 **Carga horária mensal**:
-Faixa de horas (mínimo e máximo) igual para todos da unidade (ex.: 140h a 160h). Acima do máximo é **hora extra**.
+Faixa de horas igual para todo militar do operacional (padrão: mínimo 144h, meta 156h, máximo 160h). Acima do máximo é **hora extra**.
 _Avoid_: Jornada mensal, horas devidas
 
 **Meta de horas**:
-Alvo de horas da função principal, que pode passar do máximo da faixa (ex.: condutor, 180h).
-_Avoid_: Faixa da função
+Alvo de horas do mês, o mesmo para todo militar do operacional (padrão 156h, 6,5 dias de 24h); o gerador mira nela.
+_Avoid_: Faixa da função, meta da função
+
+**Condutor com adicional**:
+Condutor que optou por ir até 180h no mês (7,5 dias) e recebe a mais por isso; tem ciclos (até 4) e cangas próprios, separados dos demais militares.
+_Avoid_: Condutor extra, motorista
 
 **Saldo**:
 Horas cumpridas no mês frente à carga. Zera a cada mês, salvo com banco de horas.

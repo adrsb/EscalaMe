@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="kit/kit.css">
 <style>
 /* VOICE work: tela 11, perfil do militar (visto pelo escalante)
-   IDEA uma ampulheta de horas do mês: enche até a faixa e mostra quanto falta para a meta da função
+   IDEA uma ampulheta de horas do mês: enche até a faixa e mostra quanto falta para a meta
    PICTURE ampulheta, régua faixa/meta, funções qualificadas com validade, mini-ano, próximos plantões
    LAYOUT computador: cartão do militar + ampulheta no topo, 3 colunas; celular: uma coluna */
 .id{display:flex;gap:16px;align-items:center}.id .av-g{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font:700 24px var(--d);color:#fff;flex:none}
@@ -28,7 +28,7 @@
 <script>
 {
 const MIL={n:'Sd BM Costa',mat:'123.456-7',ciclo:1,set:'ABT-005',fp:'Auxiliar da 1ª linha',ant:'38º de 42',des:'03/2024',tel:1};
-const FX=[140,160],META=180;
+const FX=[144,160],META=156;
 const HAB=[['Auxiliar da 1ª linha','principal',null],['Chefe da 1ª linha','',null],['Socorrista','APH · vence 03/2027',14],['Sentinela','',null],['Condutor de ABT','CNH D · vence 01/2027',2]];
 const PRX=[['06/12','ABT-005','24h'],['11/12','ABT-005','24h'],['12/12','permuta com Pires','24h']];
 boot({titulo:'Perfil do militar',nav:2,tab:2,
@@ -45,7 +45,7 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
     <g clip-path="url(#cp)"><rect class="areia" x="0" y="${142-134*pf}" width="110" height="${134*pf}" fill="${h>FX[1]?'var(--crit)':h>=FX[0]?'var(--ok)':'var(--brasa)'}" opacity=".9"/></g>
     <text x="55" y="80" text-anchor="middle" font-family="Sora" font-weight="700" font-size="20" fill="var(--tinta)">${h}h</text></svg>
     <div><div class="rg"><span class="tr3"></span><span class="fx" style="left:${pos(FX[0])}%;width:${pos(FX[1])-pos(FX[0])}%"></span><span class="me" style="left:${pos(META)}%"></span><span class="eu" style="left:${pos(h)}%"></span><small style="left:${pos(FX[0])}%">${FX[0]}</small><small style="left:${pos(FX[1])}%">${FX[1]}</small><small style="left:${pos(META)}%;color:var(--brasa)">meta ${META}</small></div>
-     ${leg([['var(--tinta)','agora'],['color-mix(in srgb,var(--ok) 40%,transparent)','faixa da unidade'],['var(--brasa)','meta da função']])}
+     ${leg([['var(--tinta)','agora'],['color-mix(in srgb,var(--ok) 40%,transparent)','faixa da unidade'],['var(--brasa)','meta da unidade']])}
      ${nums([['5','plantões'],['0','atrasos'],['8h','sobreaviso']])}</div></div>
    ${dep(`<b>Depois:</b> ${h<FX[0]?'na próxima geração o app sugere um plantão a mais ou um sobreaviso para fechar a faixa.':h>FX[1]?'as horas acima do máximo entram como hora extra no relatório do mês.':'nada a fazer; se ele for afastado, o app avisa se cair abaixo da faixa.'}`)}`,.06)}
   <div class="g3">

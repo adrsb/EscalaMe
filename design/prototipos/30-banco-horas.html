@@ -39,7 +39,7 @@ boot({titulo:'Banco de horas',perfil:'mil',nav:2,tab:3,
   ${cartao('O que cada mês deixou no banco',`<h3>Outubro foi o mês que mais encheu: <em class="ok">+12h</em></h3>
    <div class="bh" role="img" aria-label="Saldo de cada mês"><span class="zero"></span>${MES.map(([m,v],i)=>`<div class="m"><i class="${v>=0?'p':'n'}" style="height:${Math.abs(v)/16*42}%;--i:${i}"></i><b style="${v>=0?`bottom:calc(50% + ${Math.abs(v)/16*42}% + 4px)`:`top:calc(50% + ${Math.abs(v)/16*42}% + 4px)`};color:${v>0?'var(--ok)':v<0?'var(--crit)':'var(--suave)'}">${v>0?'+':''}${v}h</b><small>${m}</small></div>`).join('')}</div>
    <div style="height:14px"></div>
-   ${dep('<b>Depois:</b> dezembro está em 132h; se fechar acima de 160h, o excedente entra no banco; abaixo de 140h, sai dele.')}`,.06)}
+   ${dep('<b>Depois:</b> dezembro está em 132h; se fechar acima de 160h, o excedente entra no banco; abaixo de 144h, sai dele.')}`,.06)}
   ${cartao('Vencem primeiro',`<div class="lst">${VEN.map(([d,h,o],i)=>`<div class="vc"><small>${d}</small><span><span class="tr4" style="display:block;width:${h/12*100}%;${i===0&&E.ped?'opacity:.3':''}"></span></span><b>${i===0&&E.ped?'usadas':h+'h '+o}</b></div>`).join('')}</div>
    ${dep('<b>Depois:</b> hora que vence zera o saldo e fica registrada no extrato.')}
    <div class="rowx"><button class="btn br" data-x="ped" ${E.ped?'disabled':''}>${ic('escala','s')}${E.ped?'Folga pedida':'Pedir folga de compensação'}</button></div>`,.1)}

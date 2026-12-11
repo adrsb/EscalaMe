@@ -590,12 +590,12 @@ function novoEstado(){
         {id:'p2',tipo:'Cessão',a:'Sd BM Lopes',b:'Sd BM Teles',txt:'Lopes cede o plantão de Seg 07/12 · ABT-005',prazo:'vence em 3 dias',st:'aceita pelo colega',dias:['07']},
         {id:'p3',tipo:'Permuta',a:'Sd BM Costa',b:'Sd BM Pires',txt:'Sáb 12/12 ⇄ Qui 10/12 · ABT-005',prazo:'vence em 5 dias',st:'aguarda o colega',dias:[]}],
   prev:['Sd BM Assis','Cb BM Melo','Sd BM Bezerra','Sd BM Moraes','3º Sgt BM Pinto','Sd BM Silva','Cb BM Silveira'],
-  horas:[{id:'h1',quem:'Cb BM Rocha',h:116,cat:'abaixo',txt:'116h de 140h · atestado no começo do mês',sug:'2 plantões no ciclo 2 (18 e 22/12)'},
-         {id:'h2',quem:'Sd BM Barros',h:128,cat:'abaixo',txt:'128h de 140h · expediente',sug:'cota operacional de 24h em 19/12'},
-         {id:'h3',quem:'Sd BM Teles',h:132,cat:'abaixo',txt:'132h de 140h',sug:'aceitar a cessão do Sd BM Lopes (07/12)'},
+  horas:[{id:'h1',quem:'Cb BM Rocha',h:116,cat:'abaixo',txt:'116h de 144h · atestado no começo do mês',sug:'2 plantões no ciclo 2 (18 e 22/12)'},
+         {id:'h2',quem:'Sd BM Barros',h:128,cat:'abaixo',txt:'128h de 144h · expediente',sug:'cota operacional de 24h em 19/12'},
+         {id:'h3',quem:'Sd BM Teles',h:132,cat:'abaixo',txt:'132h de 144h',sug:'aceitar a cessão do Sd BM Lopes (07/12)'},
          {id:'h4',quem:'1º Sgt BM Lima',h:168,cat:'extra',txt:'168h · 8h acima do máximo',sug:'tirar o sobreaviso de 13/12'},
          {id:'h5',quem:'Sd BM Pires',h:172,cat:'extra',txt:'172h · 12h acima do máximo',sug:'passar o plantão de 28/12 ao Sd BM Assis'},
-         {id:'h6',quem:'2º Sgt BM Prado',h:186,cat:'meta',txt:'186h · meta da função 180h',sug:'trocar um sobreaviso por folga em 26/12'}],
+         {id:'h6',quem:'2º Sgt BM Prado',h:186,cat:'meta',txt:'186h · condutor com adicional, máximo 180h',sug:'trocar um sobreaviso por folga em 26/12'}],
   qual:[{id:'q1',quem:'Cb BM Melo',q:'Condutor (CNH categoria D)',d:5,txt:'vence 10/12'},{id:'q2',quem:'Sd BM Teles',q:'APH',d:13,txt:'vence 18/12'},{id:'q3',quem:'3º Sgt BM Cunha',q:'Condutor (CNH categoria D)',d:23,txt:'vence 28/12'},{id:'q4',quem:'Sd BM Duarte',q:'Salvamento aquático',d:41,txt:'vence 15/01'}],
   afs:[{id:'a1',quem:'Cb BM Rocha',tipo:'Atestado médico',per:'01 a 02/12',txt:'volta na quinta, 03/12',dia:'01'},{id:'a2',quem:'Cb BM Dantas',tipo:'Curso de APH',per:'02 a 04/12',txt:'começa amanhã',dia:'02'},{id:'a3',quem:'Sd BM Guedes',tipo:'Férias',per:'01 a 20/12',txt:'começou hoje',dia:'05'}],
   extra:[{id:'e1',txt:'Operação Verão · Sáb 19/12',sub:'08:00–20:00 · orla · remunerada · 3 vagas, 7 candidatos',prazo:'escolher até 10/12'}],
@@ -605,7 +605,7 @@ function novoEstado(){
    {id:'pf3',t:'ABT-005 com 3 de 4 · 10/12',s:'As férias do Sd BM Guedes (01 a 20/12) foram lançadas depois da geração, e ele estava no ABT-005 em 10/12.',sug:'escalar o Sd BM Lopes, que está de folga e qualificado',prazo:'até 09/12',bt:'Escalar Lopes',k:'2026-12-10',dia:'10',msg:'Sd BM Lopes escalado no ABT-005 em 10/12, no lugar do Sd BM Guedes.'}],
   fad:[{id:'fz1',quem:'Sd BM Nunes',g:'crit',t:'3 plantões de 24h seguidos',s:'03, 04 e 05/12, depois da permuta com o Sd BM Gomes.',sug:'o Sd BM Lopes cobre o 05/12, e o Nunes fica com 2 seguidos'},
    {id:'fz2',quem:'Cb BM Melo',g:'am',t:'8h de descanso antes do plantão',s:'Sobreaviso acionado até 00:00 de 02/12 e plantão às 08:00.',sug:'trocar o sobreaviso de 01/12 com o Sd BM Moraes'},
-   {id:'fz3',quem:'2º Sgt BM Prado',g:'am',t:'Triplica com 186h projetadas',s:'12, 13 e 14/12, acima da meta da função.',sug:'tirar o 14/12 e passar para o 3º Sgt BM Leal'}],
+   {id:'fz3',quem:'2º Sgt BM Prado',g:'am',t:'Triplica com 186h projetadas',s:'12, 13 e 14/12, acima do máximo do condutor (180h).',sug:'tirar o 14/12 e passar para o 3º Sgt BM Leal'}],
   hist:{}};
 }
 let E=novoEstado();
@@ -678,7 +678,7 @@ function atencao(){const l=[];
  return l.sort((a,b)=>a.ord-b.ord)}
 const PORQUE={previstos:'O app cruza a escala com validades de qualificação, afastamentos e férias lançados. Quando uma dessas datas derruba alguém de um serviço futuro, o furo aparece aqui antes de acontecer.',furos:'A composição mínima do setor exige essa função preenchida. A sugestão segue a regra da unidade: canga do ciclo 2 primeiro, depois quem tem qualificação válida, descanso mínimo e menos horas no mês.',
  impedimentos:'O pedido chegou dentro do prazo de 72h. Se aceitar, o substituto sugerido é quem cumpre a função, o descanso mínimo e fica dentro da faixa de horas.',
- permutas:'As duas pessoas aceitaram. O app conferiu função, descanso mínimo, horas na faixa e composição dos dois dias.',horas:'A projeção soma os plantões já escalados até 31/12. A sugestão é a menor mudança que traz o militar para a faixa de 140h a 160h.'};
+ permutas:'As duas pessoas aceitaram. O app conferiu função, descanso mínimo, horas na faixa e composição dos dois dias.',horas:'A projeção soma os plantões já escalados até 31/12. A sugestão é a menor mudança que traz o militar para a faixa de 144h a 160h.'};
 
 /* ---------- ações (com Desfazer) ---------- */
 let tTimer,snap=null;
@@ -827,16 +827,16 @@ function rHoras(){const EH=UI.vazio?[]:E.horas;const c={abaixo:0,extra:0,meta:0}
  const pontos=[...HIN.map(([n,h])=>({n,h,cl:'in'})),...HBASE.map((b,k)=>{const at=EH.find(x=>x.id===b.id);return at?{n:b.quem,h:b.h,cl:b.cat}:{n:b.quem,h:146+k*2,cl:'in ok'}})];
  const pilha={};pontos.forEach(p=>{const b=Math.round(p.h/1.6);p.y=(pilha[b]=(pilha[b]||0)+1)-1});
  const lista=UI.horasTodas?EH:[...EH].sort((a,b)=>Math.abs(b.h-150)-Math.abs(a.h-150)).slice(0,3);
- return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Horas do mês · faixa 140h–160h · meta por função</span>${horasTit(EH)}</div><button class="btn" data-go="pendencias-horas">Ver em Pendências ${ic('seta','s')}</button></div>
+ return `<div class="c"><div class="lin esp" style="flex-wrap:wrap"><div><span class="r">Horas do mês · faixa 144h–160h · meta 156h</span>${horasTit(EH)}</div><button class="btn" data-go="pendencias-horas">Ver em Pendências ${ic('seta','s')}</button></div>
  <div class="horas-in"><div style="display:flex;flex-direction:column;gap:12px">
- <div class="regua" role="img" aria-label="Cada ponto é um militar, de 100h a 200h no mês"><div class="faixa-h" style="left:40%;width:20%"><span>faixa</span></div><div class="meta-h" style="left:80%"><span>meta 180h</span></div>
+ <div class="regua" role="img" aria-label="Cada ponto é um militar, de 100h a 200h no mês"><div class="faixa-h" style="left:44%;width:16%"><span>faixa</span></div><div class="meta-h" style="left:56%"><span>meta 156h</span></div><div class="meta-h" style="left:80%"><span>condutor 180h</span></div>
   ${pontos.map(p=>`<button class="pto ${p.cl}" style="left:${pos(p.h)}%;bottom:${10+p.y*11}px" title="${p.n} · ${p.h}h" aria-label="${p.n}, ${p.h}h" data-mil="${p.n}" data-mh="${p.h}"></button>`).join('')}
   <div class="eixo">${[100,120,140,160,180,200].map(v=>`<span style="left:${v-100}%">${v}h</span>`).join('')}</div></div>
  <div class="num4"><div><b style="color:var(--crit)">${c.abaixo}</b><span>abaixo do mínimo</span></div><div><b>${fx}</b><span>dentro da faixa</span></div><div><b style="color:var(--ambar-t)">${c.extra}</b><span>com hora extra</span></div><div><b style="color:var(--noite-t)">${c.meta}</b><span>acima da meta</span></div></div>
  <span class="small">Cada ponto é um militar. A projeção soma os plantões já escalados até o fim do mês. Toque num ponto para ver o militar.</span></div>
  <div>${EH.length?`<span class="r">${UI.horasTodas?'Todos fora da faixa':'Os 3 mais longe da faixa'}</span>`+lista.map(h=>{const p=Math.min(h.h/200*100,100);const cor=h.cat==='abaixo'?'var(--crit)':h.cat==='extra'?'var(--ambar)':'var(--noite-t)';
   return `<div class="hr-li">${av(h.quem)}<div class="tx"><b>${h.quem}</b><span class="sb">${h.txt}</span><div class="sug">Sugestão: ${h.sug}</div><div class="barh"><i style="width:${p}%;background:${cor}"></i><u style="left:70%"></u><u style="left:80%"></u></div></div><button class="btn pq br" data-a="horas:${h.id}">Aplicar</button></div>`}).join('')+(EH.length>3?`<button class="btn" style="margin-top:8px" data-horas="1">${UI.horasTodas?'Mostrar só os 3 mais graves':`Ver todos os ${EH.length}`}</button>`:'')
-  :'<div class="vazio"><b>Todos na faixa</b>Com a escala atual, os 42 militares fecham o mês entre 140h e 160h.</div>'}</div></div></div>`}
+  :'<div class="vazio"><b>Todos na faixa</b>Com a escala atual, os 42 militares fecham o mês entre 144h e 160h.</div>'}</div></div></div>`}
 const OPC={equidade:()=>`<div class="c"><span class="r">Equidade do ciclo</span><h3>Distribuição justa</h3>${[['Quartos noturnos','diferença máx. 2','s-ok'],['Plantões em fim de semana','diferença máx. 1','s-ok'],['Feriado 08/12','4 escalados · rodízio ok','s-ne'],['Dobras no ciclo','2 militares','s-am']].map(x=>`<div class="kv"><span>${x[0]}</span><span class="selo ${x[2]}">${x[1]}</span></div>`).join('')}</div>`,
  banco:()=>`<div class="c"><span class="r">Banco de horas</span><h3>Saldo da unidade +124h</h3>${[['Saldos vencendo em 30 dias','6 militares'],['Maior saldo','Sd BM Pires · +22h'],['Folgas de compensação marcadas','3 em dezembro']].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`,
  feriados:()=>`<div class="c"><span class="r">Feriados e recessos</span><h3>Dezembro</h3>${[['Ter 08/12 · feriado municipal','rodízio ligado'],['Recesso de Natal (24 e 25)','31 preferências · 6 vagas'],['Recesso de Ano-Novo (31 e 01)','28 preferências · 6 vagas']].map(x=>`<div class="kv"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`,
@@ -1040,11 +1040,11 @@ function abreGav(html){$('#gav').innerHTML=html;$('#gav').classList.add('on');$(
 function fecha(){UI.conv=null;$('#gav').classList.remove('on');$('#veu').classList.remove('on')}
 $('#veu').onclick=()=>{fecha();fechaPal()};
 function abreMil(n,h){const at=(UI.vazio?[]:E.horas).find(x=>x.quem===n);const cat=at?at.cat:'in';
- const st={abaixo:['abaixo do mínimo','var(--crit)'],extra:['com hora extra','var(--ambar)'],meta:['acima da meta da função','var(--noite-t)'],in:['dentro da faixa','var(--ok)']}[cat];
+ const st={abaixo:['abaixo do mínimo','var(--crit)'],extra:['com hora extra','var(--ambar)'],meta:['acima do máximo do condutor','var(--noite-t)'],in:['dentro da faixa','var(--ok)']}[cat];
  abreGav(`<div class="lin esp"><div><div class="eyebrow">Horas de dezembro · projeção para 31/12</div><h1 style="font-size:24px">${n}</h1></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>
  <div class="lin" style="gap:14px">${av(n,'av-m')}<div><b style="display:block;font:600 32px/1 var(--d)">${h}h</b><span class="small" style="color:${st[1]};font-weight:600">${st[0]}</span></div></div>
- <div><div class="barh" style="height:8px"><i style="width:${Math.min(h/2,100)}%;background:${st[1]}"></i><u style="left:70%"></u><u style="left:80%"></u><u style="left:90%;background:var(--noite-t)"></u></div><div class="lin esp small" style="margin-top:6px"><span>0h</span><span>faixa 140–160h · meta 180h</span><span>200h</span></div></div>
- <div><div class="kv"><span>Faixa da unidade</span><span>140h a 160h</span></div><div class="kv"><span>Plantões de 24h no mês</span><span>${Math.round(h/24)}</span></div><div class="kv"><span>Ciclos</span><span>ciclo 1 e ciclo 2</span></div>${at?`<div class="kv"><span>Motivo</span><span style="text-align:right">${at.txt}</span></div>`:''}</div>
+ <div><div class="barh" style="height:8px"><i style="width:${Math.min(h/2,100)}%;background:${st[1]}"></i><u style="left:72%"></u><u style="left:80%"></u><u style="left:90%;background:var(--noite-t)"></u></div><div class="lin esp small" style="margin-top:6px"><span>0h</span><span>faixa 144–160h · meta 156h · condutor 180h</span><span>200h</span></div></div>
+ <div><div class="kv"><span>Faixa da unidade</span><span>144h a 160h · meta 156h</span></div><div class="kv"><span>Plantões de 24h no mês</span><span>${Math.round(h/24)}</span></div><div class="kv"><span>Ciclos</span><span>ciclo 1 e ciclo 2</span></div>${at?`<div class="kv"><span>Motivo</span><span style="text-align:right">${at.txt}</span></div>`:''}</div>
  ${at?`<div class="sug-b"><span class="r">Sugestão</span><b>${at.sug}</b><button class="btn br" data-a="horas:${at.id}" data-fx="1">Aplicar a sugestão</button></div>`:`<div class="vazio" style="padding:16px">${ic('check')}<b>Nada a fazer</b>Com a escala atual, fecha o mês dentro da faixa.</div>`}
  <button class="btn" data-a="soon:Ficha do militar">Abrir a ficha do militar ${ic('seta','s')}</button>`)}
 function convoca(d,s,k){const x=E.esc[d][s][+k];const L=[x.sug,...(ALTS[x.f]||[])].slice(0,4);const c={d,s,k:+k,L,st:L.map(()=>'fila')};c.st[0]='chamado';UI.conv=c;rConv();

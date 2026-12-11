@@ -554,7 +554,7 @@ function diasMes(mes){const M=MESES[mes];return Array.from({length:M.dias},(_,i)
 function resumo(mes){const D=diasMes(mes).filter(x=>!UI.ciclo||x.c===UI.ciclo),pl=D.filter(x=>ehPl(x.me)).length,sa=D.filter(x=>x.me&&x.me.t==='sa').length,h=pl*24+sa*8,M=MESES[mes],mn=M.n.toLowerCase();
  if(mes==='jan'&&!UI.prevSim)return [`${M.n} ainda está sendo preparado`,[['relogio','prévia ~25/12'],['check','você confirma até 28/12']]];
  if(UI.ciclo===2)return [`O ciclo 2 é de outro grupo: você folga`,[['escala',`16 a ${M.dias}/${dd2(M.m+1)}`],['militares','seu ciclo é o 1']]];
- const fx=h<140?'abaixo':h>160?'acima':'dentro',c=fx==='dentro'?'ok':'cr',pre=UI.ciclo?`o ciclo 1 de ${mn}`:mn;
+ const fx=h<144?'abaixo':h>160?'acima':'dentro',c=fx==='dentro'?'ok':'cr',pre=UI.ciclo?`o ciclo 1 de ${mn}`:mn;
  const st=[['escala',`${pl} ${pl>1?'plantões':'plantão'}`,'br'],...(sa?[['sino',`${sa} sobreaviso`,'sa']]:[]),['relogio',`${h}h`,c]];
  if(mes==='jan')return [`Janeiro: ${pl} plantões propostos para você`,[...st,['alerta','confirme até 28/12','am']]];
  if(mes==='nov')return [`Novembro fechou abaixo da faixa`,[...st,['volta','1 impedimento, compensado em 15/12','am']]];
@@ -614,13 +614,13 @@ function abreDiaC(mes,d){const x=diasMes(mes).find(y=>y.d===d),s=x.me,M=MESES[me
  if(!futuro&&x.pas&&!x.hj)h+=`<span class="small">Dia encerrado: só leitura. Correções são feitas pelo escalante.</span>`;
  abreGav(h)}
 function rHoras(){const feito=14,esc=E.meus.length*24,sa=8,tot=esc+sa,pos=h=>((h-0)/200*100).toFixed(1);
- const dentro=tot>=140&&tot<=160;
- return `<div class="c"><span class="r">Minhas horas · dezembro</span><h2>${dentro?`${tot}h: dentro da faixa, e ainda cabem ${180-tot}h até a meta`:tot<140?`${tot}h: abaixo da faixa`:`${tot}h: acima da faixa`}</h2>
- <div class="chps">${chip('faixa 140–160h','','ok')}${chip('meta 180h','','nt')}</div>
- <div class="hr-reg" role="img" aria-label="${feito} horas cumpridas, ${tot} horas previstas, faixa de 140 a 160 horas, meta de 180 horas">
- <span class="hr-trilho"></span><span class="hr-faixa" style="left:${pos(140)}%;width:${pos(160)-pos(140)}%"><span>faixa</span></span>
+ const dentro=tot>=144&&tot<=160;
+ return `<div class="c"><span class="r">Minhas horas · dezembro</span><h2>${dentro?`${tot}h: dentro da faixa${tot<156?`, faltam ${156-tot}h para a meta`:', meta cumprida'}`:tot<144?`${tot}h: abaixo da faixa`:`${tot}h: acima da faixa`}</h2>
+ <div class="chps">${chip('faixa 144–160h','','ok')}${chip('meta 156h','','nt')}</div>
+ <div class="hr-reg" role="img" aria-label="${feito} horas cumpridas, ${tot} horas previstas, faixa de 144 a 160 horas, meta de 156 horas">
+ <span class="hr-trilho"></span><span class="hr-faixa" style="left:${pos(144)}%;width:${pos(160)-pos(144)}%"><span>faixa</span></span>
  <span class="hr-prev" style="left:${pos(feito)}%;width:${pos(tot)-pos(feito)}%"></span><span class="hr-feito" style="width:${pos(feito)}%"></span>
- <span class="hr-meta" style="left:${pos(180)}%"><span>meta 180h</span></span><span class="hr-pin" style="left:${pos(tot)}%"><i></i><em>${tot}h</em></span></div>
+ <span class="hr-meta" style="left:${pos(156)}%"><span>meta 156h</span></span><span class="hr-pin" style="left:${pos(tot)}%"><i></i><em>${tot}h</em></span></div>
  <div class="hr-eixo">${[0,50,100,150,200].map(h=>`<span style="left:${pos(h)}%">${h}h</span>`).join('')}</div>
  <div class="num3"><div><b>${feito}h</b><span>cumpridas até agora</span></div><div><b>${esc-feito}h</b><span>ainda escaladas</span></div><div><b>${sa}h</b><span>do sobreaviso (1/3)</span></div></div>
 </div>`}

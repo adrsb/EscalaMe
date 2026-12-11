@@ -12,9 +12,9 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 
 ## Decisão
 **Configurações** tem 7 páginas, só com parâmetros:
-1. **Turnos e ciclos:** ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim; Adrian, 11/12), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos, expediente (módulo), carga dos feriados e rodízio padrão nos feriados.
+1. **Turnos e ciclos:** ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim; Adrian, 11/12), ciclos dos condutores com adicional (módulo, 1 a 4; ADR 0019), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos, expediente (módulo), carga dos feriados e rodízio padrão nos feriados.
 2. **Jornada e descanso:**
-   - faixa de horas e alerta acima da meta;
+   - horas do mês (mínimo, meta e máximo), máximo do condutor com adicional e alerta acima da meta;
    - descanso e limites;
    - banco de horas;
    - sobreaviso (módulo, % e de que ciclo sai);
@@ -30,7 +30,7 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 - Estrutura: órgãos (administrador geral), unidades, subunidades e seções, setores.
 - Guarnições.
 - Viaturas: frota, tipos de viatura e de setor.
-- Funções, com a meta de horas de cada uma.
+- Funções, marcando as de condutor (podem optar pelo adicional; ADR 0019).
 - Postos e quadros.
 - Qualificações.
 - Afastamentos e motivos: tipos de afastamento e motivos de alteração.

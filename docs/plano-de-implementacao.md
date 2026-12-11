@@ -39,7 +39,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 
 ## Fase 2 · Escala manual
 - Ciclos do mês, plantões e atribuições; grade militar × dia e quadro de guarnição por setor; escala de expediente.
-- Motor de regras: horas (totais, noturnas, que contam), faixa de horas da unidade, meta da função, composição mínima, descanso, regras de fadiga (dobra, seguidos, descanso após noturno), qualificação vencida, afastamentos, cota operacional, folga pós-plantão. Cada regra alerta ou bloqueia conforme a unidade; liberação com motivo.
+- Motor de regras: horas (totais, noturnas, que contam), faixa e meta de horas do operacional (144h, 156h, 160h), condutor com adicional (até 180h, ciclos e cangas próprios), composição mínima, descanso, regras de fadiga (dobra, seguidos, descanso após noturno), qualificação vencida, afastamentos, cota operacional, folga pós-plantão. Cada regra alerta ou bloqueia conforme a unidade; liberação com motivo.
 - Rascunho salvo, ajustes manuais marcados, desfazer e refazer, versões do rascunho, cangas e troca de ciclo.
 - Simulação "e se" antes de aplicar uma mudança.
 
