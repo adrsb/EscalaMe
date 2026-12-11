@@ -31,7 +31,11 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 3. **Extraordinária** (módulo; o termo "escala extra" passou a "escala extraordinária"):
    - se a remunerada e a não remunerada contam na faixa do mês (padrão: nenhuma conta; o escalante muda em cada plantão);
    - limite de horas extras por militar no mês (padrão 48h, somando as duas; acima disso a inscrição é bloqueada);
-   - distribuição das vagas por critérios ordenáveis (padrão: menos horas extras no mês, antiguidade, rodízio entre os inscritos);
+   - como a vaga é preenchida: ordem de chegada, critérios no fim do prazo, misto, fila de rodízio (quem recusa vai para o fim) ou sorteio registrado; padrão **misto** (com antecedência, pelos critérios; vaga urgente, aberta a menos de 24h do plantão, por ordem de chegada) com **o escalante confirmando cada vaga** sobre a lista já ordenada (Adrian, 11/12, "C + D");
+   - quem tem prioridade: critérios que se ligam, desligam e arrastam. "Menos horas extras" escolhe o tipo (todas, remuneradas ou não remuneradas) e o período (mês, trimestre ou ano) e pode aparecer mais de uma vez. Padrão ligado: menos horas extras no mês, menos no ano, antiguidade, ordem de inscrição e sorteio; desligados: rodízio (quem não pegou extra no mês anterior), mesma subunidade do setor da vaga e sem desistência fora do prazo nos últimos 3 meses;
+   - regra fixa, que não aparece como ajuste: ter a qualificação da função da vaga, respeitar os limites de segurança e o limite do mês, não estar afastado; quem desiste é substituído pelo próximo da lista;
+   - a mesma regra para remunerada e não remunerada, com a opção de separar por tipo;
+   - limite de vagas por militar no mês (desligado por padrão);
    - prazos: inscrição até 48h antes e desistência até 24h antes do plantão (depois disso, só com substituto).
 4. **Administrativa** (módulo Expediente): dias e horário (padrão: segunda a sexta, 08:00–14:00), fim do expediente no ponto facultativo de meio dia (padrão 11:00; o operacional segue 24h), cota operacional (padrão: 2 plantões de 24h por mês) e folga depois do plantão.
 5. **Sobreaviso** (módulo): fração das horas que conta (o acionado conta inteiro), de qual ciclo sai (mesmo ciclo ou vizinhos) e tempo para responder ao acionamento (padrão 30 min; sem resposta, o app chama o próximo).
