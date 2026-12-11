@@ -12,7 +12,7 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 
 ## Decisão
 **Configurações** tem 7 páginas, só com parâmetros:
-1. **Turnos e ciclos:** ciclos no mês (1 a 5, em sequência ou intercalados; Adrian, 11/12), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos, expediente (módulo), carga dos feriados e rodízio padrão nos feriados.
+1. **Turnos e ciclos:** ciclos no mês (1 a 5 blocos de dias corridos, divisão ajustável pelo escalante; Adrian, 11/12), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos, expediente (módulo), carga dos feriados e rodízio padrão nos feriados.
 2. **Jornada e descanso:**
    - faixa de horas e alerta acima da meta;
    - descanso e limites;
