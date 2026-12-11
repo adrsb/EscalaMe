@@ -4,7 +4,7 @@
 <style>
 /* tela 47, Configurações (10/12): uma página de ajustes só com opções, sem números gerenciais.
    Padrão: cada linha = nome + explicação curta à esquerda, controle à direita; "padrão: X" aparece só no que mudou;
-   barra de salvar com "vale a partir de" surge quando há mudança. Seções pelo submenu da área (#unidade, #setores...). */
+   barra de salvar com "vale a partir de" (sempre um mês inteiro, dia 1º, para todos os ciclos do mês serem iguais; acessos, avisos e identificação valem na hora) surge quando há mudança. Seções pelo submenu da área (#unidade, #setores...). */
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .sh h2{font:600 22px var(--d)}.sh p{margin:4px 0 0;color:var(--suave);font-size:13.5px;max-width:720px}
 .cfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start}
@@ -58,7 +58,7 @@ html.em .nvs{display:none}
  .cfg{grid-template-columns:1fr}.gp{padding:4px 14px 6px}
  .ln{flex-direction:column;align-items:stretch;gap:8px}.ln .lc{justify-content:flex-start;flex-wrap:wrap}
  .inp.w{width:100%}.bar{bottom:84px;gap:8px;padding:10px 12px;border-radius:16px}
- .bar b{flex:1 1 100%;font-size:13px}.bar label{flex:1 1 100%;font-size:12px!important}.bar label select{flex:1;min-width:0}.bar .btn{flex:1;justify-content:center}
+ .bar b{flex:1 1 100%;font-size:13px}#vale{flex:1 1 100%;display:flex}.bar label{flex:1 1 100%;font-size:12px!important}.bar label select{flex:1;min-width:0}.bar .btn{flex:1;justify-content:center}
 }
 </style>
 <body>
@@ -96,6 +96,7 @@ const cl=o=>JSON.parse(JSON.stringify(o));
 const gp=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
 function sp(o,p,v){const k=p.split('.'),l=k.pop();gp(o,k.join('.')||'')===undefined;const t=k.reduce((a,x)=>a[x],o);t[l]=v}
 const sec=()=>{const h=location.hash.slice(1);return SECS.find(s=>s[0]===h)?h:'unidade'};
+const JA=/^(nome|sigla|sup|mun|org|niv|perf|dois|deleg|c_|sil|wa|lembesc|a_|mod|demo)/;const MES=[['jan','janeiro de 2027 (próxima escala)'],['fev','fevereiro de 2027'],['mar','março de 2027']];
 const mud=()=>Object.keys(E.v).filter(k=>JSON.stringify(E.v[k])!==JSON.stringify(E.s[k]));
 const fmt=v=>v===true?'ligado':v===false?'desligado':Array.isArray(v)?'':String(v);
 /* ---------- linhas ---------- */
@@ -148,16 +149,17 @@ const S={
   g('Importar planilha',`<div class="it2">${ibx('militares')}<span class="tx"><b>Militares</b><small>matrícula, posto, nome, função principal, ciclo</small></span><button class="btn pq" data-a="soon:Importar militares">${ic('upload','s')}Enviar</button></div><div class="it2">${ibx('setores')}<span class="tx"><b>Setores e guarnições</b><small>prefixo, nome, vagas</small></span><button class="btn pq" data-a="soon:Importar setores">${ic('upload','s')}Enviar</button></div><div class="it2">${ibx('doc')}<span class="tx"><b>Modelo da planilha</b><small>baixe, preencha e envie</small></span><button class="btn pq" data-a="soon:Baixar modelo">${ic('down','s')}Baixar</button></div>`),
   g('Treino',ln('demo','Unidade de demonstração','dados fictícios para treinar sem mexer na escala real',tgl('demo'))+`<div class="ln"><div class="lt"><b>Voltar tudo ao padrão</b><small>desfaz as configurações desta unidade; a escala não muda</small></div><div class="lc"><button class="btn" data-x="tudo" style="color:var(--crit)">${ic('volta','s')}Restaurar</button></div></div>`)]};
 const SIMPLES=Object.keys(PAD).filter(k=>!Array.isArray(PAD[k]));
-function barra(){const b=document.getElementById('barra');if(!b)return;const n=mud().length;b.classList.toggle('on',n>0);const t=b.querySelector('b');t&&(t.textContent=`${pl(n,'alteração','alterações')} sem salvar`);
+const vale=()=>mud().some(k=>!JA.test(k))?`<label style="display:flex;gap:8px;align-items:center;font-size:12.5px">Vale a partir de <select class="inp" data-vale="1">${MES.map(([k,t])=>`<option value="${k}" ${E.vale===k?'selected':''}>${t}</option>`).join('')}</select></label>`:`<span style="font-size:12.5px;opacity:.75">Vale na hora</span>`;
+function barra(){const b=document.getElementById('barra');if(!b)return;const n=mud().length;b.classList.toggle('on',n>0);const t=b.querySelector('b');t&&(t.textContent=`${pl(n,'alteração','alterações')} sem salvar`);const v=document.getElementById('vale'),h=vale();if(v&&v.dataset.h!==h){v.innerHTML=h;v.dataset.h=h}
  document.querySelectorAll('.ln[data-k]').forEach(()=>{})}
 boot({titulo:'Configurações',nav:9,tab:3,
- novo:()=>({v:cl(PAD),s:cl(PAD),vale:'proximo'}),
+ novo:()=>({v:cl(PAD),s:cl(PAD),vale:'jan'}),
  tela(){const s=sec(),M=SECS.find(x=>x[0]===s);
   return `<div class="nvs">${SECS.map(([k,t])=>`<a class="chp ${k===s?'br':''}" href="#${k}">${t}</a>`).join('')}</div>
   <div class="sh"><div><h2>${M[1]}</h2><p>${M[2]}</p></div></div>
   <div class="cfg">${S[s]().join('')}</div>
   <div class="bar ${mud().length?'on':''}" id="barra" role="region" aria-label="Salvar alterações"><b>${pl(mud().length,'alteração','alterações')} sem salvar</b>
-   <label style="display:flex;gap:8px;align-items:center;font-size:12.5px">Vale a partir de <select class="inp" data-vale="1">${[['agora','agora'],['proximo','próximo ciclo (16/12)'],['mes','1º de janeiro']].map(([k,t])=>`<option value="${k}" ${E.vale===k?'selected':''}>${t}</option>`).join('')}</select></label>
+   <span id="vale">${vale()}</span>
    <button class="btn pq" data-x="desc">Descartar</button><button class="btn br pq" data-x="salva">${ic('check','s')}Salvar</button></div>`},
  x(k,p){const a=p.split(':');
   if(k==='n'){const [pt,d,mn,mx]=a;sp(E.v,pt,Math.max(+mn,Math.min(+mx,(+gp(E.v,pt)||0)+ +d)));render()}
@@ -165,7 +167,7 @@ boot({titulo:'Configurações',nav:9,tab:3,
   if(k==='s'){sp(E.v,a[0],a.slice(1).join(':'));render()}
   if(k==='pad'){E.v[a[0]]=cl(PAD[a[0]]);render()}
   if(k==='desc'){E.v=cl(E.s);render();toast('Alterações descartadas.',false)}
-  if(k==='salva'){const n=mud().length,v=E.vale;muda(()=>{E.s=cl(E.v)},`${pl(n,'alteração salva','alterações salvas')}; vale ${v==='agora'?'a partir de agora':v==='mes'?'a partir de 1º de janeiro':'a partir do próximo ciclo'}.`)}
+  if(k==='salva'){const ks=mud(),n=ks.length,m=ks.some(k=>!JA.test(k)),t=MES.find(x=>x[0]===E.vale)[1].replace(' (próxima escala)','');muda(()=>{E.s=cl(E.v)},`${pl(n,'alteração salva','alterações salvas')}; ${m?`vale a partir de 1º de ${t}, igual para todos os ciclos do mês`:'já vale'}.`)}
   if(k==='tudo'){E.v=cl(PAD);render();toast('Tudo voltou ao padrão. Salve para confirmar.',false)}
   if(k==='ss'){UI.st=+a[0];render()}
   if(k==='sp'){UI.pf=+a[0];render()}

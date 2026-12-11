@@ -1,6 +1,6 @@
 # Cadastros do EscalaMe
 
-Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão da corporação, pode ser mudado pelo escalante a qualquer momento com "vale a partir de" e fica no histórico (ADR 0009). Regras gerais (ver ADR 0002): nada é apagado, só arquivado; todo cadastro guarda vigência (válido de / até) e histórico de alterações; campos com lista controlada são preferidos a texto livre, porque os dados serão usados em análise. `*` = obrigatório.
+Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão da corporação, pode ser mudado pelo escalante a qualquer momento com "vale a partir de" (sempre o dia 1º de um mês, para todos os ciclos do mês serem iguais; acessos, avisos e identificação valem na hora) e fica no histórico (ADR 0009). Regras gerais (ver ADR 0002): nada é apagado, só arquivado; todo cadastro guarda vigência (válido de / até) e histórico de alterações; campos com lista controlada são preferidos a texto livre, porque os dados serão usados em análise. `*` = obrigatório.
 
 ## Unidade (fechado em 2026-12-01)
 
