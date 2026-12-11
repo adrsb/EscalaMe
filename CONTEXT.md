@@ -154,6 +154,10 @@ _Avoid_: Plantão duplo, emenda
 Uma execução do gerador, guardada e restaurável.
 _Avoid_: Versão, rascunho
 
+**Montagem automática**:
+A página de Configurações com o que o gerador considera primeiro ao montar a escala do ciclo (ordem de prioridades, rodízios, desempate). O motor continua se chamando gerador.
+_Avoid_: Gerador (como nome da página)
+
 **Ajuste manual**:
 Mudança do escalante numa escala gerada, que pode ser mantida ao gerar de novo.
 _Avoid_: Edição, correção
