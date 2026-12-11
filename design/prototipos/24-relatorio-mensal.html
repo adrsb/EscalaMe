@@ -23,8 +23,8 @@
 <script src="kit/kit.js"></script>
 <script>
 {
-/* cascata: previsto, afastamentos, faltas e atrasos, escala extra, sobreaviso acionado, cumprido */
-const CQ=[['Previsto',6552,'t'],['Afastamentos',-312,'m'],['Faltas e atrasos',-26,'m'],['Escala extra',212,'p'],['Sobreaviso acionado',48,'p']];
+/* cascata: previsto, afastamentos, faltas e atrasos, escala extraordinária, sobreaviso acionado, cumprido */
+const CQ=[['Previsto',6552,'t'],['Afastamentos',-312,'m'],['Faltas e atrasos',-26,'m'],['Escala extraordinária',212,'p'],['Sobreaviso acionado',48,'p']];
 const HR=[164,152,148,156,132,160,144,150,158,146,152,170,148,150,140,156,152,144,148,160,138,150,152,146,154,148,150,156,142,148,152,160,146,150,148,154,144,150,152,156,148,150];
 boot({titulo:'Relatório mensal',nav:5,tab:3,
  novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0}}),
@@ -32,7 +32,7 @@ boot({titulo:'Relatório mensal',nav:5,tab:3,
   let acc=0;const bars=CQ.map(([n,v,c])=>{const a=c==='t'?0:acc;acc+=v;return [n,v,c,a,acc]});bars.push(['Cumprido',cum,'t',0,cum]);
   const y=v=>(v-mn)/(mx-mn)*100;
   const fora=HR.filter(h=>h<140||h>160);
-  const tit=`Novembro fechou com <em class="ok">${n1(cum/6552*100)}% do previsto</em>; afastamentos levaram ${-CQ[1][1]}h e a escala extra devolveu ${CQ[3][1]}h`;
+  const tit=`Novembro fechou com <em class="ok">${n1(cum/6552*100)}% do previsto</em>; afastamentos levaram ${-CQ[1][1]}h e a escala extraordinária devolveu ${CQ[3][1]}h`;
   return `${hero('Relatório de novembro · 1º GBM · gerado sozinho em 01/12 às 08:00',tit,
    chip('99,1% de cobertura','check','ok')+chip(`${fora.length} fora da faixa`,'alerta',fora.length?'am':'ok')+chip(E.visto?'visto do comandante':'aguarda visto',E.visto?'check':'relogio',E.visto?'ok':'am')+chip('atestado aparece só como afastado','cadeado',''),
    anel(cum,6552,'ok',`${Math.round(cum/6552*100)}%`,'cumprido'))}

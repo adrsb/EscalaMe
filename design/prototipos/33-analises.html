@@ -32,7 +32,7 @@ boot({titulo:'Análises',nav:0,tab:0,
    chip('99,1% de cobertura','check','ok')+chip('96% de pontualidade','relogio','')+chip('0,2% de faltas','x','')+chip('dados de pessoas pseudonimizados na exportação','cadeado',''),
    anel(991,1000,'ok','99,1%','cobertura'))}
   <div class="g2">
-  ${cartao('Cobertura da composição por mês',`<h3>De ${n1(L[0][1])}% para <em class="ok">${n1(L[L.length-1][1])}%</em>: a escala extra fechou os furos de afastamento</h3>
+  ${cartao('Cobertura da composição por mês',`<h3>De ${n1(L[0][1])}% para <em class="ok">${n1(L[L.length-1][1])}%</em>: a escala extraordinária fechou os furos de afastamento</h3>
    <div class="ln2"><svg viewBox="0 0 460 180" role="img" aria-label="Cobertura por mês">
     ${[98,99].map(v=>`<line x1="30" x2="430" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linha)" stroke-dasharray="3 4"/><text x="0" y="${Y(v)+4}" font-family="JetBrains Mono" font-size="10" fill="var(--suave)">${v}%</text>`).join('')}
     <path class="l" d="${L.map(([,v],i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ')}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -45,7 +45,7 @@ boot({titulo:'Análises',nav:0,tab:0,
   ${cartao('Previsão de janeiro · furos por dia',`<h3>Entre 05 e 20/01 <em class="cr">falta condutor de USB todo dia</em>: 6 férias, 2 cursos e 1 licença já lançados</h3>
    <div class="df2w"><div class="df2" role="img" aria-label="Furos previstos por dia em janeiro">${FUR.map((f,i)=>`<i class="${f>1?'f':f?'a':''}" style="height:${f?f*40:6}%" title="${dd(i+1)}/01: ${f} furo(s)"></i>`).join('')}</div>
    <div style="display:flex;justify-content:space-between"><small>01</small><small>15</small><small>31</small></div></div>
-   ${dep('<b>Depois:</b> abra uma vaga de escala extra para condutor de USB ou peça à unidade vizinha um militar de apoio.')}
+   ${dep('<b>Depois:</b> abra uma vaga de escala extraordinária para condutor de USB ou peça à unidade vizinha um militar de apoio.')}
    <div class="rowx"><button class="btn br" data-a="soon:vaga">${ic('mais','s')}Abrir vaga extra</button></div>`,.14)}
   ${cartao('Por setor · novembro',`${[['ABT-005',99.6],['USB-021',97.9],['AR-052',100],['Sala de rádio',100],['Guarita',98.8]].map(([s,v],i)=>barRow(s,(v-95)/5*100,n1(v)+'%',v<98.5?'am':'ok',null,i)).join('')}
    ${dep('<b>Depois:</b> o USB-021 é o setor mais frágil; ele aparece primeiro nas pendências do painel.')}`,.18)}

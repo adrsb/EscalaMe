@@ -40,14 +40,14 @@ function dia(m,d){const k=ND.slice(0,m).reduce((a,b)=>a+b,0)+d;if(m===11&&d>1)re
  if(m===2&&d>=14&&d<=17)return 'a';if(m===8&&d>=8&&d<=11)return 'a';if([40,133,301].includes(k))return 'x';if(k%5===1)return 'p';if(k%10===6)return 's';return ''}
 const HM=[152,144,148,156,152,148,156,160,132,152,156,24],FX=[140,160];
 const EQ=[['Quartos noturnos',16,16,8,24],['Fins de semana',21,20,12,28],['Feriados',3,3,0,6],['Dobras',2,4,0,8]];
-const EV=[['01/12','escala','br','Plantão de hoje','ABT-005 · auxiliar da 1ª linha · 08:00'],['28/11','troca','ok','Permuta aprovada','com Pires: sáb 12 ⇄ qui 10'],['18/11','mais','ok','Escala extra','24h remuneradas, cobrindo o Rocha'],['08/09','afast','cr','Licença','4 dias · não abateu horas'],['14/03','afast','cr','Afastado','4 dias · documento só para o escalante']];
+const EV=[['01/12','escala','br','Plantão de hoje','ABT-005 · auxiliar da 1ª linha · 08:00'],['28/11','troca','ok','Permuta aprovada','com Pires: sáb 12 ⇄ qui 10'],['18/11','mais','ok','Escala extraordinária','24h remuneradas, cobrindo o Rocha'],['08/09','afast','cr','Licença','4 dias · não abateu horas'],['14/03','afast','cr','Afastado','4 dias · documento só para o escalante']];
 boot({titulo:'Meu histórico',perfil:'mil',nav:2,tab:3,
  novo:()=>({sel:null,vis:'ano'}),
  tela(){const plt=Array.from({length:11},(_,m)=>Array.from({length:ND[m]},(_,d)=>dia(m,d+1))).flat().filter(c=>c==='p'||c==='x').length;
   const fora=HM.slice(0,11).filter(h=>h<FX[0]||h>FX[1]).length,eqok=EQ.filter(e=>Math.abs(e[1]-e[2])<=2).length;
   const sel=E.sel;
   return `${hero('Sd BM Costa · desde 03/2024',`Em 2026 você cumpriu <em class="ok">${plt} de ${plt} plantões</em> e ficou dentro da faixa em ${11-fora} de 11 meses`,
-   chip(`${plt} plantões`,'escala','br')+chip('3 escalas extras','mais','ok')+chip('8 dias afastado','afast','cr')+chip(`${eqok} de ${EQ.length} iguais à média`,'check',''),
+   chip(`${plt} plantões`,'escala','br')+chip('3 escalas extraordinárias','mais','ok')+chip('8 dias afastado','afast','cr')+chip(`${eqok} de ${EQ.length} iguais à média`,'check',''),
    `<div class="parede" role="img" aria-label="Cada dia de 2026: plantões, sobreavisos, extras e afastamentos">${MES.map((m,i)=>`<small>${m}</small>${Array.from({length:31},(_,d)=>d<ND[i]?`<i class="${dia(i,d+1)} ${sel===i?'sel':''}" style="--m:${i}" title="${dd(d+1)}/${dd(i+1)}"></i>`:'<i class="n"></i>').join('')}`).join('')}</div>
    ${leg([['var(--brasa)','plantão'],['var(--ambar)','sobreaviso'],['var(--ok)','extra'],['var(--crit)','afastado']])}`)}
   <div class="g2">

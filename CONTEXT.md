@@ -236,9 +236,9 @@ _Avoid_: Folga compensatória
 Serviço regular que compõe a carga horária mensal.
 _Avoid_: Escala normal
 
-**Escala extra**:
+**Escala extraordinária**:
 Serviço além da ordinária, **remunerado** ou **não remunerado**, com vagas e candidaturas.
-_Avoid_: Hora extra (como nome da escala)
+_Avoid_: Escala extra, Hora extra (como nome da escala)
 
 **Conta para a carga**:
 Se as horas de um serviço extra entram no saldo.
@@ -338,7 +338,7 @@ _Avoid_: Cancelamento da escala
 
 **Escala de emergência**:
 Escala gerada de um modelo pronto que vale durante a baixa do ciclo.
-_Avoid_: Escala extra, plano de chamada
+_Avoid_: Escala extraordinária, plano de chamada
 
 **Convocação**:
 Chamada urgente dos militares para a escala de emergência, com "ciente" e "me apresentei".

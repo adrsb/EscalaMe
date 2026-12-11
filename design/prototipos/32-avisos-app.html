@@ -506,7 +506,7 @@ const AGORA='22:23';
 const CAN=[['app','App','sino'],['mail','E-mail','mail'],['cal','Calendário','escala']];
 const AVT=[['mud','Mudança num plantão seu','troca',{app:2,mail:1,cal:1}],['conv','Convocação do sobreaviso','alerta',{app:2,mail:0,cal:-1}],['div','Escala divulgada','escala',{app:1,mail:1,cal:1}],
  ['prev','Prévia para confirmar','check',{app:1,mail:1,cal:-1}],['vesp','Lembrete na véspera, 20:00','relogio',{app:1,mail:0,cal:-1}],['perm','Permuta proposta a você','troca',{app:1,mail:0,cal:-1}],
- ['extra','Vaga de escala extra','mais',{app:1,mail:0,cal:-1}],['imp','Resposta do seu impedimento','doc',{app:1,mail:1,cal:-1}]];
+ ['extra','Vaga de escala extraordinária','mais',{app:1,mail:0,cal:-1}],['imp','Resposta do seu impedimento','doc',{app:1,mail:1,cal:-1}]];
 const SEMANA=[['Qua',1,4],['Qui',0,0],['Sex',2,7],['Sáb',0,0],['Dom',1,15],['Seg',1,3],['Ter',0,0]];
 function novoEstado(){return {av:Object.fromEntries(AVT.map(a=>[a[0],{...a[3]}])),sil:'22-06',inst:false,calOk:true}}
 let E=novoEstado(),snap=null;

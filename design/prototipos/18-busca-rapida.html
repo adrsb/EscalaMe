@@ -561,7 +561,7 @@ const VERB=[['af','Afastar','afast',['afastar','afastamento','licenca','ferias',
  ['cc','Mudar de ciclo','ciclo',['mudar','ciclo','mover','transferir']],['cv','Convocar do sobreaviso','alerta',['convocar','sobreaviso','chamar']]];
 const ACOES=[['gerar','Gerar escala do ciclo 2','escala',['gerar','escala','ciclo','2','proximo'],'16 a 31/12 · prazo em 4 dias'],['div','Divulgar escala do ciclo 1','check',['divulgar','publicar','escala','ciclo','1'],'já divulgada em 28/11'],
  ['msg','Enviar mensagem do plantão','wa',['mensagem','whatsapp','grupo','enviar','plantao'],'amanhã · 18 de 24 viram a última'],['pdf','Exportar escala em PDF','doc',['exportar','pdf','imprimir','escala'],'ciclo 1 · 01 a 15/12'],
- ['extra','Abrir vaga de escala extra','mais',['extra','vaga','abrir','escala'],'militares recebem o aviso']];
+ ['extra','Abrir vaga de escala extraordinária','mais',['extra','vaga','abrir','escala'],'militares recebem o aviso']];
 const TELAS=[['painel','Painel','painel'],['esc','Escala do ciclo','escala'],['mil','Militares','militares'],['set','Setores','setores'],['afs','Afastamentos','afast'],['his','Histórico','hist'],['pen','Pendências','alerta'],['fer','Feriados','escala'],['cfg','Configurações','config']];
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const pal=s=>norm(s).split(/[^a-z0-9/]+/).filter(Boolean);

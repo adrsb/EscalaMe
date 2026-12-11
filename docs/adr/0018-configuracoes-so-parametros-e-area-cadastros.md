@@ -11,8 +11,11 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 | Regra fixa do sistema, que ninguém muda (ex.: CID nunca guardado, exportação sempre com nome trocado por código, prefixo tipo + 3 dígitos) | Não aparece como ajuste; fica nas ADRs e, quando ajuda, como nota no lugar onde se usa |
 
 ## Decisão
-**Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Escala" (Configurações › Escala), que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
-1. **Escala**, na ordem de dependência (o que alimenta o gráfico da divisão do mês vem antes dele; descanso e dobras logo depois dos ciclos; Adrian, 11/12):
+**Configurações** tem 10 páginas, só com parâmetros. As cinco primeiras formam o grupo **Escalas**, uma aba por tipo de escala e uma aba Geral para o que vale para todos (Adrian, 11/12, "pode aplicar"; antes era uma página só, "Escala"). As outras cinco ficam no grupo Funcionamento.
+
+**Escalas**
+1. **Geral:** limites (descanso mínimo, dobra, triplica, descanso após noturno, qualificação vencida, faixa de horas, meta geral, composição mínima: cada um não checa, alerta ou bloqueia); virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real); banco de horas; feriados (carga e rodízio padrão); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
+2. **Ordinária** (operacional), na ordem de dependência (o que alimenta o gráfico da divisão do mês vem antes dele):
    - **Horas do mês:** campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional) e, logo abaixo, a régua de horas em destaque, com frase-resumo, faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta geral e da meta condutor; atualiza enquanto se digita;
    - **Regime:** um cartão "Plantão e regime" e um cartão "Distribuição" (Adrian, 11/12, "recomendado").
      - A duração vem primeiro e filtra os regimes: 24h → 24x48, 24x72, 24x96; 12h → 12x36, 12x24x12x72, 12x12x12x72. Ao trocar a duração, o regime passa ao padrão da nova duração, com aviso.
@@ -23,14 +26,23 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
      - Com mais de 1 ciclo, o regime padrão fica apagado, com a nota de que a alocação é feita dentro de cada ciclo.
      - Distribuição: dois cartões, Fixos ou Rotativos, e um exemplo de dois meses montado a partir dos ajustes. Nos rotativos, o dia de fim de semana que muda fica marcado.
    - **Ciclos:** equilíbrio entre ciclos, divisão do mês (quantidade de ciclos e o gráfico, por último) e ciclos dos condutores com adicional (quando ligado; acompanham a divisão do mês com teto de 4, sem campo próprio, numa linha dentro do quadro da divisão; ADR 0019). O gráfico da divisão mostra, abaixo dos ciclos de todos, a faixa "Condutor optante" com os ciclos próprios do condutor;
-   - **Descanso e dobras:** limites (descanso mínimo, dobra, triplica, descanso após noturno, qualificação vencida, faixa de horas, meta geral, composição mínima: cada um não checa, alerta ou bloqueia), dobras a pedido e virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real);
-   - banco de horas; expediente (módulo); feriados (carga e rodízio padrão); sobreaviso (módulo, % e de que ciclo sai); escala extra (módulo; se a remunerada e a não remunerada contam na faixa); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
-   Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura toda, um embaixo do outro; dentro do quadro, os campos continuam em colunas.
-2. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
-3. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
-4. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
-5. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
-6. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
+   - **Dobras a pedido:** dobra ou triplica a pedido, com folga equivalente.
+3. **Extraordinária** (módulo; o termo "escala extra" passou a "escala extraordinária"):
+   - se a remunerada e a não remunerada contam na faixa do mês (padrão: nenhuma conta; o escalante muda em cada plantão);
+   - limite de horas extras por militar no mês (padrão 48h, somando as duas; acima disso a inscrição é bloqueada);
+   - distribuição das vagas por critérios ordenáveis (padrão: menos horas extras no mês, antiguidade, rodízio entre os inscritos);
+   - prazos: inscrição até 48h antes e desistência até 24h antes do plantão (depois disso, só com substituto).
+4. **Administrativa** (módulo Expediente): dias e horário (padrão: segunda a sexta, 08:00–14:00), fim do expediente no ponto facultativo de meio dia (padrão 11:00; o operacional segue 24h), cota operacional (padrão: 2 plantões de 24h por mês) e folga depois do plantão.
+5. **Sobreaviso** (módulo): fração das horas que conta (o acionado conta inteiro), de qual ciclo sai (mesmo ciclo ou vizinhos) e tempo para responder ao acionamento (padrão 30 min; sem resposta, o app chama o próximo).
+
+Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura toda, um embaixo do outro; dentro do quadro, os campos continuam em colunas.
+
+**Funcionamento**
+6. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
+7. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
+8. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
+9. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
+10. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
 
 **Cadastros** é uma área nova do menu, entre Efetivo e Relatórios. Tem 9 abas, cada uma com "+ Novo", painel lateral e desativar em vez de apagar; as mudanças valem na hora:
 - Estrutura: órgãos (administrador geral), unidades, subunidades e seções, setores.
