@@ -85,6 +85,7 @@ html.em .nvs{display:none}
 .vc small{color:var(--suave);font-size:12.5px}.vc.on small{color:var(--brasa-t);font-weight:600}
 .ln.vir{border-bottom:0;padding-bottom:6px}
 @media(max-width:600px){.vcs{grid-template-columns:1fr}.vlb .mn span{display:none}.vlb .mn::before{content:'0h'}}
+.fx2{font:700 18px var(--m);color:var(--tinta);min-width:40px;text-align:center}
 .sg2{display:flex;gap:4px;margin-left:auto;align-items:center}.sg2>small{color:var(--suave);font-size:11.5px;margin-right:2px}
 .gnt>em{position:relative;min-height:16px;line-height:12px}.gnt>em.fs::after,.gnt>em.fe::after{content:'';position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:color-mix(in srgb,var(--tinta) 35%,transparent)}.gnt>em.fe::after{background:var(--brasa)}.gnt>em.fe{color:var(--brasa-t)}
 .lg2 i.gw,.lg2 i.gfe{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--tinta) 35%,transparent)}.lg2 i.gfe{background:var(--brasa)}
@@ -240,7 +241,7 @@ const SECS=[['turnos','Escala','Horas do mês, ciclos e regime, descanso, banco 
  ['estrutura','Estrutura','Unidades, subunidades, seções e setores de serviço.','cad'],['guarnicoes','Guarnições','As vagas de cada setor, na ordem do documento.','cad'],['viaturas','Viaturas','A frota da unidade e os tipos de viatura e de setor.','cad'],['funcoes','Funções','As funções das guarnições e o que cada uma exige.','cad'],['postos','Postos e quadros','Postos, graduações e quadros da corporação.','cad'],['qualificacoes','Qualificações','O que habilita o militar a exercer cada função.','cad'],['afastamentos','Afastamentos e motivos','Tipos de afastamento e motivos de alteração.','cad'],['calendario','Calendário','Feriados, datas da corporação, recessos e operações.','cad'],['perfis','Perfis de acesso','Cada perfil, o que ele pode e quem o tem.','cad']];
 const ALIAS={jornada:['turnos','horas'],organizacao:['estrutura',''],corporacao:['estrutura',''],unidade:['estrutura',''],organograma:['estrutura',''],setores:['estrutura',''],frota:['viaturas',''],listas:['postos',''],militares:['postos',''],feriados:['calendario',''],acessos:['perfis',''],ciclos:['turnos','ciclos'],expediente:['turnos','expediente'],implantacao:['turnos',''],regras:['turnos','descanso'],escala:['turnos','horas'],ausencias:['pedidos',''],documentos:['avisos','documento'],dados:['acesso','privacidade']};
 const PAD={nome:'1º Grupamento de Bombeiro Militar',sigla:'1º GBM',sup:'CBMAP · Comando Operacional',mun:'Macapá · Centro',
- cic:2,dif:1,reg:'24x96',ini:'08:00',dur:'24',fmin:144,fmeta:156,fmax:160,meta:true,m_cond:true,cmax:180,ccic:4,vira:'inicio',
+ cic:2,dif:1,reg:'24x96',ini:'08:00',dur:'24',fmin:144,fmeta:156,fmax:160,meta:true,m_cond:true,cmax:180,vira:'inicio',
  dist:'fixa',fds:false,rset:false,flex:false,
  prev:7,resp:48,lemb:12,pzpref:15,
  bh:false,bhlim:40,bhpz:3,sob:0,pzperm:24,apoioh:true,sobc:'mesmo',extr:false,extn:true,
@@ -383,8 +384,8 @@ const S={
   const lgd=`<div class="lg2 lgm"><span><i class="gs"></i>24h de serviço</span><span><i class="gm"></i>12h de serviço</span><span><i class="gf"></i>folga</span><span><i class="gw"></i>fim de semana</span>${!sim&&[...Array(TT)].some((_,d)=>fer(d+1))?'<span><i class="gfe"></i>feriado</span>':''}</div>`;
   const conta=M=>`${Math.floor(M)} plantões de 24h${M%1?' e 1 de 12h':''}`;
   const mes=`<div class="gms">${mesb(c,M)}</div>${lgd}<p class="gcl">Cada militar fecha a meta de <b>${E.v.fmeta}h</b> (${conta(M)}) dentro do seu ciclo. Quando o mês não divide por igual, ciclos vizinhos dividem dias, e nesses dias trabalham militares dos dois.</p>`;
-  const MC=E.v.cmax/24,cc=E.v.ccic;
-  const cond=g('Ciclos dos condutores',ln('ccic','Ciclos no mês','só de quem optou pelo adicional; com cangas próprias',num('ccic','',1,4))+`<div class="gms">${mesb(cc,MC)}</div>${lgd}<p class="gcl">O condutor com adicional vai até <b>${E.v.cmax}h</b> (${conta(MC)}) num ciclo próprio, separado dos demais. Quem não opta segue os ciclos de todos, sem o adicional.</p>`,'lg','o condutor escolhe a cada mês');
+  const MC=E.v.cmax/24,cc=Math.min(E.v.cic,4);
+  const cond=g('Ciclos dos condutores',`<div class="ln" id="k-ccic"><div class="lt"><b>Ciclos do condutor optante</b><small>acompanham a divisão do mês, até 4${E.v.cic>4?`: com ${E.v.cic} ciclos na divisão, os condutores ficam com 4`:''}; cangas próprias</small></div><div class="lc"><span class="fx2">${cc}</span>${E.v.cic>4?'<span class="tag br">limite</span>':''}</div></div>`+`<div class="gms">${mesb(cc,MC)}</div>${lgd}<p class="gcl">O condutor com adicional vai até <b>${E.v.cmax}h</b> (${conta(MC)}) num ciclo próprio, separado dos demais. Quem não opta segue os ciclos de todos, sem o adicional.</p>`,'lg','o condutor escolhe a cada mês');
   const blocos=E.v.reg.split('x').map(Number),tot=blocos.reduce((a,b)=>a+b,0);
   const reg=`<div class="rgb">${blocos.map((h,i)=>`<span class="${i%2?'fo':'se'}" style="flex:${h}">${h}h ${i%2?'folga':'serviço'}</span>`).join('')}</div>`;
   const fdj=d=>[2,3,9,10,16].includes(d);/* jan/2027 */

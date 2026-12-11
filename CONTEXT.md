@@ -254,7 +254,7 @@ Alvo de horas do mês, o mesmo para todo militar do operacional (padrão 156h, 6
 _Avoid_: Faixa da função, meta da função
 
 **Condutor com adicional**:
-Condutor que optou pela meta condutor (padrão 180h no mês, 7,5 dias) e recebe a mais por isso; tem ciclos (até 4) e cangas próprios, separados dos demais militares.
+Condutor que optou pela meta condutor (padrão 180h no mês, 7,5 dias) e recebe a mais por isso; tem ciclos próprios, que acompanham a divisão do mês com teto de 4, e cangas próprias, separados dos demais militares.
 _Avoid_: Condutor extra, motorista
 
 **Saldo**:
