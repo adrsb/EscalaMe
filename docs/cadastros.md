@@ -2,6 +2,10 @@
 
 Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão da corporação, pode ser mudado pelo escalante a qualquer momento com "vale a partir de" (sempre o dia 1º de um mês, para todos os ciclos do mês serem iguais; acessos, avisos e identificação valem na hora) e fica no histórico (ADR 0009). Regras gerais (ver ADR 0002): nada é apagado, só arquivado; todo cadastro guarda vigência (válido de / até) e histórico de alterações; campos com lista controlada são preferidos a texto livre, porque os dados serão usados em análise. `*` = obrigatório.
 
+## Corporação (estrutura base, 11/12/2026, ADR 0012)
+
+A estrutura oficial do CBMAP vem pré-carregada de `docs/dados/corporacao-cbmap.json`: Comandante-Geral, 7 categorias, 38 órgãos com divisões e o efetivo fixado (LC 180/2026). Campos de cada órgão: sigla*, nome*, categoria*, divisões, tem escala (sim/não), município e localidade (para os GBMs), vigência. COBOM, CSAU e 1º a 11º GBM vêm com "tem escala" e viram Unidades prontas. Só o administrador geral altera a estrutura; cada alteração fica no histórico. Subunidades, setores, guarnições e funções de cada unidade continuam com o escalante (seção Unidade).
+
 ## Unidade (fechado em 2026-12-01)
 
 O administrador geral só cria a unidade (nome, sigla, nível, unidade superior e o primeiro escalante). Todo o resto, inclusive a identificação completa, o organograma e os parâmetros, é preenchido e modificado pelo escalante, a quem cabe a execução e o gerenciamento do serviço (04/12/2026).

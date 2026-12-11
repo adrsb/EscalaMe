@@ -4,6 +4,12 @@ Escala de serviço dos militares do Corpo de Bombeiros Militar, organizada em to
 
 ## Organização e pessoas
 
+**Corporação**:
+A instituição inteira (CBMAP), com a estrutura oficial pré-carregada: categorias e órgãos definidos em lei. Só o administrador geral a altera.
+
+**Órgão**:
+Peça da estrutura da corporação (ex.: DAG, COBOM, 1º GBM). O órgão que tem escala de serviço é uma Unidade.
+
 **Unidade**:
 Organização bombeiro militar com escala, parâmetros e gestão próprios (ex.: 6º GBM).
 _Avoid_: Quartel, OBM, setor

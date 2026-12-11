@@ -1,0 +1,372 @@
+{
+ "corporacao": {
+  "sigla": "CBMAP",
+  "nome": "Corpo de Bombeiros Militar do Amapá",
+  "base_legal": "Lei Complementar nº 180, de 06/01/2026 (arts. 14 e 15); estrutura publicada no portal oficial",
+  "fonte": "https://bombeiros.portal.ap.gov.br/pagina/institucional/organizacao",
+  "efetivo_fixado": {
+   "oficiais_estado_maior": 301,
+   "especialistas": 186,
+   "saude": 94,
+   "pracas": 1690
+  }
+ },
+ "categorias": [
+  {
+   "nome": "Direção-Geral",
+   "orgaos": [
+    {
+     "sigla": "GCG",
+     "nome": "Gabinete do Comandante-Geral",
+     "divisoes": [
+      "Chefia de Gabinete",
+      "Ajudância",
+      "Divisão de Relações Institucionais e Cooperação",
+      "Divisão de Representação e Assessoria Parlamentar"
+     ]
+    },
+    {
+     "sigla": "GSCG",
+     "nome": "Gabinete do Subcomandante-Geral",
+     "divisoes": [
+      "Chefia de Gabinete",
+      "Ajudância"
+     ]
+    },
+    {
+     "sigla": "CDO",
+     "nome": "Comitê de Desenvolvimento Organizacional",
+     "divisoes": [
+      "Divisão de Planejamento e Execução Estratégica",
+      "Divisão de Monitoramento e Aprimoramento de Processos",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "COP",
+     "nome": "Comando Operacional",
+     "divisoes": [
+      "Divisão de Estudo, Normatização e Fiscalização Operacional",
+      "Divisão de Planejamento e Controle Estratégico",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "FREBOM",
+     "nome": "Fundo de Reequipamento do Corpo de Bombeiros",
+     "divisoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Direção Setorial",
+   "orgaos": [
+    {
+     "sigla": "DAG",
+     "nome": "Diretoria de Administração Geral",
+     "divisoes": [
+      "Divisão de Planejamento e Estratégia de Compras",
+      "Divisão de Procedimentos de Aquisição",
+      "Divisão de Contratos e Convênios",
+      "Divisão de Fiscalização e Acompanhamento",
+      "Divisão de Gestão Orçamentária e Financeira",
+      "Divisão de Prestação de Contas e Controle Interno",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "DEPEX",
+     "nome": "Diretoria de Ensino, Pesquisa e Extensão",
+     "divisoes": [
+      "Divisão de Ensino",
+      "Divisão de Pesquisa Científica e Extensão",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "DOP",
+     "nome": "Diretoria de Operações",
+     "divisoes": [
+      "Divisão de Planejamento e Controle Operacional",
+      "Divisão de Logística Operacional",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "DRH",
+     "nome": "Diretoria de Recursos Humanos",
+     "divisoes": [
+      "Divisão de Gestão de Pessoal da Ativa",
+      "Divisão de Inativos e Pensionistas",
+      "Divisão Financeira de Pessoal",
+      "Divisão de Análise de Processos",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "DISCIP",
+     "nome": "Diretoria de Segurança Contra Incêndio e Pânico",
+     "divisoes": [
+      "Divisão de Análise de Projetos",
+      "Divisão de Fiscalização e Vistoria",
+      "Divisão de Normatização e Controle",
+      "Divisão de Perícia de Incêndio",
+      "Secretaria Administrativa"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Assessoramento",
+   "orgaos": [
+    {
+     "sigla": "ACI",
+     "nome": "Assessoria de Controle Interno",
+     "divisoes": [
+      "Divisão de Auditoria e Controle Interno",
+      "Divisão de Análise e Fiscalização de Processos",
+      "Ouvidoria",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "ASSEJUR",
+     "nome": "Assistência Jurídica",
+     "divisoes": []
+    },
+    {
+     "sigla": "ASTEC",
+     "nome": "Assessoria Técnica",
+     "divisoes": []
+    },
+    {
+     "sigla": "",
+     "nome": "Comissões",
+     "divisoes": []
+    },
+    {
+     "sigla": "",
+     "nome": "Conselhos",
+     "divisoes": []
+    }
+   ]
+  },
+  {
+   "nome": "Apoio",
+   "orgaos": [
+    {
+     "sigla": "ABM",
+     "nome": "Academia Bombeiro Militar",
+     "divisoes": [
+      "Escola de Formação de Oficiais Bombeiro Militar",
+      "Escola de Formação de Praças Bombeiro Militar",
+      "Escola de Especialização Bombeiro Militar",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "CECOMS",
+     "nome": "Centro de Comunicação Social",
+     "divisoes": [
+      "Divisão de Relações Públicas",
+      "Divisão de Produção de Comunicação Institucional",
+      "Divisão de Cerimônia e Eventos",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "CLOG",
+     "nome": "Centro de Logística",
+     "divisoes": [
+      "Divisão de Almoxarifado",
+      "Divisão de Patrimônio",
+      "Divisão de Gestão de Frota e Equipamentos",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "COBOM",
+     "nome": "Centro de Operações Bombeiro Militar",
+     "divisoes": [
+      "Divisão de Operações",
+      "Divisão de Comunicação Operacional",
+      "Secretaria Administrativa"
+     ],
+     "escala": true
+    },
+    {
+     "sigla": "CETI",
+     "nome": "Centro de Tecnologia da Informação",
+     "divisoes": [
+      "Divisão de Sistemas",
+      "Divisão de Infraestrutura",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "CSAU",
+     "nome": "Centro de Saúde",
+     "divisoes": [
+      "Divisão de Perícias e Inspeções Médicas",
+      "Divisão de Atendimento Pré-Hospitalar",
+      "Divisão de Policlínica",
+      "Secretaria Administrativa"
+     ],
+     "escala": true
+    },
+    {
+     "sigla": "CEFID",
+     "nome": "Centro de Capacitação Física e Desporto",
+     "divisoes": [
+      "Divisão de Desenvolvimento Físico-Militar",
+      "Divisão de Desporto",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "CPRP",
+     "nome": "Coordenadoria de Programas e Projetos",
+     "divisoes": [
+      "Divisão de Desenvolvimento de Projetos",
+      "Divisão de Transferências Fundo a Fundo",
+      "Divisão de Transferências Discricionárias e Parcerias",
+      "Divisão de Engenharia e Arquitetura",
+      "Secretaria Administrativa"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Execução",
+   "orgaos": [
+    {
+     "sigla": "1º GBM",
+     "nome": "1º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Macapá",
+     "local": "Centro"
+    },
+    {
+     "sigla": "2º GBM",
+     "nome": "2º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Macapá",
+     "local": "Norte"
+    },
+    {
+     "sigla": "3º GBM",
+     "nome": "3º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Macapá",
+     "local": "Oeste"
+    },
+    {
+     "sigla": "4º GBM",
+     "nome": "4º Grupamento de Bombeiro Militar – Grupamento Marítimo Fluvial (GMAF)",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Macapá",
+     "local": "Fazendinha"
+    },
+    {
+     "sigla": "5º GBM",
+     "nome": "5º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Santana",
+     "local": ""
+    },
+    {
+     "sigla": "6º GBM",
+     "nome": "6º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Laranjal do Jari",
+     "local": ""
+    },
+    {
+     "sigla": "7º GBM",
+     "nome": "7º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Oiapoque",
+     "local": ""
+    },
+    {
+     "sigla": "8º GBM",
+     "nome": "8º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Vitória do Jari",
+     "local": ""
+    },
+    {
+     "sigla": "9º GBM",
+     "nome": "9º Grupamento de Bombeiro Militar – Grupamento de Proteção Ambiental e Combate a Incêndio Florestal (GPCIF)",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Porto Grande",
+     "local": ""
+    },
+    {
+     "sigla": "10º GBM",
+     "nome": "10º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Macapá",
+     "local": "Macapaba"
+    },
+    {
+     "sigla": "11º GBM",
+     "nome": "11º Grupamento de Bombeiro Militar",
+     "divisoes": [],
+     "escala": true,
+     "municipio": "Tartarugalzinho",
+     "local": ""
+    }
+   ]
+  },
+  {
+   "nome": "Correição",
+   "orgaos": [
+    {
+     "sigla": "CORREG",
+     "nome": "Corregedoria-Geral",
+     "divisoes": [
+      "Divisão de Análise Técnico-Processual",
+      "Divisão de Sistematização e Controle",
+      "Divisão de Procedimentos Disciplinares e Polícia Judiciária",
+      "Secretaria Administrativa"
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Vinculados",
+   "orgaos": [
+    {
+     "sigla": "CPS",
+     "nome": "Coordenadoria de Integração Comunitária e Projetos Sociais",
+     "divisoes": [
+      "Divisão de Cultura, Educação e Desporto",
+      "Divisão de Planejamento e Captação de Parcerias",
+      "Secretaria Administrativa"
+     ]
+    },
+    {
+     "sigla": "EEGC",
+     "nome": "Escolas Estaduais de Gestão Compartilhada",
+     "divisoes": []
+    },
+    {
+     "sigla": "GDEC",
+     "nome": "Gabinete de Proteção e Defesa Civil do Estado do Amapá",
+     "divisoes": []
+    }
+   ]
+  }
+ ]
+}
