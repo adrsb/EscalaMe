@@ -4,7 +4,7 @@ Especificação dos cadastros, definida com Adrian. Todo parâmetro tem padrão 
 
 ## Corporação (estrutura base, 11/12/2026, ADR 0012)
 
-A estrutura oficial do CBMAP vem pré-carregada de `docs/dados/corporacao-cbmap.json`: Comandante-Geral, 7 categorias, 38 órgãos com divisões e o efetivo fixado (LC 180/2026). Campos de cada órgão: sigla*, nome*, categoria*, divisões, tem escala (sim/não), município e localidade (para os GBMs), vigência. COBOM, CSAU e 1º a 11º GBM vêm com "tem escala" e viram Unidades prontas. Só o administrador geral altera a estrutura; cada alteração fica no histórico. Subunidades, setores, guarnições e funções de cada unidade continuam com o escalante (seção Unidade).
+A estrutura oficial do CBMAP vem pré-carregada de `docs/dados/corporacao-cbmap.json`: Comandante-Geral, 7 categorias, 38 órgãos com divisões e o efetivo fixado (LC 180/2026). Campos de cada órgão: sigla*, nome*, categoria*, divisões, tem escala (sim/não), município e localidade (para os GBMs), vigência. COBOM, CSAU e 1º a 11º GBM vêm com "tem escala" e viram Unidades prontas; os GBMs têm superior = COP (Comando Operacional). Só o administrador geral altera a estrutura; cada alteração fica no histórico. Subunidades, setores, guarnições e funções de cada unidade continuam com o escalante (seção Unidade).
 
 ## Unidade (fechado em 2026-12-01)
 

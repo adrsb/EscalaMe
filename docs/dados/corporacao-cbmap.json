@@ -245,7 +245,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Macapá",
-     "local": "Centro"
+     "local": "Centro",
+     "superior": "COP"
     },
     {
      "sigla": "2º GBM",
@@ -253,7 +254,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Macapá",
-     "local": "Norte"
+     "local": "Norte",
+     "superior": "COP"
     },
     {
      "sigla": "3º GBM",
@@ -261,7 +263,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Macapá",
-     "local": "Oeste"
+     "local": "Oeste",
+     "superior": "COP"
     },
     {
      "sigla": "4º GBM",
@@ -269,7 +272,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Macapá",
-     "local": "Fazendinha"
+     "local": "Fazendinha",
+     "superior": "COP"
     },
     {
      "sigla": "5º GBM",
@@ -277,7 +281,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Santana",
-     "local": ""
+     "local": "",
+     "superior": "COP"
     },
     {
      "sigla": "6º GBM",
@@ -285,7 +290,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Laranjal do Jari",
-     "local": ""
+     "local": "",
+     "superior": "COP"
     },
     {
      "sigla": "7º GBM",
@@ -293,7 +299,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Oiapoque",
-     "local": ""
+     "local": "",
+     "superior": "COP"
     },
     {
      "sigla": "8º GBM",
@@ -301,7 +308,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Vitória do Jari",
-     "local": ""
+     "local": "",
+     "superior": "COP"
     },
     {
      "sigla": "9º GBM",
@@ -309,7 +317,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Porto Grande",
-     "local": ""
+     "local": "",
+     "superior": "COP"
     },
     {
      "sigla": "10º GBM",
@@ -317,7 +326,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Macapá",
-     "local": "Macapaba"
+     "local": "Macapaba",
+     "superior": "COP"
     },
     {
      "sigla": "11º GBM",
@@ -325,7 +335,8 @@
      "divisoes": [],
      "escala": true,
      "municipio": "Tartarugalzinho",
-     "local": ""
+     "local": "",
+     "superior": "COP"
     }
    ]
   },

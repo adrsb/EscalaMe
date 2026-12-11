@@ -11,6 +11,12 @@ O app nasceu genérico (qualquer corporação, unidades criadas uma a uma). Adri
 - A estrutura da corporação fica em Configurações › Corporação. Só o administrador geral altera (criar, extinguir, renomear ou marcar "tem escala"), porque mudanças vêm de lei ou ato do Comando; tudo fica no histórico com vigência.
 - O que existe dentro de cada unidade (subunidades, setores de serviço, guarnições e funções) continua sendo montado pelo escalante em Configurações › Unidade, como já decidido.
 
+## Respostas de Adrian (11/12/2026, "recomendado")
+- COBOM e CSAU têm escala no app (funcionam 24h).
+- Os 11 GBMs ficam subordinados ao Comando Operacional (COP) na árvore, para o COP ver todos juntos nos relatórios.
+- Macapaba (10º GBM) e Fazendinha (4º GBM) são localidades do município de Macapá.
+- Só esses 13 órgãos têm escala; outro órgão pode ser marcado depois pelo administrador geral.
+
 ## Consequências
 - O cadastro de Unidade deixa de começar do zero: o administrador geral só indica o primeiro escalante de cada unidade com escala.
 - Relatórios e dados de gestão podem agregar por categoria e por órgão da estrutura oficial.
