@@ -1,6 +1,6 @@
 # 0015 · Área Organização para consultar; Configurações só com cadastros
 
-Data: 2026-12-11 · Status: aceita (Adrian: "há dados administrativos e gerenciais que não devem aparecer em configurações... quero apenas o CRUD de cada categoria"; respostas recomendadas)
+Data: 2026-12-11 · Status: substituída pela ADR 0017 (Configurações em 7 páginas) · antes: aceita (Adrian: "há dados administrativos e gerenciais que não devem aparecer em configurações... quero apenas o CRUD de cada categoria"; respostas recomendadas)
 
 ## Decisão
 - O menu do escalante ganha a área **Organização** (8 áreas: Início, Escala, Quarto de hora, Pedidos, Efetivo, Organização, Relatórios, Configurações). Ela é só para consultar e acompanhar (tela 48):

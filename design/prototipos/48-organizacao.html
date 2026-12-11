@@ -1,8 +1,8 @@
-<title>EscalaMe Organização</title>
+<title>EscalaMe Unidade e organograma</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-/* tela 48, área Organização (escalante, comando, administrador geral; militar vê só a ficha da unidade)
+/* tela 48, Relatórios › Unidade e organograma (escalante, comando, administrador geral; militar vê só a ficha da unidade)
    IDEA consultar a estrutura e a saúde de cada unidade; nada aqui se configura (o cadastro fica em Configurações)
    LAYOUT história do topo, ficha da unidade (indicadores, efetivo x mínimo, comando, viaturas, guarnições do dia), estrutura da unidade, corporação */
 .cfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start}
@@ -91,7 +91,7 @@ const g=(t,corpo,cls='',sub='')=>`<section class="gp ${cls}"><h3>${t}${sub?`<sma
 function cfg(){if(window.parent!==window)try{parent.postMessage({emCfg:'organizacao'},'*');return}catch(e){}location.href='47.html#organizacao'}
 function marca(q){q=(q||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();document.querySelectorAll('.og').forEach(o=>{const t=o.textContent.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();o.classList.toggle('hit',!!q&&t.includes(q));o.classList.toggle('dim',!!q&&!t.includes(q));if(q&&t.includes(q)&&o.tagName==='DETAILS')o.open=true})}
 document.addEventListener('input',e=>{if(e.target.id==='oq')marca(e.target.value)});
-boot({titulo:'Organização',nav:5,tab:0,
+boot({titulo:'Unidade e organograma',nav:5,tab:0,
  novo:()=>({}),
  tela(){const mil=location.hash==='#militar',C=CORP,K=C.categorias,esc=K.flatMap(c=>c.orgaos.filter(o=>o.escala)),ef=C.corporacao.efetivo_fixado,EFX=[['Oficiais do Estado-Maior',ef.oficiais_estado_maior],['Especialistas',ef.especialistas],['Saúde',ef.saude],['Praças',ef.pracas]],eft=EFX.reduce((a,x)=>a+x[1],0),tot=K.reduce((a,c)=>a+c.orgaos.length,0);
   const falta=EF.filter(([,a,m])=>a<m);

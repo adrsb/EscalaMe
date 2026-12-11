@@ -1,6 +1,6 @@
 # 0016 · Configurações só com regras e listas de opções
 
-Data: 2026-12-11 · Status: aceita (Adrian: "quero realmente apenas configurações por categoria e separado"; recomendação aceita)
+Data: 2026-12-11 · Status: substituída pela ADR 0017 (Configurações em 7 páginas) · antes: aceita (Adrian: "quero realmente apenas configurações por categoria e separado"; recomendação aceita)
 
 ## Regra
 - **Configurações** guarda regras e listas de opções, ou seja, como o app funciona.

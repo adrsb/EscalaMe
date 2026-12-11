@@ -1,6 +1,6 @@
 # 0014 · Configurações por assunto, com a camada da corporação dentro de cada aba
 
-Data: 2026-12-11 · Status: aceita (Adrian: "analise todas as configurações. reavalie e implante a melhor separação possível"; respostas recomendadas)
+Data: 2026-12-11 · Status: substituída pela ADR 0017 (Configurações em 7 páginas) · antes: aceita (Adrian: "analise todas as configurações. reavalie e implante a melhor separação possível"; respostas recomendadas)
 
 ## Contexto
 A aba Corporação juntava assuntos diferentes (calendário, catálogos do militar, acesso, privacidade, documento) só porque quem configura é o administrador geral. Adrian quer cada assunto num lugar só.
