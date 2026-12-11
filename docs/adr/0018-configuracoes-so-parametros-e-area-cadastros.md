@@ -11,20 +11,23 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 | Regra fixa do sistema, que ninguém muda (ex.: CID nunca guardado, exportação sempre com nome trocado por código, prefixo tipo + 3 dígitos) | Não aparece como ajuste; fica nas ADRs e, quando ajuda, como nota no lugar onde se usa |
 
 ## Decisão
-**Configurações** tem 7 páginas, só com parâmetros:
-1. **Turnos e ciclos:** ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim; Adrian, 11/12), ciclos dos condutores com adicional (módulo, 1 a 4; ADR 0019), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos, expediente (módulo), carga dos feriados e rodízio padrão nos feriados.
-2. **Jornada e descanso:**
+**Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Jornada e ciclos", que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
+1. **Jornada e ciclos**, nesta ordem:
    - horas do mês (mínimo, meta e máximo), máximo do condutor com adicional e alerta acima da meta;
+   - ciclos e regime: ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos;
+   - condutores com adicional (módulo; 1 a 4 ciclos próprios; ADR 0019);
    - descanso e limites;
    - banco de horas;
+   - expediente (módulo);
+   - feriados (carga e rodízio padrão);
    - sobreaviso (módulo, % e de que ciclo sai);
    - escala extra (módulo; se a remunerada e a não remunerada contam na faixa);
    - militar de apoio (módulo; as horas contam na unidade de origem por padrão, confirmado por Adrian em 11/12).
-3. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
-4. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
-5. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
-6. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
-7. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
+2. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
+3. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
+4. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
+5. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
+6. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
 
 **Cadastros** é uma área nova do menu, entre Efetivo e Relatórios. Tem 9 abas, cada uma com "+ Novo", painel lateral e desativar em vez de apagar; as mudanças valem na hora:
 - Estrutura: órgãos (administrador geral), unidades, subunidades e seções, setores.
