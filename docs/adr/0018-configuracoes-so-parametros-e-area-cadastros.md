@@ -12,11 +12,11 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 
 ## Decisão
 **Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Escala" (Configurações › Escala), que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
-1. **Escala**, na ordem de dependência (o que alimenta o gráfico da divisão do mês vem antes dele; Adrian, 11/12):
+1. **Escala**, na ordem de dependência (o que alimenta o gráfico da divisão do mês vem antes dele; descanso e dobras logo depois dos ciclos; Adrian, 11/12):
    - **Horas do mês:** campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional) e, logo abaixo, a régua de horas em destaque, com frase-resumo, faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta geral e da meta condutor; atualiza enquanto se digita;
-   - **Descanso e dobras:** limites (descanso mínimo, dobra, triplica, descanso após noturno, qualificação vencida, faixa de horas, meta geral, composição mínima: cada um não checa, alerta ou bloqueia), dobras a pedido e virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real);
    - **Regime:** plantão (troca de serviço e duração), regime padrão (só com 1 ciclo) e distribuição (plantões fixos ou rotativos);
    - **Ciclos:** equilíbrio entre ciclos, divisão do mês (quantidade de ciclos e o gráfico, por último) e ciclos dos condutores com adicional (quando ligado; acompanham a divisão do mês com teto de 4, sem campo próprio; ADR 0019);
+   - **Descanso e dobras:** limites (descanso mínimo, dobra, triplica, descanso após noturno, qualificação vencida, faixa de horas, meta geral, composição mínima: cada um não checa, alerta ou bloqueia), dobras a pedido e virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real);
    - banco de horas; expediente (módulo); feriados (carga e rodízio padrão); sobreaviso (módulo, % e de que ciclo sai); escala extra (módulo; se a remunerada e a não remunerada contam na faixa); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
    Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura toda, um embaixo do outro; dentro do quadro, os campos continuam em colunas.
 2. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
