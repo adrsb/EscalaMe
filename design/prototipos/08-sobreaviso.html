@@ -46,10 +46,10 @@ boot({titulo:'Sobreaviso',nav:1,tab:1,
   ${cartao('Regras do sobreaviso',`<span class="r">Militares vêm do</span><div class="chps">${[['mes','mesmo ciclo'],['ant','ciclo anterior'],['seg','ciclo seguinte']].map(([k,t])=>bchip(t,'orig:'+k,E.orig===k)).join('')}</div>
    <span class="r">Quanto o sobreaviso conta nas horas</span><div class="chps">${[[0,'não conta'],[1/3,'1/3'],[1/2,'metade']].map(([v,t])=>bchip(t,'fr:'+v,fr===v)).join('')}</div>
    ${kv([['Por dia','1 a 2 militares'],['Duração','24h'],['Acionado','conta inteiro']])}
-   ${dep('<b>Depois:</b> mudar a regra vale a partir do próximo ciclo; o atual continua como foi gerado.')}`,.12)}
+   ${dep('<b>Depois:</b> mudar a regra vale a partir de 1º de janeiro, para todos os ciclos do mês; dezembro continua como foi gerado.')}`,.12)}
   </div>`},
  x(k,p){
-  if(k==='orig'){muda(()=>{E.orig=p},'Origem do sobreaviso alterada. Vale a partir do próximo ciclo.')}
+  if(k==='orig'){muda(()=>{E.orig=p},'Origem do sobreaviso alterada. Vale a partir de 1º de janeiro.')}
   if(k==='fr'){muda(()=>{E.fr=+p},'Fração do sobreaviso alterada.')}
   if(k==='dia'){E.sel=p;const a=E.ac[p],[i,d]=p.split('-'),n=M[+i][0];render();
    abreGav(`${cab(`${dd(d)}/12 · ${M[+i][1]}`,`${a?'Acionamento de':'Acionar'} ${sob(n)}`)}
