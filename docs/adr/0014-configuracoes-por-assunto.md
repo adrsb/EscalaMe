@@ -7,7 +7,7 @@ A aba Corporação juntava assuntos diferentes (calendário, catálogos do milit
 
 ## Decisão
 - Configurações separa por **assunto**, nunca por quem configura. São 15 abas em 4 grupos no submenu da barra lateral:
-  - **Estrutura:** Organização (corporação, unidades com escala, estrutura oficial, identificação e estrutura da unidade, setores e guarnições, tipos de setor), Militares (postos e graduações, quadros, antiguidade, funções e metas, qualificações, tipos de afastamento), Viaturas (frota, tipos de viatura, prefixo).
+  - **Estrutura:** Organização (só cadastros: órgãos, unidades, subunidades e seções, setores, guarnições, tipos de setor; a visão gerencial fica na área Organização, ADR 0015), Militares (postos e graduações, quadros, antiguidade, funções e metas, qualificações, tipos de afastamento), Viaturas (frota, tipos de viatura, prefixo).
   - **Escala:** Ciclos e regime (divisão do mês, regime, plantão, distribuição, prazos do ciclo com a linha do tempo), Jornada e horas (faixa, regras de jornada, banco de horas e sobreaviso), Gerador (o que vale primeiro, rodízios), Quarto de hora, Calendário (feriados, datas da corporação, recesso, operações), Expediente, Pedidos (preferências, impedimentos, permutas, escolha do recesso, motivos).
   - **Comunicação:** Documentos (modelo oficial, visto, número do serviço), Avisos (canais, mensagem do plantão e o seu modelo, silêncio).
   - **Sistema:** Acesso e segurança (perfis, quem tem, duas etapas, sessão, modo urgência, delegação, permissões avulsas), Dados e privacidade (guarda de atestados, sem CID, exportação pseudonimizada, indicadores), Implantação (pronto para usar, modelo, módulos, treino).

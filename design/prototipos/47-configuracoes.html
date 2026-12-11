@@ -222,6 +222,8 @@ const PAD={nome:'1º Grupamento de Bombeiro Militar',sigla:'1º GBM',sup:'CBMAP 
  ops:[{n:'Operação Verão',de:'2026-12-15',ate:'2027-02-28'},{n:'Operação Carnaval',de:'2027-02-12',ate:'2027-02-17'}],
  av:{mud:{app:true,mail:true,cal:true,wa:false},prev:{app:true,mail:true,cal:false,wa:true},div:{app:true,mail:true,cal:true,wa:true},ped:{app:true,mail:false,cal:false,wa:false}},impm:false,
  mod:'2c',demo:true,
+ uns:CORP.categorias.flatMap(c=>c.orgaos.filter(o=>o.escala)).map(o=>({s:o.sigla,n:o.nome,mun:o.municipio||'Macapá',loc:o.local||'',sup:o.superior||'Comando-Geral',at:true})),
+ ogs:CORP.categorias.flatMap(c=>c.orgaos.map(o=>({s:o.sigla||o.nome,n:o.nome,c:c.nome,e:!!o.escala,at:true}))),
  vis:'doc',nser:'ano',cp_ant:['Posto ou graduação','Data da promoção','Nº de classificação no curso de formação'],
  cp_lk:{reg:'l',troca:'l',faixa:'l',meta:'l',quarto:'l',prazos:'l',dist:'l',desc:'t',seg:'t',rec:'l'},
  cp_ferpre:true,cp_dt:[['02/07','Dia do Bombeiro']],
@@ -276,6 +278,7 @@ function salvar(){const ks=mud(),n=ks.length,m=ks.some(k=>!JA.test(k)),t=MES.fin
 /* arrastar: estrutura (mover nó) e listas ordenadas */
 function desc(a,b){let n=E.v.org.find(x=>x.id===b);while(n&&n.p){if(n.p===a)return true;n=E.v.org.find(x=>x.id===n.p)}return false}
 function alvoDg(el){const d=UI.dg;if(!d||!el.closest)return null;if(d.org!=null){const t=el.closest('[data-drop]');if(!t)return null;const id=+t.dataset.drop;return id===d.org||desc(d.org,id)?null:t}const t=el.closest('[data-ordp]');return t&&t.dataset.ordp===d.p?t:null}
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.oc){UI.oc=e.target.value;render()}});
 document.addEventListener('dragstart',e=>{const r=e.target.closest&&e.target.closest('[data-drag],[data-ordp]');if(!r)return;UI.dg=r.dataset.drag?{org:+r.dataset.drag}:{p:r.dataset.ordp,i:+r.dataset.ordi};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain','x')}catch(_){}r.classList.add('arr')});
 document.addEventListener('dragover',e=>{const t=alvoDg(e.target);document.querySelectorAll('.sobre').forEach(x=>x!==t&&x.classList.remove('sobre'));if(t){e.preventDefault();t.classList.add('sobre')}});
 document.addEventListener('dragend',()=>{document.querySelectorAll('.sobre,.arr').forEach(x=>x.classList.remove('sobre','arr'));UI.dg=null});
@@ -303,32 +306,12 @@ const sl=(p,o,c='w')=>`<select class="inp ${c}" data-p="${p}">${o.map(x=>`<optio
 const g=(t,corpo,cls='',sub='')=>`<section class="gp ${cls}"><h3>${t}${sub?`<small>${sub}</small>`:''}</h3>${corpo}</section>`;
 /* ---------- seções ---------- */
 const S={
- _cor:()=>{const C=CORP,K=C.categorias,tot=K.reduce((a,c)=>a+c.orgaos.length,0),ef=C.corporacao.efetivo_fixado,EF=[['Oficiais do Estado-Maior',ef.oficiais_estado_maior],['Especialistas',ef.especialistas],['Saúde',ef.saude],['Praças',ef.pracas]],eft=EF.reduce((a,x)=>a+x[1],0);
-  const esc=K.flatMap(c=>c.orgaos.filter(o=>o.escala));
-  const topo=`<div class="cb"><div class="cbl"><span class="cbs">${C.corporacao.sigla}</span><span class="tx"><b>${C.corporacao.nome}</b><small>${C.corporacao.base_legal.split(';')[0]}</small></span></div>
-   <div class="cbn">${[[K.length,'categorias'],[tot,'órgãos'],[esc.length,'com escala'],[eft.toLocaleString('pt-BR'),'efetivo fixado']].map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}</div>
-   <div class="efb" role="img" aria-label="Efetivo fixado por quadro">${EF.map(([t,n],i)=>`<span class="e${i}" style="flex:${n}" title="${t}: ${n}"></span>`).join('')}</div>
-   <div class="lg2">${EF.map(([t,n],i)=>`<span><i class="e${i}"></i>${t} ${n.toLocaleString('pt-BR')}</span>`).join('')}</div></div>`;
-  const tile=o=>{const m=o.sigla.match(/^(\d+)º/),nos=o.sigla==='1º GBM',esp=(o.nome.match(/\(([^)]+)\)/)||[])[1];
-   return `<div class="ut ${nos?'nos':''}"><span class="un${m?'':' sg'}">${m?m[1]+'º':o.sigla}</span><span class="tx"><b>${m?(esp||'GBM'):o.sigla}</b><small>${o.municipio?o.municipio+(o.local?' · '+o.local:''):o.nome}</small></span><span class="tag ${nos?'br':''}">${nos?'sua unidade':'pronta'}</span></div>`};
-  const org=`<div class="oc"><div class="ocr"><b>Comandante-Geral</b><small>Subcomandante-Geral</small></div><div class="occ">${K.map(c=>`<div class="ocol"><h4>${c.nome}<small>${c.orgaos.length}</small></h4>${c.orgaos.some(o=>o.superior)?`<div class="osu">subordinados ao COP</div>`:''}${c.orgaos.map(o=>o.divisoes.length?`<details class="og ${o.escala?'es':''}"><summary>${o.sigla?`<b>${o.sigla}</b>`:''}<small>${o.municipio?o.municipio+(o.local?' · '+o.local:''):o.nome}</small></summary><ul>${o.divisoes.map(d=>`<li>${d}</li>`).join('')}</ul></details>`:`<div class="og ${o.escala?'es':''}">${o.sigla?`<b>${o.sigla}</b>`:''}<small>${o.municipio?o.municipio+(o.local?' · '+o.local:''):o.nome}</small></div>`).join('')}</div>`).join('')}</div></div>`;
-  return {topo:g('Corporação',topo,'lg'),
-   unid:g('Unidades com escala',`<div class="uts">${esc.map(tile).join('')}</div>`,'lg','os 11 GBMs, o COBOM e o CSAU'),
-   estr:g('Estrutura completa'+SC,org+`<div class="lg2"><span><i class="s"></i>tem escala</span><span>toque num órgão para ver as divisões</span></div><p class="nota">Base: LC 180/2026, que permite criar, extinguir ou renomear órgãos (art. 15); toda mudança fica no histórico.</p>`,'lg')}},
  _uni:()=>{const fil=p=>E.v.org.filter(n=>n.p===p),si=Math.min(UI.st||0,E.v.set.length-1),cat={movel:'Guarnição móvel',naomovel:'Guarnição não móvel',adm:'Administrativo'};
   const ix=n=>n;
   const rows=(p,d)=>fil(p).map(n=>{const k=n.t==='Setor'?(n.si??-1):-1,x=E.v.set[k];
    return `<div class="it2 ${k>-1&&k===si?'sel':''} ${n.p?'dg':''}" style="padding-left:${d*22+(k>-1&&k===si?12:0)}px" ${n.p?`draggable="true" data-drag="${n.id}"`:''} ${n.t!=='Setor'?`data-drop="${n.id}"`:''}>${k>-1?`<span class="pf">${x.pf}</span>`:ibx(n.t==='Unidade'?'arvore':'militares')}${k>-1?`<button class="tx" data-x="ss:${k}" style="text-align:left"><b>${x.n}</b><small>${cat[x.cat]}${x.at?'':' · desativado'}</small></button>`:`<span class="tx"><b>${n.n}</b><small>${n.t}${n.r?' · '+n.r:''}</small></span>`}${k>-1?'':`<button class="ib2" data-x="on:${n.id}" aria-label="Editar">${ic('lapis','s')}</button><button class="ib2" data-x="oa:${n.id}" aria-label="Adicionar abaixo">${ic('mais','s')}</button>`}${n.p?'<span class="pega" aria-hidden="true">⋮⋮</span>':''}</div>`+rows(n.id,d+1)}).join('');
   const s=E.v.set[si],i=si;
-  return {estr:g('Estrutura da unidade',rows(0,0)+`<button class="mais" data-x="ns">${ic('mais','s')}Novo setor</button>`,'','arraste para mover; toque num setor para ver a guarnição'),
-   gu:g(s.pf+' · guarnição',`<div class="ln"><div class="lt"><b>Ativo</b></div><div class="lc">${tgl(`set.${i}.at`)}</div></div>
-    <div class="ln"><div class="lt"><b>Prefixo</b><small>tipo + 3 dígitos</small></div><div class="lc">${tx(`set.${i}.pf`,'s')}</div></div>
-    <div class="ln"><div class="lt"><b>Nome</b></div><div class="lc">${tx(`set.${i}.n`)}</div></div>
-    <div class="ln"><div class="lt"><b>Categoria</b></div><div class="lc">${sg(`set.${i}.cat`,[['movel','Móvel'],['naomovel','Não móvel'],['adm','Administrativo']])}</div></div>
-    <div class="ln"><div class="lt"><b>Funciona</b></div><div class="lc">${sg(`set.${i}.fx`,[['24h','24 horas'],['exp','No expediente']])}</div></div>
-    <h3 style="font:600 14px var(--d);padding:16px 0 4px">Vagas <small style="font:500 12px var(--t);color:var(--suave)">na ordem do documento</small></h3>
-    ${s.g.map((v,j)=>`<div class="it2"><span class="ord">${j+1}</span>${sl(`set.${i}.g.${j}.0`,FUN,'w')}<span style="flex:1"></span><small style="color:var(--suave);font-size:12px">obrigatória</small>${tgl(`set.${i}.g.${j}.1`)}${j?`<button class="ib2" data-x="gu:${i}:${j}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}<button class="ib2" data-x="gr:${i}:${j}" aria-label="Remover">${ic('x','s')}</button></div>`).join('')}
-    <button class="mais" data-x="gn:${i}">${ic('mais','s')}Adicionar vaga</button>`,'w2'),
+  return {
    fun:g('Funções e metas',(UI.adm?`<div class="ln"><div class="lt"><b>Metas nas unidades</b><small>livre: cada unidade ajusta</small></div><div class="lc">${lkc('meta')}</div></div>`:'')+E.v.fun.map((f,j)=>`<div class="ln" id="k-fun${j}"><div class="lt"><b>${f.n}</b><small>${f.q?'exige '+f.q:'sem qualificação exigida'}${f.ac?' · acumulável':''}</small></div><div class="lc">${trv('meta')?fx(f.meta+' h · travado'):`<small style="color:var(--suave);font-size:12px">meta</small>${num(`fun.${j}.meta`,'h',100,240,4)}`}</div></div>`).join('')+`<button class="mais" data-x="nf">${ic('mais','s')}${UI.adm?'Nova função no catálogo':'Usar outra função do catálogo'}</button>`,'lg',`a unidade usa ${E.v.fun.length} das ${E.v.cp_cat.fun.length} funções do catálogo; meta pode passar do máximo`),
   id:g('Identificação da unidade',ln('nome','Nome','',tx('nome','w',1),{ro:1})+ln('sigla','Sigla','',tx('sigla','s',1),{ro:1})+ln('sup','Unidade superior','',tx('sup','w',1),{ro:1})+ln('mun','Município','',tx('mun'))),
   mod:g('Módulos',[['m_sob','Sobreaviso'],['m_qh','Quarto de hora'],['m_ext','Escala extra'],['m_exp','Expediente'],['m_perm','Permuta e cessão'],['m_rec','Recesso'],['m_apoio','Militar de apoio'],['m_ana','Análises']].map(([k,t])=>ln(k,t,'',tgl(k))).join('').replace(/^/,'<div class="cols">')+'</div>','lg','desligado, some do app inteiro')}},
@@ -362,7 +345,19 @@ const S={
    rg:g('Regras',v.rg.map((r,i)=>{const lk=['desc','seg'][i];return trv(lk)?`<div class="ln" id="k-rg${i}"><div class="lt"><b>${r.n}</b><small>${r.h}</small></div><div class="lc">${fx(`${r.v} ${r.u} · travado pela corporação`)}</div></div>`:`<div class="ln ${JSON.stringify(r)!==JSON.stringify(E.s.rg[i])?'mud':''}" id="k-rg${i}"><div class="lt"><b>${r.n}</b><small>${r.h}</small></div><div class="lc">${r.v!=null&&r.m!=='desligada'?num(`rg.${i}.v`,r.u,0,72):''}${sg(`rg.${i}.m`,[['desligada','Não checa'],['alerta','Alerta'],['bloqueia','Bloqueia']])}${lkc(lk)}</div></div>`}).join('')+ln('libera','Liberar um bloqueio com motivo','caso a caso; fica no histórico',tgl('libera')),'lg','alerta avisa e deixa salvar; bloqueia impede'),
    ord:g('O que vale primeiro',v.pri.map((p,i)=>`<div class="it2 ${i?'dg':''}" ${i?`draggable="true" data-ordp="pri" data-ordi="${i}"`:''}><span class="ord">${i+1}</span><span class="tx"><b>${p}</b>${i?'':'<small>sempre em primeiro</small>'}</span>${i>1?`<button class="ib2" data-x="mv:pri:${i}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}${i?`<span class="pega" aria-hidden="true">⋮⋮</span>`:''}</div>`).join(''),'','quando não dá para atender tudo, vale o de cima; arraste para reordenar'),
    bh:g('Banco de horas e sobreaviso',ln('bh','Banco de horas','o saldo passa para o mês seguinte',tgl('bh'))+ln('bhlim','Limite do banco','',num('bhlim','h',0,200,4),{dep:'bh',u:'h'})+ln('bhpz','Prazo para compensar','',num('bhpz','meses',1,12),{dep:'bh',u:'meses'})+(v.m_sob?ln('sob','Sobreaviso conta','se acionado, conta inteiro',num('sob','%',0,100,5),{u:'%'}):''))}},
- organizacao:()=>{const C=S._cor(),U=S._uni();return [C.topo,C.unid,C.estr,U.id,U.estr,U.gu,catg('set','Tipos de setor','viatura, guarita, sala de rádio')]},
+ organizacao:()=>{const v=E.v,nos=v.uns.findIndex(u=>u.s==='1º GBM'),cat={movel:'Guarnição móvel',naomovel:'Guarnição não móvel',adm:'Administrativo'},CT=[...new Set(v.ogs.map(o=>o.c))],oc=UI.oc||CT[0];
+  const pai=id=>{const n=v.org.find(x=>x.id===id);return n?n.n:'—'},nodo=i=>v.org.find(n=>n.si===i);
+  const L=(ini,tx,sm,tags,ed,rm)=>`<div class="it2">${ini}<span class="tx"><b>${tx}</b><small>${sm}</small></span>${tags}${ed?`<button class="ib2" data-x="${ed}" aria-label="Editar">${ic('lapis','s')}</button>`:''}${rm?`<button class="ib2" data-x="${rm}" aria-label="Desativar">${ic('lixo','s')}</button>`:''}</div>`;
+  const uns=(UI.adm?v.uns.map((u,i)=>[u,i]):[[v.uns[nos],nos]]).map(([u,i])=>L(`<span class="pf">${u.s}</span>`,u.n,`${u.mun}${u.loc?' · '+u.loc:''} · pertence a ${u.sup}`,u.at?'':'<span class="tag">inativa</span>',`eun:${i}`,'')).join('');
+  const subs=v.org.filter(n=>n.t!=='Setor'&&n.p).map(n=>L(ibx('militares'),n.n,`${n.t} · pertence a ${pai(n.p)}${n.r?' · '+n.r:''}`,'',`on:${n.id}`,`rorg:${n.id}`)).join('');
+  const sets=v.set.map((x,i)=>{const n=nodo(i);return L(`<span class="pf">${x.pf}</span>`,x.n,`${cat[x.cat]} · ${x.fx==='24h'?'24 horas':'no expediente'} · pertence a ${n?pai(n.p):'—'}`,x.at?'':'<span class="tag">desativado</span>',`ese:${i}`,'')}).join('');
+  const gus=v.set.map((x,i)=>L(`<span class="pf">${x.pf}</span>`,`${pl(x.g.length,'vaga')} · ${pl(x.g.filter(z=>z[1]).length,'obrigatória')}`,x.g.map(z=>z[0]).join(' · '),'',`egu:${i}`,'')).join('');
+  return [UI.adm?g('Órgãos da corporação'+SC,`<div class="ln" style="border:0"><div class="lt"><b>Categoria</b></div><div class="lc"><select class="inp m" data-oc="1" aria-label="Categoria">${CT.map(c=>`<option ${c===oc?'selected':''}>${c}</option>`).join('')}</select></div></div>`+v.ogs.map((o,i)=>[o,i]).filter(([o])=>o.c===oc).map(([o,i])=>L(`<span class="pf">${o.s.length>8?o.s.slice(0,8)+'…':o.s}</span>`,o.n,o.c,`${o.e?'<span class="tag br">tem escala</span>':''}${o.at?'':'<span class="tag">extinto</span>'}`,`eog:${i}`,'')).join('')+`<button class="mais" data-x="nog">${ic('mais','s')}Novo órgão</button>`,'','LC 180/2026'):'',
+   g(UI.adm?'Unidades':'Sua unidade',uns+(UI.adm?`<p class="nota">Unidade é o órgão que tem escala; marque "tem escala" no órgão para criar.</p>`:''),'',UI.adm?pl(v.uns.length,'unidade'):''),
+   g('Subunidades e seções',subs+`<button class="mais" data-x="oa:1">${ic('mais','s')}Nova subunidade ou seção</button>`,'','pelotões, postos avançados e seções'),
+   g('Setores de serviço',sets+`<button class="mais" data-x="ns">${ic('mais','s')}Novo setor</button>`,'lg',pl(v.set.filter(x=>x.at).length,'ativo','ativos')),
+   g('Guarnições',gus,'lg','as vagas de cada setor, na ordem do documento'),
+   catg('set','Tipos de setor','viatura, guarita, sala de rádio')]},
  militares:()=>{const v=E.v,U=S._uni();
   const ant=v.cp_ant.map((c,i)=>`<div class="it2 ${UI.adm?'dg':''}" ${UI.adm?`draggable="true" data-ordp="cp_ant" data-ordi="${i}"`:''}><span class="ord">${i+1}</span><span class="tx"><b>${c}</b>${i?'':'<small>primeiro critério</small>'}</span>${UI.adm&&i?`<button class="ib2" data-x="mv:cp_ant:${i}" aria-label="Subir">${ic('cima','s')}</button><span class="pega" aria-hidden="true">⋮⋮</span>`:''}</div>`).join('');
   return [catg('pos','Postos e graduações','na ordem hierárquica'),catg('qua','Quadros',''),
@@ -456,7 +451,7 @@ boot({titulo:'Configurações',nav:9,tab:3,
   if(k==='salva'){if(Object.keys(erros()).length)return;const ks=mud();if(!ks.some(k=>!JA.test(k)))return salvar();const t=MES.find(x=>x[0]===E.vale)[1].replace(' (próxima escala)','');
    abreGav(`${cab('Antes de salvar','O que muda em '+t.split(' ')[0])}<div class="imp">${impacto(ks).map(([i2,a2,b2])=>`<div class="it2">${ibx(i2)}<span class="tx"><b>${a2}</b><small>${b2}</small></span></div>`).join('')}</div><div class="rowx"><button class="btn" data-fecha="1">Voltar</button><button class="btn br" data-fecha="1" data-x="salva2">${ic('check','s')}Salvar e valer em 1º de ${t.split(' ')[0]}</button></div>`)}
   if(k==='salva2'){fecha();salvar()}
-  if(k==='ok'){fecha();render()}
+  if(k==='ok'){fecha();UI.dr=null;render()}
   if(k==='hist')hist(a[0]);
   if(k==='vai'){UI.alvo=a[1];const i3=document.querySelector('[data-busca]');if(i3)i3.value='';if(sec()===a[0]){render();acha()}else{location.hash=a[0];if(window.parent!==window)try{parent.postMessage({emCfg:a[0]},'*')}catch(e){}}}
   if(k==='mv'){const A=gp(E.v,a[0]),j=+a[1];[A[j-1],A[j]]=[A[j],A[j-1]];render()}
@@ -467,10 +462,13 @@ boot({titulo:'Configurações',nav:9,tab:3,
   if(k==='tudo'){E.v=cl(PAD);render();toast('Tudo voltou ao padrão. Salve para confirmar.',false)}
   if(k==='ss'){UI.st=+a[0];render()}
   if(k==='sp'){UI.pf=+a[0];render()}
-  if(k==='ns'){E.v.set.push({pf:'NOV-001',n:'Novo setor',cat:'movel',fx:'24h',at:true,g:[[FUN[0],true]]});UI.st=E.v.set.length-1;E.v.org.push({id:Math.max(...E.v.org.map(n=>n.id))+1,p:1,n:'NOV-001',t:'Setor',r:'',si:UI.st});render()}
-  if(k==='gn'){E.v.set[+a[0]].g.push([FUN[3],false]);render()}
-  if(k==='gr'){E.v.set[+a[0]].g.splice(+a[1],1);render()}
-  if(k==='gu'){const G=E.v.set[+a[0]].g,j=+a[1];[G[j-1],G[j]]=[G[j],G[j-1]];render()}
+  if(k==='ns'){E.v.set.push({pf:'NOV-001',n:'Novo setor',cat:'movel',fx:'24h',at:true,g:[[FUN[0],true]]});UI.st=E.v.set.length-1;E.v.org.push({id:Math.max(...E.v.org.map(n=>n.id))+1,p:3,n:'NOV-001',t:'Setor',r:'',si:UI.st});render();edSe(UI.st)}
+  if(k==='eun')edUn(+a[0]);if(k==='eog')edOg(+a[0]);if(k==='ese')edSe(+a[0]);if(k==='egu')edGu(+a[0]);
+  if(k==='nog'){const c=UI.oc||E.v.ogs[0].c;E.v.ogs.push({s:'NOVO',n:'Novo órgão',c,e:false,at:true});render();edOg(E.v.ogs.length-1)}
+  if(k==='rorg'){const id=+a[0],n=E.v.org.find(z=>z.id===id);if(E.v.org.some(z=>z.p===id))return toast(`${n.n} tem setores ou seções abaixo. Mude a quem eles pertencem primeiro.`,false);muda(()=>{E.v.org=E.v.org.filter(z=>z.id!==id)},`${n.n} desativada.`)}
+  if(k==='gn'){E.v.set[+a[0]].g.push([FUN[3],false]);render();reDr()}
+  if(k==='gr'){E.v.set[+a[0]].g.splice(+a[1],1);render();reDr()}
+  if(k==='gu'){const G=E.v.set[+a[0]].g,j=+a[1];[G[j-1],G[j]]=[G[j],G[j-1]];render();reDr()}
   if(k==='nf'){E.v.fun.push({n:'Nova função',meta:160,ac:false,q:''});render()}
   if(k==='qu'){const C=E.v.qc,j=+a[0];[C[j-1],C[j]]=[C[j],C[j-1]];render()}
   if(k==='cu'){const C=E.v.crit,j=+a[0];[C[j-1],C[j]]=[C[j],C[j-1]];render()}
@@ -489,11 +487,22 @@ boot({titulo:'Configurações',nav:9,tab:3,
 function catg(k,t,sub){const A=E.v.cp_cat[k];return g(t+SC,`<div class="chips">${A.slice(0,10).map(x=>`<span class="tag">${x}</span>`).join('')}${A.length>10?`<span class="tag">+${A.length-10}</span>`:''}</div><button class="mais" data-x="cat:${k}">${ic(UI.adm?'lapis':'olho','s')}${UI.adm?'Editar catálogo':'Ver todos'}</button>`,'',(sub?sub+' · ':'')+pl(A.length,'item','itens'))}
 function catG(k){const T={fun:'Funções',pos:'Postos e graduações',qua:'Quadros',qlf:'Qualificações',afa:'Tipos de afastamento',mot:'Motivos',set:'Tipos de setor',vtr:'Tipos de viatura'};
  abreGav(`${cab('Catálogo da corporação',T[k])}<div class="cli">${E.v.cp_cat[k].map(x=>`<span>${x}<small class="tag">ativo</small></span>`).join('')}</div>${UI.adm?`<div class="cad"><input class="inp" id="cadi" placeholder="Novo item" aria-label="Novo item"><button class="btn br pq" data-x="cadd:${k}">${ic('mais','s')}Criar</button></div><p class="nota" style="padding:0 20px">Nomes iguais ou parecidos (sem acento, maiúsculas ou espaços) não são criados de novo.</p>`:`<div class="cad"><button class="btn pq" data-a="soon:Pedir inclusão ao administrador geral">${ic('envia','s')}Pedir inclusão</button></div><p class="nota" style="padding:0 20px">O catálogo é da corporação: a unidade usa e pede o que faltar.</p>`}`)}
-function edOrg(id){const i=E.v.org.findIndex(n=>n.id===id),n=E.v.org[i];
+const F=(l,c,h='')=>`<div class="ln"><div class="lt"><b>${l}</b>${h?`<small>${h}</small>`:''}</div><div class="lc">${c}</div></div>`;
+const fim=()=>`<div class="rowx"><button class="btn br" data-x="ok">${ic('check','s')}Pronto</button></div>`;
+function edUn(i){const u=E.v.uns[i],ro=!UI.adm;UI.dr=['un',i];
+ abreGav(`${cab('Unidade',u.s)}<div class="gp" style="padding:0 16px">${F('Nome',tx(`uns.${i}.n`,'w',ro))}${F('Sigla',tx(`uns.${i}.s`,'s',ro))}${F('Pertence a',tx(`uns.${i}.sup`,'w',ro))}${F('Município',tx(`uns.${i}.mun`))}${F('Localidade',tx(`uns.${i}.loc`))}${UI.adm?F('Ativa',tgl(`uns.${i}.at`),'inativa some da escala; o histórico fica'):''}</div>${ro?'<p class="nota" style="padding:0 20px">Nome, sigla e a quem pertence só o administrador geral muda.</p>':''}${fim()}`)}
+function edOg(i){const o=E.v.ogs[i];UI.dr=['og',i];
+ abreGav(`${cab('Órgão da corporação',o.s)}<div class="gp" style="padding:0 16px">${F('Sigla',tx(`ogs.${i}.s`,'s'))}${F('Nome',tx(`ogs.${i}.n`))}${F('Categoria',sl(`ogs.${i}.c`,[...new Set(E.v.ogs.map(x=>x.c))],'m'))}${F('Tem escala',tgl(`ogs.${i}.e`),'vira uma unidade com escala')}${F('Ativo',tgl(`ogs.${i}.at`),'extinto por lei fica no histórico')}</div>${fim()}`)}
+function edSe(i){const x=E.v.set[i],n=E.v.org.findIndex(z=>z.si===i);UI.dr=['se',i];
+ abreGav(`${cab('Setor de serviço',x.pf)}<div class="gp" style="padding:0 16px">${F('Prefixo',tx(`set.${i}.pf`,'s'),'tipo + 3 dígitos')}${F('Nome',tx(`set.${i}.n`))}${F('Categoria',sg(`set.${i}.cat`,[['movel','Móvel'],['naomovel','Não móvel'],['adm','Administrativo']]))}${F('Funciona',sg(`set.${i}.fx`,[['24h','24 horas'],['exp','No expediente']]))}${n>-1?F('Pertence a',`<select class="inp m" data-p="org.${n}.p" aria-label="Pertence a">${E.v.org.filter(z=>z.t!=='Setor').map(z=>`<option value="${z.id}" ${z.id===E.v.org[n].p?'selected':''}>${z.n}</option>`).join('')}</select>`):''}${F('Ativo',tgl(`set.${i}.at`),'desativado sai do gerador; o histórico fica')}</div><div class="rowx"><button class="btn" data-x="egu:${i}">Ver vagas</button><button class="btn br" data-x="ok">${ic('check','s')}Pronto</button></div>`)}
+function edGu(i){const s=E.v.set[i];UI.dr=['gu',i];
+ abreGav(`${cab('Guarnição',s.pf+' · '+s.n)}<div class="gp" style="padding:0 16px"><div class="it2" style="border:0;padding-bottom:0"><small style="color:var(--suave);font-size:12px;flex:1">Vaga, na ordem</small><small style="color:var(--suave);font-size:12px;margin-right:76px">obrigatória</small></div>${s.g.map((v,j)=>`<div class="it2"><span class="ord">${j+1}</span>${sl(`set.${i}.g.${j}.0`,FUN,'w')}<span style="flex:1"></span>${tgl(`set.${i}.g.${j}.1`)}${j?`<button class="ib2" data-x="gu:${i}:${j}" aria-label="Subir">${ic('cima','s')}</button>`:'<span class="ib2"></span>'}<button class="ib2" data-x="gr:${i}:${j}" aria-label="Remover">${ic('x','s')}</button></div>`).join('')}<button class="mais" data-x="gn:${i}">${ic('mais','s')}Adicionar vaga</button></div><p class="nota" style="padding:0 20px">A ordem é a do documento da escala. A composição mínima são as vagas obrigatórias.</p>${fim()}`)}
+function reDr(){if(!UI.dr||!document.getElementById('gav').classList.contains('on'))return;const[t,i]=UI.dr;({un:edUn,og:edOg,se:edSe,gu:edGu})[t](i)}
+function edOrg(id){UI.dr=null;const i=E.v.org.findIndex(n=>n.id===id),n=E.v.org[i];
  abreGav(`${cab('Organograma',n.n)}<div class="gp" style="padding:0 16px"><div class="ln" style="border:0"><div class="lt"><b>Nome</b></div><div class="lc">${tx(`org.${i}.n`)}</div></div>
   <div class="ln"><div class="lt"><b>Tipo</b></div><div class="lc">${sl(`org.${i}.t`,E.v.niv,'m')}</div></div>
   <div class="ln"><div class="lt"><b>Responsável</b></div><div class="lc">${tx(`org.${i}.r`)}</div></div>
-  ${n.p?`<div class="ln"><div class="lt"><b>Fica abaixo de</b></div><div class="lc"><select class="inp m" data-p="org.${i}.p" aria-label="Fica abaixo de">${E.v.org.filter(x=>x.t!=='Setor'&&x.id!==n.id&&!desc(n.id,x.id)).map(x=>`<option value="${x.id}" ${x.id===n.p?'selected':''}>${x.n}</option>`).join('')}</select></div></div>`:''}</div>
+  ${n.p?`<div class="ln"><div class="lt"><b>Pertence a</b></div><div class="lc"><select class="inp m" data-p="org.${i}.p" aria-label="Pertence a">${E.v.org.filter(x=>x.t!=='Setor'&&x.id!==n.id&&!desc(n.id,x.id)).map(x=>`<option value="${x.id}" ${x.id===n.p?'selected':''}>${x.n}</option>`).join('')}</select></div></div>`:''}</div>
   <div class="rowx"><button class="btn br" data-fecha="1" data-x="ok">${ic('check','s')}Pronto</button></div>`)}
 /* campos de texto, número e seleção: atualizam sem redesenhar (o cursor não pula) */
 function campo(e){const t=e.target;if(t.dataset.busca!=null){if(e.type==='input')busca(t.value);return}if(t.dataset.vale){E.vale=t.value;return}const p=t.dataset.p;if(!p)return;const old=gp(E.v,p);sp(E.v,p,typeof old==='number'?(+t.value.replace(/\D/g,'')||0):t.value);barra();

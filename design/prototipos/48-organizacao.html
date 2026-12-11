@@ -1,0 +1,125 @@
+<title>EscalaMe Organização</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* tela 48, área Organização (escalante, comando, administrador geral; militar vê só a ficha da unidade)
+   IDEA consultar a estrutura e a saúde de cada unidade; nada aqui se configura (o cadastro fica em Configurações)
+   LAYOUT história do topo, ficha da unidade (indicadores, efetivo x mínimo, comando, viaturas, guarnições do dia), estrutura da unidade, corporação */
+.cfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;align-items:start}
+.gp.lg .cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:28px}
+.gp.lg .cols>.ln:nth-child(-n+2){border-top:0}
+.cfg .lg{grid-column:1/-1}
+.gp{background:var(--cartao);border:1px solid var(--linha);border-radius:22px;padding:6px 20px 8px}
+.gp>h3{font:600 14px var(--d);padding:14px 0 6px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.gp>h3 small{font:500 12px var(--t);color:var(--suave)}
+.ln{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--linha)}
+.gp>h3+.ln,.gp>h3+div>.ln:first-child{border-top:0}
+.ln .lt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ln .lt b{font:500 14px var(--t)}.ln .lt small{font-size:12.5px;color:var(--suave);line-height:1.35}
+.ln .lc{display:flex;align-items:center;gap:8px;flex:none}
+.it2{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--linha)}
+.it2 .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.it2 .tx b{font:500 14px var(--t)}.it2 .tx small{font-size:12px;color:var(--suave)}
+.it2.sel{background:var(--brasa-s);margin:0 -12px;padding:11px 12px;border-radius:14px;border-top-color:transparent}
+.it2.sel+.it2{border-top-color:transparent}
+.pf{font:600 11.5px var(--m);padding:4px 8px;border-radius:8px;background:var(--cartao2);border:1px solid var(--linha);flex:none}
+.ib2{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--suave);flex:none}
+.ib2:hover{background:var(--cartao2);color:var(--tinta)}
+.mais{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--linha);color:var(--brasa-t);font:600 13px var(--t);width:100%}
+.ord{font:600 12px var(--m);color:var(--suave);width:22px;flex:none;text-align:center}
+.tag{font:600 11px var(--t);padding:3px 8px;border-radius:999px;background:var(--cartao2);color:var(--suave);flex:none}
+.tag.br{background:var(--brasa-s);color:var(--brasa-t)}
+.nota{font-size:12px;color:var(--suave);padding:6px 0 12px}
+.lg2{display:flex;gap:14px;font-size:11.5px;color:var(--suave)}.lg2 span{display:flex;align-items:center;gap:6px}.lg2 i{width:10px;height:10px;border-radius:3px;background:var(--cartao2)}.lg2 i.s{background:var(--brasa)}.lg2 i.fs{box-shadow:inset 0 -3px 0 rgba(255,255,255,.35)}
+.gp.w2{grid-column:span 2}
+.cb{display:flex;flex-direction:column;gap:14px;padding:4px 0 8px}
+.cbl{display:flex;align-items:center;gap:14px}.cbs{font:800 22px var(--d);padding:10px 14px;border-radius:14px;background:var(--brasa);color:#fff;letter-spacing:.5px}
+.cbl .tx{display:flex;flex-direction:column}.cbl .tx b{font:600 16px var(--d)}.cbl .tx small{font-size:12px;color:var(--suave)}
+.cbn{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cbn span{display:flex;flex-direction:column;padding:12px 14px;border-radius:14px;background:var(--cartao2);font-size:12px;color:var(--suave)}.cbn b{font:700 22px var(--d);color:var(--tinta)}
+.efb{display:flex;gap:3px;height:12px}.efb span{border-radius:4px}
+.e0{background:var(--brasa)}.e1{background:color-mix(in srgb,var(--brasa) 60%,var(--cartao2))}.e2{background:color-mix(in srgb,var(--brasa) 35%,var(--cartao2))}.e3{background:color-mix(in srgb,var(--tinta) 30%,var(--cartao2))}
+.lg2 i.e0,.lg2 i.e1,.lg2 i.e2,.lg2 i.e3{width:10px;height:10px;border-radius:3px}
+.uts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;padding:4px 0 10px}
+.ut{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:1px solid var(--linha);background:var(--cartao2)}
+.ut.nos{border-color:var(--brasa);background:var(--brasa-s)}
+.un{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;font:700 15px var(--d);background:var(--cartao);border:1px solid var(--linha)}.ro{pointer-events:none;opacity:.8}.sc{font:600 10.5px var(--t);font-style:normal;letter-spacing:.3px;color:var(--brasa-t);background:var(--brasa-s);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap}.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0 4px}
+.un.sg{font-size:10px;letter-spacing:-.02em}.ut.nos .un{background:var(--brasa);color:#fff;border-color:var(--brasa)}
+.ut .tx{flex:1;min-width:0;display:flex;flex-direction:column}.ut .tx b{font:600 13.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ut .tx small{font-size:12px;color:var(--suave)}
+.oc{padding:6px 0 10px}
+.ocr{margin:0 auto 22px;width:max-content;padding:10px 18px;border-radius:14px;background:var(--brasa);color:#fff;display:flex;flex-direction:column;align-items:center;position:relative}
+.ocr b{font:700 14px var(--d)}.ocr small{font-size:11.5px;opacity:.85}
+.ocr::after{content:'';position:absolute;left:50%;top:100%;height:12px;border-left:2px solid var(--linha)}
+.occ{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;border-top:2px solid var(--linha);padding-top:14px}
+.osu{font:500 11px var(--t);color:var(--brasa);margin:-2px 0 2px}.ocol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ocol h4{font:600 12px var(--t);color:var(--suave);display:flex;justify-content:space-between;text-transform:uppercase;letter-spacing:.4px;margin:0 0 2px}
+.og{border:1px solid var(--linha);border-radius:12px;background:var(--cartao2);padding:8px 10px;display:flex;flex-direction:column;gap:1px;font-size:12px;min-width:0}
+.og b{font:700 12.5px var(--m)}.og small{color:var(--suave);font-size:11.5px;line-height:1.3}
+details.og summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:1px}details.og summary::-webkit-details-marker{display:none}
+details.og[open]{background:var(--cartao);border-color:var(--brasa)}details.og ul{margin:8px 0 2px;padding-left:14px;color:var(--suave);font-size:11.5px;display:flex;flex-direction:column;gap:3px}
+.og.es{box-shadow:inset 3px 0 0 var(--brasa)}
+@media (max-width:1100px){.occ{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.oh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+.oh h2{font:600 26px var(--d);max-width:760px;line-height:1.2}.oh p{color:var(--suave);font-size:13.5px;margin-top:6px}
+.ohb{display:flex;gap:8px;align-items:center}.ohb .inp{width:240px}
+.ind{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:8px 0 12px}.ind>div{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--cartao2);border:1px solid var(--linha)}
+.ind .tx{display:flex;flex-direction:column}.ind .tx b{font:600 13.5px var(--t)}.ind .tx small{font-size:12px;color:var(--suave)}
+.ef{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) 64px;gap:10px;align-items:center;padding:7px 0;font-size:13px}
+.ef .bb{position:relative;height:14px;border-radius:999px;background:var(--cartao2);overflow:hidden}.ef .bb i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--brasa)}
+.ef .bb u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--tinta);opacity:.8}.ef .fa i{background:var(--crit)}.ef span:last-child{font:500 12px var(--m);text-align:right;color:var(--suave)}.ef.fa span:last-child{color:var(--crit)}
+.cm{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:6px 0 12px}.cm>div{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--cartao2)}
+.cm .tx{display:flex;flex-direction:column;min-width:0}.cm .tx b{font:600 13px var(--t)}.cm .tx small{font-size:11.5px;color:var(--suave)}
+.gd{display:flex;flex-direction:column;gap:4px;padding:8px 0;border-top:1px solid var(--linha)}.gd:first-of-type{border-top:0}.gd b{font:600 12.5px var(--m)}.gd small{font-size:12.5px;color:var(--suave)}
+.arx{display:flex;flex-direction:column}.arx .nd{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--linha)}.arx .nd:first-child{border-top:0}
+.arx .nd .tx{flex:1;display:flex;flex-direction:column;min-width:0}.arx .nd .tx b{font:500 13.5px var(--t)}.arx .nd .tx small{font-size:12px;color:var(--suave)}
+.bu{position:relative;display:flex;align-items:center;gap:8px;width:300px;max-width:100%;padding:0 14px;height:40px;border-radius:999px;background:var(--cartao);border:1px solid var(--linha);color:var(--suave)}
+.bu:focus-within{border-color:var(--brasa)}.bu input{flex:1;min-width:0;border:0;background:none;color:var(--tinta);font:500 13.5px var(--t);outline:0}
+.og.hit{border-color:var(--brasa);background:var(--brasa-s)}.og.dim{opacity:.35}
+.ut{cursor:pointer;text-align:left;color:inherit;font:inherit}.ut:hover{border-color:var(--brasa)}
+@media (max-width:760px){.occ{grid-template-columns:1fr 1fr}.cbn{grid-template-columns:1fr 1fr}.cfg{grid-template-columns:1fr}.gp{padding:4px 14px 6px}.gp.w2{grid-column:auto}.ind{grid-template-columns:1fr}.ohb,.ohb .inp{width:100%}.ef{grid-template-columns:110px minmax(0,1fr) 52px}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const CORP={"corporacao":{"sigla":"CBMAP","nome":"Corpo de Bombeiros Militar do Amapá","base_legal":"Lei Complementar nº 180, de 06/01/2026 (arts. 14 e 15); estrutura publicada no portal oficial","fonte":"https://bombeiros.portal.ap.gov.br/pagina/institucional/organizacao","efetivo_fixado":{"oficiais_estado_maior":301,"especialistas":186,"saude":94,"pracas":1690}},"categorias":[{"nome":"Direção-Geral","orgaos":[{"sigla":"GCG","nome":"Gabinete do Comandante-Geral","divisoes":["Chefia de Gabinete","Ajudância","Divisão de Relações Institucionais e Cooperação","Divisão de Representação e Assessoria Parlamentar"]},{"sigla":"GSCG","nome":"Gabinete do Subcomandante-Geral","divisoes":["Chefia de Gabinete","Ajudância"]},{"sigla":"CDO","nome":"Comitê de Desenvolvimento Organizacional","divisoes":["Divisão de Planejamento e Execução Estratégica","Divisão de Monitoramento e Aprimoramento de Processos","Secretaria Administrativa"]},{"sigla":"COP","nome":"Comando Operacional","divisoes":["Divisão de Estudo, Normatização e Fiscalização Operacional","Divisão de Planejamento e Controle Estratégico","Secretaria Administrativa"]},{"sigla":"FREBOM","nome":"Fundo de Reequipamento do Corpo de Bombeiros","divisoes":[]}]},{"nome":"Direção Setorial","orgaos":[{"sigla":"DAG","nome":"Diretoria de Administração Geral","divisoes":["Divisão de Planejamento e Estratégia de Compras","Divisão de Procedimentos de Aquisição","Divisão de Contratos e Convênios","Divisão de Fiscalização e Acompanhamento","Divisão de Gestão Orçamentária e Financeira","Divisão de Prestação de Contas e Controle Interno","Secretaria Administrativa"]},{"sigla":"DEPEX","nome":"Diretoria de Ensino, Pesquisa e Extensão","divisoes":["Divisão de Ensino","Divisão de Pesquisa Científica e Extensão","Secretaria Administrativa"]},{"sigla":"DOP","nome":"Diretoria de Operações","divisoes":["Divisão de Planejamento e Controle Operacional","Divisão de Logística Operacional","Secretaria Administrativa"]},{"sigla":"DRH","nome":"Diretoria de Recursos Humanos","divisoes":["Divisão de Gestão de Pessoal da Ativa","Divisão de Inativos e Pensionistas","Divisão Financeira de Pessoal","Divisão de Análise de Processos","Secretaria Administrativa"]},{"sigla":"DISCIP","nome":"Diretoria de Segurança Contra Incêndio e Pânico","divisoes":["Divisão de Análise de Projetos","Divisão de Fiscalização e Vistoria","Divisão de Normatização e Controle","Divisão de Perícia de Incêndio","Secretaria Administrativa"]}]},{"nome":"Assessoramento","orgaos":[{"sigla":"ACI","nome":"Assessoria de Controle Interno","divisoes":["Divisão de Auditoria e Controle Interno","Divisão de Análise e Fiscalização de Processos","Ouvidoria","Secretaria Administrativa"]},{"sigla":"ASSEJUR","nome":"Assistência Jurídica","divisoes":[]},{"sigla":"ASTEC","nome":"Assessoria Técnica","divisoes":[]},{"sigla":"","nome":"Comissões","divisoes":[]},{"sigla":"","nome":"Conselhos","divisoes":[]}]},{"nome":"Apoio","orgaos":[{"sigla":"ABM","nome":"Academia Bombeiro Militar","divisoes":["Escola de Formação de Oficiais Bombeiro Militar","Escola de Formação de Praças Bombeiro Militar","Escola de Especialização Bombeiro Militar","Secretaria Administrativa"]},{"sigla":"CECOMS","nome":"Centro de Comunicação Social","divisoes":["Divisão de Relações Públicas","Divisão de Produção de Comunicação Institucional","Divisão de Cerimônia e Eventos","Secretaria Administrativa"]},{"sigla":"CLOG","nome":"Centro de Logística","divisoes":["Divisão de Almoxarifado","Divisão de Patrimônio","Divisão de Gestão de Frota e Equipamentos","Secretaria Administrativa"]},{"sigla":"COBOM","nome":"Centro de Operações Bombeiro Militar","divisoes":["Divisão de Operações","Divisão de Comunicação Operacional","Secretaria Administrativa"],"escala":true},{"sigla":"CETI","nome":"Centro de Tecnologia da Informação","divisoes":["Divisão de Sistemas","Divisão de Infraestrutura","Secretaria Administrativa"]},{"sigla":"CSAU","nome":"Centro de Saúde","divisoes":["Divisão de Perícias e Inspeções Médicas","Divisão de Atendimento Pré-Hospitalar","Divisão de Policlínica","Secretaria Administrativa"],"escala":true},{"sigla":"CEFID","nome":"Centro de Capacitação Física e Desporto","divisoes":["Divisão de Desenvolvimento Físico-Militar","Divisão de Desporto","Secretaria Administrativa"]},{"sigla":"CPRP","nome":"Coordenadoria de Programas e Projetos","divisoes":["Divisão de Desenvolvimento de Projetos","Divisão de Transferências Fundo a Fundo","Divisão de Transferências Discricionárias e Parcerias","Divisão de Engenharia e Arquitetura","Secretaria Administrativa"]}]},{"nome":"Execução","orgaos":[{"sigla":"1º GBM","nome":"1º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Macapá","local":"Centro","superior":"COP"},{"sigla":"2º GBM","nome":"2º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Macapá","local":"Norte","superior":"COP"},{"sigla":"3º GBM","nome":"3º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Macapá","local":"Oeste","superior":"COP"},{"sigla":"4º GBM","nome":"4º Grupamento de Bombeiro Militar – Grupamento Marítimo Fluvial (GMAF)","divisoes":[],"escala":true,"municipio":"Macapá","local":"Fazendinha","superior":"COP"},{"sigla":"5º GBM","nome":"5º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Santana","local":"","superior":"COP"},{"sigla":"6º GBM","nome":"6º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Laranjal do Jari","local":"","superior":"COP"},{"sigla":"7º GBM","nome":"7º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Oiapoque","local":"","superior":"COP"},{"sigla":"8º GBM","nome":"8º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Vitória do Jari","local":"","superior":"COP"},{"sigla":"9º GBM","nome":"9º Grupamento de Bombeiro Militar – Grupamento de Proteção Ambiental e Combate a Incêndio Florestal (GPCIF)","divisoes":[],"escala":true,"municipio":"Porto Grande","local":"","superior":"COP"},{"sigla":"10º GBM","nome":"10º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Macapá","local":"Macapaba","superior":"COP"},{"sigla":"11º GBM","nome":"11º Grupamento de Bombeiro Militar","divisoes":[],"escala":true,"municipio":"Tartarugalzinho","local":"","superior":"COP"}]},{"nome":"Correição","orgaos":[{"sigla":"CORREG","nome":"Corregedoria-Geral","divisoes":["Divisão de Análise Técnico-Processual","Divisão de Sistematização e Controle","Divisão de Procedimentos Disciplinares e Polícia Judiciária","Secretaria Administrativa"]}]},{"nome":"Vinculados","orgaos":[{"sigla":"CPS","nome":"Coordenadoria de Integração Comunitária e Projetos Sociais","divisoes":["Divisão de Cultura, Educação e Desporto","Divisão de Planejamento e Captação de Parcerias","Secretaria Administrativa"]},{"sigla":"EEGC","nome":"Escolas Estaduais de Gestão Compartilhada","divisoes":[]},{"sigla":"GDEC","nome":"Gabinete de Proteção e Defesa Civil do Estado do Amapá","divisoes":[]}]}]};
+const ORG=[{id:1,p:0,n:'1º GBM',t:'Unidade',r:'Ten Cel BM Andrade',e:62},{id:2,p:1,n:'Subcomando',t:'Subcomando',r:'Maj BM Teixeira',e:54},{id:3,p:2,n:'1ª Subunidade · Centro',t:'Subunidade',r:'Cap BM Ferreira',e:38},{id:4,p:3,n:'ABT-005 · Auto bomba tanque',t:'Setor',r:'',e:14},{id:5,p:3,n:'USB-021 · Suporte básico',t:'Setor',r:'',e:10},{id:6,p:3,n:'AR-052 · Auto resgate',t:'Setor',r:'',e:8},{id:7,p:2,n:'2º Pelotão · Praia',t:'Pelotão',r:'1º Ten BM Souza',e:12},{id:8,p:3,n:'GUA-001 · Guarita',t:'Setor',r:'',e:6},{id:9,p:7,n:'LCH-007 · Lancha',t:'Setor',r:'',e:12},{id:10,p:1,n:'Seção administrativa',t:'Seção',r:'Cap BM Ferreira',e:8},{id:11,p:10,n:'ADM-001 · Seção administrativa',t:'Setor',r:'',e:8}];
+const EF=[['Comandante da equipe',8,6],['Condutor de ABT',7,8],['Socorrista',12,10],['Condutor de USB',6,6],['Resgateiro',5,4],['Condutor de AR',4,4],['Condutor de lancha',3,4]];
+const VT=[['ABT-005','Auto bomba tanque',1],['USB-021','Unidade de suporte básico',1],['AR-052','Auto resgate',1],['LCH-007','Lancha',0]];
+const GD=[['ABT-005','3º Sgt BM Lima, Cb BM Souza, Sd BM Costa, Sd BM Reis'],['USB-021','Cb BM Prado, Sd BM Nunes'],['AR-052','2º Sgt BM Rocha, Sd BM Dias'],['GUA-001','Sd BM Pires']];
+const tem=x=>x>=0;
+const g=(t,corpo,cls='',sub='')=>`<section class="gp ${cls}"><h3>${t}${sub?`<small>${sub}</small>`:''}</h3>${corpo}</section>`;
+function cfg(){if(window.parent!==window)try{parent.postMessage({emCfg:'organizacao'},'*');return}catch(e){}location.href='47.html#organizacao'}
+function marca(q){q=(q||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();document.querySelectorAll('.og').forEach(o=>{const t=o.textContent.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();o.classList.toggle('hit',!!q&&t.includes(q));o.classList.toggle('dim',!!q&&!t.includes(q));if(q&&t.includes(q)&&o.tagName==='DETAILS')o.open=true})}
+document.addEventListener('input',e=>{if(e.target.id==='oq')marca(e.target.value)});
+boot({titulo:'Organização',nav:5,tab:0,
+ novo:()=>({}),
+ tela(){const mil=location.hash==='#militar',C=CORP,K=C.categorias,esc=K.flatMap(c=>c.orgaos.filter(o=>o.escala)),ef=C.corporacao.efetivo_fixado,EFX=[['Oficiais do Estado-Maior',ef.oficiais_estado_maior],['Especialistas',ef.especialistas],['Saúde',ef.saude],['Praças',ef.pracas]],eft=EFX.reduce((a,x)=>a+x[1],0),tot=K.reduce((a,c)=>a+c.orgaos.length,0);
+  const falta=EF.filter(([,a,m])=>a<m);
+  const cmd=`<div class="cm">${[['Ten Cel BM Andrade','Comandante'],['Maj BM Teixeira','Subcomandante'],['Cap BM Ferreira','Escalante'],['1º Ten BM Souza','Escalante']].map(([n,f])=>`<div>${av(n)}<span class="tx"><b>${n}</b><small>${f}</small></span></div>`).join('')}</div><div class="ln"><div class="lt"><b>Contatos</b><small>Rua fictícia, 100 · Centro · Macapá</small></div><div class="lc"><span class="tag">(96) 3000-1001</span><span class="tag">1gbm@escalame.test</span></div></div>`;
+  const hoje=`${GD.map(([p,n])=>`<div class="gd"><b>${p}</b><small>${n}</small></div>`).join('')}<p class="nota">Plantão de hoje, 08:00 às 08:00.</p>`;
+  if(mil)return `<div class="oh"><div><h2>1º GBM · Macapá, Centro</h2><p>A sua unidade: quem comanda, os contatos e quem está de serviço hoje.</p></div></div><div class="cfg">${g('Comando e contatos',cmd,'lg')+g('Guarnições de hoje',hoje,'lg')}</div>`;
+  const ind=`<div class="ind">${[[96,100,'Cobertura','vagas obrigatórias preenchidas','96%'],[82,100,'Equidade','horas e fins de semana bem divididos','82'],[2.1,10,'Absenteísmo','faltas sobre plantões no mês','2,1%']].map(([v,t,a,b,l],i)=>`<div>${anel(v,t,i===2?'am':'',l,'',64)}<span class="tx"><b>${a}</b><small>${b}</small></span></div>`).join('')}</div>`;
+  const efe=EF.map(([f,a,m])=>`<div class="ef ${a<m?'fa':''}"><span>${f}</span><span class="bb"><i style="width:${Math.min(100,a/14*100)}%"></i><u style="left:${m/14*100}%" title="mínimo ${m}"></u></span><span>${a} / ${m}</span></div>`).join('')+`<div class="lg2"><span><i class="e0"></i>militares na função</span><span>| mínimo necessário</span></div>`;
+  const vtr=VT.map(([p,n,a])=>`<div class="it2"><span class="pf">${p}</span><span class="tx"><b>${n}</b></span><span class="tag ${a?'':'br'}">${a?'em serviço':'baixada'}</span></div>`).join('');
+  const fil=p=>ORG.filter(n=>n.p===p),arv=(p,d)=>fil(p).map(n=>`<div class="nd" style="padding-left:${d*22}px">${n.t==='Setor'?`<span class="pf">${n.n.split(' · ')[0]}</span>`:ibx(n.t==='Unidade'?'arvore':'militares')}<span class="tx"><b>${n.t==='Setor'?n.n.split(' · ')[1]:n.n}</b><small>${n.t}${n.r?' · '+n.r:''}</small></span><span class="tag">${n.e} militares</span></div>`+arv(n.id,d+1)).join('');
+  const topo=`<div class="cb"><div class="cbl"><span class="cbs">${C.corporacao.sigla}</span><span class="tx"><b>${C.corporacao.nome}</b><small>${C.corporacao.base_legal.split(';')[0]}</small></span></div>
+   <div class="cbn">${[[K.length,'categorias'],[tot,'órgãos'],[esc.length,'com escala'],[eft.toLocaleString('pt-BR'),'efetivo fixado']].map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('')}</div>
+   <div class="efb" role="img" aria-label="Efetivo fixado por quadro">${EFX.map(([t,n],i)=>`<span class="e${i}" style="flex:${n}" title="${t}: ${n}"></span>`).join('')}</div>
+   <div class="lg2">${EFX.map(([t,n],i)=>`<span><i class="e${i}"></i>${t} ${n.toLocaleString('pt-BR')}</span>`).join('')}</div></div>`;
+  const tile=o=>{const m=o.sigla.match(/^(\d+)º/),nos=o.sigla==='1º GBM',esp=(o.nome.match(/\(([^)]+)\)/)||[])[1];
+   return `<button class="ut ${nos?'nos':''}" data-x="un:${o.sigla}"><span class="un${m?'':' sg'}">${m?m[1]+'º':o.sigla}</span><span class="tx"><b>${m?(esp||'GBM'):o.sigla}</b><small>${o.municipio?o.municipio+(o.local?' · '+o.local:''):o.nome}</small></span>${nos?'<span class="tag br">sua unidade</span>':''}</button>`};
+  const org=`<div class="oc"><div class="ocr"><b>Comandante-Geral</b><small>Subcomandante-Geral</small></div><div class="occ">${K.map(c=>`<div class="ocol"><h4>${c.nome}<small>${c.orgaos.length}</small></h4>${c.orgaos.some(o=>o.superior)?`<div class="osu">subordinados ao COP</div>`:''}${c.orgaos.map(o=>o.divisoes.length?`<details class="og ${o.escala?'es':''}"><summary>${o.sigla?`<b>${o.sigla}</b>`:''}<small>${o.municipio?o.municipio+(o.local?' · '+o.local:''):o.nome}</small></summary><ul>${o.divisoes.map(d=>`<li>${d}</li>`).join('')}</ul></details>`:`<div class="og ${o.escala?'es':''}">${o.sigla?`<b>${o.sigla}</b>`:''}<small>${o.municipio?o.municipio+(o.local?' · '+o.local:''):o.nome}</small></div>`).join('')}</div>`).join('')}</div></div>`;
+  return `<div class="oh"><div><h2>1º GBM com ${falta.length?`falta de ${falta.map(([f,a,m])=>`${m-a} ${f[0].toLowerCase()+f.slice(1)}`).join(' e ')}`:'efetivo completo'}; 3 de 4 viaturas em serviço.</h2><p>Depois: o gerador já evita deixar o ABT-005 sem condutor; a lancha volta quando sair da manutenção.</p></div><div class="ohb"><button class="btn" data-x="cfg">${ic('lapis','s')}Editar estrutura</button></div></div>
+  <div class="cfg">${g('Indicadores do mês',ind,'lg','dezembro de 2026')}
+  ${g('Efetivo por função',efe,'','militares x mínimo necessário')}
+  ${g('Comando e contatos',cmd)}
+  ${g('Viaturas',vtr,'','')}
+  ${g('Guarnições de hoje',hoje)}
+  ${g('Estrutura da unidade',`<div class="arx">${arv(0,0)}</div>`,'lg','62 militares')}
+  ${g('Corporação',topo,'lg')}
+  ${g('Unidades com escala',`<div class="uts">${esc.map(tile).join('')}</div><p class="nota">A ficha completa de outra unidade fica com o administrador geral e o comando dela.</p>`,'lg','os 11 GBMs, o COBOM e o CSAU')}
+  ${g('Estrutura completa',`<label class="bu" style="margin:6px 0 14px;max-width:360px">${ic('busca','s')}<input id="oq" type="search" placeholder="Procurar órgão ou divisão" aria-label="Procurar órgão ou divisão" autocomplete="off"></label>`+org+`<div class="lg2"><span><i class="e0"></i>tem escala</span><span>toque num órgão para ver as divisões</span></div>`,'lg','LC 180/2026')}</div>`},
+ x(k,p){if(k==='cfg')cfg();if(k==='un'){if(p==='1º GBM')scrollTo({top:0,behavior:'smooth'});else toast(`A ficha do ${p} fica com o administrador geral e o comando dele.`,false)}},
+ depois(){const i=document.getElementById('oq');if(i&&i.value)marca(i.value)}});
+}
+</script>

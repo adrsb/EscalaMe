@@ -41,7 +41,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.lista}</svg>
 /* [tela, nome, ícone, contador, mostrar quando fechada] */
 const ESC=[['Dia a dia',[['03','Painel','painel',0,1],['45','Pendências','alerta2',4,0],['18','Busca rápida','busca',0,0],['21','Mensagem do plantão','wa',0,0],['20','Passagem de serviço','check',0,0],['19','Quem pode cobrir','militares',0,0],['36','Divulgação e leitura','sino',0,0]]],
  ['Escala',[['05','Escala do ciclo','escala',0,1],['06','Gerar escala','raio',0,0],['07','Gerações','lista',0,0],['40','Versões do rascunho','hist',0,0],['26','Simular mudança','troca',0,0],['41','Documento do dia','doc',0,0],['16','Exportar','up',0,0],['08','Sobreaviso','alerta2',0,0],['09','Quarto de hora','relogio',0,0],['28','Escala extra','mais',0,0],['22','Permutas','troca',3,0],['37','Impedimentos','afast',5,0]]],
- ['Pessoas e horas',[['10','Militares','militares',0,1],['11','Perfil do militar','militares',0,0],['12','Afastamentos','afast',0,1],['24','Relatório mensal','doc',0,0],['33','Análises','grafico',0,0],['15','Histórico de alterações','hist',0,1]]],
+ ['Pessoas e horas',[['10','Militares','militares',0,1],['11','Perfil do militar','militares',0,0],['12','Afastamentos','afast',0,1],['24','Relatório mensal','doc',0,0],['33','Análises','grafico',0,0],['15','Histórico de alterações','hist',0,1],['48','Organização','arvore',0,1]]],
  ['Configurações',[['47','Configurações','config',0,1]]]];
 const MIL=[['Meu dia a dia',[['04','Início','painel',0,1],['04e','Minha escala','escala',0,1],['32','Avisos','sino',2,1],['35','Meu histórico','hist',0,1]]],
  ['Meus pedidos',[['23','Preferências','estrela',0,1],['30','Banco de horas','dinheiro',0,1],['22','Permutas','troca',0,0]]]];

@@ -6,7 +6,7 @@ Data: 2026-12-10 · Status: aceita (Adrian: "vamos fazer isso")
 A prévia tinha mais de 40 telas, cada uma uma página. Adrian pediu menos páginas e mais intuição: uma aba para a escala com todo o CRUD da escala, uma para o quarto de hora, uma só para configurações, e assim por diante.
 
 ## Decisão
-- Escalante tem 7 áreas no menu: Início, Escala, Quarto de hora, Pedidos, Efetivo, Relatórios, Configurações.
+- Escalante tem 8 áreas no menu (11/12/2026, ADR 0015): Início, Escala, Quarto de hora, Pedidos, Efetivo, Organização, Relatórios, Configurações.
   - Escala tem abas internas: Calendário, Dia de serviço (passagem, mensagem do plantão, cobrir furo), Gerar (gerações, versões, por que, simular), Prévia e divulgação, Sobreaviso, Escala extra, Documento (documento do dia, exportar).
   - Pedidos é uma caixa única (permutas, impedimentos, folgas do banco de horas, recesso), com aprovar e recusar na própria linha.
   - Configurações tem um submenu por assunto, aberto dentro da própria barra lateral (sem segunda coluna), com as abas da ADR 0014 em 4 grupos. Só ajustes, sem informação gerencial (Adrian, 10/12/2026).
