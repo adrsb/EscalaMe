@@ -6,7 +6,7 @@ Data: 2026-12-11 · Status: aceita (Adrian, 11/12). Substitui a meta por funçã
 Até aqui cada função tinha uma meta de horas no catálogo (ex.: condutor 180h), e a faixa da unidade ia de 140h a 160h. Adrian definiu o padrão real do CBMAP.
 
 ## Decisão
-- **Todo militar do operacional:** mínimo 144h (6 dias de 24h), meta 156h (6,5 dias), máximo 160h. Acima do máximo é hora extra. Os três valores são parâmetros (Configurações › Jornada e ciclos, primeira seção), com esses padrões.
+- **Todo militar do operacional:** mínimo 144h (6 dias de 24h), meta 156h (6,5 dias), máximo 160h. Acima do máximo é hora extra. Os três valores são parâmetros (Configurações › Escala, primeira seção), com esses padrões.
 - **Condutor com adicional:** o condutor pode optar por ir até 180h (7,5 dias) e recebe a mais por isso. Quem opta tem **ciclos próprios** (1 a 4 no mês, padrão 4) e **cangas próprias**, separados dos ciclos dos demais militares. Quem não opta segue os ciclos de todos, com as horas normais e sem o adicional.
 - A meta deixa de ser por função: o catálogo de funções só marca quais funções são de condutor (podem optar pelo adicional).
 - **Tamanho do ciclo:** todos os ciclos do mês têm o mesmo tamanho, o bastante para caber a meta (com meta de 156h, pelo menos 7 dias; para o condutor com 180h, pelo menos 8). Quando o mês não divide por igual, ciclos vizinhos dividem dias, e nesses dias trabalham militares dos dois ciclos; as horas contam no ciclo de cada militar.

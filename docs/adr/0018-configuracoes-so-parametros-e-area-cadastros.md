@@ -11,9 +11,9 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 | Regra fixa do sistema, que ninguém muda (ex.: CID nunca guardado, exportação sempre com nome trocado por código, prefixo tipo + 3 dígitos) | Não aparece como ajuste; fica nas ADRs e, quando ajuda, como nota no lugar onde se usa |
 
 ## Decisão
-**Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Jornada e ciclos", que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
-1. **Jornada e ciclos**, nesta ordem:
-   - horas do mês (mínimo, meta e máximo), máximo do condutor com adicional e alerta acima da meta;
+**Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Escala" (Configurações › Escala), que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
+1. **Escala**, nesta ordem:
+   - horas do mês (campos em cima, régua embaixo): mínimo, meta e máximo, máximo do condutor com adicional, alerta acima da meta e plantão que atravessa a virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real);
    - ciclos e regime: ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos;
    - condutores com adicional (módulo; 1 a 4 ciclos próprios; ADR 0019);
    - descanso e limites;
