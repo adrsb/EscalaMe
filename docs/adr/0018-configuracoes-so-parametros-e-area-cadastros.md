@@ -19,10 +19,10 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
    - banco de horas;
    - sobreaviso (módulo, % e de que ciclo sai);
    - escala extra (módulo; se a remunerada e a não remunerada contam na faixa);
-   - militar de apoio (módulo; se as horas contam na unidade de origem).
+   - militar de apoio (módulo; as horas contam na unidade de origem por padrão, confirmado por Adrian em 11/12).
 3. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
 4. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
-5. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo, novo: padrão 24 h antes do plantão) e regras do recesso (módulo).
+5. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
 6. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
 7. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
 
