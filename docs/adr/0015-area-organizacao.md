@@ -24,5 +24,8 @@ Data: 2026-12-11 · Status: aceita (Adrian: "há dados administrativos e gerenci
   A hierarquia é escolhida no campo "pertence a"; o desenho em árvore fica na área Organização.
 - Unidade, órgão ou setor com histórico é **desativado**, nunca apagado. Só se apaga o que nunca foi usado. Não se desativa um nó que ainda tem outros abaixo dele.
 
+## Atualização
+Pela ADR 0016, os cadastros (estrutura, guarnições, viaturas) saíram de Configurações e ficam em abas da própria área Organização.
+
 ## Consequências
 Muda a ADR 0011 (7 para 8 áreas) e a aba Organização da ADR 0014.

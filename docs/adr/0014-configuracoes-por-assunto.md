@@ -15,5 +15,8 @@ A aba Corporação juntava assuntos diferentes (calendário, catálogos do milit
 - Os prazos ficam no assunto de cada um; a linha do tempo de todos os prazos do ciclo fica em Ciclos e regime.
 - Não existe mais a aba Corporação. Endereços antigos (#corporacao, #unidade, #escala) levam à aba nova.
 
+## Atualização
+A lista de abas foi substituída pela ADR 0016 (Configurações só com regras e listas de opções; cadastros na área do assunto).
+
 ## Consequências
 Substitui a lista de abas da ADR 0011 e a aba Corporação da ADR 0013 (as decisões de conteúdo da 0013 continuam). A prévia tem "Ver como: Escalante | Administrador geral" para mostrar as duas camadas.
