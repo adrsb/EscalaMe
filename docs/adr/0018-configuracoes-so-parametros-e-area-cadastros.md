@@ -13,7 +13,7 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 ## Decisão
 **Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Escala" (Configurações › Escala), que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
 1. **Escala**, nesta ordem:
-   - horas do mês: campos em cima (mínimo, meta e máximo, cada um com a equivalência em plantões de 24h; condutor pode optar por até N horas; alerta acima da meta) e, logo abaixo, a régua de horas em destaque, com frase-resumo ("cada militar cumpre entre 6 e 6⅔ plantões; a meta é 6½"), faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta e do condutor; atualiza enquanto se digita;
+   - horas do mês: campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional; alerta acima da meta) e, logo abaixo, a régua de horas em destaque, com frase-resumo ("cada militar cumpre entre 6 e 6⅔ plantões; a meta é 6½"), faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta e do condutor; atualiza enquanto se digita;
    - virada do mês, em quadro próprio: plantão que atravessa a virada do mês, em dois cartões com exemplo (tudo no mês em que começa, padrão, ou dividir pela hora real);
    - ciclos e regime: ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos;
    - condutores com adicional (módulo; 1 a 4 ciclos próprios; ADR 0019);

@@ -246,7 +246,7 @@ Se as horas de um serviço extra entram no saldo.
 ## Horas
 
 **Carga horária mensal**:
-Faixa de horas igual para todo militar do operacional (padrão: mínimo 144h, meta 156h, máximo 160h). Acima do máximo é **hora extra**.
+Faixa de horas igual para todo militar do operacional (padrão: mínimo 144h, meta geral 156h, máximo 160h). Acima do máximo é **hora extra**.
 _Avoid_: Jornada mensal, horas devidas
 
 **Meta de horas**:
@@ -254,7 +254,7 @@ Alvo de horas do mês, o mesmo para todo militar do operacional (padrão 156h, 6
 _Avoid_: Faixa da função, meta da função
 
 **Condutor com adicional**:
-Condutor que optou por ir até 180h no mês (7,5 dias) e recebe a mais por isso; tem ciclos (até 4) e cangas próprios, separados dos demais militares.
+Condutor que optou pela meta condutor (padrão 180h no mês, 7,5 dias) e recebe a mais por isso; tem ciclos (até 4) e cangas próprios, separados dos demais militares.
 _Avoid_: Condutor extra, motorista
 
 **Saldo**:
