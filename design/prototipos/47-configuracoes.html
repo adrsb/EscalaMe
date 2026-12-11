@@ -67,13 +67,10 @@ select.inp{appearance:auto}
 html.em .nvs{display:none}
 .mes{display:grid;grid-template-columns:repeat(31,1fr);gap:3px;padding:6px 0 4px}
 .mes span{height:26px;border-radius:5px;position:relative}
-.mes span.fs::after{content:'';position:absolute;left:30%;right:30%;bottom:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.55)}
+.mes span.fs::after{content:'';position:absolute;left:25%;right:25%;bottom:4px;height:3px;border-radius:2px;background:rgba(0,0,0,.45)}
+.lgm{flex-wrap:wrap;gap:6px 16px;margin:6px 0 12px}.lg2 i.fsl{position:relative;background:var(--brasa)}.lg2 i.fsl::after{content:'';position:absolute;left:2px;right:2px;bottom:2px;height:2px;border-radius:1px;background:rgba(0,0,0,.5)}
 .c0{background:var(--brasa)}.c1{background:color-mix(in srgb,var(--brasa) 55%,var(--cartao2))}.c2{background:color-mix(in srgb,var(--brasa) 30%,var(--cartao2))}.c3{background:color-mix(in srgb,var(--tinta) 22%,var(--cartao2))}
 .c4{background:color-mix(in srgb,var(--ambar) 40%,var(--cartao2))}
-.cdv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:28px;margin-top:4px}.cdv .info,.cdv .mais{grid-column:1/-1}.cdv .stp input{width:44px}
-@media(max-width:600px){.mesl{flex-wrap:wrap;gap:4px 14px}.mesl span{flex:none!important}.cdv .ln{flex-direction:row!important;align-items:center}.cdv .lc{margin-left:auto}}
-.mesl{display:flex;gap:3px;padding-bottom:12px;font:500 12px var(--t);color:var(--suave)}
-.mesl span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mesl i{width:8px;height:8px;border-radius:3px;flex:none}
 .rgb{display:flex;gap:3px;height:34px;margin:4px 0 6px}
 .rgb span{display:grid;place-items:center;border-radius:8px;font:600 11.5px var(--t);white-space:nowrap;overflow:hidden;min-width:0}
 .rgb .se{background:var(--brasa);color:#fff;min-width:88px!important}.rgb .fo{background:var(--cartao2);color:var(--suave);border:1px solid var(--linha)}
@@ -209,7 +206,7 @@ const SECS=[['turnos','Turnos e ciclos','Como o mês se divide, o regime, a troc
  ['estrutura','Estrutura','Unidades, subunidades, seções e setores de serviço.','cad'],['guarnicoes','Guarnições','As vagas de cada setor, na ordem do documento.','cad'],['viaturas','Viaturas','A frota da unidade e os tipos de viatura e de setor.','cad'],['funcoes','Funções','As funções das guarnições e a meta de horas de cada uma.','cad'],['postos','Postos e quadros','Postos, graduações e quadros da corporação.','cad'],['qualificacoes','Qualificações','O que habilita o militar a exercer cada função.','cad'],['afastamentos','Afastamentos e motivos','Tipos de afastamento e motivos de alteração.','cad'],['calendario','Calendário','Feriados, datas da corporação, recessos e operações.','cad'],['perfis','Perfis de acesso','Cada perfil, o que ele pode e quem o tem.','cad']];
 const ALIAS={organizacao:['estrutura',''],corporacao:['estrutura',''],unidade:['estrutura',''],organograma:['estrutura',''],setores:['estrutura',''],frota:['viaturas',''],listas:['postos',''],militares:['postos',''],feriados:['calendario',''],acessos:['perfis',''],ciclos:['turnos','ciclos'],expediente:['turnos','expediente'],implantacao:['turnos',''],regras:['jornada',''],escala:['jornada',''],ausencias:['pedidos',''],documentos:['avisos','documento'],dados:['acesso','privacidade']};
 const PAD={nome:'1º Grupamento de Bombeiro Militar',sigla:'1º GBM',sup:'CBMAP · Comando Operacional',mun:'Macapá · Centro',
- cic:2,cicd:null,dif:1,reg:'24x96',ini:'08:00',dur:'24',fmin:140,fmax:160,meta:true,vira:'inicio',
+ cic:2,dif:1,reg:'24x96',ini:'08:00',dur:'24',fmin:140,fmax:160,meta:true,vira:'inicio',
  dist:'fixa',fds:false,rset:false,flex:false,
  prev:7,resp:48,lemb:12,pzpref:15,
  bh:false,bhlim:40,bhpz:3,sob:0,pzperm:24,apoioh:true,sobc:'mesmo',extr:false,extn:true,
@@ -337,20 +334,21 @@ const S={
    fun:g('Funções e metas',(UI.adm?`<div class="ln"><div class="lt"><b>Metas nas unidades</b><small>livre: cada unidade ajusta</small></div><div class="lc">${lkc('meta')}</div></div>`:'')+E.v.fun.map((f,j)=>`<div class="ln" id="k-fun${j}"><div class="lt"><b>${f.n}</b><small>${f.q?'exige '+f.q:'sem qualificação exigida'}${f.ac?' · acumulável':''}</small></div><div class="lc">${trv('meta')?fx(f.meta+' h · travado'):`<small style="color:var(--suave);font-size:12px">meta</small>${num(`fun.${j}.meta`,'h',100,240,4)}`}</div></div>`).join('')+`<button class="mais" data-x="nf">${ic('mais','s')}${UI.adm?'Nova função no catálogo':'Usar outra função do catálogo'}</button>`,'lg',`a unidade usa ${E.v.fun.length} das ${E.v.cp_cat.fun.length} funções do catálogo; meta pode passar do máximo`),
   id:g('Identificação da unidade',ln('nome','Nome','',tx('nome','w',1),{ro:1})+ln('sigla','Sigla','',tx('sigla','s',1),{ro:1})+ln('sup','Unidade superior','',tx('sup','w',1),{ro:1})+ln('mun','Município','',tx('mun'))),
   mod:g('Módulos',[['m_sob','Sobreaviso'],['m_qh','Quarto de hora'],['m_ext','Escala extra'],['m_exp','Expediente'],['m_perm','Permuta e cessão'],['m_rec','Recesso'],['m_apoio','Militar de apoio'],['m_ana','Análises']].map(([k,t])=>ln(k,t,'',tgl(k))).join('').replace(/^/,'<div class="cols">')+'</div>','lg','desligado, some do app inteiro')}},
- _cic:()=>{const c=E.v.cic,T=31,cd=E.v.cicd,tam=cd&&cd.length===c?cd.slice():[...Array(c)].map((_,i)=>Math.floor(T/c)+(i>=c-T%c?1:0)),ini=tam.map((_,i)=>tam.slice(0,i).reduce((a,b)=>a+b,0)+1),dk=d=>ini.filter(x=>x<=d).length-1;
+ _cic:()=>{const c=E.v.cic,T=31,L=Math.ceil(T/c),ini=[...Array(c)].map((_,k)=>c>1?Math.round(k*(T-L)/(c-1))+1:1),tam=ini.map(()=>L),fim=k=>ini[k]+L-1,cs=d=>ini.map((_,k)=>k).filter(k=>d>=ini[k]&&d<=fim(k)),dup=[...Array(T)].map((_,d)=>d+1).filter(d=>cs(d).length>1);
   const fds=d=>[0,6].includes((d+1)%7);/* dez/2026: dia 1 é terça */
-  const mes=`<div class="mes">${[...Array(T)].map((_,d)=>`<span class="c${dk(d+1)}${fds(d+1)?' fs':''}" title="Dia ${d+1} · ciclo ${dk(d+1)+1}"></span>`).join('')}</div><div class="mesl">${ini.map((x,k)=>`<span style="flex:${tam[k]}"><i class="c${k}"></i>${c>3?'':'Ciclo '}${k+1}${c>3?'º':''} · ${x} a ${x+tam[k]-1}</span>`).join('')}</div>${c>1?`<div class="cdv">${ini.slice(0,-1).map((x,k)=>`<div class="ln" id="k-cicd${k}"><div class="lt"><b>Ciclo ${k+1} termina no dia</b><small>${pl(tam[k],'dia')} corridos</small></div><div class="lc"><span class="stp"><button data-x="cb:${k}:-1" aria-label="Um dia antes" ${tam[k]<2?'disabled':''}>−</button><input readonly value="${x+tam[k]-1}" aria-label="Último dia do ciclo ${k+1}"><button data-x="cb:${k}:1" aria-label="Um dia depois" ${tam[k+1]<2?'disabled':''}>+</button></span></div></div>`).join('')}${cd?`<button class="mais" data-x="cbz">${ic('volta','s')}Dividir por igual</button>`:''}${Math.max(...tam)-Math.min(...tam)>1?`<div class="info">${ic('info','s')}<span>Ciclos com tamanhos diferentes: quem está no ciclo maior tem mais dias para cumprir as mesmas horas.</span></div>`:''}</div>`:''}`;
+  const CC=['var(--brasa)','color-mix(in srgb,var(--brasa) 55%,var(--cartao2))','color-mix(in srgb,var(--brasa) 30%,var(--cartao2))','color-mix(in srgb,var(--tinta) 22%,var(--cartao2))','color-mix(in srgb,var(--ambar) 40%,var(--cartao2))'];
+  const mes=`<div class="mes">${[...Array(T)].map((_,d)=>{const k=cs(d+1);return `<span class="c${k[0]}${fds(d+1)?' fs':''}" ${k.length>1?`style="background:linear-gradient(135deg,${CC[k[0]]} 50%,${CC[k[1]]} 50%)"`:''} title="Dia ${d+1} · ${k.map(x=>'ciclo '+(x+1)).join(' e ')}${fds(d+1)?' · fim de semana':''}"></span>`}).join('')}</div><div class="lg2 lgm">${ini.map((_,k)=>`<span><i style="background:${CC[k]}"></i>Ciclo ${k+1} · ${pl(L,'dia')}</span>`).join('')}<span><i class="fsl"></i>fim de semana</span>${dup.length?`<span><i style="background:linear-gradient(135deg,${CC[0]} 50%,${CC[1]} 50%)"></i>${pl(dup.length,'dia')} de dois ciclos</span>`:''}</div>`;
   const blocos=E.v.reg.split('x').map(Number),tot=blocos.reduce((a,b)=>a+b,0);
   const reg=`<div class="rgb">${blocos.map((h,i)=>`<span class="${i%2?'fo':'se'}" style="flex:${h}">${h}h ${i%2?'folga':'serviço'}</span>`).join('')}</div>`;
   const fdj=d=>[2,3,9,10,16].includes(d);/* jan/2027 */
   const ex=(lbl,dd,de,ate,fw)=>`<div class="exr"><small>${lbl}</small><div class="dias">${[...Array(16)].map((_,i)=>{const d=de+i;return d>ate?'<span class="vz"></span>':`<span class="${dd.includes(d)?'s':''}${fw(d)?' fs':''}">${d}</span>`}).join('')}</div></div>`;
   const rot=E.v.dist==='rotativa',f2=ini[1]||0;
-  const exemplo=`<div class="exb">${c>1?ex('Ciclo 1',[1,6,11,16],1,ini[1]-1,fds)+ex('Ciclo 2',rot?[21,25,31]:[21,26,31],ini[1],ini[2]?ini[2]-1:T,fds):ex('Dezembro',[1,6,11,16],1,T,fds)+ex('Janeiro',rot?[5,11,15]:[5,10,15],1,T,fdj)}
+  const exemplo=`<div class="exb">${c>1?ex('Ciclo 1',[1,6,11,16],1,fim(0),fds)+ex('Ciclo 2',rot?[21,25,31]:[21,26,31],ini[1],fim(1),fds):ex('Dezembro',[1,6,11,16],1,T,fds)+ex('Janeiro',rot?[5,11,15]:[5,10,15],1,T,fdj)}
    <p><b>Sd BM Costa</b> · ${rot?`${c>1?'no ciclo 2 o gerador troca só o sábado 26/12':'em janeiro o gerador troca só o domingo 10/1'} dele, porque já pegou o domingo 6/12 e outro colega ainda não; o resto da sequência continua. Mais justo, mudando o mínimo.`:`segue sempre a mesma sequência, ${c>1?'ciclo após ciclo':'mês após mês'}, mesmo caindo em fim de semana. Previsível: dá para planejar a vida meses à frente.`}</p>
    <div class="lg2"><span><i class="s"></i>serviço</span><span><i class="fs"></i>fim de semana</span></div></div>`;
-  return {div:g('Divisão do mês',ln('cic','Ciclos no mês','blocos de dias corridos; os dias que sobram vão para os últimos ciclos',num('cic','',1,5))+mes,'lg','exemplo: dezembro de 2026'),
+  return {div:g('Divisão do mês',ln('cic','Ciclos no mês','blocos iguais de dias corridos; se o mês não divide por igual, ciclos vizinhos dividem um dia',num('cic','',1,5))+mes,'lg','exemplo: dezembro de 2026'),
    reg:c===1||UI.adm?g('Regime',ln('reg','Regime padrão','sequência de serviço e folga, o mês inteiro',sl('reg',['24x72','24x96','24x48','12x36','12x12x12x72'],'m'),{lk:'reg',lkc:1})+reg+`<p class="nota">Só existe regime padrão com 1 ciclo no mês.</p>`)
-    :g('Dentro do ciclo',`<div class="info">${ic('info','s')}<span>${`Com ${c} ciclos não há regime padrão: cada militar cumpre as horas do mês nos cerca de ${Math.round(T/c)} dias do seu ciclo, e o gerador distribui os plantões ali.`}</span></div>`+ln('flex','Dobra ou triplica a pedido','depois tem folga equivalente (2x2, 3x2)',tgl('flex'))),
+    :g('Dentro do ciclo',`<div class="info">${ic('info','s')}<span>${`Com ${c} ciclos não há regime padrão: cada militar cumpre as horas do mês nos ${L} dias do seu ciclo, e o gerador distribui os plantões ali.`}</span></div>`+ln('flex','Dobra ou triplica a pedido','depois tem folga equivalente (2x2, 3x2)',tgl('flex'))),
    eq:c>1?g('Equilíbrio',ln('dif','Diferença entre ciclos','máximo de militares a mais num ciclo, por função',num('dif','',0,3))):'',
    pl:g('Plantão',ln('ini','Começa às','troca de serviço',hr('ini'),{lk:'troca',lkc:1})+ln('dur','Duração','',sg('dur',[['12','12h'],['24','24h']]))),
    dist:g('Distribuição',ln('dist','Plantões','rotativos mudam só fins de semana e feriados',sg('dist',[['fixa','Fixos'],['rotativa','Rotativos']]),{pf:x=>x==='fixa'?'fixos':'rotativos',lk:'dist',lkc:1})+exemplo,'lg'),
@@ -488,9 +486,7 @@ boot({titulo:'Configurações',nav:9,tab:3,
    <span id="vale">${vale()}</span>
    <button class="btn pq" data-x="desc">Descartar</button><button class="btn br pq" data-x="salva" ${Object.keys(erros()).length?'disabled':''}>${ic('check','s')}Salvar</button></div>`},
  x(k,p){const a=p.split(':');
-  if(k==='n'){const [pt,d,mn,mx]=a;sp(E.v,pt,Math.max(+mn,Math.min(+mx,(+gp(E.v,pt)||0)+ +d)));if(pt==='cic')E.v.cicd=null;render()}
-  if(k==='cb'){const c=E.v.cic,T=31,t=E.v.cicd&&E.v.cicd.length===c?E.v.cicd.slice():[...Array(c)].map((_,i)=>Math.floor(T/c)+(i>=c-T%c?1:0)),j=+a[0],d=+a[1];if(t[j]+d<1||t[j+1]-d<1)return;t[j]+=d;t[j+1]-=d;E.v.cicd=t;render()}
-  if(k==='cbz'){E.v.cicd=null;render()}
+  if(k==='n'){const [pt,d,mn,mx]=a;sp(E.v,pt,Math.max(+mn,Math.min(+mx,(+gp(E.v,pt)||0)+ +d)));render()}
   if(k==='t'){sp(E.v,a[0],typeof gp(E.v,a[0])==='number'?(gp(E.v,a[0])?0:1):!gp(E.v,a[0]));render()}
   if(k==='s'){sp(E.v,a[0],a.slice(1).join(':'));render()}
   if(k==='pad'){E.v[a[0]]=cl(PAD[a[0]]);render()}
