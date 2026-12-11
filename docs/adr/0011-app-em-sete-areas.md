@@ -9,7 +9,7 @@ A prévia tinha mais de 40 telas, cada uma uma página. Adrian pediu menos pági
 - Escalante tem 7 áreas no menu: Início, Escala, Quarto de hora, Pedidos, Efetivo, Relatórios, Configurações.
   - Escala tem abas internas: Calendário, Dia de serviço (passagem, mensagem do plantão, cobrir furo), Gerar (gerações, versões, por que, simular), Prévia e divulgação, Sobreaviso, Escala extra, Documento (documento do dia, exportar).
   - Pedidos é uma caixa única (permutas, impedimentos, folgas do banco de horas, recesso), com aprovar e recusar na própria linha.
-  - Configurações tem submenu: unidade e parâmetros, organograma, setores e funções, regras, expediente, feriados e recesso, acessos e perfis, avisos, implantação.
+  - Configurações tem um submenu por assunto, aberto dentro da própria barra lateral (sem segunda coluna): Unidade (dados, organograma, setores, guarnições e funções juntos), Ciclos, Escala, Quarto de hora, Calendário, Expediente, Acessos, Avisos, Implantação. Só ajustes, sem informação gerencial (Adrian, 10/12/2026).
 - Militar tem 4 áreas: Início, Minha escala, Meus pedidos, Perfil.
 - Mesmo padrão em todas as áreas: a lista, grade ou calendário ocupa a tela; criar e editar abrem um painel lateral; ações na própria linha com Desfazer; "+ Novo" sempre no mesmo lugar; busca e comandos com Ctrl+K ou "/".
 - No celular: barra de baixo com Início, Escala, Quarto, Pedidos e Mais.

@@ -9,7 +9,7 @@ body{overflow:hidden}
 .ap{display:flex;gap:20px;height:100vh;padding:16px 20px 16px 16px}
 /* menu lateral */
 .sb{width:68px;flex:none;background:var(--carvao);border:1px solid var(--linha);border-radius:999px;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;transition:width .35s cubic-bezier(.2,.8,.2,1),border-radius .35s;overflow:hidden}
-.sb.ab{width:244px;border-radius:28px;align-items:stretch;padding:14px 12px}
+.sb.ab{overflow-y:auto;scrollbar-width:none;width:244px;border-radius:28px;align-items:stretch;padding:14px 12px}
 .sb.sa{transition:none}
 .sb .tp{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:10px}
 .sb.ab .tp{flex-direction:row;padding:0 4px}
@@ -56,7 +56,17 @@ body{overflow:hidden}
 .sub button{flex:none;padding:6px 12px;border-radius:999px;font:600 12px var(--t);color:var(--suave);border:1px solid var(--linha)}
 .sub button.on{color:var(--brasa-t);background:var(--brasa-s);border-color:var(--brasa)}
 .cp{flex:1;display:flex;gap:14px;min-height:0}
-.sm{width:220px;flex:none;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:22px;background:var(--cartao);border:1px solid var(--linha);overflow:auto}
+.sm{display:none}
+.sbs{display:none;flex-direction:column;gap:2px;margin:2px 0 6px 22px;padding-left:12px;border-left:1px solid var(--linha)}
+.sb.ab .grp.on .sbs{display:flex}
+.sbs button{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:12px;font:500 13px var(--t);color:var(--suave);text-align:left;white-space:nowrap;transition:background .2s,color .2s}
+.sbs button:hover{background:rgba(255,255,255,.06);color:#f4eff1}
+.sbs button.on{background:var(--brasa-s);color:var(--brasa-t);font-weight:600}
+.sbs .ft{display:none;font:600 12px var(--t);color:#f4eff1;padding:4px 12px 6px}
+.sb:not(.ab) .grp:hover .sbs{display:flex;position:fixed;left:70px;margin:-44px 0 0;padding:8px;border:1px solid var(--linha);border-radius:16px;background:var(--carvao);box-shadow:var(--sombra-el);z-index:60}
+.sb:not(.ab) .grp:hover .sbs .ft{display:block}
+.sb:not(.ab) .grp .ar:hover::after{display:none}
+.smx{width:220px;flex:none;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:22px;background:var(--cartao);border:1px solid var(--linha);overflow:auto}
 .sm button{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;font:500 13.5px var(--t);color:var(--suave);text-align:left}
 .sm button:hover{background:var(--cartao2);color:var(--tinta)}
 .sm button.on{background:var(--brasa-s);color:var(--brasa-t);font-weight:600}
@@ -94,7 +104,7 @@ body{overflow:hidden}
  .hd{padding:0 14px}.hd h1{font-size:22px}.hd .ey{font-size:11.5px}
  .ab2{padding:2px 14px}.sub{padding:0 14px;flex-wrap:nowrap;overflow-x:auto}
  .cp{flex-direction:column;gap:8px}
- .sm{width:auto;flex-direction:row;overflow-x:auto;padding:4px 14px;background:none;border:0;border-radius:0;scrollbar-width:none}
+ .sm{display:flex;width:auto;flex-direction:row;overflow-x:auto;padding:4px 14px;background:none;border:0;border-radius:0;scrollbar-width:none}
  .sm button{flex:none;white-space:nowrap;border:1px solid var(--linha);border-radius:999px;padding:7px 12px;font-size:12.5px}
  .fr{border-radius:0;padding-bottom:84px}
  .tb{display:flex;position:fixed;z-index:45;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:64px;background:var(--carvao);border-radius:24px;justify-content:space-around;align-items:center;border:1px solid var(--linha)}
@@ -139,7 +149,7 @@ const ESC=[
  ['pedidos','Pedidos','caixa',9,[['cx','Caixa de entrada','46'],['pe','Permutas','22'],['im','Impedimentos','37']],'Uma caixa só para tudo que os militares pediram',[['Pedido em nome de um militar','cx']]],
  ['efetivo','Efetivo','militares',0,[['mil','Militares','10'],['per','Perfil do militar','11'],['afa','Afastamentos','12'],['bh','Banco de horas','30']],'Quem está na unidade, horas, afastamentos e saldos',[['Cadastrar militar','mil'],['Registrar afastamento','afa']]],
  ['relatorios','Relatórios','grafico',0,[['men','Relatório mensal','24'],['ana','Análises','33'],['his','Histórico de alterações','15']],'Fechamento do mês, tendências e tudo que mudou'],
- ['config','Configurações','config',0,[['uni','Unidade e parâmetros','47#unidade'],['org','Organograma','47#organograma'],['set','Setores e funções','47#setores'],['reg','Regras da escala','47#regras'],['exp','Expediente','47#expediente'],['fer','Feriados e recesso','47#feriados'],['ace','Acessos e perfis','47#acessos'],['avi','Avisos','47#avisos'],['imp','Implantação','47#implantacao']],'Só ajustes; cada mudança vale a partir de uma data',[['Setor de serviço','set'],['Feriado ou recesso','fer'],['Perfil de acesso','ace']],1]];
+ ['config','Configurações','config',0,[['uni','Unidade','47#unidade'],['cic','Ciclos','47#ciclos'],['esc','Escala','47#escala'],['qh','Quarto de hora','47#quarto'],['cal','Calendário','47#calendario'],['exp','Expediente','47#expediente'],['ace','Acessos','47#acessos'],['avi','Avisos','47#avisos'],['imp','Implantação','47#implantacao']],'Só ajustes; cada mudança vale a partir do dia 1º de um mês',[['Setor de serviço','set'],['Feriado ou recesso','fer'],['Perfil de acesso','ace']],1]];
 const MIL=[
  ['inicio','Início','painel',0,[['hoje','Hoje','04']],'Seu próximo plantão e o que falta fazer'],
  ['escala','Minha escala','escala',0,[['cal','Calendário','04#escala'],['his','Meu histórico','35']],'Seus plantões, permutas e o ano inteiro'],
@@ -153,9 +163,10 @@ const A=()=>perfil==='mil'?MIL:ESC;
 function rota(){const [a,b,c]=location.hash.slice(1).split('/');const ar=A().find(x=>x[0]===a)||A()[0];const ab=ar[4].find(x=>x[0]===b)||ar[4][0];
  const sub=Array.isArray(ab[2])?(ab[2].find(x=>x[0]===c)||ab[2][0])[0]:null;return {ar,ab,sub}}
 const src=t=>{const [n,h]=t.split('#');return `telas/${n}.html?em=1${h?'#'+h:''}`};
-function menu(){const {ar}=rota();const sb=$('#sb');sb.classList.toggle('ab',aberta);
+function menu(){const {ar,ab}=rota();const sb=$('#sb');sb.classList.toggle('ab',aberta);
  sb.innerHTML=`<div class="tp"><span class="lg" title="EscalaMe">${LOGO}</span><span class="mc">Escala<b>Me</b></span><button class="tg2" id="tg" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${ic('chev','i s')}</button></div>
- ${A().map(a=>`<button class="ar ${a===ar?'on':''}" data-ar="${a[0]}" data-n="${a[1]}" aria-label="${a[1]}"${a===ar?' aria-current="page"':''}>${ic(a[2])}<span class="nm">${a[1]}</span>${a[3]?`<span class="bd">${a[3]}</span>`:''}</button>`).join('')}
+ ${A().map(a=>{const bt=`<button class="ar ${a===ar?'on':''}" data-ar="${a[0]}" data-n="${a[1]}" aria-label="${a[1]}"${a===ar?' aria-current="page"':''}${a[7]?` aria-expanded="${a===ar}"`:''}>${ic(a[2])}<span class="nm">${a[1]}</span>${a[3]?`<span class="bd">${a[3]}</span>`:''}</button>`;
+  return a[7]?`<div class="grp ${a===ar?'on':''}">${bt}<div class="sbs" role="menu" aria-label="${a[1]}"><span class="ft">${a[1]}</span>${a[4].map(x=>`<button role="menuitem" class="${a===ar&&x===ab?'on':''}" data-sar="${a[0]}" data-sab="${x[0]}"${a===ar&&x===ab?' aria-current="page"':''}>${x[1]}</button>`).join('')}</div></div>`:bt}).join('')}
  <span class="sp"></span><div class="pe">
  ${CEL?'':`<button class="ar" data-cel="1" data-n="Ver no celular" aria-label="Ver no celular">${ic('fone')}<span class="nm">Ver no celular</span></button>`}
  <button class="ar" data-lista="1" data-n="Lista de telas" aria-label="Lista de telas">${ic('lista')}<span class="nm">Lista de telas</span></button>
@@ -194,6 +205,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.id==='mox')return $('#mo').classList.remove('on');
  if(b.id==='nvb')return $('#nv').classList.toggle('on');
  if(b.id==='qdx'){$('#qd').classList.remove('on');$('#qdf').src='about:blank';return}
+ if(D.sar)return vai(D.sar,D.sab);
  if(D.ar)return vai(D.ar);
  if(D.ab)return vai(ar[0],D.ab);
  if(D.sub)return vai(ar[0],ab[0],D.sub);
