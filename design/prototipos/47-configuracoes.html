@@ -54,7 +54,28 @@ select.inp{appearance:auto}
 .bar .btn:not(.br){background:transparent;color:#f4eff1;border-color:#3a3439}
 .nvs{display:flex;gap:6px;flex-wrap:wrap}
 html.em .nvs{display:none}
+.mes{display:grid;grid-template-columns:repeat(31,1fr);gap:3px;padding:6px 0 4px}
+.mes span{height:26px;border-radius:5px;position:relative}
+.mes span.fs::after{content:'';position:absolute;left:30%;right:30%;bottom:4px;height:2px;border-radius:2px;background:rgba(255,255,255,.55)}
+.c0{background:var(--brasa)}.c1{background:color-mix(in srgb,var(--brasa) 55%,var(--cartao2))}.c2{background:color-mix(in srgb,var(--brasa) 30%,var(--cartao2))}.c3{background:color-mix(in srgb,var(--tinta) 22%,var(--cartao2))}
+.mesl{display:flex;gap:3px;padding-bottom:12px;font:500 12px var(--t);color:var(--suave)}
+.mesl span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mesl i{width:8px;height:8px;border-radius:3px;flex:none}
+.rgb{display:flex;gap:3px;height:34px;margin:4px 0 6px}
+.rgb span{display:grid;place-items:center;border-radius:8px;font:600 11.5px var(--t);white-space:nowrap;overflow:hidden;min-width:0}
+.rgb .se{background:var(--brasa);color:#fff;min-width:88px!important}.rgb .fo{background:var(--cartao2);color:var(--suave);border:1px solid var(--linha)}
+.nota{font-size:12px;color:var(--suave);padding:6px 0 12px}
+.info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:4px 0 8px;border-radius:14px;background:var(--brasa-s);color:var(--brasa-t);font:500 13px/1.45 var(--t)}.info svg{flex:none;margin-top:2px}
+.exb{padding:4px 0 14px}
+.exr{display:flex;align-items:center;gap:12px;padding:4px 0}.exr small{width:118px;flex:none;font:500 12px var(--t);color:var(--suave)}
+.dias{flex:1;display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.dias span{height:28px;border-radius:7px;display:grid;place-items:center;font:600 10.5px var(--m);color:var(--suave);background:var(--cartao2);position:relative;transition:background .5s,color .5s}
+.dias span.fs{box-shadow:inset 0 -3px 0 rgba(255,255,255,.18)}
+.dias span.s{background:var(--brasa);color:#fff}.dias span.vz{background:none}
+.exb p{font-size:12.5px;color:var(--suave);padding:8px 0 4px;line-height:1.45}.exb p b{color:var(--tinta);font-weight:600}
+.lg2{display:flex;gap:14px;font-size:11.5px;color:var(--suave)}.lg2 span{display:flex;align-items:center;gap:6px}.lg2 i{width:10px;height:10px;border-radius:3px;background:var(--cartao2)}.lg2 i.s{background:var(--brasa)}.lg2 i.fs{box-shadow:inset 0 -3px 0 rgba(255,255,255,.35)}
+@media (prefers-reduced-motion:reduce){.dias span{transition:none}}
 @media (max-width:760px){
+ .exr{flex-direction:column;align-items:stretch;gap:4px}.exr small{width:auto}.dias span{font-size:9px;height:24px}.mesl{flex-wrap:wrap}
  .cfg{grid-template-columns:1fr}.gp{padding:4px 14px 6px}
  .ln{flex-direction:column;align-items:stretch;gap:8px}.ln .lc{justify-content:flex-start;flex-wrap:wrap}
  .inp.w{width:100%}.bar{bottom:84px;gap:8px;padding:10px 12px;border-radius:16px}
@@ -134,9 +155,23 @@ const S={
   g('Identificação',ln('nome','Nome','',tx('nome','w',1),{ro:1})+ln('sigla','Sigla','',tx('sigla','s',1),{ro:1})+ln('sup','Unidade superior','',tx('sup','w',1),{ro:1})+ln('mun','Município','',tx('mun'))),
    g('Níveis do organograma',E.v.niv.map((n,i)=>`<div class="it2"><span class="ord">${i+1}</span><span class="tx"><b>${n}</b></span>${i&&i<E.v.niv.length-1?`<button class="ib2" data-x="nu:${i}" aria-label="Subir">${ic('cima','s')}</button>`:''}</div>`).join('')+`<button class="mais" data-x="nn">${ic('mais','s')}Adicionar nível</button>`),
   g('Módulos',[['m_sob','Sobreaviso'],['m_qh','Quarto de hora'],['m_ext','Escala extra'],['m_exp','Expediente'],['m_perm','Permuta e cessão'],['m_rec','Recesso'],['m_apoio','Militar de apoio'],['m_ana','Análises']].map(([k,t])=>ln(k,t,'',tgl(k))).join('').replace(/^/,'<div class="cols">')+'</div>','lg')]},
- ciclos:()=>[
-  g('Ciclos e regime',ln('cic','Ciclos no mês','o mês é dividido em partes quase iguais',num('cic','',1,4))+ln('dif','Diferença entre ciclos','máximo de militares a mais num ciclo, por função',num('dif','',0,3))+ln('reg','Regime padrão','sequência de serviço e folga',sl('reg',['24x72','24x96','24x48','12x36','12x12x12x72'],'m'))+ln('ini','Início do plantão','',hr('ini'))+ln('dur','Duração do plantão','',sg('dur',[['12','12h'],['24','24h']]))),
-  g('Distribuição',ln('dist','Plantões','fixos repetem os dias; rotativos mudam a cada ciclo',sg('dist',[['fixa','Fixos'],['rotativa','Rotativos']]))+ln('fds','Rodízio de fins de semana','reparte sábados e domingos por igual',tgl('fds'))+ln('rset','Rodízio de setor','o militar alterna entre setores',tgl('rset'))+ln('flex','Alocação flexível','dobra ou triplica com folga equivalente, a pedido',tgl('flex')))],
+ ciclos:()=>{const c=E.v.cic,T=31,tam=[...Array(c)].map((_,i)=>Math.floor(T/c)+(i<T%c?1:0)),ini=tam.map((_,i)=>tam.slice(0,i).reduce((a,b)=>a+b,0)+1);
+  const fds=d=>[0,6].includes((d+1)%7);/* dez/2026: dia 1 é terça */
+  const mes=`<div class="mes">${[...Array(T)].map((_,d)=>{const k=ini.filter(x=>x<=d+1).length-1;return `<span class="c${k}${fds(d+1)?' fs':''}"></span>`}).join('')}</div><div class="mesl">${ini.map((x,k)=>`<span style="flex:${tam[k]}"><i class="c${k}"></i>Ciclo ${k+1} · ${x} a ${x+tam[k]-1}</span>`).join('')}</div>`;
+  const blocos=E.v.reg.split('x').map(Number),tot=blocos.reduce((a,b)=>a+b,0);
+  const reg=`<div class="rgb">${blocos.map((h,i)=>`<span class="${i%2?'fo':'se'}" style="flex:${h}">${h}h ${i%2?'folga':'serviço'}</span>`).join('')}</div>`;
+  const fdj=d=>[2,3,9,10,16].includes(d);/* jan/2027 */
+  const ex=(lbl,dd,de,ate,fw)=>`<div class="exr"><small>${lbl}</small><div class="dias">${[...Array(16)].map((_,i)=>{const d=de+i;return d>ate?'<span class="vz"></span>':`<span class="${dd.includes(d)?'s':''}${fw(d)?' fs':''}">${d}</span>`}).join('')}</div></div>`;
+  const rot=E.v.dist==='rotativa',f2=ini[1]||0;
+  const exemplo=`<div class="exb">${c>1?ex('Ciclo 1',[1,6,11,16],1,ini[1]-1,fds)+ex('Ciclo 2',rot?[18,23,28]:[21,26,31],ini[1],ini[2]?ini[2]-1:T,fds):ex('Dezembro',[1,6,11,16],1,T,fds)+ex('Janeiro',rot?[7,12]:[5,10,15],1,T,fdj)}
+   <p><b>Sd BM Costa</b> · ${rot?`${c>1?'no ciclo 2':'em janeiro'} o gerador muda os dias dele, porque já pegou o domingo 6/12 e outro colega ainda não.`+' Mais justo; o militar só sabe os dias quando a escala sai.':`segue sempre a mesma sequência, ${c>1?'ciclo após ciclo':'mês após mês'}, mesmo caindo em fim de semana. Previsível: dá para planejar a vida meses à frente.`}</p>
+   <div class="lg2"><span><i class="s"></i>serviço</span><span><i class="fs"></i>fim de semana</span></div></div>`;
+  return [g('Divisão do mês',ln('cic','Ciclos no mês','partes quase iguais; cada militar trabalha só no seu',num('cic','',1,4))+mes,'lg','exemplo: dezembro de 2026'),
+   c===1?g('Regime',ln('reg','Regime padrão','sequência de serviço e folga, o mês inteiro',sl('reg',['24x72','24x96','24x48','12x36','12x12x12x72'],'m'))+reg+`<p class="nota">Só existe regime padrão com 1 ciclo no mês.</p>`)
+    :g('Dentro do ciclo',`<div class="info">${ic('info','s')}<span>Com ${c} ciclos não há regime padrão: cada militar cumpre as horas do mês nos cerca de ${Math.round(T/c)} dias do seu ciclo, e o gerador distribui os plantões ali.</span></div>`+ln('flex','Dobra ou triplica a pedido','depois tem folga equivalente (2x2, 3x2)',tgl('flex'))),
+   c>1?g('Equilíbrio',ln('dif','Diferença entre ciclos','máximo de militares a mais num ciclo, por função',num('dif','',0,3))):'',
+   g('Plantão',ln('ini','Começa às','troca de serviço',hr('ini'))+ln('dur','Duração','',sg('dur',[['12','12h'],['24','24h']]))),
+   g('Distribuição',ln('dist','Plantões','como os dias de cada militar mudam entre ciclos',sg('dist',[['fixa','Fixos'],['rotativa','Rotativos']]))+exemplo+ln('fds','Rodízio de fins de semana','reparte sábados e domingos por igual',tgl('fds'))+ln('rset','Rodízio de setor','o militar alterna entre setores',tgl('rset')),'lg')]},
  escala:()=>[
   g('Horas do mês',ln('fmin','Mínimo','igual para todos da unidade',num('fmin','h',0,300,4),{u:'h'})+ln('fmax','Máximo','acima disso é hora extra, com aviso',num('fmax','h',0,300,4),{u:'h'})+ln('meta','Alertar acima da meta da função','a meta fica em Setores e funções',tgl('meta'))+ln('vira','Plantão que vira o mês','',sg('vira',[['inicio','Conta no início'],['divide','Divide pelas horas']]),{pf:v=>v==='inicio'?'conta no início':'divide'})),
   g('Prazos',ln('prev','Prévia sai antes do ciclo','',num('prev','dias',1,30),{u:'dias'})+ln('resp','Tempo para responder a prévia','',num('resp','h',12,168,12),{u:'h'})+ln('lemb','Lembrete antes do fim','',num('lemb','h',1,48),{u:'h'})+ln('pzpref','Preferências e impedimentos até','dia do mês anterior',num('pzpref','dia',1,28))),
