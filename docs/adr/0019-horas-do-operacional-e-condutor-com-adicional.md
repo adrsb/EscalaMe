@@ -10,7 +10,7 @@ Até aqui cada função tinha uma meta de horas no catálogo (ex.: condutor 180h
 - **Condutor com adicional:** o condutor pode optar por ir até 180h (7,5 dias) e recebe a mais por isso. Quem opta tem **ciclos próprios** (1 a 4 no mês, padrão 4) e **cangas próprias**, separados dos ciclos dos demais militares. Quem não opta segue os ciclos de todos, com as horas normais e sem o adicional.
 - A meta deixa de ser por função: o catálogo de funções só marca quais funções são de condutor (podem optar pelo adicional).
 - **Tamanho do ciclo:** todos os ciclos do mês têm o mesmo tamanho, o bastante para caber a meta (com meta de 156h, pelo menos 7 dias; para o condutor com 180h, pelo menos 8). Quando o mês não divide por igual, ciclos vizinhos dividem dias, e nesses dias trabalham militares dos dois ciclos; as horas contam no ciclo de cada militar.
-- A configuração mostra o mês de 31 dias e o de 30 (29 e 28 para conferir), um ciclo por linha: cheio é serviço, riscado é folga.
+- A configuração mostra um gráfico só, no mês escolhido em "Vale a partir de" (dias da semana e feriados marcados), com botões 31, 30, 29 e 28 para simular outros tamanhos; um ciclo por linha: cheio é serviço, riscado é folga (Adrian, 11/12).
 
 ## Consequências
 - O gerador trabalha com dois conjuntos de ciclos quando há condutores optantes, e o equilíbrio de militares por função vale dentro de cada conjunto.

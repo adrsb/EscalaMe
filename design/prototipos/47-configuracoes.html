@@ -75,9 +75,12 @@ html.em .nvs{display:none}
 .gnt>em{font:500 10.5px var(--m);color:var(--suave);text-align:center;font-style:normal}
 .gl b{display:block;font:600 12px var(--t)}.gl small{display:block;font:11px var(--m);color:var(--suave)}
 .lgm{flex-wrap:wrap;gap:6px 16px;margin:10px 0 4px}.lg2 i.gs,.lg2 i.gf,.lg2 i.gm{--c:var(--brasa)}
-.sg2{display:flex;gap:4px;margin-left:auto}.sg2 .chp{padding:2px 10px;font-size:11.5px;min-height:0}
+.sg2{display:flex;gap:4px;margin-left:auto;align-items:center}.sg2>small{color:var(--suave);font-size:11.5px;margin-right:2px}
+.gnt>em{position:relative;min-height:16px;line-height:12px}.gnt>em.fs::after,.gnt>em.fe::after{content:'';position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:color-mix(in srgb,var(--tinta) 35%,transparent)}.gnt>em.fe::after{background:var(--brasa)}.gnt>em.fe{color:var(--brasa-t)}
+.lg2 i.gw,.lg2 i.gfe{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--tinta) 35%,transparent)}.lg2 i.gfe{background:var(--brasa)}
+.gnt.an2>span{animation:gIn .5s ease both}@keyframes gIn{from{opacity:0;transform:scaleY(.5)}}@media(prefers-reduced-motion:reduce){.gnt.an2>span{animation:none}}.sg2 .chp{padding:2px 10px;font-size:11.5px;min-height:0}
 .gcl{margin:12px 0 0;font-size:13px;color:var(--tinta)}.gcl b{color:var(--brasa-t)}
-@media(max-width:600px){.gnt{grid-template-columns:50px repeat(var(--T),minmax(0,1fr));gap:2px}.gnt>span{height:18px;border-radius:3px}.gnt>em{font-size:9px}.gnt>em.m5{visibility:hidden}.gl b{font-size:11px}.gl small{font-size:9.5px}}
+@media(max-width:600px){.gnt{grid-template-columns:50px repeat(var(--T),minmax(0,1fr));gap:2px}.gnt>span{height:18px;border-radius:3px}.gnt>em{font-size:9px}.gnt>em.m5{color:transparent}.gl b{font-size:11px}.gl small{font-size:9.5px}}
 .c0{background:var(--brasa)}.c1{background:color-mix(in srgb,var(--brasa) 55%,var(--cartao2))}.c2{background:color-mix(in srgb,var(--brasa) 30%,var(--cartao2))}.c3{background:color-mix(in srgb,var(--tinta) 22%,var(--cartao2))}
 .c4{background:color-mix(in srgb,var(--ambar) 40%,var(--cartao2))}
 .rgb{display:flex;gap:3px;height:34px;margin:4px 0 6px}
@@ -345,22 +348,21 @@ const S={
   mod:g('Módulos',[['m_sob','Sobreaviso'],['m_qh','Quarto de hora'],['m_ext','Escala extra'],['m_exp','Expediente'],['m_perm','Permuta e cessão'],['m_rec','Recesso'],['m_apoio','Militar de apoio'],['m_ana','Análises']].map(([k,t])=>ln(k,t,'',tgl(k))).join('').replace(/^/,'<div class="cols">')+'</div>','lg','desligado, some do app inteiro')}},
  _cic:()=>{const c=E.v.cic,M=E.v.fmeta/24,T=31,L=Math.max(Math.ceil(T/c),Math.ceil(M)),ini=[...Array(c)].map((_,k)=>c>1?Math.round(k*(T-L)/(c-1))+1:1),fim=k=>ini[k]+L-1;
   const fds=d=>[0,6].includes((d+1)%7);/* dez/2026: dia 1 é terça */
+  const MI={jan:0,fev:1,mar:2}[E.vale]??0,NMS=['janeiro','fevereiro','março'],TR=new Date(2027,MI+1,0).getDate(),TT=UI.sim||TR,sim=!!UI.sim&&UI.sim!==TR,wd=d=>new Date(2027,MI,d).getDay(),fer=d=>!sim&&E.v.fer.some(x=>x.at&&x.d===`${String(d).padStart(2,'0')}/${String(MI+1).padStart(2,'0')}`);
   const CC=['var(--brasa)','color-mix(in srgb,var(--brasa) 55%,var(--cartao2))','color-mix(in srgb,var(--brasa) 30%,var(--cartao2))','color-mix(in srgb,var(--tinta) 22%,var(--cartao2))','color-mix(in srgb,var(--ambar) 40%,var(--cartao2))'];
   const dia=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:1});
   const gnt=(T,c,M)=>{const L=Math.max(Math.ceil(T/c),Math.ceil(M)),ini=[...Array(c)].map((_,k)=>c>1?Math.round(k*(T-L)/(c-1))+1:1),n=Math.ceil(M),meio=M%1>0;
    const dup=[...Array(T)].filter((_,d)=>ini.filter(a=>d+1>=a&&d+1<=a+L-1).length>1).length;
-   const cab='<span class="gl" style="background:none"></span>'+[...Array(T)].map((_,d)=>`<em class="${(d+1)%10&&d?'m5':''}">${d===0||(d+1)%5===0||(d+1===T&&T%5>1)?d+1:''}</em>`).join('');
+   const cab='<span class="gl" style="background:none"></span>'+[...Array(T)].map((_,d)=>`<em class="${(d+1)%10&&d?'m5':''}${[0,6].includes(wd(d+1))?' fs':''}${fer(d+1)?' fe':''}" title="${['dom','seg','ter','qua','qui','sex','sáb'][wd(d+1)]} ${d+1}${fer(d+1)?' · feriado':''}">${d===0||(d+1)%5===0||(d+1===T&&T%5>1)?d+1:''}</em>`).join('');
    const rows=ini.map((a,k)=>{const sv={};for(let i=0;i<n;i++)sv[a+Math.floor(i*L/n)]=meio&&i===n-1?'gm':'gs';
     return `<div class="gl"><b>Ciclo ${k+1}</b><small>${a}–${a+L-1}</small></div>`+[...Array(T)].map((_,d)=>{d++;if(d<a||d>a+L-1)return '<span></span>';const t=sv[d]||'gf';return `<span class="${t}" style="--c:${CC[k]}" title="Dia ${d} · ciclo ${k+1} · ${t==='gs'?'24h de serviço':t==='gm'?'12h de serviço e 12h de folga':'folga'}"></span>`}).join('')}).join('');
-   return {h:`<div class="gnt" style="--T:${T}">${cab}${rows}</div>`,L,dup}};
-  const mesb=(T,c,M,nm,extra)=>{const G=gnt(T,c,M);return `<div><div class="gmh"><b>Mês de ${T} dias</b><small>${nm} · ${c>1?`${c} ciclos de ${pl(G.L,'dia')}`:`1 ciclo`}${G.dup?` · ${pl(G.dup,'dia')} com dois ciclos`:''}</small>${extra||''}</div>${G.h}</div>`};
-  const m2=UI.m2||30,seg2=`<span class="sg2">${[30,29,28].map(t=>`<button class="chp ${t===m2?'br':''}" data-x="m2:${t}">${t}</button>`).join('')}</span>`;
-  const NM={30:'novembro de 2026',29:'fevereiro de 2028',28:'fevereiro de 2027'};
-  const lgd=`<div class="lg2 lgm"><span><i class="gs"></i>24h de serviço</span><span><i class="gm"></i>12h de serviço</span><span><i class="gf"></i>folga</span></div>`;
+   return {h:`<div class="gnt${UI.anG?' an2':''}" style="--T:${T}">${cab}${rows}</div>`,L,dup}};
+  const mesb=(c,M)=>{const G=gnt(TT,c,M);return `<div><div class="gmh"><b>${sim?`Mês de ${TT} dias`:`${NMS[MI]} de 2027`}</b><small>${sim?`em vez de ${NMS[MI]}`:`${TT} dias${MI===0?' · próxima escala':''}`} · ${c>1?`${c} ciclos de ${pl(G.L,'dia')}`:`1 ciclo`}${G.dup?` · ${pl(G.dup,'dia')} com dois ciclos`:''}</small>${sim?'<span class="tag br">simulação</span>':''}<span class="sg2"><small>simular</small>${[31,30,29,28].map(t=>`<button class="chp ${t===TT?'br':''}" data-x="sim:${t}" aria-pressed="${t===TT}">${t}</button>`).join('')}</span></div>${G.h}</div>`};
+  const lgd=`<div class="lg2 lgm"><span><i class="gs"></i>24h de serviço</span><span><i class="gm"></i>12h de serviço</span><span><i class="gf"></i>folga</span><span><i class="gw"></i>fim de semana</span>${!sim&&[...Array(TT)].some((_,d)=>fer(d+1))?'<span><i class="gfe"></i>feriado</span>':''}</div>`;
   const conta=M=>`${Math.floor(M)} plantões de 24h${M%1?' e 1 de 12h':''}`;
-  const mes=`<div class="gms">${mesb(31,c,M,'dezembro de 2026')}${mesb(m2,c,M,NM[m2],seg2)}</div>${lgd}<p class="gcl">Cada militar fecha a meta de <b>${E.v.fmeta}h</b> (${conta(M)}) dentro do seu ciclo. Quando o mês não divide por igual, ciclos vizinhos dividem dias, e nesses dias trabalham militares dos dois.</p>`;
+  const mes=`<div class="gms">${mesb(c,M)}</div>${lgd}<p class="gcl">Cada militar fecha a meta de <b>${E.v.fmeta}h</b> (${conta(M)}) dentro do seu ciclo. Quando o mês não divide por igual, ciclos vizinhos dividem dias, e nesses dias trabalham militares dos dois.</p>`;
   const MC=E.v.cmax/24,cc=E.v.ccic;
-  const cond=g('Ciclos dos condutores',ln('ccic','Ciclos no mês','só de quem optou pelo adicional; com cangas próprias',num('ccic','',1,4))+`<div class="gms">${mesb(31,cc,MC,'dezembro de 2026')}${mesb(m2,cc,MC,NM[m2],seg2)}</div>${lgd}<p class="gcl">O condutor com adicional vai até <b>${E.v.cmax}h</b> (${conta(MC)}) num ciclo próprio, separado dos demais. Quem não opta segue os ciclos de todos, sem o adicional.</p>`,'lg','o condutor escolhe a cada mês');
+  const cond=g('Ciclos dos condutores',ln('ccic','Ciclos no mês','só de quem optou pelo adicional; com cangas próprias',num('ccic','',1,4))+`<div class="gms">${mesb(cc,MC)}</div>${lgd}<p class="gcl">O condutor com adicional vai até <b>${E.v.cmax}h</b> (${conta(MC)}) num ciclo próprio, separado dos demais. Quem não opta segue os ciclos de todos, sem o adicional.</p>`,'lg','o condutor escolhe a cada mês');
   const blocos=E.v.reg.split('x').map(Number),tot=blocos.reduce((a,b)=>a+b,0);
   const reg=`<div class="rgb">${blocos.map((h,i)=>`<span class="${i%2?'fo':'se'}" style="flex:${h}">${h}h ${i%2?'folga':'serviço'}</span>`).join('')}</div>`;
   const fdj=d=>[2,3,9,10,16].includes(d);/* jan/2027 */
@@ -371,7 +373,7 @@ const S={
    <div class="lg2"><span><i class="s"></i>serviço</span><span><i class="fs"></i>fim de semana</span></div></div>`;
   return {cond,div:g('Divisão do mês',ln('cic','Ciclos no mês','todos do mesmo tamanho, em dias corridos, com espaço para a meta de horas',num('cic','',1,5))+mes,'lg','cheio é serviço, riscado é folga'),
    reg:c===1||UI.adm?g('Regime',ln('reg','Regime padrão','sequência de serviço e folga, o mês inteiro',sl('reg',['24x72','24x96','24x48','12x36','12x12x12x72'],'m'),{lk:'reg',lkc:1})+reg+`<p class="nota">Só existe regime padrão com 1 ciclo no mês.</p>`)
-    :g('Dentro do ciclo',`<div class="info">${ic('info','s')}<span>${`Com ${c} ciclos não há regime padrão: cada militar cumpre as horas do mês nos ${L} dias do seu ciclo, e o gerador distribui os plantões ali.`}</span></div>`+ln('flex','Dobra ou triplica a pedido','depois tem folga equivalente (2x2, 3x2)',tgl('flex'))),
+    :g('Dentro do ciclo',`<div class="info">${ic('info','s')}<span>${`Com ${c} ciclos não há regime padrão: cada militar cumpre as horas do mês nos ${Math.max(Math.ceil(TT/c),Math.ceil(M))} dias do seu ciclo, e o gerador distribui os plantões ali.`}</span></div>`+ln('flex','Dobra ou triplica a pedido','depois tem folga equivalente (2x2, 3x2)',tgl('flex'))),
    eq:c>1?g('Equilíbrio',ln('dif','Diferença entre ciclos','máximo de militares a mais num ciclo, por função',num('dif','',0,3))):'',
    pl:g('Plantão',ln('ini','Começa às','troca de serviço',hr('ini'),{lk:'troca',lkc:1})+ln('dur','Duração','',sg('dur',[['12','12h'],['24','24h']]))),
    dist:g('Distribuição',ln('dist','Plantões','rotativos mudam só fins de semana e feriados',sg('dist',[['fixa','Fixos'],['rotativa','Rotativos']]),{pf:x=>x==='fixa'?'fixos':'rotativos',lk:'dist',lkc:1})+exemplo,'lg'),
@@ -537,7 +539,7 @@ boot({titulo:'Configurações',nav:9,tab:3,
   if(k==='gn'){E.v.set[+a[0]].g.push([FUN[3],false]);render();reDr()}
   if(k==='gr'){E.v.set[+a[0]].g.splice(+a[1],1);render();reDr()}
   if(k==='gu'){const G=E.v.set[+a[0]].g,j=+a[1];[G[j-1],G[j]]=[G[j],G[j-1]];render();reDr()}
-  if(k==='m2'){UI.m2=+a[0];render()}
+  if(k==='sim'){const TR=new Date(2027,({jan:0,fev:1,mar:2}[E.vale]??0)+1,0).getDate();UI.sim=+a[0]===TR?null:+a[0];UI.anG=true;render();UI.anG=false}
   if(k==='nf'){E.v.fun.push({n:'Nova função',ac:false,q:''});render()}
   if(k==='qu'){const C=E.v.qc,j=+a[0];[C[j-1],C[j]]=[C[j],C[j-1]];render()}
   if(k==='cu'){const C=E.v.crit,j=+a[0];[C[j-1],C[j]]=[C[j],C[j-1]];render()}
@@ -574,7 +576,7 @@ function edOrg(id){UI.dr=null;const i=E.v.org.findIndex(n=>n.id===id),n=E.v.org[
   ${n.p?`<div class="ln"><div class="lt"><b>Pertence a</b></div><div class="lc"><select class="inp m" data-p="org.${i}.p" aria-label="Pertence a">${E.v.org.filter(x=>x.t!=='Setor'&&x.id!==n.id&&!desc(n.id,x.id)).map(x=>`<option value="${x.id}" ${x.id===n.p?'selected':''}>${x.n}</option>`).join('')}</select></div></div>`:''}</div>
   <div class="rowx"><button class="btn br" data-fecha="1" data-x="ok">${ic('check','s')}Pronto</button></div>`)}
 /* campos de texto, número e seleção: atualizam sem redesenhar (o cursor não pula) */
-function campo(e){const t=e.target;if(t.dataset.busca!=null){if(e.type==='input')busca(t.value);return}if(t.dataset.vale){E.vale=t.value;return}const p=t.dataset.p;if(!p)return;const old=gp(E.v,p);sp(E.v,p,typeof old==='number'?(+t.value.replace(/\D/g,'')||0):t.value);barra();
+function campo(e){const t=e.target;if(t.dataset.busca!=null){if(e.type==='input')busca(t.value);return}if(t.dataset.vale){E.vale=t.value;UI.sim=null;UI.anG=true;render();UI.anG=false;return}const p=t.dataset.p;if(!p)return;const old=gp(E.v,p);sp(E.v,p,typeof old==='number'?(+t.value.replace(/\D/g,'')||0):t.value);barra();
  const l=t.closest('.ln');l&&l.classList.toggle('mud',JSON.stringify(gp(E.v,p))!==JSON.stringify(gp(E.s,p)))}
 document.addEventListener('input',campo);document.addEventListener('change',e=>{campo(e);if(e.target.tagName==='SELECT'&&!e.target.dataset.vale&&!document.getElementById('gav').classList.contains('on'))render()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-fecha]')&&document.querySelector('#gav'))setTimeout(render,0)});
