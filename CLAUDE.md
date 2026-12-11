@@ -16,6 +16,7 @@ Single-context: um `CONTEXT.md` e `docs/adr/` na raiz do repositório. See `docs
 
 ## Princípios de interface (Adrian, 10/12/2026)
 
+- Aplicação profissional: padrão de produto comercial, consistente em todas as telas.
 - O mais intuitivo e fácil de usar possível.
 - Visual, mas limpo: extremamente bonito e sofisticado.
 - Nada desnecessário ou redundante; cada área mostra só o que é dela (Configurações = só ajustes).
