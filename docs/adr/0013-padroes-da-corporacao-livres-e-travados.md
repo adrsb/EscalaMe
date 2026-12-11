@@ -20,6 +20,11 @@ Tudo é configurável por unidade a partir de um padrão da corporação (ADRs 0
 - O **prazo de guarda dos atestados** é da corporação, travado, com 5 anos no mínimo. **Nenhum CID ou diagnóstico é guardado** (corrige a ADR 0006).
 - Mudar um padrão vale para as unidades que ainda estão no padrão, a partir do dia 1º do mês seguinte. Antes de salvar, o app mostra quantas unidades mudam. Travar um ajuste faz as unidades com valor próprio voltarem ao padrão.
 
+## Valores confirmados (Adrian, 11/12/2026)
+- Sessão encerra após 12h sem uso; modo urgência do administrador geral dura no máximo 24h, com motivo e aviso à unidade.
+- O aniversário do CBMAP entra como data da corporação (data a confirmar com Adrian).
+- Postos, graduações e quadros vêm da lista oficial do CBMAP, que Adrian confere; até lá valem os 13 postos (Coronel a Soldado) e os quadros QOEM, QOE, QOS, QP e Temporários do protótipo.
+
 ## Consequências
 - Cada parâmetro guarda: valor da corporação, se é travado e, por unidade, o valor próprio (ou "no padrão"), tudo com vigência e histórico.
 - As permissões dos perfis padrão continuam em Acessos (ADR 0008).
