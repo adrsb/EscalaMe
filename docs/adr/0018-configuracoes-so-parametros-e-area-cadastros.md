@@ -14,9 +14,9 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 **Configurações** tem 10 páginas, só com parâmetros. As cinco primeiras formam o grupo **Escalas**, uma aba por tipo de escala e uma aba Geral para o que vale para todos (Adrian, 11/12, "pode aplicar"; antes era uma página só, "Escala"). As outras cinco ficam no grupo Funcionamento.
 
 **Escalas**
-1. **Geral:** limites (descanso mínimo, dobra, triplica, descanso após noturno, qualificação vencida, faixa de horas, meta geral, composição mínima: cada um não checa, alerta ou bloqueia); virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real); banco de horas; feriados (carga e rodízio padrão); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
+1. **Geral:** limites de segurança, que valem entre quaisquer serviços de qualquer escala, para que um plantão extraordinário ou a cota do administrativo não passe por cima do descanso de um plantão ordinário (descanso mínimo entre serviços, dobra, triplica, descanso após noturno, qualificação vencida: cada um não checa, alerta ou bloqueia; e liberar um bloqueio com motivo; Adrian, 11/12, "pode aplicar"); virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real); banco de horas; feriados (carga e rodízio padrão); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
 2. **Ordinária** (operacional), na ordem de dependência (o que alimenta o gráfico da divisão do mês vem antes dele):
-   - **Horas do mês:** campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional) e, logo abaixo, a régua de horas em destaque, com frase-resumo, faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta geral e da meta condutor; atualiza enquanto se digita;
+   - **Horas do mês:** campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional) e, logo abaixo, a régua de horas em destaque, com frase-resumo, faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta geral e da meta condutor; atualiza enquanto se digita; logo abaixo, os alertas da faixa de horas e da meta geral (não checa, alerta ou bloqueia);
    - **Regime:** um cartão "Plantão e regime" e um cartão "Distribuição" (Adrian, 11/12, "recomendado").
      - A duração vem primeiro e filtra os regimes: 24h → 24x48, 24x72, 24x96; 12h → 12x36, 12x24x12x72, 12x12x12x72. Ao trocar a duração, o regime passa ao padrão da nova duração, com aviso.
      - A troca de serviço mostra uma linha de 48h com a frase "Plantão das HH:00 às HH:00 do dia seguinte".
@@ -26,7 +26,8 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
      - Com mais de 1 ciclo, o regime padrão fica apagado, com a nota de que a alocação é feita dentro de cada ciclo.
      - Distribuição: dois cartões, Fixos ou Rotativos, e um exemplo de dois meses montado a partir dos ajustes. Nos rotativos, o dia de fim de semana que muda fica marcado.
    - **Ciclos:** equilíbrio entre ciclos, divisão do mês (quantidade de ciclos e o gráfico, por último) e ciclos dos condutores com adicional (quando ligado; acompanham a divisão do mês com teto de 4, sem campo próprio, numa linha dentro do quadro da divisão; ADR 0019). O gráfico da divisão mostra, abaixo dos ciclos de todos, a faixa "Condutor optante" com os ciclos próprios do condutor;
-   - **Dobras a pedido:** dobra ou triplica a pedido, com folga equivalente.
+   - **Descanso e dobras** (depois de Ciclos): dobra ou triplica a pedido, com folga equivalente.
+   - **Guarnição:** composição mínima (não checa, alerta ou bloqueia).
 3. **Extraordinária** (módulo; o termo "escala extra" passou a "escala extraordinária"):
    - se a remunerada e a não remunerada contam na faixa do mês (padrão: nenhuma conta; o escalante muda em cada plantão);
    - limite de horas extras por militar no mês (padrão 48h, somando as duas; acima disso a inscrição é bloqueada);
