@@ -101,7 +101,7 @@ const G=[['Acesso',[['01','Entrar e primeiro acesso','ok','telas/01.html']]],
  ['Militares e horas',[['10','Militares','nova','telas/10.html'],['11','Perfil do militar','nova','telas/11.html'],['12','Afastamento','nova','telas/12.html'],['30','Banco de horas','nova','telas/30.html'],['24','Relatório mensal','nova','telas/24.html'],['33','Análises','nova','telas/33.html']]],
  ['App do militar',[['04','Painel do militar','nova','telas/04.html'],['32','Avisos e aplicativo','nova','telas/32.html'],['35','Histórico pessoal','nova','telas/35.html']]],
  ['Relatórios da unidade',[['48','Unidade e organograma (em Relatórios)','nova','telas/48.html'],['48m','Minha unidade (militar)','nova','telas/48.html#militar']]],
- ['Configurações',[['47','Configurações (7 páginas)','nova','telas/47.html'],['15','Histórico de alterações','nova','telas/15.html']]]];
+ ['Configurações',[['47','Configurações (7 páginas de parâmetros)','nova','telas/47.html#turnos'],['47c','Cadastros (9 abas)','nova','telas/47.html#estrutura'],['15','Histórico de alterações','nova','telas/15.html']]]];
 const L=G.flatMap(([g,ts])=>ts.map(t=>({n:t[0],nome:t[1],st:t[2],src:t[3],g})));
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let tema='escuro',dev=innerWidth<860?'cel':'pc',q='';

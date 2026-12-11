@@ -1,6 +1,6 @@
 # 0017 · Configurações em 7 páginas, no padrão de mercado
 
-Data: 2026-12-11 · Status: aceita (Adrian: "analise no mercado… vamos deixar profissional… não quero coisas desnecessárias"; respondeu "recomendado" às 4 perguntas)
+Data: 2026-12-11 · Status: substituída pela ADR 0018 (Configurações só com parâmetros; área Cadastros) · antes: aceita (Adrian: "analise no mercado… vamos deixar profissional… não quero coisas desnecessárias"; respondeu "recomendado" às 4 perguntas)
 
 ## Contexto
 As ADRs 0014 a 0016 chegaram a 17 abas e a um módulo Organização separado, com coisas que não são ajuste. Comparamos com sistemas de escala profissionais: UKG TeleStaff, Vector Scheduling e Aladtec, feitos para bombeiros, além de Deputy, When I Work, Shiftbase e Agendrix. O que eles têm em comum:

@@ -6,10 +6,10 @@ Data: 2026-12-10 · Status: aceita (Adrian: "vamos fazer isso")
 A prévia tinha mais de 40 telas, cada uma uma página. Adrian pediu menos páginas e mais intuição: uma aba para a escala com todo o CRUD da escala, uma para o quarto de hora, uma só para configurações, e assim por diante.
 
 ## Decisão
-- Escalante tem 7 áreas no menu (ADR 0017, 11/12/2026): Início, Escala, Quarto de hora, Pedidos, Efetivo, Relatórios, Configurações. A área Organização da ADR 0015 saiu; a visão da unidade está em Relatórios › Unidade e organograma.
+- Escalante tem 8 áreas no menu (ADR 0018, 11/12/2026): Início, Escala, Quarto de hora, Pedidos, Efetivo, Cadastros, Relatórios, Configurações. Cadastros = listas de registros (CRUD); Configurações = só parâmetros; a visão da unidade está em Relatórios › Unidade e organograma.
   - Escala tem abas internas: Calendário, Dia de serviço (passagem, mensagem do plantão, cobrir furo), Gerar (gerações, versões, por que, simular), Prévia e divulgação, Sobreaviso, Escala extra, Documento (documento do dia, exportar).
   - Pedidos é uma caixa única (permutas, impedimentos, folgas do banco de horas, recesso), com aprovar e recusar na própria linha.
-  - Configurações tem um submenu por assunto, aberto dentro da própria barra lateral (sem segunda coluna), com as 7 páginas da ADR 0017. Só ajustes, sem informação gerencial (Adrian, 10/12/2026).
+  - Configurações tem um submenu por assunto, aberto dentro da própria barra lateral (sem segunda coluna), com as 7 páginas de parâmetros da ADR 0018; Cadastros tem o mesmo submenu. Só ajustes, sem informação gerencial (Adrian, 10/12/2026).
 - Militar tem 4 áreas: Início, Minha escala, Meus pedidos, Perfil.
 - Mesmo padrão em todas as áreas: a lista, grade ou calendário ocupa a tela; criar e editar abrem um painel lateral; ações na própria linha com Desfazer; "+ Novo" sempre no mesmo lugar; busca e comandos com Ctrl+K ou "/".
 - No celular: barra de baixo com Início, Escala, Quarto, Pedidos e Mais.

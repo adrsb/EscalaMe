@@ -19,6 +19,7 @@ Single-context: um `CONTEXT.md` e `docs/adr/` na raiz do repositório. See `docs
 - Aplicação profissional: padrão de produto comercial, consistente em todas as telas.
 - O mais intuitivo e fácil de usar possível.
 - Visual, mas limpo: extremamente bonito e sofisticado.
-- Nada desnecessário ou redundante; cada área mostra só o que é dela (Configurações = só ajustes).
+- Nada desnecessário ou redundante; cada área mostra só o que é dela.
+- Regra fixa de lugar (ADR 0018): valor, chave liga/desliga, prazo, ordem de critérios ou trava → Configurações; lista de itens com criar/editar/desativar → Cadastros (militares em Efetivo); números e acompanhamento → Início e Relatórios; regra fixa do sistema não vira ajuste.
 - Sempre que ajudar, gráficos ou diagramas apropriados, sem prejudicar a intuição e a facilidade de uso.
 - Storytelling nas telas de acompanhamento: título que já dá a conclusão e o que acontece depois.
