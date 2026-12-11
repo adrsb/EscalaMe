@@ -12,18 +12,13 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 
 ## Decisão
 **Configurações** tem 6 páginas, só com parâmetros (Turnos e ciclos e Jornada e descanso viraram uma página só, "Escala" (Configurações › Escala), que abre com as horas do mês porque elas são a base dos ciclos e do regime; Adrian, 11/12):
-1. **Escala**, nesta ordem:
-   - horas do mês: campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional; alerta acima da meta) e, logo abaixo, a régua de horas em destaque, com frase-resumo ("cada militar cumpre entre 6 e 6⅔ plantões; a meta é 6½"), faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta e do condutor; atualiza enquanto se digita;
-   - virada do mês, em quadro próprio: plantão que atravessa a virada do mês, em dois cartões com exemplo (tudo no mês em que começa, padrão, ou dividir pela hora real);
-   - ciclos e regime: ciclos no mês (1 a 5 blocos iguais de dias corridos, com dias divididos entre ciclos vizinhos quando o mês não divide por igual; sem ajuste do fim), regime padrão, equilíbrio, dobra a pedido, troca de serviço e duração, plantões fixos ou rotativos;
-   - condutores com adicional (módulo; 1 a 4 ciclos próprios; ADR 0019);
-   - descanso e limites;
-   - banco de horas;
-   - expediente (módulo);
-   - feriados (carga e rodízio padrão);
-   - sobreaviso (módulo, % e de que ciclo sai);
-   - escala extra (módulo; se a remunerada e a não remunerada contam na faixa);
-   - militar de apoio (módulo; as horas contam na unidade de origem por padrão, confirmado por Adrian em 11/12).
+1. **Escala**, em uma coluna só e na ordem de dependência (o que alimenta o gráfico da divisão do mês vem antes dele; Adrian, 11/12):
+   - **Horas do mês:** campos em cima, cada um no formato "Mínimo [144] horas · equivale a 6 dias" (mínimo, meta geral, máximo e meta condutor, esta com a chave do adicional) e, logo abaixo, a régua de horas em destaque, com frase-resumo, faixas abaixo do mínimo, faixa normal e hora extra, e marcas da meta geral e da meta condutor; atualiza enquanto se digita;
+   - **Descanso e dobras:** limites (descanso mínimo, dobra, triplica, descanso após noturno, qualificação vencida, faixa de horas, meta geral, composição mínima: cada um não checa, alerta ou bloqueia), dobras a pedido e virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real);
+   - **Regime:** plantão (troca de serviço e duração), regime padrão (só com 1 ciclo) e distribuição (plantões fixos ou rotativos);
+   - **Ciclos:** equilíbrio entre ciclos, divisão do mês (quantidade de ciclos e o gráfico, por último) e ciclos dos condutores com adicional (quando ligado; ADR 0019);
+   - banco de horas; expediente (módulo); feriados (carga e rodízio padrão); sobreaviso (módulo, % e de que ciclo sai); escala extra (módulo; se a remunerada e a não remunerada contam na faixa); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
+   Nenhuma página de Configurações usa colunas: seções empilhadas, cada uma com os campos e, logo abaixo, o visual.
 2. **Gerador:** o que vale primeiro, rodízios e ordem de desempate por antiguidade.
 3. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
 4. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
