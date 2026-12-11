@@ -63,6 +63,7 @@ body{overflow:hidden}
 .sbs button:hover{background:rgba(255,255,255,.06);color:#f4eff1}
 .sbs button.on{background:var(--brasa-s);color:var(--brasa-t);font-weight:600}
 .sbs .sgl{font:600 10.5px var(--t);letter-spacing:.5px;text-transform:uppercase;color:var(--fraco);padding:8px 12px 2px}.sbs .sgl:first-of-type{padding-top:2px}
+.sg3{display:flex;flex-direction:column;gap:2px}.sbs .sgb{justify-content:space-between;color:#f4eff1;font-weight:600}.sg3.cur .sgb{color:var(--brasa-t)}.sgb .sgc{display:grid;place-items:center;transition:transform .3s}.sg3.op .sgb .sgc{transform:rotate(90deg)}.sgk{display:none;flex-direction:column;gap:2px;margin-left:12px;padding-left:10px;border-left:1px solid var(--linha)}.sg3.op .sgk{display:flex}@media(prefers-reduced-motion:reduce){.sgb .sgc{transition:none}}
 .sbs .ft{display:none;font:600 12px var(--t);color:#f4eff1;padding:4px 12px 6px}
 .sb:not(.ab) .grp:hover .sbs{display:flex;position:fixed;left:70px;margin:-44px 0 0;padding:8px;border:1px solid var(--linha);border-radius:16px;background:var(--carvao);box-shadow:var(--sombra-el);z-index:60}
 .sb:not(.ab) .grp:hover .sbs .ft{display:block}
@@ -152,7 +153,7 @@ const ESC=[
  ['efetivo','Efetivo','militares',0,[['mil','Militares','10'],['per','Perfil do militar','11'],['afa','Afastamentos','12'],['bh','Banco de horas','30']],'Quem está na unidade, horas, afastamentos e saldos',[['Cadastrar militar','mil'],['Registrar afastamento','afa']]],
  ['cadastros','Cadastros','arvore',0,[['est','Estrutura','47#estrutura'],['gua','Guarnições','47#guarnicoes'],['vtr','Viaturas','47#viaturas'],['fun','Funções','47#funcoes'],['pos','Postos e quadros','47#postos'],['qlf','Qualificações','47#qualificacoes'],['afa','Afastamentos e motivos','47#afastamentos'],['cal','Calendário','47#calendario'],['per','Perfis de acesso','47#perfis']],'Os itens que o app usa: crie, edite e desative; vale na hora',[['Setor de serviço','est'],['Feriado ou data','cal'],['Perfil de acesso','per']],1],
  ['relatorios','Relatórios','grafico',0,[['men','Relatório mensal','24'],['ana','Análises','33'],['uni','Unidade e organograma','48'],['his','Histórico de alterações','15']],'Fechamento do mês, tendências, a unidade e tudo que mudou'],
- ['config','Configurações','config',0,[['eg','Geral','47#geral','Escalas'],['eo','Ordinária','47#ordinaria','Escalas'],['ex','Extraordinária','47#extraord','Escalas'],['ea','Administrativa','47#administrativa','Escalas'],['es','Sobreaviso','47#sobreaviso','Escalas'],['ger','Gerador','47#gerador','Funcionamento'],['qh','Quarto de hora','47#quarto','Funcionamento'],['ped','Pedidos e prazos','47#pedidos','Funcionamento'],['avi','Avisos e documento','47#avisos','Funcionamento'],['seg','Segurança e privacidade','47#acesso','Funcionamento']],'Só parâmetros: valores, prazos e regras; cada mudança vale a partir do dia 1º de um mês',null,1]];
+ ['config','Configurações','config',0,[['eg','Geral','47#geral','Escalas'],['eo','Ordinária','47#ordinaria','Escalas'],['ex','Extraordinária','47#extraord','Escalas'],['ea','Administrativa','47#administrativa','Escalas'],['es','Sobreaviso','47#sobreaviso','Escalas'],['ger','Gerador','47#gerador'],['qh','Quarto de hora','47#quarto'],['ped','Pedidos e prazos','47#pedidos'],['avi','Avisos e documento','47#avisos'],['seg','Segurança e privacidade','47#acesso']],'Só parâmetros: valores, prazos e regras; cada mudança vale a partir do dia 1º de um mês',null,1]];
 const MIL=[
  ['inicio','Início','painel',0,[['hoje','Hoje','04']],'Seu próximo plantão e o que falta fazer'],
  ['escala','Minha escala','escala',0,[['cal','Calendário','04#escala'],['his','Meu histórico','35']],'Seus plantões, permutas e o ano inteiro'],
@@ -169,10 +170,15 @@ const VELHO={tur:'eo',cic:'eo',exp:'ea',imp:'eo',reg:'eo',jor:'eo',ger:'ger',qh:
 function rota(){let [a,b,c]=location.hash.slice(1).split('/');if(a==='organizacao'){if(b==='vis'){a='relatorios';b='uni'}else{a='cadastros';b={gua:'gua',fro:'vtr'}[b]||'est'}}else if(a==='config'&&PCAD[b]){a='cadastros';b=PCAD[b]}else if(a==='config'&&VELHO[b])b=VELHO[b];const ar=A().find(x=>x[0]===a)||A()[0];const ab=ar[4].find(x=>x[0]===b)||ar[4][0];
  const sub=Array.isArray(ab[2])?(ab[2].find(x=>x[0]===c)||ab[2][0])[0]:null;return {ar,ab,sub}}
 const src=t=>{const [n,h]=t.split('#');return `telas/${n}.html?em=1${h?'#'+h:''}`};
+const SGA={};
+function subm(a,ar,ab){const it=x=>`<button role="menuitem" class="${a===ar&&x===ab?'on':''}" data-sar="${a[0]}" data-sab="${x[0]}"${a===ar&&x===ab?' aria-current="page"':''}>${x[1]}</button>`;let h='',i=0;const L=a[4];
+ while(i<L.length){const g=L[i][3];if(!g){h+=it(L[i]);i++;continue}const G=[];while(i<L.length&&L[i][3]===g)G.push(L[i++]);const k=a[0]+':'+g,ab2=a===ar&&G.includes(ab),op=SGA[k]!=null?SGA[k]:ab2;
+  h+=`<div class="sg3 ${op?'op':''} ${ab2?'cur':''}"><button class="sgb" data-sg="${k}" aria-expanded="${op}">${g}<span class="sgc">${ic('chev','i s')}</span></button><div class="sgk" role="group" aria-label="${g}">${G.map(it).join('')}</div></div>`}
+ return h}
 function menu(){const {ar,ab}=rota();const sb=$('#sb');sb.classList.toggle('ab',aberta);
  sb.innerHTML=`<div class="tp"><span class="lg" title="EscalaMe">${LOGO}</span><span class="mc">Escala<b>Me</b></span><button class="tg2" id="tg" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${ic('chev','i s')}</button></div>
  ${A().map(a=>{const bt=`<button class="ar ${a===ar?'on':''}" data-ar="${a[0]}" data-n="${a[1]}" aria-label="${a[1]}"${a===ar?' aria-current="page"':''}${a[7]?` aria-expanded="${a===ar}"`:''}>${ic(a[2])}<span class="nm">${a[1]}</span>${a[3]?`<span class="bd">${a[3]}</span>`:''}</button>`;
-  return a[7]?`<div class="grp ${a===ar?'on':''}">${bt}<div class="sbs" role="menu" aria-label="${a[1]}"><span class="ft">${a[1]}</span>${a[4].map((x,i,X)=>`${x[3]&&(!i||X[i-1][3]!==x[3])?`<span class="sgl">${x[3]}</span>`:''}<button role="menuitem" class="${a===ar&&x===ab?'on':''}" data-sar="${a[0]}" data-sab="${x[0]}"${a===ar&&x===ab?' aria-current="page"':''}>${x[1]}</button>`).join('')}</div></div>`:bt}).join('')}
+  return a[7]?`<div class="grp ${a===ar?'on':''}">${bt}<div class="sbs" role="menu" aria-label="${a[1]}"><span class="ft">${a[1]}</span>${subm(a,ar,ab)}</div></div>`:bt}).join('')}
  <span class="sp"></span><div class="pe">
  ${CEL?'':`<button class="ar" data-cel="1" data-n="Ver no celular" aria-label="Ver no celular">${ic('fone')}<span class="nm">Ver no celular</span></button>`}
  <button class="ar" data-lista="1" data-n="Lista de telas" aria-label="Lista de telas">${ic('lista')}<span class="nm">Lista de telas</span></button>
@@ -211,6 +217,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.id==='mox')return $('#mo').classList.remove('on');
  if(b.id==='nvb')return $('#nv').classList.toggle('on');
  if(b.id==='qdx'){$('#qd').classList.remove('on');$('#qdf').src='about:blank';return}
+ if(D.sg){const {ar,ab}=rota(),k=D.sg,a=A().find(x=>x[0]===k.split(':')[0]),cur=a===ar&&a[4].some(x=>x[3]===k.split(':')[1]&&x===ab);SGA[k]=!(SGA[k]!=null?SGA[k]:cur);return menu()}
  if(D.sar)return vai(D.sar,D.sab);
  if(D.ar)return vai(D.ar);
  if(D.ab)return vai(ar[0],D.ab);
