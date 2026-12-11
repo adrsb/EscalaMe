@@ -107,7 +107,7 @@ Conjunto de plantões de uma unidade num mês.
 _Avoid_: Grade, calendário, agenda
 
 **Ciclo**:
-Divisão do mês (1 a 4 partes) para gerar e divulgar a escala. Cada militar pertence a um ciclo, e os ciclos têm o mesmo número de militares por função.
+Divisão do mês (1 a 5 partes) para gerar e divulgar a escala. Os dias de cada ciclo podem ser em sequência (partes seguidas do mês) ou intercalados (dia 1 do ciclo 1, dia 2 do ciclo 2…; com 5 ciclos, cada um fica com 6 ou 7 dias), à escolha do escalante. Cada militar pertence a um ciclo, e os ciclos têm o mesmo número de militares por função.
 _Avoid_: Período, quinzena
 
 **Canga de ciclo**:
