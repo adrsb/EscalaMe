@@ -7,6 +7,10 @@ Escala de serviço dos militares do Corpo de Bombeiros Militar, organizada em to
 **Corporação**:
 A instituição inteira (CBMAP), com a estrutura oficial pré-carregada: categorias e órgãos definidos em lei. Só o administrador geral a altera.
 
+**Padrão da corporação**:
+Valor inicial de um ajuste para todas as unidades. É **livre** (a unidade pode mudar) ou **travado** (só a corporação muda).
+_Avoid_: Configuração global, default
+
 **Órgão**:
 Peça da estrutura da corporação (ex.: DAG, COBOM, 1º GBM). O órgão que tem escala de serviço é uma Unidade.
 
