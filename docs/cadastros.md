@@ -137,7 +137,7 @@ Militar avisa impedimento pelo app; vira pedido para o escalante: atribuição, 
 
 ## Item da Caixa de entrada (12/12/2026)
 
-Todo item que pede decisão do escalante (permuta, cessão, impedimento antecipado, impedimento na prévia, folga pelo banco, vaga extraordinária a confirmar, condutor de 180h fora do prazo, recesso): tipo, quem pediu, outro militar (se houver), dias, prazo para decidir, resultado das checagens no momento da decisão, disputa (se houver) e critério aplicado, situação (pendente, aprovado, recusado, devolvido para ajuste), motivo da recusa (lista: cobertura da guarnição, descanso, horas, fora do prazo, limite do mês, critério de desempate, outro) e mensagem, quem decidiu, quando, se foi em lote, tempo de resposta. Prazo vencido sem decisão: avisa escalante e comandante; nunca aprova sozinho.
+Todo item que pede decisão do escalante (permuta, cessão, impedimento antecipado, impedimento na prévia, folga pelo banco, vaga extraordinária a confirmar, condutor de 180h fora do prazo, recesso): tipo, quem pediu, outro militar (se houver), dias, prazo para decidir, resultado das checagens no momento da decisão, disputa (se houver) e critério aplicado, situação (pendente, aprovado, recusado, devolvido para ajuste), motivo da recusa (lista: cobertura da guarnição, descanso, horas, fora do prazo, limite do mês, critério de desempate, outro) e mensagem, quem decidiu, quando, se foi em lote, tempo de resposta. Prazo vencido sem decisão: avisa escalante e comandante; nunca aprova sozinho. Devolvido para ajuste sem resposta do militar em 48h: encerra sozinho, com aviso aos envolvidos (Adrian, 12/12). O comandante vê a aba Decididos só para consulta.
 
 ## Geração
 
