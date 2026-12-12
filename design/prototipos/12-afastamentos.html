@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-/* VOICE work: tela 12, afastamentos (escalante)
+/* VOICE work: tela 12, área Afastamentos (escalante): abas Afastamentos e, em #impedimentos, Impedimentos aprovados (ADR 0018: números ficam em Relatórios)
    IDEA cada afastamento é uma barra no mês; o que importa é o furo que ele abre e quem cobre
    PICTURE gantt do mês com os plantões que viram furo marcados, coberto ou não
    LAYOUT computador: gantt no topo, lista e efeitos; celular: uma coluna, gantt rola na horizontal */
@@ -25,6 +25,15 @@
 .pfx button i{display:block;width:100%;height:28px;border-radius:6px;background:var(--cartao2)}.pfx button.p i{background:var(--brasa)}.pfx button.in i{background:var(--crit-s);outline:1px dashed var(--crit);outline-offset:-1px}.pfx button.in.p i{background:var(--crit)}
 .cob{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--cartao2);font-size:12px}.cob .dt{font:600 12px var(--m);color:var(--crit);min-width:48px}.cob .av-m{width:26px;height:26px;font-size:10px}
 .gav .campo{gap:6px}
+.dstr{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}.dstr::-webkit-scrollbar{display:none}
+.dstr button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:38px;padding:6px 0;border-radius:12px;background:var(--cartao2);font:600 12px var(--m);color:var(--tinta);border:1.5px solid transparent}
+.dstr button small{font:500 9.5px var(--t);color:var(--suave)}.dstr button.on{border-color:var(--brasa);background:var(--brasa-s)}
+.dstr button i{display:flex;gap:2px;height:6px}.dstr button i b{width:6px;height:6px;border-radius:50%;background:var(--ambar)}.dstr button i b.im{background:var(--noite-t)}
+.fora{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--cartao2);font-size:12.5px}.fora .av-m{width:28px;height:28px;font-size:10px}.fora>span:nth-child(2){flex:1;min-width:0}.fora b{font:600 13px var(--t);display:block}.fora small{color:var(--suave)}
+.imr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--cartao2)}.imr .av-m{width:30px;height:30px;font-size:10.5px}.imr b{font:600 13px var(--t);display:block}.imr small{font:500 12px var(--t);color:var(--suave)}
+.imr .rowx{gap:6px;justify-content:flex-end}
+.gt .bar.im{background:color-mix(in srgb,var(--noite-t) 60%,transparent)}.gt .bar.imf{background:color-mix(in srgb,var(--crit) 45%,transparent)}
+@media (max-width:760px){.imr{grid-template-columns:30px minmax(0,1fr)}.imr .rowx{grid-column:1/-1;justify-content:flex-start}}
 </style>
 <body>
 <script src="kit/kit.js"></script>
@@ -35,12 +44,15 @@ const TIPOS={'Atestado médico':['at',['Doença do militar','Acompanhar familiar
 const MIL={'Cb BM Rocha':[2,7,12,17,22,27],'Sd BM Lopes':[3,8,13,18,23,28],'3º Sgt BM Prado':[4,9,14,19,24,29],'Sd BM Reis':[5,10,15,20,25,30],'Sd BM Barros':[1,6,11,16,21,26,31],'Sd BM Nunes':[3,8,13,18,23,28]};
 const COB={'Cb BM Rocha':['3º Sgt BM Souza','Sd BM Cunha'],'Sd BM Lopes':['Sd BM Freitas','Sd BM Melo'],'3º Sgt BM Prado':['1º Sgt BM Lima'],'Sd BM Reis':['Sd BM Viana']};
 const base=()=>[{m:'Cb BM Rocha',t:'Atestado médico',mo:'Doença do militar',a:1,b:3,doc:1,cob:{2:'3º Sgt BM Souza'}},{m:'Sd BM Lopes',t:'Férias',mo:'Férias regulamentares',a:1,b:30,doc:0,cob:{3:'Sd BM Freitas',8:'Sd BM Melo',13:'Sd BM Freitas'}},{m:'3º Sgt BM Prado',t:'Curso',mo:'Capacitação',a:7,b:11,doc:1,cob:{9:'1º Sgt BM Lima'}},{m:'Sd BM Reis',t:'Licença',mo:'Núpcias',a:14,b:15,doc:0,cob:{}}];
+const IMP0=()=>[{m:'Sd BM Melo',d:[8],mo:'Consulta agendada',q:'Cap BM Ferreira',em:'28/11',an:1},{m:'Cb BM Teles',d:[12,13],mo:'Casamento de familiar',q:'Cap BM Ferreira',em:'25/11',an:1},{m:'Sd BM Viana',d:[20],mo:'Prova da faculdade',q:'Cap BM Ferreira',em:'26/11',an:1},{m:'Sd BM Nunes',d:[18],mo:'Audiência judicial',q:'Cap BM Ferreira',em:'hoje 09:40',an:0,pl:18,cob:''}];
+const IMP=()=>location.hash.slice(1)==='impedimentos';
+const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?arq.slice(0,2)+'.html'+(arq.includes('#')?'#'+arq.split('#')[1]:''):arq};
 const furos=f=>(MIL[f.m]||[]).filter(d=>d>=Math.max(1,f.a)&&d<=f.b);
 function pos(d){return (Math.max(1,d)-1)/31*100}
 boot({titulo:'Afastamentos',nav:4,tab:3,
- novo:()=>({L:base(),sel:1,f:null}),
- topo:()=>`<button class="btn br" data-x="novo">${ic('mais','s')}Lançar afastamento</button>`,
- tela(){const L=E.L,fs=L.flatMap(f=>furos(f).map(d=>[f,d])),sem=fs.filter(([f,d])=>!f.cob[d]&&d>=HOJE);
+ novo:()=>({L:base(),sel:1,f:null,I:IMP0(),dia:HOJE}),
+ topo:()=>IMP()?`<button class="btn" data-x="caixa">${ic('lista','s')}Pedidos em análise · 2</button>`:`<button class="btn br" data-x="novo">${ic('mais','s')}Lançar afastamento</button>`,
+ tela(){if(IMP())return imped();const L=E.L,fs=L.flatMap(f=>furos(f).map(d=>[f,d])),sem=fs.filter(([f,d])=>!f.cob[d]&&d>=HOJE);
   const g=`<div class="gtw"><div class="gt" role="img" aria-label="Afastamentos de dezembro e os plantões que viram furo"><span></span><div class="ln cab">${Array.from({length:31},(_,i)=>`<span>${(i+1)%5===1||i===30?dd(i+1):''}</span>`).join('')}</div>
    ${L.map((f,i)=>`<span class="nm">${av(f.m)}${sob(f.m)}</span><div class="ln"><button class="bar ${TIPOS[f.t][0]} ${E.sel===i?'on':''}" data-x="sel:${i}" style="left:${pos(f.a)}%;width:${(f.b-Math.max(1,f.a)+1)/31*100}%;--i:${i}" title="${f.t}">${f.b-Math.max(1,f.a)>=4?f.t:''}</button>${furos(f).map(d=>`<span class="fu ${f.cob[d]?'ok':'no'}" style="left:${(d-.5)/31*100}%" title="${dd(d)}/12 ${f.cob[d]?'coberto por '+sob(f.cob[d]):'sem cobertura'}"></span>`).join('')}${i===0?`<span class="hoje" style="left:${(HOJE-.5)/31*100}%"></span>`:''}</div>`).join('')}</div></div>
    ${leg([['var(--crit)','furo sem cobertura'],['var(--ok)','furo coberto'],['var(--brasa)','hoje']])}`;
@@ -54,10 +66,16 @@ boot({titulo:'Afastamentos',nav:4,tab:3,
     ${kv([['Abate horas','proporcional'],['Documento',f.doc?'anexado · privado':'não exigido'],['Lançado por','Cap BM Ferreira']])}
     ${dep(`<b>Depois:</b> ${f.b>=HOJE?`quando ${sob(f.m)} voltar, em ${dd(f.b+1)}/12, a escala já o espera no próximo plantão.`:'afastamento encerrado; fica no histórico do militar.'}`)}
     <div class="rowx"><button class="btn" data-x="encurta">${ic('lapis','s')}Voltou antes</button><button class="btn" data-x="tira">${ic('lixo','s')}Cancelar</button></div>`,.1)}
-   ${cartao('Por tipo neste mês',`${Object.entries(TIPOS).map(([t,[c]],i)=>{const n=L.filter(x=>x.t===t).reduce((a,x)=>a+x.b-Math.max(1,x.a)+1,0);return barRow(t,n/31*100,`${n} d`,c==='at'?'cr':c==='fe'?'ap':c==='cu'?'nt':'am',null,i)}).join('')}
+   ${cartao(`Quem está fora em ${dd(E.dia)}/12`,`<div class="dstr" role="group" aria-label="Dia">${Array.from({length:31},(_,i)=>{const d=i+1,na=L.filter(x=>x.a<=d&&x.b>=d).length,ni=E.I.filter(x=>x.d.includes(d)).length;return `<button class="${E.dia===d?'on':''}" data-x="dia:${d}" aria-pressed="${E.dia===d}"><small>${['ter','qua','qui','sex','sáb','dom','seg'][(d-1)%7]}</small>${dd(d)}<i>${'<b></b>'.repeat(Math.min(na,3))}${'<b class="im"></b>'.repeat(Math.min(ni,2))}</i></button>`}).join('')}</div>
+    <div class="lst">${(()=>{const fa=L.filter(x=>x.a<=E.dia&&x.b>=E.dia),fi=E.I.filter(x=>x.d.includes(E.dia));return [...fa.map(x=>`<div class="fora">${av(x.m)}<span><b>${x.m}</b><small>${x.t} · até ${dd(x.b)}/12</small></span>${chip('afastado','afast','am')}</div>`),...fi.map(x=>`<div class="fora">${av(x.m)}<span><b>${x.m}</b><small>${x.mo}</small></span>${chip('impedimento','','sa')}</div>`)].join('')||`<div class="vazio">${ic('check')}Ninguém fora neste dia.</div>`})()}</div>
+    ${leg([['var(--ambar)','afastamento'],['var(--noite-t)','impedimento']])}
     <div class="dep">${ic('cadeado','s')}<span>Atestados e documentos ficam visíveis só para o escalante, o comandante e o próprio militar.</span></div>`,.14)}
    </div>`},
  x(k,p){const L=E.L;
+  if(k==='dia'){E.dia=+p;render();return}
+  if(k==='caixa'){vaiT('46','46-pedidos.html');return}
+  if(k==='icob'){const i=E.I[+p];muda(()=>{i.cob='Sd BM Dias'},`Convite enviado a Dias. Aceitou na hora: ${dd(i.pl)}/12 coberto.`);return}
+  if(k==='itira'){const i=E.I[+p];muda(()=>{E.I.splice(+p,1)},`Impedimento de ${sob(i.m)} desfeito. ${i.pl?'O plantão volta para ele.':''}`);return}
   if(k==='sel'){E.sel=+p;render();return}
   if(k==='cobrir'){const f=L[E.sel];muda(()=>{f.cob[+p]=COB[f.m][0]},`Convite enviado a ${sob(COB[f.m][0])}. Aceitou na hora: ${dd(+p)}/12 coberto.`);return}
   if(k==='encurta'){const f=L[E.sel];if(f.b<=HOJE+1)return;muda(()=>{f.b=Math.max(HOJE+1,f.b-3)},`${sob(f.m)} volta antes: fim em ${dd(f.b)}/12.`);return}
@@ -67,6 +85,17 @@ boot({titulo:'Afastamentos',nav:4,tab:3,
   if(k==='fd'){const d=+p,f=E.f;if(!f.pick){f.pick=d;f.a=d;f.b=d}else{f.a=Math.min(f.pick,d);f.b=Math.max(f.pick,d);f.pick=0}gav();return}
   if(k==='salva'){const f=E.f;muda(()=>{L.push({m:f.m,t:f.t,mo:f.mo,a:f.a,b:f.b,doc:f.t==='Atestado médico'?1:0,cob:{}});E.sel=L.length-1},`Afastamento de ${sob(f.m)} lançado. ${pl(furos(f).length,'furo')} na lista para cobrir.`);fecha();return}},
  sims:[]});
+addEventListener('hashchange',()=>{fecha();render();scrollTo(0,0)});
+function imped(){const I=E.I,ant=I.filter(x=>x.an),dep2=I.filter(x=>!x.an),sem=dep2.filter(x=>!x.cob);
+ const ms=[...new Set(I.map(x=>x.m))];
+ const g=`<div class="gtw"><div class="gt" role="img" aria-label="Impedimentos aprovados em dezembro"><span></span><div class="ln cab">${Array.from({length:31},(_,i)=>`<span>${(i+1)%5===1||i===30?dd(i+1):''}</span>`).join('')}</div>
+   ${ms.map((m,k)=>`<span class="nm">${av(m)}${sob(m)}</span><div class="ln">${I.filter(x=>x.m===m).flatMap(x=>x.d.map(d=>`<span class="bar ${x.an?'im':'imf'}" style="left:${pos(d)}%;width:${100/31}%;--i:${k}" title="${dd(d)}/12 · ${x.mo}"></span>${!x.an&&x.pl===d?`<span class="fu ${x.cob?'ok':'no'}" style="left:${(d-.5)/31*100}%"></span>`:''}`)).join('')}${k===0?`<span class="hoje" style="left:${(HOJE-.5)/31*100}%"></span>`:''}</div>`).join('')}</div></div>
+   ${leg([['var(--noite-t)','antes da escala: o gerador evitou'],['var(--crit)','depois da divulgação: vira furo'],['var(--brasa)','hoje']])}`;
+ return `${hero('Dezembro · impedimentos aprovados',`${pl(I.length,'impedimento')}: ${pl(ant.length,'o gerador já evitou','o gerador já evitou')}${dep2.length?`, ${sem.length?`<em class="cr">${pl(sem.length,'abriu furo sem ninguém','abriram furo sem ninguém')}</em>`:'<em class="ok">o furo já tem quem cubra</em>'}`:''}`,
+   chip(`${ant.length} antes da escala`,'','sa')+chip(`${dep2.length} depois da divulgação`,'',dep2.length?'am':'')+chip('2 pedidos na Caixa','lista',''),anel(I.length-sem.length,I.length,sem.length?'am':'ok',`${I.length-sem.length}/${I.length}`,'resolvidos',110))}
+  ${cartao('Mês de dezembro',g,.06)}
+  ${cartao('Aprovados',`<div class="lst">${I.map((x,i)=>`<div class="imr">${av(x.m)}<span><b>${x.m} · ${x.d.map(dd).join(' e ')}/12</b><small>${x.mo} · aprovado por ${sob(x.q)}, ${x.em}</small></span><span class="rowx">${x.an?chip('gerador evitou','check','ok'):x.cob?chip(`${sob(x.cob)} cobre`,'check','ok'):`<button class="btn pq br" data-x="icob:${i}">${ic('militares','s')}Convidar Dias</button>`}<button class="btn pq" data-x="itira:${i}" aria-label="Desfazer impedimento de ${x.m}">${ic('volta','s')}</button></span></div>`).join('')}</div>
+   ${dep('<b>Depois:</b> pedidos novos chegam pela Caixa de entrada; aprovados, aparecem aqui e no dia de cada um.')}`,.1)}`}
 function gav(){const f=E.f,fu=(MIL[f.m]||[]).filter(d=>d>=f.a&&d<=f.b);
  abreGav(`${cab('Novo afastamento','Quem e por quê')}
  <span class="r">Militar</span><div class="chps">${Object.keys(MIL).map(m=>bchip(sob(m),'fm:'+m,f.m===m)).join('')}</div>

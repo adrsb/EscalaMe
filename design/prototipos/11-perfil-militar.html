@@ -38,7 +38,7 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
   const pos=v=>(v-100)/(200-100)*100;
   return `<section class="c hero entra"><div class="id"><span class="av-g" style="background:${corDe(MIL.n)}">${ini(MIL.n)}</span><div><span class="r">Mat. ${MIL.mat} · desde ${MIL.des} · antiguidade ${MIL.ant}</span><h2>${MIL.n}</h2>
    <div class="chps">${chip('Ciclo '+E.ciclo,'repete','br')}${chip(MIL.set,'setores','')}${chip(MIL.fp,'pessoa','')}${chip('de serviço hoje','escala','ok')}</div></div></div>
-   <div class="rowx"><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa','s')}WhatsApp</a><button class="btn" data-x="ciclo">${ic('troca','s')}Mudar de ciclo</button><button class="btn br" data-a="soon:afast">${ic('afast','s')}Lançar afastamento</button></div></section>
+   <div class="rowx"><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa','s')}WhatsApp</a><button class="btn" data-x="bh">${ic('dinheiro','s')}Banco de horas <b style="color:var(--ok);margin-left:2px">+6h</b></button><button class="btn" data-x="ciclo">${ic('troca','s')}Mudar de ciclo</button><button class="btn" data-x="afast">${ic('afast','s')}Lançar afastamento</button><button class="btn br" data-x="edita">${ic('lapis','s')}Editar</button></div></section>
   ${cartao('Horas escaladas em dezembro',`<h3>${tit}</h3>
    <div class="amp"><svg viewBox="0 0 110 150" aria-hidden="true"><path d="M15 6h80M15 144h80" stroke="var(--suave)" stroke-width="3" stroke-linecap="round"/><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z" fill="var(--cartao2)" stroke="var(--linha)" stroke-width="2"/>
     <clipPath id="cp"><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z"/></clipPath>
@@ -58,7 +58,20 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
    ${barRow('Atendidas em dez',75,'3 de 4','ok',null,1)}
    <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>`,.18)}
   </div>`},
- x(k){if(k==='ciclo')muda(()=>{E.ciclo=E.ciclo===1?2:1},`Costa foi para o ciclo ${E.ciclo===1?2:1}. Canga sugerida: Sd BM Nunes volta para o ciclo ${E.ciclo===1?1:2}.`)},
+ x(k){const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?arq.slice(0,2)+'.html'+(arq.includes('#')?'#'+arq.split('#')[1]:''):arq};
+  if(k==='bh')vaiT('30','30-banco-horas.html');
+  if(k==='afast')vaiT('12','12-afastamentos.html');
+  if(k==='edita')abreGav(`${cab('Editar '+MIL.n,'Dados do cadastro')}
+   <div class="campo"><label for="ed1">Nome de guerra</label><input class="inp" id="ed1" value="Costa"></div>
+   <div class="campo"><label>Função principal</label><div class="chps">${['Auxiliar da 1ª linha','Socorrista','Condutor de ABT'].map((f,i)=>bchip(f,'x',i===0)).join('')}</div></div>
+   <div class="campo"><label for="ed2">E-mail</label><input class="inp" id="ed2" type="email" value="costa@exemplo.com"></div>
+   <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>
+   <div class="rowx"><button class="btn br" data-x="salva">${ic('check','s')}Salvar</button><button class="btn" data-x="transf">${ic('troca','s')}Transferir</button><button class="btn" data-x="desat">${ic('lixo','s')}Desativar</button></div>
+   ${dep('<b>Depois:</b> desativado, ele sai das próximas escalas e o histórico fica guardado.')}`);
+  if(k==='salva'){fecha();toast('Cadastro de Costa atualizado.',false)}
+  if(k==='transf'){fecha();muda(()=>{E.tr=1},'Costa transferido para o 2º GBM; a unidade de destino é avisada.')}
+  if(k==='desat'){fecha();muda(()=>{E.des=1},'Costa desativado. Sai das próximas escalas; o histórico fica guardado.')}
+  if(k==='ciclo')muda(()=>{E.ciclo=E.ciclo===1?2:1},`Costa foi para o ciclo ${E.ciclo===1?2:1}. Canga sugerida: Sd BM Nunes volta para o ciclo ${E.ciclo===1?1:2}.`)},
  sims:[['dentro da faixa',()=>{E.h=148;anima()}],['hora extra',()=>{E.h=172;anima()}]]});
 }
 </script>

@@ -5,7 +5,7 @@
 /* VOICE work: tela 30, banco de horas (militar)
    IDEA o saldo é um nível de água entre −48h e +48h; cada mês empurra para cima ou para baixo
    PICTURE régua vertical do saldo, barras +/− por mês, horas que vencem em fila
-   LAYOUT computador: régua + barras no topo, extrato e regras abaixo; celular: uma coluna */
+   LAYOUT computador: régua + barras no topo, extrato abaixo (as regras do banco ficam em Configurações); celular: uma coluna */
 .bh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:170px;position:relative;align-items:stretch}
 .bh .zero{position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--suave);opacity:.5}
 .bh .m{position:relative;display:flex;flex-direction:column;align-items:center;font:500 10.5px var(--m);color:var(--suave)}
@@ -44,10 +44,8 @@ boot({titulo:'Banco de horas',perfil:'mil',nav:2,tab:3,
    ${dep('<b>Depois:</b> hora que vence zera o saldo e fica registrada no extrato.')}
    <div class="rowx"><button class="btn br" data-x="ped" ${E.ped?'disabled':''}>${ic('escala','s')}${E.ped?'Folga pedida':'Pedir folga de compensação'}</button></div>`,.1)}
   </div>
-  <div class="g2">
   ${cartao('Extrato',`<div class="lst">${(E.ped?[[E.ped,'Folga de compensação pedida','−8h','am']]:[]).concat(EXT).map(([d,t,v,c])=>lr(ibx(c==='ok'?'cima':'baixo',c),t,d,`<b style="font:600 13px var(--m);color:var(--${c==='ok'?'ok':c==='am'?'ambar':'crit'})">${v}</b>`)).join('')}</div>`,.14)}
-  ${cartao('Regras do 1º GBM',`<div class="chps">${chip('limite ±48h','alerta','')}${chip('compensar em 3 meses','relogio','')}${chip('vencido zera e fica registrado','cadeado','')}${chip('folga aprovada pelo escalante','check','')}</div>`,.18)}
-  </div>`},
+  `},
  x(k,p){if(k==="ped")abreGav(`${cab('Folga de compensação','Escolha o dia')}<div class="chps">${['14/12','19/12','24/12','29/12'].map(d=>bchip(d,'dia:'+d)).join('')}</div><small style="color:var(--suave)">Só aparecem dias em que você está escalado e a guarnição fecha sem você.</small>${dep('<b>Depois:</b> o escalante aprova; aprovado, o gerador chama alguém para a sua vaga.')}`);
   if(k==='dia'){fecha();muda(()=>{E.ped=p},`Pedido de folga em ${p} enviado ao escalante.`)}},
  sims:[]});

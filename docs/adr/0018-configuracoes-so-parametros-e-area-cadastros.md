@@ -6,7 +6,7 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 | Se é… | Vai para |
 | --- | --- |
 | Um valor, uma chave liga/desliga, um prazo, uma ordem de critérios ou uma trava, que muda como o app se comporta | **Configurações** |
-| Uma lista de itens que se cria, edita e desativa (CRUD) | **Cadastros**; militares e afastamentos de cada militar ficam em **Efetivo** |
+| Uma lista de itens que se cria, edita e desativa (CRUD) | **Cadastros**, inclusive militares (ADR 0020; antes ficavam em Efetivo) |
 | Número, indicador ou acompanhamento | **Início** e **Relatórios** |
 | Regra fixa do sistema, que ninguém muda (ex.: CID nunca guardado, exportação sempre com nome trocado por código, prefixo tipo + 3 dígitos) | Não aparece como ajuste; fica nas ADRs e, quando ajuda, como nota no lugar onde se usa |
 
@@ -50,7 +50,7 @@ Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura t
 9. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
 10. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
 
-**Cadastros** é uma área nova do menu, entre Efetivo e Relatórios. Tem 9 abas, cada uma com "+ Novo", painel lateral e desativar em vez de apagar; as mudanças valem na hora:
+**Cadastros** é uma área do menu, no grupo Gestão com Relatórios (ADR 0020). Tem 10 abas (Militares é a primeira, desde 12/12), cada uma com "+ Novo", painel lateral e desativar em vez de apagar; as mudanças valem na hora:
 - Estrutura: órgãos (administrador geral), unidades, subunidades e seções, setores.
 - Guarnições.
 - Viaturas: frota, tipos de viatura e de setor.
@@ -63,7 +63,7 @@ Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura t
 
 Nas duas áreas, o administrador geral escolhe no topo se mexe no padrão da corporação ou numa unidade. O escalante vê só a própria unidade.
 
-Menu do escalante: Início, Caixa de entrada, Escala, Quarto de hora, Efetivo, Cadastros, Relatórios, Configurações.
+Menu do escalante (ADR 0020, 12/12): Início, Caixa de entrada; Operação: Escala, Quarto de hora, Afastamentos; Gestão: Cadastros, Relatórios; Configurações no rodapé.
 
 ## Consequências
 - Substitui a ADR 0017. As páginas Organização e Listas e as listas de Calendário e Perfis saem de Configurações.

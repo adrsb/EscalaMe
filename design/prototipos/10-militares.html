@@ -2,60 +2,110 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-/* VOICE work: tela 10, militares da unidade (escalante)
-   IDEA o efetivo como uma balança entre ciclos e uma régua de horas de cada um
-   PICTURE balança ciclo 1 x ciclo 2 por função, lista com mini-régua de horas frente à faixa
-   LAYOUT computador: balança e lista lado a lado; celular: uma coluna */
+/* VOICE work: tela 10, Cadastros › Militares (CRUD do efetivo) e, em #ciclos, Escala › Ciclos e cangas
+   IDEA cadastro = quem existe e em que situação está; ciclos = uma balança entre ciclos e os pares de canga
+   PICTURE lista com situação em selo; balança ciclo 1 x ciclo 2 por função; pares ligados por ⇄
+   LAYOUT computador: lista em tabela; celular: linhas compactas, uma coluna (ADR 0018: horas ficam na ficha e em Relatórios) */
 .bal{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:12.5px}
-.bal .e,.bal .d{display:flex;gap:3px;align-items:center}.bal .e{justify-content:flex-end}
+.bal .e,.bal .d{display:flex;gap:3px;align-items:center;flex-wrap:wrap}.bal .e{justify-content:flex-end}
 .bal i{width:12px;height:12px;border-radius:50%;background:var(--brasa)}.bal .d i{background:var(--noite-t)}
 .bal .m{font:600 11px var(--m);text-align:center;color:var(--ok)}.bal .m.x{color:var(--crit)}
 .bal .f{grid-column:1/-1;font:600 11.5px var(--t);color:var(--suave);margin-top:4px}
 .an .bal i{animation:pingaK .35s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.02s + .1s)}
 @keyframes pingaK{from{transform:scale(0)}}
-.ml{display:grid;grid-template-columns:32px minmax(0,1.2fr) minmax(0,1fr) 54px;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--cartao2);width:100%;text-align:left;color:var(--tinta);border:0}
-.ml .av-m{width:32px;height:32px;font-size:11px}.ml b{font:600 13px var(--t);display:block}.ml small{font:500 11px var(--t);color:var(--suave)}
-.ml .rg{position:relative;height:10px;border-radius:999px;background:var(--cartao)}.ml .rg .fx{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 28%,transparent)}
-.ml .rg .p{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--tinta);border:2px solid var(--cartao2)}.ml .rg .p.cr{background:var(--crit)}.ml .rg .p.am{background:var(--ambar)}
-.ml>span:last-child{font:500 11.5px var(--m);text-align:right}
-@media (max-width:760px){.ml{grid-template-columns:32px minmax(0,1fr) 54px}.ml .rg{grid-column:2/4;grid-row:2}}
+.thm,.mlr{display:grid;grid-template-columns:36px minmax(0,1.5fr) minmax(0,1.1fr) 70px 150px 18px;gap:12px;align-items:center}
+.thm{padding:0 12px 4px;font:600 11px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.4px}
+.mlr{padding:9px 12px;border-radius:14px;background:var(--cartao2);width:100%;text-align:left;color:var(--tinta);border:1px solid transparent;cursor:pointer}
+.mlr:hover{border-color:var(--linha)}.mlr:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}
+.mlr .av-m{width:34px;height:34px;font-size:11px}.mlr b{font:600 13.5px var(--t);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlr small,.mlr .fn{font:500 12px var(--t);color:var(--suave)}.mlr .mt{font:500 11.5px var(--m);color:var(--suave)}
+.mlr .ci{font:600 12px var(--m)}.mlr .chp{margin:0;justify-self:start}.mlr>.i{color:var(--suave)}
+.qtd{font:500 12px var(--t);color:var(--suave)}
+.sit{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;margin:6px 0 8px}.sit span{display:block;height:100%}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--cartao2)}
+.cg .lad{display:flex;gap:8px;align-items:center;min-width:0}.cg .lad b{font:600 13px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg .lad small{display:block;font:500 11px var(--t);color:var(--suave)}
+.cg .lad.d{justify-content:flex-end;text-align:right}.cg .eq{display:grid;place-items:center;color:var(--brasa)}
+.cg .av-m{width:30px;height:30px;font-size:10.5px;flex:none}
+.cgf{font:600 11.5px var(--t);color:var(--suave);margin:8px 0 2px}
+.pss{display:flex;flex-direction:column;gap:10px}.pss>div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}.pss i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brasa-s);color:var(--brasa-t);font:700 12px var(--m);font-style:normal}.pss b{font:600 13px var(--t);display:block}.pss small{font:500 12px var(--t);color:var(--suave)}
+@media (max-width:760px){.thm{display:none}.mlr{grid-template-columns:34px minmax(0,1fr) auto;gap:10px}.mlr .mt,.mlr .fn,.mlr .ci,.mlr>.i{display:none}
+ .cg{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px}.cg .bt2{grid-column:1/-1;justify-self:stretch}.cg .lad small{display:none}}
 </style>
 <body>
 <script src="kit/kit.js"></script>
 <script>
 {
-const FX=[140,160];
 const FUNS=['Comandante da equipe','Condutor de ABT','Auxiliar da 1ª linha','Socorrista','Sentinela'];
 const SOBR=['Costa','Pires','Rocha','Melo','Reis','Viana','Nunes','Barros','Teles','Lima','Souza','Cunha','Freitas','Lopes','Prado','Ramos','Alves','Bento','Dias','Farias','Gomes','Honorato','Ivo','Jesus','Leal','Moura','Neves','Otero','Paiva','Queiroz','Rangel','Sales','Tavares','Uchoa','Vale','Xavier','Zanin','Abreu','Brito','Campos','Duarte','Esteves'];
-const HH=[132,148,24,156,144,170,152,148,140,160,156,138,152,48,150,146,152,158,144,140,166,152,148,156,150,144,152,148,160,140,152,148,144,156,152,140,148,152,156,144,150,148];
-const M0=SOBR.map((n,i)=>({n:(i%9===0?'1º Sgt BM ':i%7===0?'Cb BM ':i%5===0?'3º Sgt BM ':'Sd BM ')+n,c:i%2+1,f:FUNS[i%5===0?0:i%4===1?1:i%3===0?3:i%7===3?4:2],h:HH[i],ap:[40,41].includes(i),af:[2,13].includes(i)}));
+const UNIS=['2º GBM','3º GBM','COBOM'];
+const M0=SOBR.map((n,i)=>({n:(i%9===0?'1º Sgt BM ':i%7===0?'Cb BM ':i%5===0?'3º Sgt BM ':'Sd BM ')+n,mt:`${(100+i*7)%900+100}.${(i*37)%900+100}-${i%10}`,c:i%2+1,f:FUNS[i%5===0?0:i%4===1?1:i%3===0?3:i%7===3?4:2],ap:[40,41].includes(i)?UNIS[i%2]:'',af:{2:'férias até 18/12',13:'licença médica até 09/12'}[i]||'',cv:[7,23,35].includes(i),at:true}));
 {const K={};M0.forEach(m=>{K[m.f]=(K[m.f]||0)+1;m.c=K[m.f]%2?1:2});const c=M0.filter(m=>m.f==='Condutor de ABT'&&m.c===2);c[0].c=1}
 const lc=f=>f.replace(/^\S+/,w=>w.toLowerCase());
-const pos=h=>Math.max(0,Math.min(100,(h-100)/100*100));
-boot({titulo:'Militares',nav:2,tab:2,
- topo:()=>`<button class="btn" data-a="soon:planilha">${ic('upload','s')}Importar planilha</button><button class="btn br" data-x="novo">${ic('mais','s')}Cadastrar</button>`,
- novo:()=>({M:M0.map(m=>({...m})),f:'todos',q:''}),
- tela(){const L=E.M,abx=L.filter(m=>!m.af&&m.h<FX[0]),acm=L.filter(m=>m.h>FX[1]),ap=L.filter(m=>m.ap).length;
-  const vis=L.filter(m=>(E.f==='todos'||(E.f==='fora'?(!m.af&&(m.h<FX[0]||m.h>FX[1])):E.f==='af'?m.af:E.f==='ap'?m.ap:m.c===+E.f.slice(1)))&&(!E.q||m.n.toLowerCase().includes(E.q.toLowerCase())));
-  const bal=FUNS.map(f=>[f,L.filter(m=>m.f===f&&m.c===1).length,L.filter(m=>m.f===f&&m.c===2).length]),des=bal.filter(b=>Math.abs(b[1]-b[2])>1);
-  const fora=abx.length+acm.length;
-  return `${hero(`1º GBM · ${L.length} militares · ${ap} de apoio`,`${fora?`<em class="am">${pl(fora,'militar','militares')} fora da faixa</em>`:'<em class="ok">Todos na faixa</em>'}; os ciclos ${des.length?`<em class="cr">estão desequilibrados em ${lc(des[0][0])}</em>`:'<em class="ok">estão equilibrados</em>'}`,
-   chip(`${abx.length} abaixo de ${FX[0]}h`,'baixo',abx.length?'am':'ok')+chip(`${acm.length} com hora extra`,'cima',acm.length?'cr':'ok')+chip(`${L.filter(m=>m.af).length} afastados`,'afast','')+chip(`${ap} de apoio`,'pessoa','ap'),
-   anel(L.length-fora,L.length,fora?'br':'ok',`${L.length-fora}/${L.length}`,'na faixa'))}
+const SIT=[['disp','Disponível','ok','var(--ok)'],['af','Afastado','am','var(--ambar)'],['ap','De apoio','sa','var(--noite-t)'],['cv','Convite enviado','br','var(--brasa)']];
+const sit=m=>m.af?'af':m.ap?'ap':m.cv?'cv':'disp';
+const CIC=()=>location.hash.slice(1)==='ciclos';
+const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?arq.slice(0,2)+'.html'+(arq.includes('#')?'#'+arq.split('#')[1]:''):arq};
+const vaiC=(c,arq)=>{if(window.parent!==window){try{parent.postMessage({emCfg:c},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?arq.slice(0,2)+'.html'+(arq.includes('#')?'#'+arq.split('#')[1]:''):arq};
+const bal=L=>FUNS.map(f=>[f,L.filter(m=>m.f===f&&m.c===1&&!m.ap).length,L.filter(m=>m.f===f&&m.c===2&&!m.ap).length]);
+const cangas=L=>FUNS.map(f=>{const a=L.filter(m=>m.f===f&&m.c===1&&!m.ap),b=L.filter(m=>m.f===f&&m.c===2&&!m.ap);return [f,a.slice(0,Math.min(a.length,b.length)).map((x,i)=>[x,b[i]])]});
+function cadastro(){const L=E.M.filter(m=>m.at),n=k=>L.filter(m=>sit(m)===k).length,tot=L.length;
+ const vis=L.filter(m=>(E.f==='todos'||sit(m)===E.f)&&(!E.q||(m.n+' '+m.mt+' '+m.f).toLowerCase().includes(E.q.toLowerCase())));
+ return `${hero(`1º GBM · cadastro de militares`,`<em class="ok">${tot} militares cadastrados</em>${n('cv')?`; ${pl(n('cv'),'convite ainda espera','convites ainda esperam')} o primeiro acesso`:''}`,
+   SIT.map(([k,t,c,,])=>n(k)?chip(`${n(k)} ${t.toLowerCase().replace('disponível','disponíveis').replace('afastado','afastados').replace('convite enviado','convites enviados')}`,'',c):'').join(''),
+   anel(n('disp'),tot,'ok',`${n('disp')}/${tot}`,'disponíveis',110))}
+  ${cartao('Militares',`<div class="rowx"><input class="inp" id="q" type="search" placeholder="Buscar por nome, matrícula ou função" aria-label="Buscar militar" value="${esc(E.q)}" style="flex:1;min-width:0"><span class="qtd">${pl(vis.length,'militar','militares')}</span></div>
+   <div class="chps">${[['todos','Todos'],...SIT.map(x=>[x[0],x[1].replace('Disponível','Disponíveis').replace('Afastado','Afastados').replace('Convite enviado','Convite pendente')])].map(([k,t])=>bchip(t,'f:'+k,E.f===k)).join('')}</div>
+   <div class="sit" aria-hidden="true">${SIT.map(([k,,,c])=>n(k)?`<span style="flex:${n(k)};background:${c}"></span>`:'').join('')}</div>
+   <div class="thm" aria-hidden="true"><span></span><span>Nome</span><span>Função principal</span><span>Ciclo</span><span>Situação</span><span></span></div>
+   <div class="lst">${vis.slice(0,E.mx).map(m=>{const k=sit(m),S=SIT.find(x=>x[0]===k);return `<button class="mlr" data-x="ficha:${esc(m.n)}" aria-label="Abrir a ficha de ${m.n}">${av(m.n)}<span><b>${m.n}</b><span class="mt">Mat. ${m.mt}</span></span><span class="fn">${m.f}</span><span class="ci">${m.ap?'—':'Ciclo '+m.c}</span>${chip(k==='af'?'Afastado · '+m.af.split(' até ')[1]:k==='ap'?'Apoio · '+m.ap:S[1],'',S[2])}${ic('seta','s')}</button>`}).join('')||`<div class="vazio">${ic('busca')}Ninguém com esse filtro.</div>`}</div>
+   ${vis.length>E.mx?`<div class="rowx"><button class="btn" data-x="mais">Mostrar mais ${Math.min(14,vis.length-E.mx)}</button></div>`:''}
+   ${dep(n('cv')?'<b>Depois:</b> o app reenvia sozinho o convite de quem não entrar em 48h. Toque no nome para ver a ficha.':'<b>Depois:</b> toque no nome para ver a ficha: dados, horas do mês, banco de horas e qualificações.')}`,.06)}`}
+function ciclos(){const L=E.M.filter(m=>m.at),B=bal(L),des=B.filter(b=>Math.abs(b[1]-b[2])>1),ok=B.length-des.length,c1=L.filter(m=>m.c===1&&!m.ap).length,c2=L.filter(m=>m.c===2&&!m.ap).length,CG=cangas(L).filter(([f])=>E.cf==='todas'||f===E.cf);
+ return `${hero(`Dezembro · 2 ciclos · ${c1+c2} militares no operacional`,`Os ciclos ${des.length?`<em class="cr">estão desequilibrados em ${lc(des[0][0])}</em>`:'<em class="ok">estão equilibrados</em>'}`,
+   chip(`Ciclo 1: ${c1}`,'','br')+chip(`Ciclo 2: ${c2}`,'','sa')+chip(`${cangas(L).reduce((t,[,p])=>t+p.length,0)} cangas`,'troca',''),
+   anel(ok,B.length,des.length?'br':'ok',`${ok}/${B.length}`,'equilibradas',110))}
   <div class="g2 dr">
-  ${cartao('Ciclo 1 ⚖ Ciclo 2 por função',`<div class="bal">${bal.map(([f,a,b],k)=>`<span class="f">${f}</span><span class="e">${Array.from({length:a},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span><span class="m ${Math.abs(a-b)>1?'x':''}">${a}·${b}</span><span class="d">${Array.from({length:b},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span>`).join('')}</div>
+  ${cartao('Ciclo 1 ⚖ Ciclo 2 por função',`<div class="bal">${B.map(([f,a,b],k)=>`<span class="f">${f}</span><span class="e">${Array.from({length:a},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span><span class="m ${Math.abs(a-b)>1?'x':''}">${a}·${b}</span><span class="d">${Array.from({length:b},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span>`).join('')}</div>
    ${leg([['var(--brasa)','ciclo 1'],['var(--noite-t)','ciclo 2']])}
-   ${des.length?dep(`<b>Depois:</b> diferença máxima é 1. Sugestão: passar um ${lc(des[0][0])} do ciclo ${des[0][1]>des[0][2]?1:2} para o ${des[0][1]>des[0][2]?2:1}, em canga.`)+`<div class="rowx"><button class="btn br" data-x="equil">${ic('troca','s')}Equilibrar</button></div>`:dep('<b>Depois:</b> nada a fazer; o app confere de novo a cada lotação, transferência ou afastamento.')}`,.06)}
-  ${cartao('Efetivo',`<div class="rowx"><input class="inp" id="q" placeholder="Buscar por nome ou matrícula" value="${esc(E.q)}" style="flex:1;min-width:0"></div>
-   <div class="chps">${[['todos','Todos'],['fora','Fora da faixa'],['c1','Ciclo 1'],['c2','Ciclo 2'],['af','Afastados'],['ap','Apoio']].map(([k,t])=>bchip(t,'f:'+k,E.f===k)).join('')}</div>
-   <div class="lst">${vis.slice(0,14).map(m=>{const c=m.af?'':m.h<FX[0]?'am':m.h>FX[1]?'cr':'';return `<button class="ml" data-a="soon:perfil">${av(m.n)}<span><b>${m.n}</b><small>${m.f} · ciclo ${m.c}${m.ap?' · apoio':''}${m.af?' · afastado':''}</small></span><span class="rg" aria-hidden="true"><span class="fx" style="left:${pos(FX[0])}%;width:${pos(FX[1])-pos(FX[0])}%"></span><span class="p ${c}" style="left:${pos(m.h)}%"></span></span><span>${m.h}h</span></button>`}).join('')||`<div class="vazio">${ic('busca')}Ninguém com esse filtro.</div>`}</div>
-   ${vis.length>14?`<small style="color:var(--suave)">e mais ${vis.length-14}</small>`:''}`,.1)}
-  </div>`},
- depois(){const q=$('#q');if(q){q.oninput=()=>{E.q=q.value;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)}}},
- x(k,p){if(k==='f'){E.f=p;render()}
-  if(k==='equil'){const f=FUNS.find(f=>{const a=E.M.filter(m=>m.f===f&&m.c===1).length,b=E.M.filter(m=>m.f===f&&m.c===2).length;return Math.abs(a-b)>1});if(!f)return;const a=E.M.filter(m=>m.f===f&&m.c===1).length,b=E.M.filter(m=>m.f===f&&m.c===2).length,de=a>b?1:2,m=E.M.find(m=>m.f===f&&m.c===de&&!m.af);muda(()=>{E.M.find(z=>z.n===m.n).c=de===1?2:1},`${sob(m.n)} passou para o ciclo ${de===1?2:1}.`)}
-  if(k==='novo')abreGav(`${cab('Novo militar','Cadastrar por matrícula')}<div class="campo"><label>Matrícula</label><input class="inp" placeholder="000.000-0"></div><div class="campo"><label>Função principal</label><div class="chps">${FUNS.map((f,i)=>bchip(f,'x',i===2)).join('')}</div></div><div class="campo"><label>Ciclo</label><div class="chps">${bchip('Ciclo 1 (sugerido)','x',true)}${bchip('Ciclo 2','x')}</div></div>${dep('<b>Depois:</b> ele recebe um convite por e-mail e entra pelo primeiro acesso.')}<div class="rowx"><button class="btn br" data-a="soon:convite">${ic('envia','s')}Cadastrar e convidar</button></div>`)},
- sims:[]});
+   ${des.length?dep(`<b>Depois:</b> a diferença máxima é 1. Sugestão: passar um ${lc(des[0][0])} do ciclo ${des[0][1]>des[0][2]?1:2} para o ${des[0][1]>des[0][2]?2:1}.`)+`<div class="rowx"><button class="btn br" data-x="equil">${ic('troca','s')}Equilibrar</button></div>`:dep('<b>Depois:</b> nada a fazer; o app confere de novo a cada lotação, transferência ou afastamento.')}
+   <div class="rowx"><button class="btn pq" data-x="cfgc">${ic('config','s')}Quantos ciclos e a divisão do mês</button></div>`,.06)}
+  ${cartao('Cangas: os pares que trocam de ciclo juntos',`<div class="chps">${[['todas','Todas'],...FUNS.map(f=>[f,f])].map(([k,t])=>bchip(t,'cf:'+k,E.cf===k)).join('')}</div>
+   ${CG.map(([f,P])=>P.length?`<div class="cgf">${f}</div><div class="lst">${P.map(([a,b])=>`<div class="cg"><span class="lad">${av(a.n)}<span><b>${a.n}</b><small>ciclo ${a.c}</small></span></span><span class="eq" aria-label="canga">${ic('troca','s')}</span><span class="lad d"><span><b>${b.n}</b><small>ciclo ${b.c}</small></span>${av(b.n)}</span><button class="btn pq bt2" data-x="troca:${esc(a.n)}|${esc(b.n)}">Trocar</button></div>`).join('')}</div>`:'').join('')}
+   ${dep('<b>Depois:</b> trocar uma canga mantém os dois ciclos do mesmo tamanho; o app avisa os dois militares.')}`,.1)}
+  </div>`}
+boot({titulo:'Militares',nav:2,tab:2,
+ topo:()=>CIC()?'':`<button class="btn" data-x="planilha">${ic('upload','s')}Importar planilha</button><button class="btn br" data-x="novo">${ic('mais','s')}Cadastrar militar</button>`,
+ novo:()=>({M:M0.map(m=>({...m})),f:'todos',q:'',mx:14,cf:'todas',tp:'uni'}),
+ tela(){return CIC()?ciclos():cadastro()},
+ depois(){const q=$('#q');if(q){q.oninput=()=>{E.q=q.value;E.mx=14;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)}}},
+ x(k,p){if(k==='f'){E.f=p;E.mx=14;render()}
+  if(k==='cf'){E.cf=p;render()}
+  if(k==='mais'){E.mx+=14;render()}
+  if(k==='ficha')vaiT('11','11-perfil-militar.html')
+  if(k==='cfgc')vaiC('ordinaria','47-configuracoes.html#ordinaria')
+  if(k==='troca'){const [a,b]=p.split('|'),A=E.M.find(m=>m.n===a),B=E.M.find(m=>m.n===b);muda(()=>{const x=A.c;A.c=B.c;B.c=x},`${sob(a)} e ${sob(b)} trocaram de ciclo.`)}
+  if(k==='equil'){const f=FUNS.find(f=>{const a=E.M.filter(m=>m.f===f&&m.c===1&&!m.ap).length,b=E.M.filter(m=>m.f===f&&m.c===2&&!m.ap).length;return Math.abs(a-b)>1});if(!f)return;const a=E.M.filter(m=>m.f===f&&m.c===1&&!m.ap).length,b=E.M.filter(m=>m.f===f&&m.c===2&&!m.ap).length,de=a>b?1:2,m=E.M.find(m=>m.f===f&&m.c===de&&!m.af&&!m.ap);muda(()=>{E.M.find(z=>z.n===m.n).c=de===1?2:1},`${sob(m.n)} passou para o ciclo ${de===1?2:1}.`)}
+  if(k==='tp'){E.tp=p;T.x('novo')}
+  if(k==='novo')abreGav(`${cab('Cadastrar militar',E.tp==='uni'?'Lotado no 1º GBM':'Cedido por outra unidade')}${seg('tp',[['uni','Da unidade'],['apo','Militar de apoio']],E.tp)}
+   <div class="campo"><label for="nmat">Matrícula</label><input class="inp" id="nmat" placeholder="000.000-0" inputmode="numeric"></div>
+   ${E.tp==='uni'?`<div class="campo"><label for="nnm">Nome de guerra</label><input class="inp" id="nnm" placeholder="Ex.: Costa"></div>
+   <div class="campo"><label>Função principal</label><div class="chps">${FUNS.map((f,i)=>bchip(f,'x',i===2)).join('')}</div></div>
+   <div class="campo"><label>Ciclo</label><div class="chps">${bchip('Ciclo 1 (equilibra auxiliar)','x',true)}${bchip('Ciclo 2','x')}</div></div>
+   <div class="campo"><label for="nem">E-mail para o convite</label><input class="inp" id="nem" type="email" placeholder="nome@exemplo.com"></div>
+   ${dep('<b>Depois:</b> ele recebe o convite e entra pelo primeiro acesso; até lá aparece como Convite enviado.')}
+   <div class="rowx"><button class="btn br" data-x="cad">${ic('envia','s')}Cadastrar e convidar</button></div>`
+   :`<div class="campo"><label>Unidade de origem</label><div class="chps">${UNIS.map((u,i)=>bchip(u,'x',i===0)).join('')}</div></div>
+   <div class="campo"><label>Período</label><div class="rowx"><input class="inp" type="date" aria-label="De" value="2026-12-01" style="flex:1"><input class="inp" type="date" aria-label="Até" value="2026-12-31" style="flex:1"></div></div>
+   ${kv([['Horas do mês','contam na unidade de origem'],['Ciclo','o escalante escolhe ao escalar']])}
+   ${dep('<b>Depois:</b> ele aparece no cadastro como De apoio e pode ser escalado só dentro do período.')}
+   <div class="rowx"><button class="btn br" data-x="cad">${ic('mais','s')}Cadastrar apoio</button></div>`}`)
+  if(k==='cad'){const v=(($('#nnm')||{}).value||'').trim()||'Novo',mt=(($('#nmat')||{}).value||'').trim()||'000.000-0';fecha();muda(()=>{E.M.unshift({n:'Sd BM '+v,mt,c:1,f:'Auxiliar da 1ª linha',ap:E.tp==='apo'?UNIS[0]:'',af:'',cv:E.tp!=='apo',at:true});E.f='todos'},E.tp==='apo'?'Militar de apoio cadastrado.':'Militar cadastrado; convite enviado.')}
+  if(k==='planilha')abreGav(`${cab('Importar planilha','Vários militares de uma vez')}
+   <div class="pss"><div><i>1</i><span><b>Baixe o modelo</b><small>Matrícula, nome de guerra, posto, função principal, ciclo e e-mail.</small></span></div><div><i>2</i><span><b>Preencha e envie</b><small>Excel ou CSV.</small></span></div><div><i>3</i><span><b>Confira antes de gravar</b><small>O app aponta matrícula repetida, função que não existe e e-mail inválido.</small></span></div></div>
+   <div class="rowx"><button class="btn" data-a="soon:modelo">${ic('down','s')}Baixar modelo</button><button class="btn br" data-a="soon:arquivo">${ic('upload','s')}Escolher arquivo</button></div>
+   ${dep('<b>Depois:</b> cada militar importado recebe o convite de primeiro acesso.')}`)},
+ sims:[['com convites pendentes',()=>{E.M.forEach((m,i)=>m.cv=[7,23,35].includes(i));render()}],['ciclos desequilibrados',()=>{E.M=M0.map(m=>({...m}));render()}]]});
+addEventListener('hashchange',()=>{fecha();render();scrollTo(0,0)});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>
