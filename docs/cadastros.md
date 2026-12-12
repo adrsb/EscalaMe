@@ -135,6 +135,10 @@ Prazos configuráveis por unidade. Padrão: prévia sai 7 dias antes do início 
 
 Militar avisa impedimento pelo app; vira pedido para o escalante: atribuição, motivo, descrição, anexo, quando pediu, antecedência, situação (aberto, aceito, recusado), quem resolveu, quando, substituto.
 
+## Item da Caixa de entrada (12/12/2026)
+
+Todo item que pede decisão do escalante (permuta, cessão, impedimento antecipado, impedimento na prévia, folga pelo banco, vaga extraordinária a confirmar, condutor de 180h fora do prazo, recesso): tipo, quem pediu, outro militar (se houver), dias, prazo para decidir, resultado das checagens no momento da decisão, disputa (se houver) e critério aplicado, situação (pendente, aprovado, recusado, devolvido para ajuste), motivo da recusa (lista: cobertura da guarnição, descanso, horas, fora do prazo, limite do mês, critério de desempate, outro) e mensagem, quem decidiu, quando, se foi em lote, tempo de resposta. Prazo vencido sem decisão: avisa escalante e comandante; nunca aprova sozinho.
+
 ## Geração
 
 Número, unidade, ciclo, período, modo (manter ajustes / refazer), quem, quando, duração, retrato dos parâmetros e versão do gerador, restaurada de (se for restauração). Resultado: nº de atribuições, alertas por tipo, % preferências atendidas, % cobertura da composição mínima, dispersão de horas, nº de ajustes manuais posteriores.

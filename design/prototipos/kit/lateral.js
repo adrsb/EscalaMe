@@ -38,29 +38,30 @@ const P={painel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="
  up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
  chev:'<path d="m9 6 6 6-6 6"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.lista}</svg>`;
-/* [tela, nome, ícone, contador, mostrar quando fechada] */
-const ESC=[['Dia a dia',[['03','Painel','painel',0,1],['45','Pendências','alerta2',4,0],['18','Busca rápida','busca',0,0],['21','Mensagem do plantão','wa',0,0],['20','Passagem de serviço','check',0,0],['19','Quem pode cobrir','militares',0,0],['36','Divulgação e leitura','sino',0,0]]],
- ['Escala',[['05','Escala do ciclo','escala',0,1],['06','Gerar escala','raio',0,0],['07','Gerações','lista',0,0],['40','Versões do rascunho','hist',0,0],['26','Simular mudança','troca',0,0],['41','Documento do dia','doc',0,0],['16','Exportar','up',0,0],['08','Sobreaviso','alerta2',0,0],['09','Quarto de hora','relogio',0,0],['28','Escala extraordinária','mais',0,0],['22','Permutas','troca',3,0],['37','Impedimentos','afast',5,0]]],
- ['Pessoas e horas',[['10','Militares','militares',0,1],['11','Perfil do militar','militares',0,0],['12','Afastamentos','afast',0,1],['24','Relatório mensal','doc',0,0],['33','Análises','grafico',0,0],['15','Histórico de alterações','hist',0,1],['48','Unidade e organograma','arvore',0,1]]],
- ['Configurações',[['47','Configurações','config',0,1]]]];
-const MIL=[['Meu dia a dia',[['04','Início','painel',0,1],['04e','Minha escala','escala',0,1],['32','Avisos','sino',2,1],['35','Meu histórico','hist',0,1]]],
- ['Meus pedidos',[['23','Preferências','estrela',0,1],['30','Banco de horas','dinheiro',0,1],['22','Permutas','troca',0,0]]]];
+/* Menu aprovado (ADR 0011/0018, ordem de Adrian em 12/12): [destino, nome, ícone, contador, mostrar fechada, telas da área] */
+const CAD='estrutura guarnicoes viaturas funcoes postos qualificacoes afastamentos calendario perfis'.split(' ');
+const ESC=[['',[['03','Início','painel',0,1,'03 18 44 45'],['46','Caixa de entrada','caixa',14,1,'46'],['05','Escala','escala',3,1,'05 06 07 40 39 26 36 08 28 41 16 42 20 21 19'],['09','Quarto de hora','relogio',0,1,'09'],['10','Efetivo','militares',0,1,'10 11 12 30'],['47#estrutura','Cadastros','arvore',0,1,'47c'],['24','Relatórios','grafico',0,1,'24 33 48 15'],['47#geral','Configurações','config',0,1,'47']]]];
+const MIL=[['',[['04','Início','painel',0,1,'04'],['04#escala','Minha escala','escala',0,1,'04e 35'],['23','Meus pedidos','caixa',0,1,'23 30'],['32','Perfil','militares',0,1,'32']]]];
+P.caixa='<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>';
 P.alerta2='<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>';
-const MILT=['04','32','35','23','30'];
+const MILT=['04','32','35','23'];
 const aqui=(location.pathname.match(/(\d\d)[^/]*\.html$/)||[])[1]||'';
+let chave;const calc=()=>{const hz=location.hash.slice(1).split('-')[0];chave=aqui==='47'&&CAD.includes(hz)?'47c':aqui==='04'&&hz==='escala'?'04e':aqui};calc();
+addEventListener('hashchange',()=>{calc();document.querySelectorAll('nav.lat.lx').forEach(monta)});
+const noAr=x=>(x[5]||'').split(' ').includes(chave);
 const mil=MILT.includes(aqui);
 const GR=mil?MIL:ESC;
 let aberta;try{const s=localStorage.getItem('em-lat');aberta=s?s==='1':innerWidth>=1280}catch(e){aberta=innerWidth>=1280}
 let filtro='';
-function ir(t){const n=t.slice(0,2);if(n===aqui&&t.length===2)return;
+function ir(t){const n=t.slice(0,2),h=t.split('#')[1]||'';if(n===aqui&&!h&&!location.hash)return;
  if(window.parent!==window){try{window.parent.postMessage({emTela:n},'*');return}catch(e){}}
- location.href=n==='45'?'03.html#pendencias-furos':n+'.html'}
+ location.href=n+'.html'+(h?'#'+h:'')}
 function monta(nav){nav.classList.add('lx','sem-anim');nav.classList.toggle('aberta',aberta);nav.dataset.lx='1';
  const logo=nav.querySelector('.logo');const lg=logo?logo.outerHTML:'';
- const it=(t,n,i,c,f)=>`<button type="button" class="lx-it ${f?'':'ext'} ${t===aqui?'on':''}" data-lx="${t}" data-n="${n}" aria-label="${n}"${t===aqui?' aria-current="page"':''}>${svg(i)}<span class="lx-n">${n}</span>${c?`<span class="lx-c">${c}</span>`:''}</button>`;
+ const it=(t,n,i,c,f,m)=>{const on=noAr([0,0,0,0,0,m]);return `<button type="button" class="lx-it ${f?'':'ext'} ${on?'on':''}" data-lx="${t}" data-n="${n}" aria-label="${n}"${on?' aria-current="page"':''}>${svg(i)}<span class="lx-n">${n}</span>${c?`<span class="lx-c">${c}</span>`:''}</button>`};
  nav.innerHTML=`<div class="lx-top">${lg}<span class="lx-marca">Escala<b>Me</b></span><button type="button" class="lx-tg" data-lxtg="1" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${svg('chev')}</button></div>
   <label class="lx-busca">${svg('busca')}<input type="search" placeholder="Buscar tela" aria-label="Buscar tela" value="${filtro.replace(/"/g,'&quot;')}"><kbd>[</kbd></label>
-  <div class="lx-lista">${GR.map(([g,L])=>`<span class="lx-g">${g}</span>${L.map(x=>it(...x)).join('')}`).join('')}<span class="lx-vazio">Nenhuma tela com esse nome.</span></div>
+  <div class="lx-lista">${GR.map(([g,L])=>`${g?`<span class="lx-g">${g}</span>`:''}${L.map(x=>it(...x)).join('')}`).join('')}<span class="lx-vazio">Nenhuma tela com esse nome.</span></div>
   <div class="lx-pe"><div class="lx-eu"><span class="lx-av">${mil?'CO':'FE'}</span><span><b>${mil?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${mil?'militar · ciclo 1':'escalante · 1º GBM'}</small></span></div></div>`;
  /* o item ativo de "Configurações" no rodapé acende nas telas de configuração */
  

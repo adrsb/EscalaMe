@@ -63,7 +63,7 @@ Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura t
 
 Nas duas áreas, o administrador geral escolhe no topo se mexe no padrão da corporação ou numa unidade. O escalante vê só a própria unidade.
 
-Menu do escalante: Início, Escala, Quarto de hora, Caixa de entrada, Efetivo, Cadastros, Relatórios, Configurações.
+Menu do escalante: Início, Caixa de entrada, Escala, Quarto de hora, Efetivo, Cadastros, Relatórios, Configurações.
 
 ## Consequências
 - Substitui a ADR 0017. As páginas Organização e Listas e as listas de Calendário e Perfis saem de Configurações.

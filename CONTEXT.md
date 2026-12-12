@@ -327,7 +327,15 @@ Solicitação do militar que o escalante decide: permuta, cessão, impedimento a
 _Avoid_: Requerimento, solicitação
 
 **Caixa de entrada**:
-Área do escalante onde chegam os pedidos para decidir, já checados pelo app.
+Área do escalante com tudo que espera uma decisão dele (pedidos, vagas da extraordinária, respostas da prévia, opções fora do prazo), já checado pelo app.
+
+**Disputa**:
+Dois pedidos que não cabem juntos (mesmo dia, mesma função); o critério da unidade diz qual fica.
+_Avoid_: Conflito
+
+**Devolver para ajuste**:
+Resposta a um pedido que não é aprovação nem recusa: volta ao militar para propor outro dia.
+_Avoid_: Reprovar
 _Avoid_: Pedidos (nome antigo da área), pendências (que são problemas da escala)
 
 **Furo**:

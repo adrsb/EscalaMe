@@ -147,9 +147,9 @@ const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" 
 /* áreas: [id, nome, ícone, contador, abas]; aba: [id, nome, tela | [[tela, nome], ...]]; cfg = submenu vertical */
 const ESC=[
  ['inicio','Início','painel',0,[['hoje','Hoje','03'],['pend','Pendências','03#pendencias-furos']],'O dia em um olhar: o que precisa de você agora'],
+ ['pedidos','Caixa de entrada','caixa',14,[['cx','Pendentes','46'],['dec','Decididos','46#decididos']],'Tudo que espera uma decisão sua, já checado pelo app',[['Pedido em nome de um militar','cx']]],
  ['escala','Escala','escala',3,[['cal','Calendário','05'],['dia','Dia de serviço',[['20','Passagem de serviço'],['21','Mensagem do plantão'],['19','Cobrir furo']]],['gerar','Gerar',[['06','Gerar escala'],['07','Gerações'],['40','Versões'],['39','Por que o gerador escolheu'],['26','Simular mudança']]],['div','Prévia e divulgação','36'],['sob','Sobreaviso','08'],['ext','Escala extraordinária','28'],['doc','Documento',[['41','Documento do dia'],['16','Exportar']]],['emg','Emergência','42']],'Tudo da escala em um lugar: ver, gerar, mudar e divulgar',[['Gerar escala do ciclo','gerar'],['Vaga de escala extraordinária','ext'],['Sobreaviso','sob'],['Baixa do ciclo (emergência)','emg']]],
  ['quarto','Quarto de hora','relogio',0,[['q','Quarto de hora','09']],'Diurno e noturno de cada dia, trocas e prioridades',[['Troca de horário','q']]],
- ['pedidos','Caixa de entrada','caixa',9,[['cx','Todos','46'],['pe','Permutas','22'],['im','Impedimentos','37']],'Uma caixa só para tudo que os militares pediram',[['Pedido em nome de um militar','cx']]],
  ['efetivo','Efetivo','militares',0,[['mil','Militares','10'],['per','Perfil do militar','11'],['afa','Afastamentos','12'],['bh','Banco de horas','30']],'Quem está na unidade, horas, afastamentos e saldos',[['Cadastrar militar','mil'],['Registrar afastamento','afa']]],
  ['cadastros','Cadastros','arvore',0,[['est','Estrutura','47#estrutura'],['gua','Guarnições','47#guarnicoes'],['vtr','Viaturas','47#viaturas'],['fun','Funções','47#funcoes'],['pos','Postos e quadros','47#postos'],['qlf','Qualificações','47#qualificacoes'],['afa','Afastamentos e motivos','47#afastamentos'],['cal','Calendário','47#calendario'],['per','Perfis de acesso','47#perfis']],'Os itens que o app usa: crie, edite e desative; vale na hora',[['Setor de serviço','est'],['Feriado ou data','cal'],['Perfil de acesso','per']],1],
  ['relatorios','Relatórios','grafico',0,[['men','Relatório mensal','24'],['ana','Análises','33'],['uni','Unidade e organograma','48'],['his','Histórico de alterações','15']],'Fechamento do mês, tendências, a unidade e tudo que mudou'],
@@ -188,7 +188,7 @@ function menu(){const {ar,ab}=rota();const sb=$('#sb');sb.classList.toggle('ab',
 function tela(){const {ar,ab,sub}=rota();
  $('#ey').innerHTML=`${perfil==='mil'?'Sd BM Costa · ciclo 1':'1º GBM · terça, 1 de dezembro'}<span class="so-pc"> · ${ar[5]}</span>`;$('#h1').textContent=ar[1];document.title='EscalaMe · '+ar[1];
  const cfg=ar[7];
- $('#abas').innerHTML=cfg||ar[4].length<2?'':ar[4].map(x=>`<button role="tab" class="${x===ab?'on':''}" aria-selected="${x===ab}" data-ab="${x[0]}">${x[1]}${ar[0]==='pedidos'&&x[0]==='cx'&&perfil!=='mil'?'<span class="n">9</span>':''}</button>`).join('');
+ $('#abas').innerHTML=cfg||ar[4].length<2?'':ar[4].map(x=>`<button role="tab" class="${x===ab?'on':''}" aria-selected="${x===ab}" data-ab="${x[0]}">${x[1]}${ar[0]==='pedidos'&&x[0]==='cx'&&perfil!=='mil'?'<span class="n">14</span>':''}</button>`).join('');
  $('#abas').style.display=$('#abas').innerHTML?'':'none';
  $('#sub').innerHTML=sub?ab[2].map(([t,n])=>`<button class="${t===sub?'on':''}" data-sub="${t}">${n}</button>`).join(''):'';$('#sub').style.display=sub?'':'none';
  const alvo=sub||ab[2],s=src(alvo),base=s.split('#')[0],hh=s.split('#')[1]||'';
