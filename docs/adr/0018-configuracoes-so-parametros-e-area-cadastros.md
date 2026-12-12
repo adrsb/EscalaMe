@@ -72,3 +72,14 @@ Menu do escalante: Início, Escala, Quarto de hora, Pedidos, Efetivo, Cadastros,
 
 
 Campos de horário em Configurações: campo de hora de 24h com mini relógio (metade do dia em destaque), botões de meia em meia hora e digitação direta (Adrian, 11/12).
+
+Padrões das telas de Escalas (revisão de 11/12, Adrian "recomendado", itens 1 a 25):
+- Frase-resumo no topo de cada tela, com a conclusão das regras; cada trecho leva à seção.
+- Título do quadro some quando é igual ao da seção.
+- Regras fixas ficam num selo "Regras fixas" que abre a lista, nunca em parágrafo.
+- Ao salvar uma mudança que vale por mês, o painel "Antes de salvar" mostra o impacto (ex.: militares fora da nova faixa) e pede um motivo opcional, guardado no histórico.
+- Prévia visual junto do ajuste: linha do tempo do descanso mínimo (Geral), régua de horas arrastável com campos para ajuste fino (Ordinária), desenho das dobras, mini fluxo em cada forma de preencher a vaga, exemplo vivo de quem fica com a vaga, linha do tempo dos prazos da extraordinária, faixa da semana do expediente, linha do tempo do acionamento do sobreaviso, botão "Ver o efeito numa simulação" na Montagem automática.
+- Geral: dobra e triplica viram uma linha só, "Plantões seguidos"; banco de horas desligado esconde limite e prazo; feriados num quadro só.
+- Ordinária: com mais de 1 ciclo, o regime padrão fica recolhido numa linha que abre ao tocar.
+- Extraordinária: critérios ligados primeiro, desligados em "Mais critérios"; tipo e período de horas extras num selo que abre a escolha.
+- Contagem de militares por função em cada ciclo não entra em Configurações (é acompanhamento; fica na Escala do ciclo).

@@ -158,3 +158,5 @@ Destinatário, tipo (prévia, divulgação, alteração, lembrete), canal (app, 
 ## Relatório mensal
 
 Unidade, mês, cobertura por setor, horas por militar frente à faixa e à meta, horas extras, faltas e atrasos, permutas, afastamentos (atestado aparece só como "atestado", sem dados de saúde), equidade; gerado no dia 1, assinado pelo escalante, visto do comandante se a unidade exigir, retificações e novo visto quando o cumprimento é corrigido.
+
+**Dados guardados para análise (11/12)**: em cada vaga extraordinária, cada inscrição com data e hora, a posição de cada inscrito e o critério que decidiu; em cada acionamento de sobreaviso, a hora do acionamento, da resposta e da chegada, mais o código da ocorrência; em cada mudança de configuração, o motivo opcional informado ao salvar.
