@@ -336,6 +336,10 @@ _Avoid_: Conflito
 **Devolver para ajuste**:
 Resposta a um pedido que não é aprovação nem recusa: volta ao militar para propor outro dia.
 _Avoid_: Reprovar
+
+**Saída**:
+Ajuste que o app calcula para um pedido que não fecha (outro dia, outro militar); o escalante escolhe e propõe ao militar.
+_Avoid_: Sugestão automática, correção
 _Avoid_: Pedidos (nome antigo da área), pendências (que são problemas da escala)
 
 **Furo**:

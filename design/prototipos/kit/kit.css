@@ -445,3 +445,6 @@ button.lr:hover{border-color:var(--linha)}.lr.on{background:var(--brasa-s);borde
 @media (max-width:760px){.hero{padding:18px}.hero h2{font-size:19px}.br-r{grid-template-columns:var(--lwm,90px) minmax(0,1fr) var(--rw,52px)}}
 .priv{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--cartao2);font-size:12.5px;color:var(--suave)}.priv .i{color:var(--ok);flex:none}.priv.am .i{color:var(--ambar)}.priv.cr .i{color:var(--crit)}
 .btn:disabled{opacity:.4;cursor:not-allowed;filter:saturate(.4)}
+/* aviso com Desfazer: largura do conteúdo no computador; no celular ocupa a largura toda (12/12) */
+.toast{width:max-content}
+@media (max-width:760px){.toast{left:12px;right:12px;width:auto;max-width:none;transform:translateY(30px)}.toast.on{transform:none}.toast #tTx{flex:1;min-width:0}}

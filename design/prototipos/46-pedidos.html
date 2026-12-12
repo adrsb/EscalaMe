@@ -5,56 +5,67 @@
 /* tela 46, Caixa de entrada (escalante): tudo que espera uma decisão do escalante, já checado pelo app.
    Entram: permutas e cessões, impedimentos antecipados, impedimentos respondidos na prévia, folgas do banco de horas,
    vagas da escala extraordinária para confirmar, opção de condutor de 180h fora do prazo e recesso em disputa.
-   Furos ficam em Início › Pendências; aviso sem decisão vai para o sino.
-   IDEA uma fila só, ordenada pelo prazo, que diz em uma frase o que pode ser aprovado e por quê
-   PICTURE grupos por prazo, selo com o motivo, pedidos que disputam o mesmo dia lado a lado, gaveta com antes e depois
-   LAYOUT abas Pendentes | Decididos (#decididos); lista ocupa a tela; detalhe e recusa na gaveta lateral */
+   Furos ficam em Início › Pendências; aviso sem decisão vai para o sino. Pedido do próprio escalante vai ao comandante.
+   IDEA uma fila só, ordenada pelo prazo, que diz o que pode ser aprovado e, quando não fecha, já propõe a saída
+   PICTURE barra pode/atenção/não fecha no topo; grupos por prazo; disputas lado a lado; gaveta com antes e depois
+   LAYOUT abas Pendentes | Decididos (#decididos); Lista | Calendário; detalhe, resumo, recusa e encaminhar na gaveta
+   Revisões: 12/12 (Adrian aprovou 20 melhorias: resumo antes de aprovar, Resolver, prazo num formato, celular compacto...) */
 .fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.fl .cnt{font:600 11px var(--m);opacity:.7;margin-left:2px}
-.atl{font:500 11.5px var(--t);color:var(--suave);display:flex;gap:6px;align-items:center}
-.atl kbd{font:600 10.5px var(--m);padding:1px 6px;border-radius:6px;border:1px solid var(--linha);background:var(--cartao2);color:var(--tinta)}
+.fl .cnt,.ff .cnt{font:600 11px var(--m);opacity:.7;margin-left:2px}
+.ff{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ff::-webkit-scrollbar{display:none}.ff>*{flex:none}
+.tb2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.tb2 .sp{flex:1}
+.ajd{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:500 11.5px var(--t);color:var(--suave);padding:8px 12px;border-radius:12px;background:var(--cartao2);margin-bottom:10px}
+.ajd kbd{font:600 10.5px var(--m);padding:1px 6px;border-radius:6px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta)}
+.qm{width:34px;height:34px;border-radius:50%;font:700 14px var(--t)}
+.sbr{display:flex;flex-direction:column;gap:10px;width:100%}
+.sbr .bar{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px}
+.sbr .bar i{display:block;height:100%;border-radius:999px;transition:flex-grow .6s}
+.sbr .bar .s1{background:var(--ok)}.sbr .bar .s2{background:var(--ambar)}.sbr .bar .s0{background:var(--crit)}
+.sbr .lg{display:flex;gap:6px;flex-wrap:wrap}
+.sbr .lg .chp i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .gq{display:flex;align-items:center;gap:8px;margin:16px 2px 8px;font:600 11px var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
 .gq:first-child{margin-top:4px}.gq .cnt{font:600 11px var(--m);padding:1px 7px;border-radius:999px;background:var(--cartao2);color:var(--tinta);letter-spacing:0}
-.gq.cr{color:var(--crit)}.gq.am{color:var(--ambar-t)}
+.gq.cr{color:var(--crit)}.gq .sp{flex:1}.gq .lk{letter-spacing:0;text-transform:none;font:600 12px var(--t)}
 .lst2{display:flex;flex-direction:column;gap:8px}
-.pd{display:grid;grid-template-columns:22px 40px minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.25fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--cartao2);border:1.5px solid transparent;transition:border-color .2s,opacity .25s,transform .25s;outline:none}
+.pd{display:grid;grid-template-columns:22px 40px minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.15fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--cartao2);border:1.5px solid transparent;transition:border-color .2s,opacity .25s,transform .25s;outline:none;cursor:pointer}
 .pd:hover{border-color:var(--linha)}.pd.fo{border-color:var(--brasa)}.pd.sl{background:color-mix(in srgb,var(--brasa) 9%,var(--cartao2))}
 .pd.sai{opacity:0;transform:translateX(24px)}
 .cx{width:20px;height:20px;border-radius:7px;border:1.5px solid var(--linha);display:grid;place-items:center;background:var(--cartao);padding:0;color:#fff}
-.cx.on{background:var(--brasa);border-color:var(--brasa)}.cx .i{width:13px;height:13px}
+.cx.on{background:var(--brasa);border-color:var(--brasa)}.cx .i{width:13px;height:13px}.cx:disabled{opacity:.3}
 .pd .ab{display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0}
-.pd .ab b{font:600 14px var(--t);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pd .ab b{font:600 14px var(--t);display:flex;gap:8px;align-items:center;min-width:0}
+.pd .ab .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pd .ab small{font:500 12px var(--t);color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cd{font:600 10.5px var(--m);padding:2px 7px;border-radius:999px;background:var(--cartao);color:var(--suave);white-space:nowrap}
+.cd{font:600 10.5px var(--m);padding:2px 7px;border-radius:999px;background:var(--cartao);color:var(--suave);white-space:nowrap;flex:none}
 .cd.cr{background:var(--crit-s);color:var(--crit)}.cd.am{background:var(--ambar-s);color:var(--ambar-t)}
 .ds{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .dia{display:inline-grid;place-items:center;min-width:32px;height:28px;padding:0 6px;border-radius:9px;background:var(--cartao);border:1px solid var(--linha);font:600 11.5px var(--m)}
 .dia.x{background:var(--brasa-s);color:var(--brasa-t);border-color:transparent}
 .ds small{color:var(--suave);font-size:11px}
 .slo{display:flex;flex-direction:column;gap:4px;min-width:0}
-.slo .st{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--t);width:max-content;padding:3px 9px 3px 7px;border-radius:999px;background:var(--ok-s);color:var(--ok)}
-.slo .st i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.slo .st.am{background:var(--ambar-s);color:var(--ambar-t)}.slo .st.cr{background:var(--crit-s);color:var(--crit)}
+.st{display:inline-flex;align-items:center;gap:6px;font:600 12px var(--t);width:max-content;padding:3px 9px 3px 7px;border-radius:999px;background:var(--ok-s);color:var(--ok);flex:none}
+.st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.am{background:var(--ambar-s);color:var(--ambar-t)}.st.cr{background:var(--crit-s);color:var(--crit)}.st.cm{background:var(--apoio-s);color:var(--apoio-t)}
 .slo small{font:500 11.5px var(--t);color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bs{display:flex;gap:6px}.bs .bt{width:36px;height:36px}
-.bs .bt.ok{background:var(--ok-s);color:var(--ok);border-color:transparent}.bs .bt.ok:disabled{opacity:.35;cursor:not-allowed}
+.bs{display:flex;gap:6px;justify-content:flex-end}.bs .bt{width:36px;height:36px}
+.bs .bt.ok{background:var(--ok-s);color:var(--ok);border-color:transparent}
+.bs .btn.rsv{height:36px;padding:0 12px;font-size:12.5px;background:var(--crit-s);color:var(--crit);border-color:transparent}
 .tipo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
 .tipo.pe{background:var(--apoio-s);color:var(--apoio-t)}.tipo.im,.tipo.pv{background:var(--noite-s);color:var(--noite-t)}.tipo.bh,.tipo.cd{background:var(--ambar-s);color:var(--ambar-t)}.tipo.vg,.tipo.rc{background:var(--brasa-s);color:var(--brasa-t)}
-/* disputa: dois pedidos que não cabem juntos */
 .dsp{border:1.5px dashed color-mix(in srgb,var(--ambar) 55%,transparent);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .dsp .dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:2px 6px;font:500 12.5px var(--t)}
-.dsp .dh b{font-weight:600}.dsp .dh .sp{flex:1}
-/* lote */
+.dsp .dh b{font-weight:600}.dsp .dh .sp{flex:1}.dsp .dh .fk{display:inline-flex;gap:6px;align-items:center;color:var(--ambar-t);font-weight:600}
 .lote{position:sticky;top:8px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-radius:16px;background:var(--cartao);border:1.5px solid var(--brasa);box-shadow:0 10px 30px rgba(0,0,0,.25);margin-bottom:10px}
 .lote b{font:600 13px var(--t)}.lote small{color:var(--suave);font-size:12px}.lote .sp{flex:1}
-/* ver no mês */
-.hc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:4px 0 6px}
+.cmh{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.cmh .sp{flex:1}
+.hc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .hc small{font:600 10.5px var(--t);color:var(--suave);text-align:center;text-transform:uppercase}
-.hc button{aspect-ratio:1.6;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:600 12px var(--m);color:var(--tinta);padding:0;border:1.5px solid transparent;background:var(--cartao2)}
-.hc button span{font:700 10px var(--t);color:var(--suave)}
-.hc button.h1{background:color-mix(in srgb,var(--brasa) 22%,var(--cartao2))}.hc button.h2{background:color-mix(in srgb,var(--brasa) 45%,var(--cartao2))}.hc button.h3{background:color-mix(in srgb,var(--brasa) 75%,var(--cartao2));color:#fff}.hc button.h3 span{color:#fff}
-.hc button.risco{border-color:var(--crit)}.hc button.on{outline:2px solid var(--tinta);outline-offset:1px}.hc .v{visibility:hidden}
-/* gaveta */
+.hc button{min-height:64px;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:7px 8px;font:600 12px var(--m);color:var(--tinta);border:1.5px solid transparent;background:var(--cartao2);text-align:left}
+.hc button.tem{background:color-mix(in srgb,var(--brasa) 14%,var(--cartao2))}.hc button.hj{border-color:var(--brasa)}
+.hc button.risco{border-color:var(--crit)}.hc .v{visibility:hidden}
+.hc .dt{display:flex;gap:3px;flex-wrap:wrap}.hc .dt i{width:8px;height:8px;border-radius:50%}
+.hc .dt .pe{background:var(--apoio-t)}.hc .dt .im,.hc .dt .pv{background:var(--noite-t)}.hc .dt .bh,.hc .dt .cd{background:var(--ambar)}.hc .dt .vg,.hc .dt .rc{background:var(--brasa)}
+.hc .nn{font:600 10px var(--t);color:var(--suave)}
 .pz{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:8px;align-items:stretch}
 .pc{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:var(--cartao2)}
 .pc .d{font:700 20px var(--d)}.pc .d small{font:500 12px var(--t);color:var(--suave);margin-left:6px}
@@ -77,76 +88,96 @@
 .hax{display:flex;justify-content:space-between;margin:0 94px 0 86px;font:500 10px var(--m);color:var(--suave)}
 .ckl{display:flex;flex-direction:column;gap:6px}
 .ckl div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--cartao2)}
-.ckl .bo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok)}
+.ckl .bo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok);font:600 11px var(--m)}
 .ckl .am .bo{background:var(--ambar-s);color:var(--ambar-t)}.ckl .cr .bo{background:var(--crit-s);color:var(--crit)}
 .ckl b{font:600 13px var(--t)}.ckl small{display:block;font:500 12px var(--t);color:var(--suave)}
 .gu{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--cartao2);font:500 12.5px var(--t)}
-.gu .vg{display:flex;gap:3px}.gu .vg i{width:12px;height:18px;border-radius:4px;background:var(--ok)}.gu .vg i.f{background:var(--crit)}
+.gu .vg{display:flex;gap:3px}.gu .vg i{width:12px;height:18px;border-radius:4px;background:var(--ok)}
+.sx{display:flex;flex-direction:column;gap:8px}
+.sx div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 8%,var(--cartao2));border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.sx .bo{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok);font:700 12px var(--m)}
+.sx b{font:600 13px var(--t)}.sx small{display:block;font:500 12px var(--t);color:var(--suave)}
+.msg{padding:12px 14px;border-radius:14px;background:var(--cartao2);border-left:3px solid var(--brasa);font:500 13px var(--t)}
+.msg small{display:block;color:var(--suave);font-size:11.5px;margin-top:4px}
+.anx{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px dashed var(--linha);font:500 12.5px var(--t)}
+.anx small{display:block;color:var(--suave);font-size:11.5px}
+.rz{display:flex;flex-direction:column;gap:6px}
+.rz div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--cartao2);font:600 13px var(--t)}
+.rz .tipo{width:30px;height:30px;border-radius:10px}.rz .tipo .i{width:15px;height:15px}
 .mtv{display:flex;flex-wrap:wrap;gap:6px}
 .gpe{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
 .gpe .btn.sec{background:transparent}
 .par{display:flex;align-items:center}.par .av-m+.av-m{margin-left:-8px;box-shadow:0 0 0 2px var(--cartao)}
 textarea.tx2{width:100%;min-height:76px;resize:vertical;border-radius:14px;border:1px solid var(--linha);background:var(--cartao2);color:var(--tinta);font:500 13px var(--t);padding:10px 12px}
+input.qd{flex:1;min-width:180px;height:36px;border-radius:12px;border:1px solid var(--linha);background:var(--cartao2);color:var(--tinta);font:500 13px var(--t);padding:0 12px}
 .dc{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--cartao2)}
-.dc b{font:600 13.5px var(--t);display:block}.dc small{font:500 12px var(--t);color:var(--suave)}
+.dc b{font:600 13.5px var(--t);display:block}.dc small{font:500 12px var(--t);color:var(--suave)}.dc .chps{display:flex;gap:6px}
 .vz{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 10px;text-align:center}
 .vz .bo{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ok-s);color:var(--ok)}
 .vz b{font:600 18px var(--d)}.vz small{color:var(--suave);font-size:13px}
 @media (max-width:760px){
- .hero>div:last-child{display:none}
- .pd{grid-template-columns:40px minmax(0,1fr) auto;row-gap:8px;padding:12px}
- .pd .cx,.atl{display:none}
- .pd .ds{grid-column:2/4}.pd .slo{grid-column:1/4}.pd .bs{grid-column:3/4;grid-row:1}
+ .pd{grid-template-columns:40px minmax(0,1fr) auto;row-gap:6px;padding:12px;column-gap:10px}
+ .pd .cx,.qm,.ajd{display:none}
+ .pd .ab small{display:none}
+ .pd .ab b{flex-wrap:wrap;row-gap:4px}.pd .ab .tt{flex:1 1 100%}
+ .dsp .dh .sp{display:none}
+ .pd .ds{grid-column:2/4}.pd .slo{grid-column:2/4;flex-direction:row;align-items:center;gap:8px}.pd .bs{grid-column:3/4;grid-row:1}
+ .bs .bt{width:44px;height:44px}.bs .btn.rsv{height:44px;width:44px;padding:0;justify-content:center}.bs .btn.rsv .rt{display:none}
  .mm{grid-template-columns:44px repeat(31,minmax(0,1fr));gap:1px}.mmx{margin-left:46px}
  .ha{grid-template-columns:56px minmax(0,1fr) 70px}.hax{margin:0 80px 0 66px}
  .pz{grid-template-columns:1fr}.xz{flex-direction:row}.xz .i{transform:rotate(90deg)}
- .hc{gap:3px}.hc button{border-radius:8px;font-size:11px}
+ .hc{gap:3px}.hc button{min-height:48px;padding:5px;border-radius:9px;font-size:11px}.hc .nn{display:none}
+ .dsp{padding:8px}.dc{grid-template-columns:32px minmax(0,1fr)}.dc .chps{grid-column:2/3}
 }
 </style>
 <body>
 <script src="kit/kit.js"></script>
 <script>
 {
-/* "agora" do protótipo: terça, 01/12, 12:00. vz = [dia de dezembro, hora] do prazo para decidir.
+/* "agora" do protótipo: terça, 01/12, 12:00. vz = [dia de dezembro, hora] do prazo para decidir; ha = horas desde o pedido.
    t: pe permuta/cessão, im impedimento antecipado, pv impedimento respondido na prévia, bh folga do banco de horas,
       vg vaga da escala extraordinária, cd condutor de 180h fora do prazo, rc recesso
    ck: [checagem, estado, explicação]; estado 1 = confere, 2 = atenção (pode aprovar), 0 = não fecha
-   hr: [militar, horas antes, horas depois, teto]; disp: chave de disputa (pedidos que não cabem juntos) */
+   hr: [militar, horas antes, horas depois, teto]; disp: disputa; sx: saídas que o app calculou (no máximo 2);
+   msg/anx: o que o militar escreveu e o anexo (nunca CID); cmd: decide o comandante */
 const AG=[1,12];
 const P0=[
- {id:1,t:'pe',a:'Sd BM Costa',b:'Sd BM Pires',tit:'Costa ⇄ Pires',d:[12,10],ds:['sáb','qui'],mes:'dez',set:'ABT-005 · Auxiliar da 1ª linha',vz:[1,18],ck:[['Qualificação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois de cada plantão'],['Horas',1,'os dois ficam como estão: 156h e 148h']],hr:[['Sd BM Costa',156,156],['Sd BM Pires',148,148]],gu:['ABT-005 nos dias 12 e 10',5,5]},
- {id:2,t:'vg',a:'Sd BM Lima',b:'Cb BM Rocha',tit:'Réveillon · 2 vagas: Lima e Rocha',d:[31],mes:'dez',set:'Escala extraordinária · Operação Réveillon',vz:[1,20],ins:[['Sd BM Lima','12h extras no ano'],['Cb BM Rocha','24h extras no ano'],['Sd BM Alves','60h extras no ano']],ck:[['Critérios',1,'Lima e Rocha têm menos horas extras no ano; Alves fica de fora'],['Descanso',1,'os dois folgam no dia 30'],['Limite do mês',1,'Rocha chega a 24h de 48h de extraordinária']],hr:[['Sd BM Lima',148,160],['Cb BM Rocha',152,164,180]]},
- {id:3,t:'pv',a:'Sd BM Alves',b:'Sd BM Barros',tit:'Alves · impedimento no dia 14',d:[14],mes:'dez',set:'Resposta à prévia do ciclo 3 · consulta médica marcada',vz:[2,12],ck:[['Cobertura',1,'Barros assume o dia 14: mesma função e estava de folga'],['Descanso',1,'Barros tem 48h de folga antes'],['Horas',1,'Alves fica com 132h e compensa no ciclo 4']],hr:[['Sd BM Alves',156,132],['Sd BM Barros',144,156]],gu:['USB-021 no dia 14',4,4]},
- {id:4,t:'pe',a:'Cb BM Rocha',b:'Sd BM Melo',tit:'Rocha ⇄ Melo',d:[18,20],ds:['sex','dom'],mes:'dez',set:'USB-021 · Socorrista',vz:[3,23],ck:[['Qualificação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',0,'Melo sai do plantão do dia 17 às 08:00 e não teria 24h de folga'],['Horas',1,'dentro da faixa']],hr:[['Cb BM Rocha',152,152],['Sd BM Melo',160,160]],gu:['USB-021 nos dias 18 e 20',4,4]},
- {id:5,t:'cd',a:'Sd BM Viana',tit:'Viana · quer 180h em janeiro',d:[],mes:'jan',set:'Condutor com adicional · pediu depois do prazo',vz:[4,23],ck:[['Prazo',2,'pediu 1 dia depois do prazo das preferências (30/11)'],['Ciclos dos condutores',1,'cabe no ciclo 2 dos condutores'],['Horas',1,'até 180h, com o adicional pago']],hr:[['Sd BM Viana',156,180,180]]},
- {id:6,t:'pe',a:'Sd BM Reis',b:'Sd BM Viana',tit:'Reis → Viana (cessão)',d:[24],ds:['qui'],mes:'dez',set:'AR-052 · Condutor de AR',vz:[5,23],ck:[['Qualificação',1,'Viana é condutor de AR'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',2,'Viana chega a 168h: 8h de hora extra']],hr:[['Sd BM Reis',148,124],['Sd BM Viana',144,168]],gu:['AR-052 no dia 24',3,3]},
- {id:7,t:'bh',a:'Sd BM Costa',tit:'Costa · folga de 12h pelo banco',d:[19],mes:'dez',set:'Banco de horas · saldo de 20h',vz:[7,23],ck:[['Saldo',1,'tem 20h; fica com 8h'],['Cobertura',1,'ABT-005 continua completo no dia 19'],['Antecedência',1,'mais de 72h']],gu:['ABT-005 no dia 19',5,5]},
- {id:8,t:'rc',a:'Sd BM Teles',tit:'Teles · folga no Ano-Novo',d:[28,29,30,31],mes:'dez',set:'Recesso · condutor de ABT · trabalha no Natal',vz:[10,23],disp:'rec',ant:2},
- {id:9,t:'rc',a:'Sd BM Souza',tit:'Souza · folga no Ano-Novo',d:[28,29,30,31],mes:'dez',set:'Recesso · condutor de ABT · trabalha no Natal',vz:[10,23],disp:'rec',ant:1},
- {id:10,t:'im',a:'Sd BM Costa',tit:'Costa · consulta médica marcada',d:[8,22],mes:'jan',set:'Impedimento · Auxiliar da 1ª linha',vz:[15,23]},
- {id:11,t:'im',a:'Cb BM Melo',tit:'Melo · compromisso familiar',d:[5,6],mes:'jan',set:'Impedimento · Condutor de USB',fn:'usb',vz:[15,23],disp:'usb5',ant:2},
- {id:12,t:'im',a:'Sd BM Freitas',tit:'Freitas · curso ou prova',d:[5],mes:'jan',set:'Impedimento · Condutor de USB',fn:'usb',vz:[15,23],disp:'usb5',ant:1},
- {id:13,t:'im',a:'Sd BM Nunes',tit:'Nunes · compromisso familiar',d:[2,3,9,16,23,24,30],mes:'jan',set:'Impedimento · Socorrista',vz:[15,23]},
- {id:14,t:'im',a:'Sd BM Reis',tit:'Reis · outro motivo',d:[2],mes:'jan',set:'Impedimento · Auxiliar da 1ª linha',vz:[15,23]}];
+ {id:1,t:'pe',a:'Sd BM Costa',b:'Sd BM Pires',tit:'Costa ⇄ Pires',d:[12,10],ds:['sáb','qui'],mes:'dez',set:'ABT-005 · Auxiliar da 1ª linha',vz:[1,18],ha:17,ck:[['Qualificação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois de cada plantão'],['Horas',1,'os dois ficam como estão: 156h e 148h']],hr:[['Sd BM Costa',156,156],['Sd BM Pires',148,148]],gu:['ABT-005 nos dias 12 e 10',5],msg:'Tenho a formatura do meu irmão no dia 12. Pires topou trocar.'},
+ {id:2,t:'vg',a:'Sd BM Lima',b:'Cb BM Rocha',tit:'Réveillon · 2 vagas: Lima e Rocha',d:[31],mes:'dez',set:'Escala extraordinária · Operação Réveillon',vz:[1,20],ha:28,ins:[['Sd BM Lima','12h extras no ano'],['Cb BM Rocha','24h extras no ano'],['Sd BM Alves','60h extras no ano']],ck:[['Critérios',1,'Lima e Rocha têm menos horas extras no ano; Alves fica de fora'],['Descanso',1,'os dois folgam no dia 30'],['Limite do mês',1,'Rocha chega a 24h de 48h de extraordinária']],hr:[['Sd BM Lima',148,160],['Cb BM Rocha',152,164,180]]},
+ {id:3,t:'pv',a:'Sd BM Alves',b:'Sd BM Barros',tit:'Alves · impedimento no dia 14',d:[14],mes:'dez',set:'Resposta à prévia do ciclo 3',vz:[2,12],ha:20,ck:[['Cobertura',1,'Barros assume o dia 14: mesma função e estava de folga'],['Descanso',1,'Barros tem 48h de folga antes'],['Horas',1,'Alves fica com 132h e compensa no ciclo 4']],hr:[['Sd BM Alves',156,132],['Sd BM Barros',144,156]],gu:['USB-021 no dia 14',4],msg:'Consulta marcada há dois meses, não consigo remarcar.',anx:'declaracao-consulta.pdf'},
+ {id:4,t:'pe',a:'Cb BM Rocha',b:'Sd BM Melo',tit:'Rocha ⇄ Melo',d:[18,20],ds:['sex','dom'],mes:'dez',set:'USB-021 · Socorrista',vz:[3,23],ha:52,ck:[['Qualificação',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',0,'Melo sai do plantão do dia 17 às 08:00 e não teria 24h de folga'],['Horas',1,'dentro da faixa']],hr:[['Cb BM Rocha',152,152],['Sd BM Melo',160,160]],gu:['USB-021 nos dias 18 e 20',4],
+  sx:[['Trocar o dia 20 pelo dia 22','Melo teria 48h de folga depois do dia 17; horas iguais'],['Sd BM Lima assume o dia 18 no lugar de Melo','Lima é socorrista, está de folga e fica com 156h']]},
+ {id:5,t:'cd',a:'Sd BM Viana',tit:'Viana · quer 180h em janeiro',d:[],mes:'jan',set:'Condutor com adicional · pediu depois do prazo',vz:[4,23],ha:30,ck:[['Prazo',2,'pediu 1 dia depois do prazo das preferências (30/11)'],['Ciclos dos condutores',1,'cabe no ciclo 2 dos condutores'],['Horas',1,'até 180h, com o adicional pago']],hr:[['Sd BM Viana',156,180,180]]},
+ {id:6,t:'pe',a:'Sd BM Reis',b:'Sd BM Viana',tit:'Reis → Viana (cessão)',d:[24],ds:['qui'],mes:'dez',set:'AR-052 · Condutor de AR',vz:[5,23],ha:40,ck:[['Qualificação',1,'Viana é condutor de AR'],['Antecedência',1,'mais de 48h'],['Descanso',1,'24h depois do plantão'],['Horas',2,'Viana chega a 168h: 8h de hora extra']],hr:[['Sd BM Reis',148,124],['Sd BM Viana',144,168]],gu:['AR-052 no dia 24',3]},
+ {id:7,t:'bh',a:'Sd BM Costa',tit:'Costa · folga de 12h pelo banco',d:[19],mes:'dez',set:'Banco de horas · saldo de 20h',vz:[7,23],ha:6,ck:[['Saldo',1,'tem 20h; fica com 8h'],['Cobertura',1,'ABT-005 continua completo no dia 19'],['Antecedência',1,'mais de 72h']],gu:['ABT-005 no dia 19',5]},
+ {id:15,t:'bh',a:'Cap BM Ferreira',tit:'Ferreira · folga de 24h pelo banco',d:[23],mes:'dez',set:'Seu pedido · decide o comandante',vz:[9,23],ha:3,cmd:1,ck:[['Saldo',1,'tem 36h; fica com 12h'],['Cobertura',1,'o 1º Ten BM Andrade escala no dia 23']]},
+ {id:8,t:'rc',a:'Sd BM Teles',tit:'Teles · folga no Ano-Novo',d:[28,29,30,31],mes:'dez',set:'Recesso · condutor de ABT · trabalha no Natal',vz:[10,23],ha:70,disp:'rec',ant:2,sx:[['Folgar na semana do Natal','o Natal ainda tem 2 condutores de ABT livres']]},
+ {id:9,t:'rc',a:'Sd BM Souza',tit:'Souza · folga no Ano-Novo',d:[28,29,30,31],mes:'dez',set:'Recesso · condutor de ABT · trabalha no Natal',vz:[10,23],ha:50,disp:'rec',ant:1,sx:[['Folgar na semana do Natal','o Natal ainda tem 2 condutores de ABT livres']]},
+ {id:10,t:'im',a:'Sd BM Costa',tit:'Costa · consulta médica marcada',d:[8,22],mes:'jan',set:'Impedimento · Auxiliar da 1ª linha',vz:[15,23],ha:22,msg:'Retorno da consulta e exame no dia 22.',anx:'declaracao-consulta.pdf'},
+ {id:11,t:'im',a:'Cb BM Melo',tit:'Melo · compromisso familiar',d:[5,6],mes:'jan',set:'Impedimento · Condutor de USB',fn:'usb',vz:[15,23],ha:46,disp:'usb5',ant:2,sx:[['Folgar só no dia 06','o dia 06 tem condutores de USB de sobra']]},
+ {id:12,t:'im',a:'Sd BM Freitas',tit:'Freitas · curso ou prova',d:[5],mes:'jan',set:'Impedimento · Condutor de USB',fn:'usb',vz:[15,23],ha:12,disp:'usb5',ant:1,msg:'Prova do concurso no dia 05 pela manhã.',sx:[['Trocar o plantão do dia 05 com Sd BM Lima','Lima é condutor de USB e está de folga no dia 05']]},
+ {id:13,t:'im',a:'Sd BM Nunes',tit:'Nunes · compromisso familiar',d:[2,3,9,16,23,24,30],mes:'jan',set:'Impedimento · Socorrista',vz:[15,23],ha:80},
+ {id:14,t:'im',a:'Sd BM Reis',tit:'Reis · outro motivo',d:[2],mes:'jan',set:'Impedimento · Auxiliar da 1ª linha',vz:[15,23],ha:9}];
 const DISP={usb5:{tx:'Dia 05 de janeiro: só cabe um condutor de USB de folga',cr:'antiguidade',why:(w,l)=>`${sob(w.a)} é mais antigo que ${sob(l.a)}`},
  rec:{tx:'Semana do Ano-Novo: só um condutor de ABT pode folgar',cr:'rodízio do ano anterior',why:(w,l)=>`${sob(l.a)} folgou no Ano-Novo passado`}};
-/* decisões anteriores do ciclo: [item, resultado, quem, quando, motivo] */
-const D0=[[{t:'pe',a:'Sd BM Nunes',b:'Sd BM Barros',tit:'Nunes ⇄ Barros'},'ok','Cap BM Ferreira','30/11 16:20',''],
- [{t:'im',a:'3º Sgt BM Prado',tit:'Prado · consulta médica marcada'},'ok','Cap BM Ferreira','30/11 10:05',''],
- [{t:'pe',a:'Sd BM Lima',b:'Sd BM Souza',tit:'Lima ⇄ Souza'},'no','1º Ten BM Andrade','29/11 18:40','Descanso: Souza ficaria sem 24h de folga'],
- [{t:'pe',a:'Cb BM Cunha',b:'Sd BM Freitas',tit:'Cunha ⇄ Freitas'},'aj','Cap BM Ferreira','29/11 09:12','Devolvido: propor outro dia sem fim de semana seguido'],
- [{t:'bh',a:'Sd BM Teles',tit:'Teles · folga de 24h pelo banco'},'ok','Cap BM Ferreira','28/11 14:30','']];
+/* decisões anteriores do ciclo: [item, resultado, quem, quando, motivo, em lote] */
+const D0=[[{t:'pe',a:'Sd BM Nunes',b:'Sd BM Barros',tit:'Nunes ⇄ Barros'},'ok','Cap BM Ferreira','30/11 16:20','',0],
+ [{t:'im',a:'3º Sgt BM Prado',tit:'Prado · consulta médica marcada'},'ok','Cap BM Ferreira','30/11 10:05','',1],
+ [{t:'im',a:'Sd BM Lima',tit:'Lima · compromisso familiar'},'ok','Cap BM Ferreira','30/11 10:05','',1],
+ [{t:'pe',a:'Sd BM Lima',b:'Sd BM Souza',tit:'Lima ⇄ Souza'},'no','1º Ten BM Andrade','29/11 18:40','Descanso: Souza ficaria sem 24h de folga',0],
+ [{t:'pe',a:'Cb BM Cunha',b:'Sd BM Freitas',tit:'Cunha ⇄ Freitas'},'aj','Cap BM Ferreira','29/11 09:12','Devolvido: propor outro dia sem fim de semana seguido',0],
+ [{t:'bh',a:'Sd BM Teles',tit:'Teles · folga de 24h pelo banco'},'ok','Cap BM Ferreira','28/11 14:30','',0]];
 const TIPO={pe:['Permuta','troca'],im:['Impedimento','afast'],pv:['Impedimento na prévia','afast'],bh:['Banco de horas','relogio'],vg:['Vaga extraordinária','mais'],cd:['Condutor 180h','escala'],rc:['Recesso','estrela']};
-const FIL=[['todos','Todos',()=>1],['pe','Permutas',p=>p.t==='pe'],['im','Impedimentos',p=>p.t==='im'||p.t==='pv'],['bh','Banco de horas',p=>p.t==='bh'],['vg','Extraordinária',p=>p.t==='vg'],['ou','Recesso e condutor',p=>p.t==='rc'||p.t==='cd']];
+const FIL=[['todos','Todos',()=>1],['pe','Permutas',p=>p.t==='pe'],['im','Impedimentos',p=>p.t==='im'||p.t==='pv'],['bh','Banco de horas',p=>p.t==='bh'],['vg','Extraordinária',p=>p.t==='vg'],['rc','Recesso',p=>p.t==='rc'],['cd','Condutor 180h',p=>p.t==='cd']];
 const MOT=['Cobertura da guarnição','Descanso','Horas','Fora do prazo','Limite do mês','Critério de desempate','Outro'];
 const RES={ok:['aprovado','ok'],no:['recusado','cr'],aj:['devolvido','am']};
-const USB=3,MIN=2,LIM=6;
+const USB=3,MIN=2,LIM=6,EU='Cap BM Ferreira',CMD='Maj BM Tavares';
 const hrs=p=>(p.vz[0]-AG[0])*24+p.vz[1]-AG[1];
-/* checagens que dependem dos outros pedidos (disputas) */
+const minha=p=>p.st==='esp'&&!p.cmd;
 function cks(p){
- if(p.disp){const ri=E.P.filter(q=>q.disp===p.disp&&q.id!==p.id),ap=ri.some(q=>q.st==='ok'),es=ri.find(q=>q.st==='esp');
+ if(p.disp){const ri=E.P.filter(q=>q.disp===p.disp&&q.id!==p.id),ap=ri.find(q=>q.st==='ok'),es=ri.find(q=>q.st==='esp');
   const out=p.t==='rc'?[['Prazo',1,'escolheu antes de 10/12']]:[['Antecedência',1,'pedido antes do prazo de 15/12']];
-  out.push(ap?['Cobertura',0,p.t==='rc'?`a folga do Ano-Novo já foi para ${sob(ri.find(q=>q.st==='ok').a)}`:`dia 05: o USB-021 ficaria com ${USB-2} condutor (mínimo ${MIN})`]:es?['Cobertura',2,`${sob(es.a)} também pediu; só cabe um dos dois`]:['Cobertura',1,'a função continua coberta']);
+  out.push(ap?['Cobertura',0,p.t==='rc'?`a folga do Ano-Novo já foi para ${sob(ap.a)}`:`dia 05: o USB-021 ficaria com ${USB-2} condutor (mínimo ${MIN})`]:es?['Cobertura',2,`${sob(es.a)} também pediu; só cabe um dos dois`]:['Cobertura',1,'a função continua coberta']);
   if(p.t==='im')out.push(['Limite do mês',1,`${p.d.length} de ${LIM} dias`]);
   return out}
  if(p.t==='im')return [['Antecedência',1,'pedido antes do prazo de 15/12'],['Cobertura',1,'a função continua coberta'],p.d.length>LIM?['Limite do mês',2,`${p.d.length} dias; o limite é ${LIM}`]:['Limite do mês',1,`${p.d.length} de ${LIM} dias`]];
@@ -154,83 +185,113 @@ function cks(p){
 const est=p=>{const c=cks(p);return c.some(x=>x[1]===0)?0:c.some(x=>x[1]===2)?2:1};
 const cl=s=>s===1?'':s===2?'am':'cr';
 const SEL=['não fecha','pode aprovar','atenção'];
-const why=p=>{const c=cks(p),s=est(p);if(s===1)return p.t==='vg'?'inscritos pelos critérios':'tudo confere';const x=c.find(z=>z[1]===s);return x[2].charAt(0).toUpperCase()+x[2].slice(1)};
-function cont(p){const h=hrs(p);if(E.venc&&p.id===1)return ['venceu há 3h · comandante avisado','cr'];
- if(h<0)return [`venceu há ${-h}h`,'cr'];if(p.vz[0]===AG[0])return [`vence em ${h}h`,'cr'];if(h<=72)return [`vence em ${Math.ceil(h/24)} ${Math.ceil(h/24)===1?'dia':'dias'}`,'am'];return [`até ${dd(p.vz[0])}/12`,'']}
+const why=p=>{const c=cks(p),s=est(p);if(s===1)return '';const x=c.find(z=>z[1]===s);return x[2].charAt(0).toUpperCase()+x[2].slice(1)};
+/* prazo num formato só: o tempo que falta; a data exata no title */
+function cont(p){const h=hrs(p),abs=`prazo: ${dd(p.vz[0])}/12 às ${dd(p.vz[1])}:00`;
+ if(E.venc&&p.id===1)return ['venceu há 3h · comandante avisado','cr',abs];
+ if(h<0)return [`venceu há ${-h}h`,'cr',abs];if(p.vz[0]===AG[0])return [`vence em ${h}h`,'cr',abs];
+ const d=Math.ceil(h/24);return [`vence em ${d} ${d===1?'dia':'dias'}`,d<=3?'am':'',abs]}
+const espera=h=>h<24?`pedido há ${h}h`:`pedido há ${Math.floor(h/24)} ${Math.floor(h/24)===1?'dia':'dias'}`;
 const grupo=p=>E.venc&&p.id===1?0:p.t==='im'?4:p.vz[0]===AG[0]?1:p.vz[0]<=7?2:3;
 const GN=['Prazo vencido','Vence hoje','Esta semana','Próximas semanas','Lote de janeiro · até 15/12'];
 const diasH=p=>!p.d.length?`<span class="dia x">180h</span><small>${p.mes}</small>`:p.t==='pe'&&p.d.length===2?`<span class="dia x">${dd(p.d[0])}</span>${ic('troca','s')}<span class="dia x">${dd(p.d[1])}</span><small>${p.mes}</small>`:p.d.slice(0,4).map(d=>`<span class="dia x">${dd(d)}</span>`).join('')+(p.d.length>4?`<span class="dia">+${p.d.length-4}</span>`:'')+`<small>${p.mes}</small>`;
-const vis=()=>E.P.filter(p=>p.st==='esp'&&FIL.find(f=>f[0]===E.f)[2](p)&&(!E.lim||est(p)===1)&&(!UI.dia||(p.mes==='jan'&&p.d.includes(UI.dia))));
+const vis=()=>E.P.filter(p=>p.st==='esp'&&FIL.find(f=>f[0]===E.f)[2](p)&&(E.sit===''||(!p.cmd&&String(est(p))===E.sit))&&(!UI.dia||(p.mes===UI.dm&&p.d.includes(UI.dia))));
 const ordem=L=>L.slice().sort((a,b)=>grupo(a)-grupo(b)||hrs(a)-hrs(b)||a.id-b.id);
 const dec=()=>location.hash==='#decididos';
-UI.sel={};UI.foc=0;UI.mes=false;UI.dia=0;
-function linha(p){const c=cks(p),s=est(p),T=TIPO[p.t],[ct,cc]=cont(p),on=!!UI.sel[p.id];
+const agora=()=>{E.min=(E.min||0)+1;return `hoje 12:${dd(E.min)}`};
+const avisados=L=>new Set(L.flatMap(p=>[p.a,p.b].filter(Boolean))).size;
+UI.sel={};UI.foc=0;UI.vw='lista';UI.cm='dez';UI.dia=0;UI.dm='dez';UI.aj=false;UI.q='';
+function linha(p){const c=cks(p),s=est(p),T=TIPO[p.t],[ct,cc,abs]=cont(p),on=!!UI.sel[p.id],w=why(p);
+ const bs=p.cmd?`<span class="st cm">${ic('pessoa','s')}vai ao comandante</span>`:s===0&&p.sx?`<button class="btn rsv" data-x="ver:${p.id}" title="Ver as saídas que o app encontrou">${ic('raio','s')}<span class="rt">Resolver</span></button><button class="bt" data-x="rec:${p.id}" aria-label="Recusar" title="Recusar (R)">${ic('x','s')}</button>`
+  :`<button class="bt ok" data-x="apr:${p.id}" aria-label="Aprovar" title="Aprovar (A)" ${s===0?'disabled':''}>${ic('check','s')}</button><button class="bt" data-x="rec:${p.id}" aria-label="Recusar" title="Recusar (R)">${ic('x','s')}</button>`;
  return `<div class="pd ${UI.foc===p.id?'fo':''} ${on?'sl':''}" data-pid="${p.id}" tabindex="0" aria-label="${p.tit}">
-  <button class="cx ${on?'on':''}" data-x="sel:${p.id}" aria-pressed="${on}" aria-label="Selecionar">${on?ic('check'):''}</button>
+  <button class="cx ${on?'on':''}" data-x="sel:${p.id}" aria-pressed="${on}" aria-label="Selecionar" ${p.cmd?'disabled':''}>${on?ic('check'):''}</button>
   <span class="tipo ${p.t}" title="${T[0]}">${ic(T[1])}</span>
-  <button class="ab" data-x="ver:${p.id}"><b>${p.tit}<span class="cd ${cc}">${ct}</span></b><small>${p.set}</small></button>
+  <button class="ab" data-x="ver:${p.id}"><b><span class="tt">${p.tit}</span><span class="cd ${cc}" title="${abs}">${ct}</span></b><small>${p.set} · ${espera(p.ha)}</small></button>
   <span class="ds">${diasH(p)}</span>
-  <span class="slo" title="${c.map(x=>x[0]+': '+x[2]).join(' · ')}"><span class="st ${cl(s)}"><i></i>${SEL[s]}</span><small>${why(p)}</small></span>
-  <span class="bs"><button class="bt ok" data-x="apr:${p.id}" aria-label="Aprovar" title="Aprovar (A)" ${s===0?'disabled':''}>${ic('check','s')}</button><button class="bt" data-x="rec:${p.id}" aria-label="Recusar" title="Recusar (R)">${ic('x','s')}</button></span></div>`}
+  <span class="slo" title="${c.map(x=>x[0]+': '+x[2]).join(' · ')}">${p.cmd?`<small>${CMD} decide</small>`:`<span class="st ${cl(s)}"><i></i>${SEL[s]}</span>${w?`<small>${w}</small>`:''}`}</span>
+  <span class="bs">${bs}</span></div>`}
 function disputa(k,L){const D=DISP[k],[w,l]=L.slice().sort((a,b)=>b.ant-a.ant);
- return `<div class="dsp"><div class="dh">${ic('alerta','s')}<span><b>${D.tx}.</b> Pelo critério ${D.cr}, fica ${sob(w.a)}: ${D.why(w,l)}.</span><span class="sp"></span><button class="btn pq" data-x="esc:${w.id}:${l.id}">${ic('check','s')}Aprovar ${sob(w.a)}, recusar ${sob(l.a)}</button></div>${L.map(linha).join('')}</div>`}
+ return `<div class="dsp"><div class="dh">${ic('alerta','s')}<b>${D.tx}.</b><span class="fk" title="${D.why(w,l)}">Fica ${sob(w.a)} · ${D.cr} ${ic('info','s')}</span><span class="sp"></span><button class="btn br pq" data-x="esc:${w.id}:${l.id}">${ic('check','s')}Aplicar</button><button class="btn pq" data-x="inv:${w.id}:${l.id}">${ic('troca','s')}Inverter</button></div>${L.map(linha).join('')}</div>`}
 function lista(L){if(!L.length)return `<div class="vazio">${ic('check')}Nada aqui com esse filtro.</div>`;
  let h='',g=-1;const feitos={};
- for(const p of ordem(L)){const gg=grupo(p);if(gg!==g){g=gg;const n=L.filter(q=>grupo(q)===gg).length;h+=`<div class="gq ${gg<2?'cr':''}">${GN[gg]}<span class="cnt">${n}</span></div>`}
+ for(const p of ordem(L)){const gg=grupo(p);if(gg!==g){g=gg;const n=L.filter(q=>grupo(q)===gg).length,pod=L.filter(q=>grupo(q)===gg&&minha(q)&&est(q)===1).length;
+   h+=`<div class="gq ${gg<2?'cr':''}">${GN[gg]}<span class="cnt">${n}</span><span class="sp"></span>${pod>1?`<button class="lk" data-x="gapr:${gg}">Aprovar os ${pod} que podem</button>`:''}</div>`}
   if(p.disp){if(feitos[p.disp])continue;feitos[p.disp]=1;const par=L.filter(q=>q.disp===p.disp);if(par.length>1){h+=disputa(p.disp,par);continue}}
   h+=linha(p)}
  return h}
-function mes(){const P=E.P.filter(p=>p.mes==='jan'&&p.t==='im'&&p.st!=='no'),BASE={2:3,3:2,9:1,12:1,19:2,26:1};
- const n=d=>(BASE[d]||0)+P.filter(p=>p.d.includes(d)).length,risco=d=>d===5&&P.filter(p=>p.fn==='usb'&&p.d.includes(5)).length>1;
- return `<div class="hc">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<small>${x}</small>`).join('')}${Array.from({length:4},()=>'<span class="v"></span>').join('')}${Array.from({length:31},(_,i)=>{const d=i+1,k=n(d);return `<button class="${k>=4?'h3':k>=2?'h2':k?'h1':''} ${risco(d)?'risco':''} ${UI.dia===d?'on':''}" data-x="dia:${d}" aria-label="Dia ${d}: ${k} fora">${dd(d)}${k?`<span>${k} fora</span>`:''}</button>`}).join('')}</div>
-  ${leg([['color-mix(in srgb,var(--brasa) 45%,var(--cartao2))','militares fora no dia'],['var(--crit)','falta função se aprovar tudo']])}`}
-function pendentes(){const esp=E.P.filter(p=>p.st==='esp'),lim=esp.filter(p=>est(p)===1),L=vis(),hoje=esp.filter(p=>grupo(p)<2).length,nd=new Set(esp.filter(p=>p.disp).map(p=>p.disp)).size;
- const tit=esp.length?`${pl(esp.length,'decisão espera','decisões esperam')} você; <em class="${lim.length?'ok':'am'}">${lim.length?pl(lim.length,'pode','podem')+' ser '+(lim.length===1?'aprovada':'aprovadas')+' agora':'nenhuma está limpa'}</em>`:'';
- const nsel=Object.keys(UI.sel).filter(k=>UI.sel[k]&&esp.some(p=>p.id===+k)),apr=nsel.filter(k=>est(E.P.find(p=>p.id===+k))!==0);
- if(!esp.length)return cartao('',`<div class="vz"><span class="bo">${ic('check')}</span><b>Tudo em dia</b><small>Próximo prazo conhecido: impedimentos de fevereiro, até 15/01.</small></div>${dep('<b>Depois:</b> o que pedir decisão chega aqui e no sino; o militar vê a resposta na hora.')}`,.04);
+function cal(){const m=UI.cm,ini=m==='dez'?2:5,P=E.P.filter(p=>p.st==='esp'&&p.mes===m&&FIL.find(f=>f[0]===E.f)[2](p));
+ const nod=d=>P.filter(p=>p.d.includes(d)),risco=d=>Object.keys(DISP).some(k=>nod(d).filter(p=>p.disp===k).length>1);
+ return `<div class="cmh">${seg('cm',[['dez','Dezembro'],['jan','Janeiro']],m)}<span class="sp"></span><small style="color:var(--suave);font-size:12px">Toque num dia para ver os pedidos dele.</small></div><div class="cmh">${leg([['var(--apoio-t)','permuta'],['var(--noite-t)','impedimento'],['var(--ambar)','banco e condutor'],['var(--brasa)','extra e recesso'],['var(--crit)','disputa no dia']])}</div>
+  <div class="hc">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<small>${x}</small>`).join('')}${'<span class="v"></span>'.repeat(ini)}${Array.from({length:31},(_,i)=>{const d=i+1,L=nod(d);return `<button class="${L.length?'tem':''} ${risco(d)?'risco':''} ${m==='dez'&&d===AG[0]?'hj':''}" data-x="dia:${m}:${d}" aria-label="Dia ${d}: ${L.length} pedidos">${dd(d)}${L.length?`<span class="dt">${L.slice(0,4).map(p=>`<i class="${p.t}"></i>`).join('')}</span><span class="nn">${pl(L.length,'pedido')}</span>`:''}</button>`}).join('')}</div>`}
+function pendentes(){const esp=E.P.filter(minha),cm=E.P.filter(p=>p.st==='esp'&&p.cmd).length,n=s=>esp.filter(p=>est(p)===s).length,hoje=esp.filter(p=>grupo(p)<2).length,nd=new Set(esp.filter(p=>p.disp&&esp.filter(q=>q.disp===p.disp).length>1).map(p=>p.disp)).size;
+ if(!esp.length)return cartao('',`<div class="vz"><span class="bo">${ic('check')}</span><b>Tudo em dia</b><small>Próximo prazo conhecido: impedimentos de fevereiro, até 15/01.${cm?` ${pl(cm,'pedido seu está','pedidos seus estão')} com o comandante.`:''}</small></div>${dep('<b>Depois:</b> o que pedir decisão chega aqui e no sino; o militar vê a resposta na hora.')}`,.04);
+ const lim=n(1),tit=`${pl(esp.length,'decisão espera','decisões esperam')} você; <em class="${lim?'ok':'am'}">${lim?pl(lim,'pode','podem')+' ser '+(lim===1?'aprovada':'aprovadas')+' agora':'nenhuma está limpa'}</em>`;
+ const L=vis(),nsel=Object.keys(UI.sel).filter(k=>UI.sel[k]&&esp.some(p=>p.id===+k)),apr=nsel.filter(k=>est(E.P.find(p=>p.id===+k))!==0);
+ const SB=[['1','pode aprovar','s1','var(--ok)'],['2','atenção','s2','var(--ambar)'],['0','não fecha','s0','var(--crit)']];
+ const fig=`<div class="sbr"><div class="bar" role="img" aria-label="${SB.map(x=>n(+x[0])+' '+x[1]).join(', ')}">${SB.map(x=>n(+x[0])?`<i class="${x[2]}" style="flex-grow:${n(+x[0])}"></i>`:'').join('')}</div><div class="lg">${SB.filter(x=>n(+x[0])).map(x=>bchip(`<i style="background:${x[3]}"></i>${n(+x[0])} ${x[1]}`,'sit:'+x[0],E.sit===x[0])).join('')}</div></div>`;
  return `${hero('Pendentes',tit,
-   (hoje?chip(pl(hoje,'vence hoje','vencem hoje'),'relogio','cr'):'')+(nd?chip(pl(nd,'disputa de dia','disputas de dia'),'alerta','am'):'')+(lim.length?`<button class="btn br pq" data-x="todos">${ic('check','s')}Aprovar ${lim.length===1?'o que pode':'os '+lim.length+' que podem'}</button>`:''),
-   anel(E.P.length-esp.length,E.P.length,'ok',`${E.P.length-esp.length}/${E.P.length}`,'decididas'))}
+   (hoje?chip(pl(hoje,'vence hoje','vencem hoje'),'relogio','cr'):'')+(nd?chip(pl(nd,'disputa de dia','disputas de dia'),'alerta','am'):'')+(cm?chip(pl(cm,'seu com o comandante','seus com o comandante'),'pessoa',''):'')+(lim?`<button class="btn br pq" data-x="todos">${ic('check','s')}Aprovar ${lim===1?'o que pode':'os '+lim+' que podem'}</button>`:''),fig)}
   ${cartao('',`${nsel.length?`<div class="lote"><b>${pl(nsel.length,'selecionado','selecionados')}</b>${apr.length<nsel.length?`<small>${pl(nsel.length-apr.length,'não fecha e fica','não fecham e ficam')} de fora da aprovação</small>`:''}<span class="sp"></span><button class="btn br pq" data-x="lapr" ${apr.length?'':'disabled'}>${ic('check','s')}Aprovar ${apr.length}</button><button class="btn pq" data-x="lrec">${ic('x','s')}Recusar ${nsel.length}</button><button class="btn pq" data-x="lclr">Limpar</button></div>`:''}
-   <div class="fl">${FIL.map(([k,t,f])=>{const n=esp.filter(f).length;return k==='todos'||n?bchip(`${t}<span class="cnt">${n}</span>`,'f:'+k,E.f===k):''}).join('')}<span style="flex:1"></span>${bchip('só os que podem','lim',E.lim,'check')}${bchip('Ver janeiro no mês','mes',UI.mes,'escala')}</div>
-   ${UI.mes?`<div style="margin-top:12px">${mes()}${UI.dia?`<button class="lk" data-x="dia:0">mostrar todos os dias</button>`:''}</div>`:''}
-   <div class="lst2" style="margin-top:6px">${lista(L)}</div>
-   <div class="fl" style="margin-top:12px"><span class="atl">Atalhos: <kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>A</kbd> aprovar · <kbd>R</kbd> recusar · <kbd>X</kbd> marcar · <kbd>Enter</kbd> abrir</span><span style="flex:1"></span><button class="lk" data-x="prazos">${ic('ajuste','s')} Prazos e regras</button></div>
-   ${dep(`<b>Depois:</b> ${lim.length?`aprovando ${lim.length===1?'o que pode':'os '+lim.length+' que podem'}, cada militar recebe aviso e a escala ganha uma nova versão`:'decida os pedidos com atenção'}; prazo vencido sem decisão avisa você e o comandante, e nada é aprovado sozinho.`)}`,.06)}`}
-function decididos(){const L=E.dec.filter(d=>E.fd==='todos'||d[1]===E.fd),n=k=>E.dec.filter(d=>d[1]===k).length;
+   <div class="tb2">${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}<span class="sp"></span>${E.sit?bchip(`${SEL[+E.sit]} ${ic('x','s')}`,'sit:'+E.sit,true):''}${UI.dia?bchip(`dia ${dd(UI.dia)}/${UI.dm} ${ic('x','s')}`,'dia:0',true):''}<button class="bt qm" data-x="aj" aria-label="Atalhos de teclado" aria-pressed="${UI.aj}" title="Atalhos de teclado (?)">?</button></div>
+   ${UI.aj?`<div class="ajd">Atalhos: <kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>A</kbd> aprovar · <kbd>R</kbd> recusar · <kbd>X</kbd> marcar · <kbd>?</kbd> mostrar ou esconder</div>`:''}
+   <div class="ff">${FIL.map(([k,t,f])=>{const c=E.P.filter(p=>p.st==='esp').filter(f).length;return k==='todos'||c?bchip(`${t}<span class="cnt">${c}</span>`,'f:'+k,E.f===k):''}).join('')}</div>
+   <div style="margin-top:8px">${UI.vw==='cal'?cal():`<div class="lst2">${lista(L)}</div>`}</div>
+   <div class="fl" style="margin-top:12px"><span style="flex:1"></span><button class="lk" data-x="prazos">${ic('ajuste','s')} Prazos e regras</button></div>
+   ${dep(`<b>Depois:</b> ${lim?`aprovando ${lim===1?'o que pode':'os '+lim+' que podem'}, você confere o resumo, cada militar recebe aviso e a escala ganha uma nova versão`:'decida os pedidos com atenção'}; prazo vencido avisa você e o comandante, e nada é aprovado sozinho.`)}`,.06)}`}
+function decididos(){const q=UI.q.trim().toLowerCase(),L=E.dec.filter(d=>(E.fd==='todos'||d[1]===E.fd)&&(!q||(d[0].a+' '+(d[0].b||'')+' '+d[0].tit).toLowerCase().includes(q))),n=k=>E.dec.filter(d=>d[1]===k).length;
+ const dia=w=>w.split(' ')[0],DN={hoje:'Hoje','30/11':'Ontem · 30/11'};let h='',g='';
+ for(const [p,r,qm,w,m,lt] of L){const dd2=dia(w);if(dd2!==g){g=dd2;h+=`<div class="gq">${DN[g]||g}<span class="cnt">${L.filter(d=>dia(d[3])===g).length}</span></div>`}
+  h+=`<div class="dc">${av(p.a)}<span><b>${p.tit}</b><small>${TIPO[p.t][0]} · ${RES[r][0]} por ${qm} às ${w.split(' ')[1]}${m?' · '+m:''}</small></span><span class="chps">${lt?chip('em lote','lista',''):''}${chip(RES[r][0],'',RES[r][1])}</span></div>`}
  return `${hero('Decididos neste ciclo',`${pl(E.dec.length,'decisão','decisões')}: <em class="ok">${n('ok')} ${n('ok')===1?'aprovada':'aprovadas'}</em>, ${n('no')} ${n('no')===1?'recusada':'recusadas'} e ${n('aj')} ${n('aj')===1?'devolvida':'devolvidas'}`,
-   chip('cada decisão fica no histórico','hist','')+chip('quem decidiu, quando e o motivo','pessoa',''),
+   chip('o comandante vê esta aba','pessoa','')+chip('devolvido sem resposta encerra em 48h','relogio',''),
    anel(n('ok'),E.dec.length,'ok',`${n('ok')}/${E.dec.length}`,'aprovadas'))}
-  ${cartao('',`<div class="fl">${[['todos','Todos',E.dec.length],['ok','Aprovados',n('ok')],['no','Recusados',n('no')],['aj','Devolvidos',n('aj')]].map(([k,t,c])=>bchip(`${t}<span class="cnt">${c}</span>`,'fd:'+k,E.fd===k)).join('')}</div>
-   <div class="lst2" style="margin-top:12px">${L.length?L.map(([p,r,q,w,m])=>`<div class="dc">${av(p.a)}<span><b>${p.tit}</b><small>${TIPO[p.t][0]} · ${RES[r][0]} por ${q} · ${w}${m?' · '+m:''}</small></span>${chip(RES[r][0],'',RES[r][1])}</div>`).join(''):`<div class="vazio">${ic('check')}Nada aqui com esse filtro.</div>`}</div>
+  ${cartao('',`<div class="fl"><input class="qd" id="qd" type="search" placeholder="Buscar militar" aria-label="Buscar militar" value="${esc(UI.q)}">${[['todos','Todos',E.dec.length],['ok','Aprovados',n('ok')],['no','Recusados',n('no')],['aj','Devolvidos',n('aj')]].map(([k,t,c])=>bchip(`${t}<span class="cnt">${c}</span>`,'fd:'+k,E.fd===k)).join('')}</div>
+   <div class="lst2" style="margin-top:6px">${L.length?h:`<div class="vazio">${ic('check')}Nada aqui com esse filtro.</div>`}</div>
    ${dep('<b>Depois:</b> as decisões entram no relatório do mês, com o tempo de resposta de cada pedido.')}`,.06)}`}
 boot({titulo:'Caixa de entrada',nav:0,tab:0,
- novo:()=>({P:P0.map(p=>({...p,st:'esp'})),f:'todos',lim:false,fd:'todos',venc:false,dec:D0.map(d=>d.slice())}),
+ novo:()=>({P:P0.map(p=>({...p,st:'esp'})),f:'todos',sit:'',fd:'todos',venc:false,min:0,dec:D0.map(d=>d.slice())}),
  tela(){return dec()?decididos():pendentes()},
  x(k,v){const [a,b]=v.split(':'),p=E.P.find(q=>q.id===+a);
   if(k==='f'){E.f=a;render()}
   if(k==='fd'){E.fd=a;render()}
-  if(k==='lim'){E.lim=!E.lim;render()}
-  if(k==='mes'){UI.mes=!UI.mes;UI.dia=0;render()}
-  if(k==='dia'){UI.dia=UI.dia===+a?0:+a;render()}
+  if(k==='sit'){E.sit=E.sit===a?'':a;render()}
+  if(k==='vw'){UI.vw=a;render()}
+  if(k==='cm'){UI.cm=a;render()}
+  if(k==='dia'){if(a==='0'){UI.dia=0}else{UI.dm=a;UI.dia=+b;UI.vw='lista'}render()}
+  if(k==='aj'){UI.aj=!UI.aj;render()}
   if(k==='sel'){UI.sel[p.id]=!UI.sel[p.id];render()}
   if(k==='lclr'){UI.sel={};render()}
   if(k==='ver'){UI.foc=p.id;gav(p)}
   if(k==='apr')aprova([p.id]);
   if(k==='rec')recusa([p.id]);
-  if(k==='aj')devolve(p);
+  if(k==='aj2')devolve(p);
+  if(k==='prop')propoe(p,+b);
+  if(k==='enc')encaminha(p);
+  if(k==='cenc')confEnc(p);
   if(k==='mot'){UI.mt=a;document.querySelectorAll('.mtv .chp').forEach(c=>{const on=c.dataset.x==='mot:'+a;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})}
   if(k==='crec')confRec(a.split(',').map(Number));
-  if(k==='esc'){const w=E.P.find(q=>q.id===+a),l=E.P.find(q=>q.id===+b);muda(()=>{w.st='ok';l.st='no';E.dec.unshift([w,'ok','Cap BM Ferreira','agora',''],[l,'no','Cap BM Ferreira','agora','Critério de desempate: '+DISP[w.disp].cr])},`${sob(w.a)} aprovado e ${sob(l.a)} recusado pelo critério. Os dois foram avisados.`)}
-  if(k==='lapr'){const ids=Object.keys(UI.sel).filter(i=>UI.sel[i]).map(Number).filter(i=>{const q=E.P.find(z=>z.id===i);return q&&q.st==='esp'&&est(q)!==0});UI.sel={};aprova(ids)}
-  if(k==='lrec'){const ids=Object.keys(UI.sel).filter(i=>UI.sel[i]).map(Number).filter(i=>{const q=E.P.find(z=>z.id===i);return q&&q.st==='esp'});recusa(ids)}
-  if(k==='todos'){const ids=E.P.filter(q=>q.st==='esp'&&est(q)===1).map(q=>q.id);aprova(ids)}
+  if(k==='capr')aprova(a.split(',').map(Number),1);
+  if(k==='esc'){const w=E.P.find(q=>q.id===+a),l=E.P.find(q=>q.id===+b);fecha();muda(()=>{w.st='ok';l.st='no';E.dec.unshift([w,'ok',EU,agora(),'',0],[l,'no',EU,agora(),'Critério de desempate: '+DISP[w.disp].cr,0])},`${sob(w.a)} aprovado e ${sob(l.a)} recusado pelo critério. Os dois foram avisados.`)}
+  if(k==='inv')inverte(+a,+b);
+  if(k==='cinv')confInv(+a,+b);
+  if(k==='lapr'){const ids=Object.keys(UI.sel).filter(i=>UI.sel[i]).map(Number).filter(i=>{const q=E.P.find(z=>z.id===i);return q&&minha(q)&&est(q)!==0});resumo(ids,'os selecionados')}
+  if(k==='lrec'){const ids=Object.keys(UI.sel).filter(i=>UI.sel[i]).map(Number).filter(i=>{const q=E.P.find(z=>z.id===i);return q&&minha(q)});recusa(ids)}
+  if(k==='todos')resumo(E.P.filter(q=>minha(q)&&est(q)===1).map(q=>q.id),'todos os que podem');
+  if(k==='gapr')resumo(E.P.filter(q=>minha(q)&&est(q)===1&&grupo(q)===+a).map(q=>q.id),GN[+a].split(' ·')[0].toLowerCase());
   if(k==='prazos'){if(window.parent!==window)window.parent.postMessage({emCfg:'pedidos'},'*');else location.href='47-configuracoes.html#pedidos'}},
- sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>p.st='ok');render()}],['decididos',()=>{location.hash='decididos'}]]});
-function aprova(ids){if(!ids.length)return;fecha();ids.forEach(i=>{const r=document.querySelector(`.pd[data-pid="${i}"]`);r&&r.classList.add('sai')});
+ sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>{if(!p.cmd)p.st='ok'});render()}],['decididos',()=>{location.hash='decididos'}]]});
+/* resumo antes de aprovar vários de uma vez */
+function resumo(ids,qual){if(!ids.length)return;const L=ids.map(i=>E.P.find(q=>q.id===i));UI.sel={};
+ abreGav(`${cab('Aprovar '+qual,`Aprovar <em class="ok">${pl(L.length,'pedido','pedidos')}</em>?`)}
+  ${nums([[L.length,'aprovados'],[avisados(L),'militares avisados'],['v5','nova versão da escala']])}
+  <span class="r">O que entra</span><div class="rz">${L.map(p=>`<div><span class="tipo ${p.t}">${ic(TIPO[p.t][1])}</span><span style="flex:1;min-width:0">${p.tit}</span>${est(p)===2?`<span class="st am"><i></i>atenção</span>`:''}</div>`).join('')}</div>
+  ${dep(`<b>Depois:</b> cada militar recebe aviso, a escala divulgada ganha a versão 5 e o PDF oficial é refeito. Dá para desfazer logo em seguida.`)}
+  <div class="gpe"><button class="btn br" data-x="capr:${ids.join(',')}">${ic('check','s')}Aprovar ${L.length}</button><button class="btn sec" data-fecha="1">Cancelar</button></div>`)}
+function aprova(ids,lote){if(!ids.length)return;fecha();ids.forEach(i=>{const r=document.querySelector(`.pd[data-pid="${i}"]`);r&&r.classList.add('sai')});
  const one=ids.length===1&&E.P.find(q=>q.id===ids[0]);
- setTimeout(()=>muda(()=>{for(const i of ids){const q=E.P.find(z=>z.id===i);q.st='ok';E.dec.unshift([q,'ok','Cap BM Ferreira','agora',''])}proxFoco()},one?`Aprovado. ${sob(one.a)}${one.b?' e '+sob(one.b)+' foram avisados':' foi avisado'}.`:`${ids.length} aprovados. Todos foram avisados.`),220)}
-function recusa(ids){const L=ids.map(i=>E.P.find(q=>q.id===i)),c=L.length===1?cks(L[0]).find(x=>x[1]!==1):null;
+ setTimeout(()=>muda(()=>{for(const i of ids){const q=E.P.find(z=>z.id===i);q.st='ok';E.dec.unshift([q,'ok',EU,agora(),'',lote&&ids.length>1?1:0])}proxFoco()},one?`Aprovado. ${sob(one.a)}${one.b?' e '+sob(one.b)+' foram avisados':' foi avisado'}.`:`${ids.length} aprovados. Todos foram avisados.`),220)}
+function recusa(ids){if(!ids.length)return;const L=ids.map(i=>E.P.find(q=>q.id===i)),c=L.length===1?cks(L[0]).find(x=>x[1]!==1):null;
  const map={Descanso:'Descanso',Horas:'Horas',Cobertura:'Cobertura da guarnição',Prazo:'Fora do prazo','Limite do mês':'Limite do mês'};UI.mt=c&&map[c[0]]||'';
  abreGav(`${cab(L.length===1?'Recusar · '+L[0].tit:'Recusar '+L.length+' pedidos','Por que recusar?')}
   <span class="r">Motivo</span><div class="mtv">${MOT.map(m=>bchip(m,'mot:'+m,UI.mt===m)).join('')}</div>
@@ -238,40 +299,62 @@ function recusa(ids){const L=ids.map(i=>E.P.find(q=>q.id===i)),c=L.length===1?ck
   ${dep(`<b>Depois:</b> ${L.length===1?sob(L[0].a)+(L[0].b?' e '+sob(L[0].b):''):'cada militar'} ${L.length===1&&!L[0].b?'recebe':'recebem'} o motivo; o motivo escolhido entra nos relatórios.`)}
   <div class="gpe"><button class="btn br" data-x="crec:${ids.join(',')}">${ic('x','s')}Recusar</button><button class="btn sec" data-fecha="1">Cancelar</button></div>`)}
 function confRec(ids){if(!UI.mt){toast('Escolha um motivo para recusar.',false);return}const m=UI.mt+(($('#msgR')||{}).value?': '+$('#msgR').value:'');fecha();UI.sel={};
- muda(()=>{for(const i of ids){const q=E.P.find(z=>z.id===i);q.st='no';E.dec.unshift([q,'no','Cap BM Ferreira','agora',m])}proxFoco()},ids.length===1?`Recusado. ${sob(E.P.find(q=>q.id===ids[0]).a)} recebe o motivo.`:`${ids.length} recusados. Cada um recebe o motivo.`)}
-function devolve(p){fecha();muda(()=>{p.st='aj';E.dec.unshift([p,'aj','Cap BM Ferreira','agora','Devolvido para ajuste']);proxFoco()},`Devolvido. ${sob(p.a)}${p.b?' e '+sob(p.b)+' podem':' pode'} propor outro dia; sem resposta em 48h, encerra sozinho.`)}
-function proxFoco(){const L=ordem(vis());UI.foc=L.length?L[0].id:0}
+ muda(()=>{for(const i of ids){const q=E.P.find(z=>z.id===i);q.st='no';E.dec.unshift([q,'no',EU,agora(),m,ids.length>1?1:0])}proxFoco()},ids.length===1?`Recusado. ${sob(E.P.find(q=>q.id===ids[0]).a)} recebe o motivo.`:`${ids.length} recusados. Cada um recebe o motivo.`)}
+function devolve(p){fecha();muda(()=>{p.st='aj';E.dec.unshift([p,'aj',EU,agora(),'Devolvido para ajuste',0]);proxFoco()},`Devolvido. ${sob(p.a)}${p.b?' e '+sob(p.b)+' podem':' pode'} propor outro dia; sem resposta em 48h, encerra sozinho.`)}
+function propoe(p,i){const s=p.sx[i];fecha();muda(()=>{p.st='aj';E.dec.unshift([p,'aj',EU,agora(),'Proposta: '+s[0].charAt(0).toLowerCase()+s[0].slice(1),0]);proxFoco()},`Proposta enviada a ${sob(p.a)}: ${s[0].toLowerCase()}. Aceita com um toque; sem resposta em 48h, encerra.`)}
+function inverte(wi,li){const w=E.P.find(q=>q.id===wi),l=E.P.find(q=>q.id===li);
+ abreGav(`${cab('Inverter o critério',`Aprovar <em class="am">${sob(l.a)}</em> em vez de ${sob(w.a)}?`)}
+  <p style="color:var(--suave);font-size:13px">Pelo critério ${DISP[w.disp].cr}, ficaria ${sob(w.a)}: ${DISP[w.disp].why(w,l)}. Ao inverter, ${sob(l.a)} é aprovado e ${sob(w.a)} recusado.</p>
+  <span class="r">Motivo (obrigatório, fica no histórico)</span><textarea class="tx2" id="msgI" placeholder="Ex.: Freitas tem prova de concurso no dia; Melo pode folgar no dia 06"></textarea>
+  ${dep(`<b>Depois:</b> os dois recebem aviso; a inversão aparece em Decididos e no histórico com o seu motivo.`)}
+  <div class="gpe"><button class="btn br" data-x="cinv:${wi}:${li}">${ic('troca','s')}Inverter</button><button class="btn sec" data-fecha="1">Cancelar</button></div>`)}
+function confInv(wi,li){const m=($('#msgI')||{}).value||'';if(!m.trim()){toast('Escreva o motivo para inverter o critério.',false);return}const w=E.P.find(q=>q.id===wi),l=E.P.find(q=>q.id===li);fecha();
+ muda(()=>{l.st='ok';w.st='no';E.dec.unshift([l,'ok',EU,agora(),'Critério invertido: '+m,0],[w,'no',EU,agora(),'Critério invertido: '+m,0])},`${sob(l.a)} aprovado e ${sob(w.a)} recusado. O motivo ficou no histórico.`)}
+function encaminha(p){abreGav(`${cab('Encaminhar ao comandante',`Pedir a decisão do <em>${CMD}</em>`)}
+  <div class="lr"><span class="par">${av(p.a)}${p.b?av(p.b):''}</span><span class="tx"><b>${p.tit}</b><small>${p.set}</small></span></div>
+  <span class="r">Nota para o comandante</span><textarea class="tx2" id="msgE" placeholder="Ex.: dúvida sobre a hora extra de Viana; prefiro sua decisão"></textarea>
+  ${dep(`<b>Depois:</b> o pedido sai da sua lista e fica marcado "vai ao comandante"; ${sob(p.a)} vê que está em análise.`)}
+  <div class="gpe"><button class="btn br" data-x="cenc:${p.id}">${ic('envia','s')}Encaminhar</button><button class="btn sec" data-fecha="1">Cancelar</button></div>`)}
+function confEnc(p){fecha();muda(()=>{p.cmd=1;proxFoco()},`Encaminhado ao ${CMD}. Ele recebe o pedido com a sua nota.`)}
+function proxFoco(){const L=ordem(vis().filter(minha));UI.foc=L.length?L[0].id:0}
 const pos=h=>(h-110)/(190-110)*100;
 function barras(H){return `<span class="r">Horas no mês · antes ○ e depois ●</span>${H.map(([n,a,b,t])=>`<div class="ha"><b>${sob(n)}</b><span class="tr2"><span class="fx" style="left:${pos(144)}%;width:${pos(t||160)-pos(144)}%"></span><span class="mt" style="left:${pos(156)}%"></span><span class="o" style="left:${pos(a)}%"></span><span class="n" style="left:${pos(b)}%"></span></span><span>${a===b?b+'h igual':a+'→'+b+'h'}</span></div>`).join('')}<div class="hax"><span>110h</span><span>144 · 156 · 160</span><span>190h</span></div>`}
-function mini(p){/* faixa do mês de quem pediu: plantões (cinza), dias pedidos (laranja), quem assume (verde), risco (vermelho) */
- const n=p.mes==='jan'?31:31,ini=p.mes==='jan'?4:2,pl0=[...Array(n)].map((_,i)=>(i+(p.id%5))%5===0);
- const row=(nm,f)=>`<b>${nm}</b>${[...Array(n)].map((_,i)=>{const d=i+1,fds=(ini+i)%7===0||(ini+i)%7===6;return `<i class="${f(d,pl0[i])} ${fds?'fds':''}" title="dia ${d}"></i>`}).join('')}`;
+function mini(p){const n=31,pl0=[...Array(n)].map((_,i)=>(i+(p.id%5))%5===0);
+ const row=(nm,f)=>`<b>${nm}</b>${[...Array(n)].map((_,i)=>`<i class="${f(i+1,pl0[i])}" title="dia ${i+1}"></i>`).join('')}`;
  const pedido=d=>p.d.includes(d),risco=d=>p.disp&&cks(p).some(x=>x[1]!==1&&x[0]==='Cobertura')&&pedido(d)&&p.t==='im';
  return `<span class="r">${p.mes==='jan'?'Janeiro':'Dezembro'} de ${sob(p.a)} · antes e depois</span><div class="mm">${row('Antes',(d,x)=>pedido(d)?'x':x?'p':'')}${row('Depois',(d,x)=>pedido(d)?(risco(d)?'r':'n'):x?'p':'')}</div><div class="mmx"><span>01</span><span>15</span><span>31</span></div>
   ${leg([['var(--suave)','plantão'],['var(--brasa)','dia pedido'],['var(--ok)','resolvido'],['var(--crit)','falta função']])}`}
-function gav(p){const c=cks(p),s=est(p),T=TIPO[p.t],[ct,cc]=cont(p);
- const pe=p.t==='pe'?`<div class="pz an2"><div class="pc a"><span class="d">${dd(p.d[0])}/12<small>${p.ds[0]}</small></span><span class="q">${av(p.a)}${sob(p.a)} sai</span><span class="s">${p.set}</span></div><div class="xz">${ic('troca')}<small>${p.d[1]?'trocam':'passa'}</small></div><div class="pc b">${p.d[1]?`<span class="d">${dd(p.d[1])}/12<small>${p.ds[1]}</small></span><span class="q">${av(p.b)}${sob(p.b)} sai</span><span class="s">${p.set}</span>`:`<span class="d">—</span><span class="q">${av(p.b)}${sob(p.b)} assume o dia ${dd(p.d[0])}</span><span class="s">sem dia de volta</span>`}</div></div>`:'';
+function gav(p){const c=cks(p),s=est(p),T=TIPO[p.t],[ct]=cont(p);
+ const pe=p.t==='pe'?`<div class="pz an2"><div class="pc a"><span class="d">${dd(p.d[0])}/12<small>${p.ds[0]}</small></span><span class="q">${av(p.a)}${sob(p.a)} sai</span><span class="s">${p.set.split(' · ')[0]}</span></div><div class="xz">${ic('troca')}<small>${p.d[1]?'trocam':'passa'}</small></div><div class="pc b">${p.d[1]?`<span class="d">${dd(p.d[1])}/12<small>${p.ds[1]}</small></span><span class="q">${av(p.b)}${sob(p.b)} sai</span><span class="s">${p.set.split(' · ')[0]}</span>`:`<span class="d">—</span><span class="q">${av(p.b)}${sob(p.b)} assume o dia ${dd(p.d[0])}</span><span class="s">sem dia de volta</span>`}</div></div>`:'';
  const vg=p.t==='vg'?`<span class="r">Inscritos, na ordem dos critérios</span><div class="ckl">${p.ins.map((x,i)=>`<div class="${i<2?'':'am'}"><span class="bo">${i<2?ic('check','s'):dd(i+1)}</span><span><b>${x[0]}</b><small>${x[1]} · ${i<2?'fica com a vaga':'fica de fora'}</small></span></div>`).join('')}</div>`:'';
- const gu=p.gu?`<div class="gu"><span class="vg">${[...Array(p.gu[2])].map((_,i)=>`<i class="${i<p.gu[1]?'':'f'}"></i>`).join('')}</span><span><b>${p.gu[0]}:</b> ${p.gu[1]} de ${p.gu[2]} funções cobertas depois da mudança</span></div>`:'';
- abreGav(`${cab(T[0]+' · '+ct,s===1?`Tudo confere: <em class="ok">pode aprovar</em>`:s===2?`Pode aprovar, mas <em class="am">com atenção</em>`:`<em class="cr">Não fecha</em>`)}
+ const gu=p.gu?`<div class="gu"><span class="vg">${[...Array(p.gu[1])].map(()=>'<i></i>').join('')}</span><span><b>${p.gu[0]}:</b> as ${p.gu[1]} funções continuam cobertas depois da mudança</span></div>`:'';
+ const sx=s===0&&p.sx?`<span class="r">Saídas que o app encontrou</span><div class="sx">${p.sx.slice(0,2).map((x,i)=>`<div><span class="bo">${i+1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><button class="btn pq br" data-x="prop:${p.id}:${i}">Propor ao militar</button></div>`).join('')}</div>`:'';
+ const msg=p.msg?`<div class="msg">“${p.msg}”<small>${sob(p.a)} escreveu ao pedir · ${espera(p.ha)}</small></div>`:'';
+ const anx=p.anx?`<div class="anx">${ic('doc','s')}<span><b>${p.anx}</b><small>Só escalante e comandante veem o anexo (Segurança e privacidade). Nenhum CID é guardado.</small></span></div>`:'';
+ abreGav(`${cab(T[0]+' · '+ct,p.cmd?`<em>Vai ao comandante</em>`:s===1?`Tudo confere: <em class="ok">pode aprovar</em>`:s===2?`Pode aprovar, mas <em class="am">com atenção</em>`:`<em class="cr">Não fecha</em>${p.sx?': '+pl(Math.min(2,p.sx.length),'saída','saídas'):''}`)}
   <div class="lr"><span class="par">${av(p.a)}${p.b?av(p.b):''}</span><span class="tx"><b>${p.tit}</b><small>${p.set}</small></span></div>
+  ${msg}${anx}${sx}
   ${pe||vg||(p.d.length?mini(p):'')}
   ${p.hr?barras(p.hr):''}
   ${gu}
   <span class="r">O que o app checou</span>
   <div class="ckl">${c.map(x=>`<div class="${cl(x[1])}"><span class="bo">${ic(x[1]===1?'check':'alerta','s')}</span><span><b>${x[0]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
-  ${dep(`<b>Depois:</b> ${s===0?'para aprovar, primeiro resolva o que não fecha; ou recuse com o motivo'+(p.t==='pe'?', ou devolva para os dois proporem outro dia':''):'aprovando, '+sob(p.a)+(p.b?' e '+sob(p.b)+' recebem':' recebe')+' aviso e a escala ganha uma nova versão'}.`)}
-  <div class="gpe"><button class="btn br" data-x="apr:${p.id}" ${s===0?'disabled':''}>${ic('check','s')}Aprovar</button><button class="btn" data-x="rec:${p.id}">${ic('x','s')}Recusar com motivo</button>${p.t==='pe'||p.t==='pv'?`<button class="btn sec" data-x="aj:${p.id}">${ic('volta','s')}Devolver para ajuste</button>`:''}</div>`)}
+  ${p.cmd?dep(`<b>Depois:</b> o ${CMD} decide; você recebe a resposta no sino.`)+'<div class="gpe"><button class="btn sec" data-fecha="1">Fechar</button></div>':`${dep(`<b>Depois:</b> ${s===0?'escolha uma saída para propor ao militar, recuse com o motivo'+(p.t==='pe'||p.t==='pv'?' ou devolva para ajuste':''):'aprovando, '+sob(p.a)+(p.b?' e '+sob(p.b)+' recebem':' recebe')+' aviso e a escala ganha uma nova versão'}.`)}
+  <div class="gpe"><button class="btn br" data-x="apr:${p.id}" ${s===0?'disabled':''}>${ic('check','s')}Aprovar</button><button class="btn" data-x="rec:${p.id}">${ic('x','s')}Recusar com motivo</button>${p.t==='pe'||p.t==='pv'?`<button class="btn sec" data-x="aj2:${p.id}">${ic('volta','s')}Devolver para ajuste</button>`:''}<button class="btn sec" data-x="enc:${p.id}">${ic('envia','s')}Encaminhar ao comandante</button></div>`}`)}
+/* tocar em qualquer parte do item abre a gaveta */
+document.addEventListener('click',e=>{const r=e.target.closest('.pd');if(!r||e.target.closest('button'))return;const p=E.P.find(q=>q.id===+r.dataset.pid);if(p){UI.foc=p.id;gav(p)}});
 /* atalhos de teclado (computador) */
 document.addEventListener('keydown',e=>{if(dec()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if($('#gav').classList.contains('on'))return;
- const L=ordem(vis());if(!L.length)return;const i=Math.max(0,L.findIndex(p=>p.id===UI.foc)),p=L.find(q=>q.id===UI.foc)||L[0],k=e.key.toLowerCase();
+ if(e.key==='?'){UI.aj=!UI.aj;render();return}
+ const L=ordem(vis().filter(minha));if(!L.length||UI.vw!=='lista')return;const i=Math.max(0,L.findIndex(p=>p.id===UI.foc)),p=L.find(q=>q.id===UI.foc)||L[0],k=e.key.toLowerCase();
  if(k==='arrowdown'||k==='j'){e.preventDefault();UI.foc=L[Math.min(L.length-1,UI.foc?i+1:0)].id;render();document.querySelector('.pd.fo')?.scrollIntoView({block:'nearest'})}
  else if(k==='arrowup'||k==='k'){e.preventDefault();UI.foc=L[Math.max(0,i-1)].id;render();document.querySelector('.pd.fo')?.scrollIntoView({block:'nearest'})}
- else if(k==='a'&&UI.foc){if(est(p)!==0)aprova([p.id]);else toast('Este pedido não fecha: recuse com o motivo ou resolva antes.',false)}
+ else if(k==='a'&&UI.foc){if(est(p)!==0)aprova([p.id]);else toast('Este pedido não fecha: veja as saídas ou recuse com o motivo.',false)}
  else if(k==='r'&&UI.foc)recusa([p.id]);
  else if(k==='x'&&UI.foc){UI.sel[p.id]=!UI.sel[p.id];render()}
- else if(k==='enter'&&UI.foc&&e.target.closest&&!e.target.closest('button'))gav(p)});
+ else if(k==='enter'&&UI.foc&&!(e.target.closest&&e.target.closest('button')))gav(p)});
 document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('.pd');if(r&&+r.dataset.pid!==UI.foc){UI.foc=+r.dataset.pid;document.querySelectorAll('.pd.fo').forEach(x=>x.classList.remove('fo'));r.classList.add('fo')}});
+document.addEventListener('input',e=>{if(e.target.id!=='qd')return;UI.q=e.target.value;render();const i=$('#qd');i.focus();i.setSelectionRange(i.value.length,i.value.length)});
 addEventListener('hashchange',()=>{fecha();UI.sel={};render();scrollTo(0,0)});
 }
 </script>
