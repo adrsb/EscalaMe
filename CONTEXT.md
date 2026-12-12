@@ -326,6 +326,10 @@ _Avoid_: Alerta (que é sobre regra violada)
 Solicitação do militar que o escalante decide: permuta, cessão, impedimento antecipado, folga pelo banco de horas ou recesso. Todos chegam a uma caixa única, já checados pelo app.
 _Avoid_: Requerimento, solicitação
 
+**Caixa de entrada**:
+Área do escalante onde chegam os pedidos para decidir, já checados pelo app.
+_Avoid_: Pedidos (nome antigo da área), pendências (que são problemas da escala)
+
 **Furo**:
 Vaga obrigatória de um plantão sem militar.
 _Avoid_: Buraco, falta (que é do militar)

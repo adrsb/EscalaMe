@@ -1,8 +1,8 @@
-<title>EscalaMe Pedidos</title>
+<title>EscalaMe Caixa de entrada</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-/* tela 46, Pedidos (escalante): caixa única de permutas, impedimentos e folgas do banco de horas.
+/* tela 46, Caixa de entrada (escalante): caixa única de permutas, impedimentos e folgas do banco de horas.
    IDEA tudo que alguém pediu fica numa fila só; o app já checou cada pedido e diz o que dá para aprovar agora
    PICTURE linhas com tipo, pessoas, dias como chips, sinais de checagem como pontos, aprovar/recusar na própria linha
    LAYOUT lista ocupa a tela; detalhe abre na gaveta lateral */
@@ -67,14 +67,14 @@ function cks(p){if(p.t!=='im')return p.ck;
 const est=p=>{const c=cks(p);return c.some(x=>x[1]===0)?0:c.some(x=>x[1]===2)?2:1};
 const dot=s=>s===1?'':s===2?'am':'cr';
 const diasH=p=>p.t==='pe'&&p.d.length===2?`<span class="dia x">${dd(p.d[0])}</span>${ic('troca','s')}<span class="dia x">${dd(p.d[1])}</span>`:p.d.slice(0,5).map(d=>`<span class="dia x">${dd(d)}</span>`).join('')+(p.d.length>5?`<span class="dia">+${p.d.length-5}</span>`:'');
-boot({titulo:'Pedidos',nav:0,tab:0,
+boot({titulo:'Caixa de entrada',nav:0,tab:0,
  novo:()=>({P:P0.map(p=>({...p,st:'esp'})),f:'todos',lim:false,dec:[]}),
  tela(){const esp=E.P.filter(p=>p.st==='esp'),lim=esp.filter(p=>est(p)===1),cnt=t=>esp.filter(p=>p.t===t).length;
   const L=esp.filter(p=>(E.f==='todos'||p.t===E.f)&&(!E.lim||est(p)===1));
   const urg=esp.filter(p=>p.urg).length,dec=E.P.length-esp.length;
   const tit=esp.length?`${pl(esp.length,'pedido espera','pedidos esperam')} você; <em class="${lim.length?'ok':'am'}">${lim.length?pl(lim.length,'dá','dão')+' para aprovar agora':'nenhum está limpo'}</em>`:`Caixa vazia: <em class="ok">tudo decidido</em>`;
   const sobra=esp.filter(p=>est(p)!==1);
-  return `${hero('Pedidos · 1º GBM',tit,
+  return `${hero('Caixa de entrada · 1º GBM',tit,
    (urg?chip(pl(urg,'vence hoje','vencem hoje'),'relogio','am'):'')+chip(`${cnt('pe')} permutas`,'troca','')+chip(`${cnt('im')} impedimentos`,'afast','')+chip(`${cnt('bh')} folga do banco`,'relogio','')+(lim.length?`<button class="btn br pq" data-x="todos">${ic('check','s')}Aprovar os ${lim.length} limpos</button>`:''),
    anel(dec,E.P.length,'ok',`${dec}/${E.P.length}`,'decididos'))}
   ${cartao('',`<div class="fl">${[['todos','Todos',esp.length],['pe','Permutas',cnt('pe')],['im','Impedimentos',cnt('im')],['bh','Banco de horas',cnt('bh')]].map(([k,t,n])=>bchip(`${t}<span class="cnt">${n}</span>`,'f:'+k,E.f===k)).join('')}<span style="flex:1"></span>${bchip('só os limpos','lim',E.lim,'check')}</div>
