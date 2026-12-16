@@ -41,7 +41,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.lista}</svg>
 /* Menu aprovado (ADR 0011/0018, ordem de Adrian em 12/12): [destino, nome, ícone, contador, mostrar fechada, telas da área] */
 const CAD='estrutura guarnicoes viaturas funcoes postos qualificacoes afastamentos calendario perfis'.split(' ');
 const ESC=[['',[['03','Início','painel',0,1,'03 18 44 45'],['46','Caixa de entrada','caixa',14,1,'46']]],
- ['Operação',[['05','Escala','escala',3,1,'05 06 07 40 39 26 36 08 28 41 16 42 20 21 19 10c'],['09','Quarto de hora','relogio',0,1,'09'],['12','Afastamentos','afast',0,1,'12']]],
+ ['Operação',[['05','Escala','escala',3,1,'05 06 07 40 39 26 36 08 28 49 41 16 42 20 21 19 10c'],['09','Quarto de hora','relogio',0,1,'09'],['12','Afastamentos','afast',0,1,'12']]],
  ['Gestão',[['10','Cadastros','arvore',0,1,'10 11 30 47c'],['24','Relatórios','grafico',0,1,'24 33 48 15']]],
  ['rodape',[['47#geral','Configurações','config',0,1,'47']]]];
 const MIL=[['',[['04','Início','painel',0,1,'04'],['23','Caixa de entrada','caixa',0,1,'23 30'],['04#escala','Minha escala','escala',0,1,'04e 35'],['32','Perfil','militares',0,1,'32']]]];

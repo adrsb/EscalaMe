@@ -27,7 +27,8 @@ Mudanças:
 - **Ficha do militar** abre por cima de qualquer área ao tocar no nome: dados, horas do mês, editar, transferir, desativar (o histórico fica), banco de horas (extrato), mudar de ciclo e lançar afastamento.
 - **Banco de horas:** o extrato de cada um fica na ficha; os saldos de todos vão para Relatórios; a folga pedida chega pela Caixa de entrada; as regras ficam em Configurações.
 - **Ciclos e cangas** passa a ser aba de Escala (balança ciclo 1 x ciclo 2 por função e os pares de canga, com Trocar e Desfazer).
-- As abas de Escala seguem a ordem das regras: Calendário, Dia de serviço, Gerar, Ciclos e cangas, Prévia e divulgação, Documento, Emergência, Extraordinária, Sobreaviso. Quarto de hora continua área própria.
+- As abas de Escala seguem a ordem das regras: Calendário, Dia de serviço, Gerar, Ciclos e cangas, Prévia e divulgação, Documento, Emergência, Extraordinária, Administrativa, Sobreaviso. Quarto de hora continua área própria.
+- **Administrativa** (tela 49, Adrian 16/12, "recomendado"): grade militar x dia do mês com expediente, plantão da cota, folga depois do plantão, afastado e dias sem expediente ou com meio dia; cota operacional de cada um (pontos de cumprida/faltando) com "Escalar" no dia em que falta gente no ciclo do militar; atalho para as regras em Configurações › Administrativa. Some quando o módulo Expediente está desligado. A ficha do militar segue abrindo por cima (sem botão de tela cheia) e, no Mais do celular, Configurações fica sob o título Ajustes.
 - Celular: barra de baixo Início, Caixa, Escala, Quarto, Mais; o Mais mostra os títulos dos grupos.
 - Militar: Início, Caixa de entrada (os pedidos dele; antes "Meus pedidos"), Minha escala, Perfil.
 
