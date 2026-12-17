@@ -30,6 +30,7 @@ body{overflow:hidden}
 .sb.ab .ar .bd{position:static;min-width:20px;height:20px;line-height:20px}
 .sb:not(.ab) .ar:hover::after{content:attr(data-n);position:fixed;left:92px;padding:6px 10px;border-radius:10px;background:var(--tinta);color:var(--fundo);font:600 12px var(--t);white-space:nowrap;z-index:50;pointer-events:none}
 .sp{flex:1}
+@media (min-width:761px){body.cf #sub{display:none!important}}
 .gt{display:block;width:28px;height:1px;background:var(--linha);margin:8px auto;flex:none}
 .gt span{display:none}
 .sb.ab .gt{width:auto;height:auto;background:none;margin:12px 0 2px;padding:0 14px}
@@ -112,6 +113,7 @@ body{overflow:hidden}
  .hd{padding:0 14px}.hd h1{font-size:22px}.hd .ey{font-size:11.5px}
  .ab2{padding:2px 14px}.sub{padding:0 14px;flex-wrap:nowrap;overflow-x:auto}
  .cp{flex-direction:column;gap:8px}
+ #sub{margin-top:-2px}
  .sm{display:flex;width:auto;flex-direction:row;overflow-x:auto;padding:4px 14px;background:none;border:0;border-radius:0;scrollbar-width:none}
  .sm button{flex:none;white-space:nowrap;border:1px solid var(--linha);border-radius:999px;padding:7px 12px;font-size:12.5px}
  .fr{border-radius:0;padding-bottom:84px}
@@ -128,7 +130,7 @@ body{overflow:hidden}
  <div class="ac"><button class="bk" id="bk" aria-label="Buscar ou fazer (Ctrl+K)"><svg class="i s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar ou fazer</span><kbd>Ctrl K</kbd></button>
  <div class="nv" id="nv"><button class="btn br" id="nvb" aria-haspopup="true"><svg class="i s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Novo</button><div class="mn" id="nvm" role="menu"></div></div>
  <button class="bt" id="tema" aria-label="Trocar tema" title="Trocar tema"></button></div></header>
- <div class="ab2" id="abas" role="tablist"></div><div class="sub" id="sub"></div>
+ <div class="ab2" id="abas" role="tablist"></div><div id="smw"></div><div class="sub" id="sub"></div>
  <div class="cp" id="cp"></div></div></div>
 <nav class="tb" id="tb" aria-label="Menu"></nav>
 <div class="ms" id="ms"><div class="fo" id="mso"></div></div>
@@ -155,11 +157,11 @@ const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" 
 const ESC=[
  ['inicio','Início','painel',0,[['hoje','Hoje','03'],['pend','Pendências','03#pendencias-furos']],'O dia em um olhar: o que precisa de você agora'],
  ['pedidos','Caixa de entrada','caixa',14,[['cx','Pendentes','46'],['dec','Decididos','46#decididos']],'Tudo que espera uma decisão sua, já checado pelo app',[['Pedido em nome de um militar','cx']]],
- ['escala','Escala','escala',3,[['cal','Calendário','05'],['dia','Dia de serviço',[['20','Passagem de serviço'],['21','Mensagem do plantão'],['19','Cobrir furo']]],['gerar','Gerar',[['06','Gerar escala'],['07','Gerações'],['40','Versões'],['39','Por que o gerador escolheu'],['26','Simular mudança']]],['cic','Ciclos e cangas','10#ciclos'],['div','Prévia e divulgação','36'],['doc','Documento',[['41','Documento do dia'],['16','Exportar']]],['emg','Emergência','42'],['ext','Extraordinária','28'],['adm','Administrativa','49'],['sob','Sobreaviso','08']],'Tudo da escala em um lugar: ver, gerar, mudar e divulgar',[['Gerar escala do ciclo','gerar'],['Vaga de escala extraordinária','ext'],['Sobreaviso','sob'],['Baixa do ciclo (emergência)','emg']],0,'Operação'],
+ ['escala','Escala','escala',3,[['cal','Calendário','05'],['dia','Dia de serviço',[['20','Passagem de serviço'],['21','Mensagem do plantão'],['19','Cobrir furo']]],['gerar','Gerar',[['06','Gerar escala'],['07','Gerações'],['40','Versões'],['39','Por que o gerador escolheu'],['26','Simular mudança']]],['cic','Ciclos e cangas','10#ciclos'],['div','Prévia e divulgação','36'],['doc','Documento',[['41','Documento do dia'],['16','Exportar']]],['emg','Emergência','42'],['ext','Extraordinária','28'],['adm','Administrativa','49'],['sob','Sobreaviso','08']],'Tudo da escala em um lugar: ver, gerar, mudar e divulgar',[['Gerar escala do ciclo','gerar'],['Vaga de escala extraordinária','ext'],['Sobreaviso','sob'],['Baixa do ciclo (emergência)','emg']],1,'Operação'],
  ['quarto','Quarto de hora','relogio',0,[['q','Quarto de hora','09']],'Diurno e noturno de cada dia, trocas e prioridades',[['Troca de horário','q']],0,'Operação'],
  ['afastamentos','Afastamentos','afast',0,[['afa','Afastamentos','12'],['imp','Impedimentos','12#impedimentos']],'Quem está fora em cada dia e por quê',[['Registrar afastamento','afa']],0,'Operação'],
  ['cadastros','Cadastros','arvore',0,[['mil','Militares','10'],['est','Estrutura','47#estrutura'],['gua','Guarnições','47#guarnicoes'],['vtr','Viaturas','47#viaturas'],['fun','Funções','47#funcoes'],['pos','Postos e quadros','47#postos'],['qlf','Qualificações','47#qualificacoes'],['afa','Afastamentos e motivos','47#afastamentos'],['cal','Calendário','47#calendario'],['per','Perfis de acesso','47#perfis']],'Quem e o que existe na unidade: crie, edite e desative; vale na hora',[['Cadastrar militar','mil'],['Setor de serviço','est'],['Feriado ou data','cal'],['Perfil de acesso','per']],1,'Gestão'],
- ['relatorios','Relatórios','grafico',0,[['men','Relatório mensal','24'],['ana','Análises','33'],['uni','Unidade e organograma','48'],['his','Histórico de alterações','15']],'Fechamento do mês, tendências, a unidade e tudo que mudou',null,0,'Gestão'],
+ ['relatorios','Relatórios','grafico',0,[['men','Relatório mensal','24'],['ana','Análises','33'],['uni','Unidade e organograma','48'],['his','Histórico de alterações','15']],'Fechamento do mês, tendências, a unidade e tudo que mudou',null,1,'Gestão'],
  ['config','Configurações','config',0,[['eg','Geral','47#geral','Escalas'],['eo','Ordinária','47#ordinaria','Escalas'],['ex','Extraordinária','47#extraord','Escalas'],['ea','Administrativa','47#administrativa','Escalas'],['es','Sobreaviso','47#sobreaviso','Escalas'],['ger','Montagem automática','47#gerador','Escalas'],['qh','Quarto de hora','47#quarto'],['ped','Pedidos e prazos','47#pedidos'],['avi','Avisos e documento','47#avisos'],['seg','Segurança e privacidade','47#acesso']],'Só parâmetros: valores, prazos e regras; cada mudança vale a partir do dia 1º de um mês',null,1,'rodape']];
 const MIL=[
  ['inicio','Início','painel',0,[['hoje','Hoje','04']],'Seu próximo plantão e o que falta fazer'],
@@ -172,23 +174,23 @@ let forca=false,perfil='esc',tema='escuro',aberta=innerWidth>=1280;
 try{perfil=localStorage.getItem('em-perfil')||'esc';tema=localStorage.getItem('em-tema')||'escuro';const s=localStorage.getItem('em-lat');if(s)aberta=s==='1'}catch(e){}
 let OFF={},CA=null;
 const A=()=>{const k=perfil+JSON.stringify(OFF);if(CA&&CA.k===k)return CA.v;const sem=t=>false;
- const v=(perfil==='mil'?MIL:ESC).filter(a=>!(a[0]==='quarto'&&OFF.quarto===false)).map(a=>a[0]==='config'?[...a.slice(0,4),a[4].filter(t=>!sem(t[0])),...a.slice(5)]:a[0]==='escala'&&OFF.exp===false?[...a.slice(0,4),a[4].filter(t=>t[0]!=='adm'),...a.slice(5)]:a);CA={k,v};return v};
+ const v=(perfil==='mil'?MIL:ESC).filter(a=>!(a[0]==='quarto'&&OFF.quarto===false)).map(a=>a[0]==='config'?[...a.slice(0,4),a[4].filter(t=>!sem(t[0])),...a.slice(5)]:a[0]==='escala'&&OFF.exp===false?[...a.slice(0,4),a[4].filter(t=>t[0]!=='adm'),...a.slice(5)]:a);const w=v.map(a=>{const b=[...a];while(b.length<9)b.push(undefined);b[7]=b[4].length>1?1:0;return b});CA={k,v:w};return w};
 const VELHO={tur:'eo',cic:'eo',exp:'ea',imp:'eo',reg:'eo',jor:'eo',ger:'ger',qh:'qh',aus:'ped',ped:'ped',avi:'avi',doc:'avi',ace:'seg',dad:'seg'},PCAD={org:'est',lis:'pos',pos:'pos',fun:'fun',qlf:'qlf',afa:'afa',vtr:'vtr',cal:'cal'};
 function rota(){let [a,b,c]=location.hash.slice(1).split('/');if(a==='efetivo'){if(b==='afa'){a='afastamentos'}else{a='cadastros';b='mil'}}else if(a==='organizacao'){if(b==='vis'){a='relatorios';b='uni'}else{a='cadastros';b={gua:'gua',fro:'vtr'}[b]||'est'}}else if(a==='config'&&PCAD[b]){a='cadastros';b=PCAD[b]}else if(a==='config'&&VELHO[b])b=VELHO[b];const ar=A().find(x=>x[0]===a)||A()[0];const ab=ar[4].find(x=>x[0]===b)||ar[4][0];
  const sub=Array.isArray(ab[2])?(ab[2].find(x=>x[0]===c)||ab[2][0])[0]:null;return {ar,ab,sub}}
 const src=t=>{const [n,h]=t.split('#');return `telas/${n}.html?em=1${h?'#'+h:''}`};
 const SGA={};
-function subm(a,ar,ab){const it=x=>`<button role="menuitem" class="${a===ar&&x===ab?'on':''}" data-sar="${a[0]}" data-sab="${x[0]}"${a===ar&&x===ab?' aria-current="page"':''}>${x[1]}</button>`;let h='',i=0;const L=a[4];
+function subm(a,ar,ab,sub){const it0=x=>`<button role="menuitem" class="${a===ar&&x===ab?'on':''}" data-sar="${a[0]}" data-sab="${x[0]}"${a===ar&&x===ab?' aria-current="page"':''}>${x[1]}</button>`,it=x=>{if(!Array.isArray(x[2]))return it0(x);const k=a[0]+'::'+x[0],cur=a===ar&&x===ab,op=SGA[k]!=null?SGA[k]:cur;return `<div class="sg3 ${op?'op':''} ${cur?'cur':''}"><button class="sgb" data-sg="${k}" aria-expanded="${op}">${x[1]}<span class="sgc">${ic('chev','i s')}</span></button><div class="sgk" role="group" aria-label="${x[1]}">${x[2].map(([t,n])=>{const on=cur&&t===sub;return `<button role="menuitem" class="${on?'on':''}" data-sar="${a[0]}" data-sab="${x[0]}" data-ssub="${t}"${on?' aria-current="page"':''}>${n}</button>`}).join('')}</div></div>`};let h='',i=0;const L=a[4];
  while(i<L.length){const g=L[i][3];if(!g){h+=it(L[i]);i++;continue}const G=[];while(i<L.length&&L[i][3]===g)G.push(L[i++]);const k=a[0]+':'+g,ab2=a===ar&&G.includes(ab),op=SGA[k]!=null?SGA[k]:ab2;
   h+=`<div class="sg3 ${op?'op':''} ${ab2?'cur':''}"><button class="sgb" data-sg="${k}" aria-expanded="${op}">${g}<span class="sgc">${ic('chev','i s')}</span></button><div class="sgk" role="group" aria-label="${g}">${G.map(it).join('')}</div></div>`}
  return h}
-function item(a,ar,ab){const bt=`<button class="ar ${a===ar?'on':''}" data-ar="${a[0]}" data-n="${a[1]}" aria-label="${a[1]}"${a===ar?' aria-current="page"':''}${a[7]?` aria-expanded="${a===ar}"`:''}>${ic(a[2])}<span class="nm">${a[1]}</span>${a[3]?`<span class="bd">${a[3]}</span>`:''}</button>`;
- return a[7]?`<div class="grp ${a===ar?'on':''}">${bt}<div class="sbs" role="menu" aria-label="${a[1]}"><span class="ft">${a[1]}</span>${subm(a,ar,ab)}</div></div>`:bt}
-function menu(){const {ar,ab}=rota();const sb=$('#sb');sb.classList.toggle('ab',aberta);
+function item(a,ar,ab,sub){const bt=`<button class="ar ${a===ar?'on':''}" data-ar="${a[0]}" data-n="${a[1]}" aria-label="${a[1]}"${a===ar?' aria-current="page"':''}${a[7]?` aria-expanded="${a===ar}"`:''}>${ic(a[2])}<span class="nm">${a[1]}</span>${a[3]?`<span class="bd">${a[3]}</span>`:''}</button>`;
+ return a[7]?`<div class="grp ${a===ar?'on':''}">${bt}<div class="sbs" role="menu" aria-label="${a[1]}"><span class="ft">${a[1]}</span>${subm(a,ar,ab,sub)}</div></div>`:bt}
+function menu(){const {ar,ab,sub}=rota();const sb=$('#sb');sb.classList.toggle('ab',aberta);
  sb.innerHTML=`<div class="tp"><span class="lg" title="EscalaMe">${LOGO}</span><span class="mc">Escala<b>Me</b></span><button class="tg2" id="tg" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${ic('chev','i s')}</button></div>
- ${A().filter(a=>a[8]!=='rodape').map((a,i,L)=>(a[8]&&a[8]!==(L[i-1]||[])[8]?`<span class="gt" role="presentation"><span>${a[8]}</span></span>`:'')+item(a,ar,ab)).join('')}
+ ${A().filter(a=>a[8]!=='rodape').map((a,i,L)=>(a[8]&&a[8]!==(L[i-1]||[])[8]?`<span class="gt" role="presentation"><span>${a[8]}</span></span>`:'')+item(a,ar,ab,sub)).join('')}
  <span class="sp"></span><div class="pe">
- ${A().filter(a=>a[8]==='rodape').map(a=>item(a,ar,ab)).join('')}
+ ${A().filter(a=>a[8]==='rodape').map(a=>item(a,ar,ab,sub)).join('')}
  ${CEL?'':`<button class="ar" data-cel="1" data-n="Ver no celular" aria-label="Ver no celular">${ic('fone')}<span class="nm">Ver no celular</span></button>`}
  <button class="ar" data-lista="1" data-n="Lista de telas" aria-label="Lista de telas">${ic('lista')}<span class="nm">Lista de telas</span></button>
  <button class="eu" data-perfil="1" title="Trocar de perfil" aria-label="Trocar de perfil"><span class="a">${perfil==='mil'?'CO':'FE'}</span><span class="t"><b>${perfil==='mil'?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${perfil==='mil'?'militar · toque para ver como escalante':'escalante · toque para ver como militar'}</small></span></button></div>`;
@@ -199,12 +201,13 @@ function tela(){const {ar,ab,sub}=rota();
  const cfg=ar[7];
  $('#abas').innerHTML=cfg||ar[4].length<2?'':ar[4].map(x=>`<button role="tab" class="${x===ab?'on':''}" aria-selected="${x===ab}" data-ab="${x[0]}">${x[1]}${ar[0]==='pedidos'&&x[0]==='cx'&&perfil!=='mil'?'<span class="n">14</span>':''}</button>`).join('');
  $('#abas').style.display=$('#abas').innerHTML?'':'none';
- $('#sub').innerHTML=sub?ab[2].map(([t,n])=>`<button class="${t===sub?'on':''}" data-sub="${t}">${n}</button>`).join(''):'';$('#sub').style.display=sub?'':'none';
+ $('#sub').innerHTML=sub?ab[2].map(([t,n])=>`<button class="${t===sub?'on':''}" data-sub="${t}">${n}</button>`).join(''):'';$('#sub').style.display=sub?'':'none';document.body.classList.toggle('cf',!!cfg);
  const alvo=sub||ab[2],s=src(alvo),base=s.split('#')[0],hh=s.split('#')[1]||'';
  const smH=cfg?`<div class="sm" role="tablist">${ar[4].map(x=>`<button class="${x===ab?'on':''}" data-ab="${x[0]}" role="tab" aria-selected="${x===ab}">${x[1]}</button>`).join('')}</div>`:'';
  const cur=$('#cp .fr');
- if(cur&&!forca&&cur.dataset.base===base&&!!$('#cp .sm')===!!cfg){if(cfg)$('#cp .sm').outerHTML=smH;cur.title=ab[1];try{cur.contentWindow.location.hash=hh}catch(e){}}
- else $('#cp').innerHTML=smH+`<iframe class="fr" data-base="${base}" title="${ab[1]}" src="${s}"></iframe>`;
+ $('#smw').innerHTML=smH;
+ if(cur&&!forca&&cur.dataset.base===base){cur.title=ab[1];try{cur.contentWindow.location.hash=hh}catch(e){}}
+ else $('#cp').innerHTML=`<iframe class="fr" data-base="${base}" title="${ab[1]}" src="${s}"></iframe>`;
  forca=false;
  const nv=ar[6];$('#nv').style.display=nv?'':'none';$('#nvm').innerHTML=nv?nv.map(([t,k])=>`<button role="menuitem" data-novo="${k}">${t}</button>`).join(''):'';$('#nv').classList.remove('on');
  $('#tema').innerHTML=ic(tema==='escuro'?'sol':'lua','i s');document.documentElement.dataset.tema=tema;
@@ -228,8 +231,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(b.id==='mox')return $('#mo').classList.remove('on');
  if(b.id==='nvb')return $('#nv').classList.toggle('on');
  if(b.id==='qdx'){$('#qd').classList.remove('on');$('#qdf').src='about:blank';return}
- if(D.sg){const {ar,ab}=rota(),k=D.sg,a=A().find(x=>x[0]===k.split(':')[0]),cur=a===ar&&a[4].some(x=>x[3]===k.split(':')[1]&&x===ab);SGA[k]=!(SGA[k]!=null?SGA[k]:cur);return menu()}
- if(D.sar)return vai(D.sar,D.sab);
+ if(D.sg){const {ar,ab}=rota(),k=D.sg;if(k.includes('::')){const [x,y]=k.split('::'),cur=ar[0]===x&&ab[0]===y;SGA[k]=!(SGA[k]!=null?SGA[k]:cur);return menu()}const a=A().find(x=>x[0]===k.split(':')[0]),cur=a===ar&&a[4].some(x=>x[3]===k.split(':')[1]&&x===ab);SGA[k]=!(SGA[k]!=null?SGA[k]:cur);return menu()}
+ if(D.sar)return vai(D.sar,D.sab,D.ssub);
  if(D.ar)return vai(D.ar);
  if(D.ab)return vai(ar[0],D.ab);
  if(D.sub)return vai(ar[0],ab[0],D.sub);

@@ -53,11 +53,13 @@ boot({titulo:'Escala administrativa',nav:1,
    ${dep('<b>Depois:</b> as horas do expediente não entram na faixa do operacional; só os plantões da cota contam.')}`,.06)}
   <div class="g2">
   ${cartao('Cota operacional',`<div class="lst">${M.map(m=>{const s=SUG[m.n]||[],fx=m.p.length>=COTA;return `<div class="ct2">${av(m.n)}<span><b>${m.n}</b><small>${m.f} · ciclo ${m.c}${m.p.length?' · '+m.p.map(dd).join(' e ')+'/12':''}</small></span><span class="pts" aria-label="${m.p.length} de ${COTA} plantões">${Array.from({length:COTA},(_,i)=>`<i class="${i<m.p.length?'on':''}"></i>`).join('')}</span>${fx?chip('fechada','check','ok'):`<button class="btn pq br bt3" data-x="cota:${esc(m.n)}">${ic('escala','s')}Escalar ${s.slice(0,COTA-m.p.length).map(dd).join(' e ')}/12</button>`}</div>`}).join('')}</div>
+   <div class="sx" style="margin-top:8px">${av('1º Sgt BM Moraes')}<span><b>Moraes pediu trocar o dia da cota de Castro</b><small>Chefe da seção · de 17 para 18/12, por causa do fechamento do mês</small></span><button class="btn pq" data-x="caixa">${ic('seta','s')}Ver na Caixa</button></div>
    ${dep(`<b>Depois:</b> ${falta.length?'o plantão entra no ciclo do militar, onde falta gente; o próximo dia de expediente vira folga e ele é avisado.':'nada a fazer; a cota de janeiro entra na próxima geração.'}`)}`,.1)}
   ${cartao('Dias sem expediente ou com meio dia',`<div class="lst">${Object.entries(SEM).map(([d,[k,t,s]])=>`<div class="sx"><span class="dt">${dd(+d)}/12</span><span><b>${t}</b><small>${s}</small></span>${chip(k==='sem'?'sem expediente':'até 11:00','',k==='sem'?'':'sa')}</div>`).join('')}</div>
    ${dep('<b>Depois:</b> o operacional segue 24 horas nesses dias; só o expediente muda.')}`,.14)}
   </div>`},
- x(k,p){if(k==='cfg')vaiC('administrativa','47-configuracoes.html#administrativa');
+ x(k,p){if(k==='caixa'){if(window.parent!==window){try{parent.postMessage({emTela:'46'},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?'46.html':'46-pedidos.html';return}
+  if(k==='cfg')vaiC('administrativa','47-configuracoes.html#administrativa');
   if(k==='cota'){const m=E.M.find(x=>x.n===p),s=(SUG[p]||[]).slice(0,COTA-m.p.length);if(!s.length)return;muda(()=>{m.p=[...m.p,...s].sort((a,b)=>a-b)},`${sob(p)} escalado em ${s.map(dd).join(' e ')}/12, no ciclo ${m.c}. Cota fechada.`)}},
  sims:[['cota toda fechada',()=>{E.M.forEach(m=>{const s=SUG[m.n]||[];m.p=[...m.p,...s.slice(0,COTA-m.p.length)]});anima()}]]});
 }

@@ -29,7 +29,9 @@ Mudanças:
 - **Ciclos e cangas** passa a ser aba de Escala (balança ciclo 1 x ciclo 2 por função e os pares de canga, com Trocar e Desfazer).
 - As abas de Escala seguem a ordem das regras: Calendário, Dia de serviço, Gerar, Ciclos e cangas, Prévia e divulgação, Documento, Emergência, Extraordinária, Administrativa, Sobreaviso. Quarto de hora continua área própria.
 - **Administrativa** (tela 49, Adrian 16/12, "recomendado"): grade militar x dia do mês com expediente, plantão da cota, folga depois do plantão, afastado e dias sem expediente ou com meio dia; cota operacional de cada um (pontos de cumprida/faltando) com "Escalar" no dia em que falta gente no ciclo do militar; atalho para as regras em Configurações › Administrativa. Some quando o módulo Expediente está desligado. A ficha do militar segue abrindo por cima (sem botão de tela cheia) e, no Mais do celular, Configurações fica sob o título Ajustes.
+- Abas (Adrian 17/12, "faça isso para todas as abas no computador para manter o padrão"): no computador, toda área com duas ou mais abas mostra as abas como submenu na barra lateral, com a atual marcada, e não há fileira de abas no topo; abas com sub-abas (Dia de serviço, Gerar, Documento) abrem e fecham dentro do submenu; com a barra recolhida, o submenu flutua ao passar o mouse no ícone. No celular, as abas ficam numa faixa que rola no topo e as sub-abas logo abaixo.
 - Celular: barra de baixo Início, Caixa, Escala, Quarto, Mais; o Mais mostra os títulos dos grupos.
+- Escala administrativa: o chefe da seção pode pedir a troca do dia da cota de um militar da seção; o pedido vai para a Caixa de entrada como os demais.
 - Militar: Início, Caixa de entrada (os pedidos dele; antes "Meus pedidos"), Minha escala, Perfil.
 
 ## Consequências
