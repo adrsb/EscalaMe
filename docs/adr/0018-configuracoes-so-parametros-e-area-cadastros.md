@@ -11,7 +11,7 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 | Regra fixa do sistema, que ninguém muda (ex.: CID nunca guardado, exportação sempre com nome trocado por código, prefixo tipo + 3 dígitos) | Não aparece como ajuste; fica nas ADRs e, quando ajuda, como nota no lugar onde se usa |
 
 ## Decisão
-**Configurações** tem 10 páginas, só com parâmetros. As cinco primeiras formam o grupo **Escalas**, uma aba por tipo de escala e uma aba Geral para o que vale para todos (Adrian, 11/12, "pode aplicar"; antes era uma página só, "Escala"). A barra lateral mostra Escalas como uma categoria que abre e fecha, com Montagem automática dentro dela; Quarto de hora, Pedidos e prazos, Avisos e documento e Segurança e privacidade ficam soltos (Adrian, 11/12).
+**Configurações** tem 10 páginas, só com parâmetros. As cinco primeiras formam o grupo **Escalas**, uma aba por tipo de escala e uma aba Geral para o que vale para todos (Adrian, 11/12, "pode aplicar"; antes era uma página só, "Escala"). A barra lateral mostra Escalas como uma categoria que abre e fecha, com Montagem automática dentro dela; Quarto de horas, Pedidos e prazos, Avisos e documento e Segurança e privacidade ficam soltos (Adrian, 11/12).
 
 **Escalas**
 1. **Geral:** limites de segurança, que valem entre quaisquer serviços de qualquer escala, para que um plantão extraordinário ou a cota do administrativo não passe por cima do descanso de um plantão ordinário (descanso mínimo entre serviços, dobra, triplica, descanso após noturno, qualificação vencida: cada um não checa, alerta ou bloqueia; e liberar um bloqueio com motivo; Adrian, 11/12, "pode aplicar"); virada do mês (dois cartões com exemplo: tudo no mês em que começa, padrão, ou dividir pela hora real); banco de horas; feriados (carga e rodízio padrão); militar de apoio (módulo; as horas contam na unidade de origem por padrão).
@@ -45,7 +45,7 @@ Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura t
 
 **Fora do grupo Escalas**
 6. **Montagem automática** (antes "Gerador"; dentro do grupo Escalas na barra lateral; Adrian, 11/12): o que vale primeiro, em linguagem simples, cada regra com uma linha de exemplo e um quadro de exemplo que muda com a ordem (composição mínima x preferência do militar); rodízios; desempate por antiguidade.
-7. **Quarto de hora** (módulo): horários, prazo de troca e prioridades.
+7. **Quarto de horas** (módulo): horários, prazo de troca e prioridades.
 8. **Pedidos e prazos:** prazos do ciclo (prévia, respostas, lembrete), prazo de preferências e impedimentos, prazo da permuta (módulo; padrão 24 h antes do plantão, confirmado por Adrian em 11/12) e regras do recesso (módulo).
 9. **Avisos e documento:** canais, silêncio, mensagem do plantão, documento oficial e visto.
 10. **Segurança e privacidade:** sessão, modo urgência, delegação, guarda de atestados e módulo Análises.
@@ -63,7 +63,7 @@ Em Configurações, os quadros não ficam lado a lado: cada um ocupa a largura t
 
 Nas duas áreas, o administrador geral escolhe no topo se mexe no padrão da corporação ou numa unidade. O escalante vê só a própria unidade.
 
-Menu do escalante (ADR 0020, 12/12): Início, Caixa de entrada; Operação: Escala, Quarto de hora, Afastamentos; Gestão: Cadastros, Relatórios; Configurações no rodapé.
+Menu do escalante (ADR 0020, 12/12): Início, Caixa de entrada; Operação: Escala, Quarto de horas, Afastamentos; Gestão: Cadastros, Relatórios; Configurações no rodapé.
 
 ## Consequências
 - Substitui a ADR 0017. As páginas Organização e Listas e as listas de Calendário e Perfis saem de Configurações.

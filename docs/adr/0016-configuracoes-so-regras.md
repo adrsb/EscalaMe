@@ -12,7 +12,7 @@ Data: 2026-12-11 · Status: substituída pela ADR 0017 (Configurações em 7 pá
 ## Decisão
 - Configurações tem 17 abas em 4 grupos:
   - **Catálogos:** Postos e quadros (com a ordem de antiguidade), Funções e metas, Qualificações, Afastamentos, Tipos de viatura (com tipos de setor e o padrão do prefixo).
-  - **Escala:** Ciclos e regime, Jornada e horas, Gerador, Quarto de hora, Calendário, Expediente, Pedidos (com os motivos de alteração).
+  - **Escala:** Ciclos e regime, Jornada e horas, Gerador, Quarto de horas, Calendário, Expediente, Pedidos (com os motivos de alteração).
   - **Comunicação:** Documentos, Avisos.
   - **Sistema:** Acesso e segurança, Dados e privacidade, Implantação.
 - A área **Organização** tem 4 abas:

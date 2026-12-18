@@ -444,10 +444,10 @@ const FDS=d=>['Sáb','Dom'].includes(dn(d)),FER={'08':'feriado municipal'};
 const GU={'01':[['1º Sgt BM Lima','Chefe de guarnição · adjunto do oficial'],['3º Sgt BM Souza','Condutor'],['Sd BM Costa','Socorrista'],['Sd BM Reis','Combatente']],
  '04':[['2º Sgt BM Prado','Chefe de guarnição'],['Cb BM Rocha','Condutor'],['Sd BM Nunes','Combatente'],['Sd BM Costa','Socorrista']]};
 const QH=[['00:00','Sd BM Costa'],['01:00','Sd BM Reis'],['02:00','3º Sgt BM Souza'],['03:00','Sd BM Vaz'],['04:00','Cb BM Melo'],['05:00','1º Sgt BM Lima'],['06:00','Sd BM Teles'],['07:00','Sd BM Almeida']];
-/* quarto de hora: cada militar do dia fica 1 vez no diurno (08:00 às 00:00, 2h) e 1 vez no noturno (00:00 às 08:00, 1h) */
+/* quarto de horas: cada militar do dia fica 1 vez no diurno (08:00 às 00:00, 2h) e 1 vez no noturno (00:00 às 08:00, 1h) */
 const QHD=[['08:00','Sd BM Reis'],['10:00','Cb BM Melo'],['12:00','Sd BM Vaz'],['14:00','Sd BM Costa'],['16:00','Sd BM Teles'],['18:00','3º Sgt BM Souza'],['20:00','Sd BM Almeida'],['22:00','1º Sgt BM Lima']];
 const fimQ=(h,n)=>{const x=(+h.slice(0,2)+n)%24;return String(x).padStart(2,'0')+':00'};
-const qhGrade=()=>`<span class="r" style="margin-top:4px">Quarto de hora · cada um fica 1 vez de dia e 1 vez de noite</span>
+const qhGrade=()=>`<span class="r" style="margin-top:4px">Quarto de horas · cada um fica 1 vez de dia e 1 vez de noite</span>
  <span class="small">Diurno, 2h cada</span><div class="qh-g">${QHD.map(([hh,n])=>`<span class="${n===EU?'eu':''} ${hh==='22:00'?'ag':'feito'}"><small>${hh}–${fimQ(hh,2)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>
  <span class="small">Noturno, 1h cada</span><div class="qh-g">${QH.map(([hh,n],i)=>`<span class="${n===EU?'eu':''}"><small>${hh}–${fimQ(hh,1)}</small>${n===EU?'Você':sob(n)}</span>`).join('')}</div>`;
 const horasDe=p=>[...p].reduce((a,c)=>a+(c==='s'?24:c==='a'?8:0),0);
@@ -606,7 +606,7 @@ function abreDiaC(mes,d){const x=diasMes(mes).find(y=>y.d===d),s=x.me,M=MESES[me
   const vg=c.flatMap(g=>g[2]).find(o=>!o.n);if(vg&&futuro&&!s){const bloq=ehPl(meDia(mes,dd2(+d-1)))?`você sai de um plantão às 08:00 deste dia`:ehPl(meDia(mes,prox))?`você entra no plantão de ${prox}/${mm} logo depois, o que daria 48h seguidas`:'';
    h+=bloq?`<div class="aviso-f">${ic('alerta','s')}<span>Você não pode cobrir esta vaga: ${bloq}.</span></div>`:`<button class="btn br" data-a="oferecer:${d}">Me oferecer para cobrir</button>`}}
  else if(x.c===2&&mes!=='jan')h+=`<span class="small">O ciclo 2 é de outro grupo de militares. ${mes==='dez'?'A composição aparece na divulgação, em 16/12, na escala completa do ciclo.':'A composição fica na escala completa do ciclo.'}</span><button class="btn" data-a="soon:Escala do ciclo">Ver a escala completa do ciclo</button>`;
- if(x.hj)h+=qhGrade()+`<div class="aviso-f">${ic('relogio','s')}<span>As trocas de quarto de hora fecharam às 10:00. Depois desse horário, só o escalante corrige.</span></div>`;
+ if(x.hj)h+=qhGrade()+`<div class="aviso-f">${ic('relogio','s')}<span>As trocas de quarto de horas fecharam às 10:00. Depois desse horário, só o escalante corrige.</span></div>`;
  if(futuro&&s&&s.t==='pl'&&!s.pm&&!s.prop){const soc=POOL.flatMap(g=>g[2].filter(z=>z[0]===s.f).flatMap(z=>z[1])).filter(n=>n!==EU&&!af.includes(n)&&!trabalha(mes,d,n)&&!ehPl(meDia(mes,dd2(+d-1)))).map(n=>({n,x:trocaPara(mes,d,n)})).filter(o=>o.x);
   h+=`<span class="r" style="margin-top:6px">Permuta · quem pode assumir este plantão</span><span class="small">${s.f}s livres neste dia; você assume um plantão deles em troca. O app já conferiu descanso e horas. A proposta vai primeiro ao colega e, se ele aceitar, ao escalante.</span>${soc.length?soc.map(o=>`<div class="lin esp pm-li">${av(o.n)}<span style="flex:1"><b>${o.n}</b><span class="small"> · você assume o dia ${o.x}/${mm} dele</span></span><button class="btn pq" data-a="propor:${o.n}|${d}">${ic('troca','s')}Propor</button></div>`).join(''):'<span class="small">Ninguém pode trocar este dia sem quebrar o descanso mínimo.</span>'}
   <div class="lin" style="gap:8px;flex-wrap:wrap;margin-top:4px"><button class="btn" data-imp="${d}">Tenho impedimento</button></div>`}
@@ -701,7 +701,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.a){acao(D.a);return}
  if(D.pend){abrePend(D.pend);return}
  if(D.sit){UI.sit=D.sit;render();return}
- if(D.lembra){UI.lembra=!UI.lembra;render();toast(UI.lembra?'Lembrete ligado: o celular avisa 10 min antes de cada quarto de hora seu (hoje, às 23:50 para o noturno).':'Lembrete desligado.',false);return}
+ if(D.lembra){UI.lembra=!UI.lembra;render();toast(UI.lembra?'Lembrete ligado: o celular avisa 10 min antes de cada quarto de horas seu (hoje, às 23:50 para o noturno).':'Lembrete desligado.',false);return}
  if(D.recq){const a0=JSON.stringify(E);E.rec=D.recq;acao('rec');snap=a0;return}
  if(D.venc){UI.venc=!UI.venc;render();return}
  if(D.fila){UI.fila=!UI.fila;render();return}

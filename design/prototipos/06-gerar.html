@@ -27,7 +27,7 @@
 <script>
 {
 const HOJE=1,AJ=[5,9,12];
-const ETP=['Regras rígidas e impedimentos','Composição de cada guarnição','Faixa de horas de cada militar','Equilíbrio (noturnos, fins de semana)','Preferências','Sobreaviso e quarto de hora'];
+const ETP=['Regras rígidas e impedimentos','Composição de cada guarnição','Faixa de horas de cada militar','Equilíbrio (noturnos, fins de semana)','Preferências','Sobreaviso e quarto de horas'];
 let tm=null;
 boot({titulo:'Gerar escala',nav:1,tab:1,
  novo:()=>({modo:'mantem',rot:1,fds:1,setr:0,flex:1,sob:1,qh:1,fase:-1,res:null}),
@@ -40,7 +40,7 @@ boot({titulo:'Gerar escala',nav:1,tab:1,
   <div style="display:flex;flex-direction:column;gap:16px">
   ${cartao('O que fazer com os ajustes',`<div class="md2"><button class="${m==='mantem'?'on':''}" data-x="modo:mantem">${ic('lapis','s')}Manter meus ${AJ.length} ajustes<small>refaz só o resto</small></button><button class="${m==='zero'?'on':''}" data-x="modo:zero">${ic('volta','s')}Refazer do início<small>a partir de amanhã</small></button></div>`,.06)}
   ${cartao('Distribuição neste ciclo',`<div class="ops">${[['rot','Plantões rotativos (não fixos pelo regime)'],['fds','Rodízio de fins de semana'],['setr','Rodízio entre setores'],['flex','Alocação flexível (dobra com folga equivalente)']].map(([k,t])=>`<div class="op2"><span>${t}</span>${tg('t:'+k,E[k],t)}</div>`).join('')}</div>
-   <span class="r">Também gerar</span><div class="ops">${[['sob','Sobreaviso (do ciclo 2)'],['qh','Quarto de hora']].map(([k,t])=>`<div class="op2"><span>${t}</span>${tg('t:'+k,E[k],t)}</div>`).join('')}</div>
+   <span class="r">Também gerar</span><div class="ops">${[['sob','Sobreaviso (do ciclo 2)'],['qh','Quarto de horas']].map(([k,t])=>`<div class="op2"><span>${t}</span>${tg('t:'+k,E[k],t)}</div>`).join('')}</div>
    <small style="color:var(--suave);font-size:12px">Mudar aqui vale só para este ciclo. Para todos, use Regras da escala.</small>`,.1)}
   </div>
   <div style="display:flex;flex-direction:column;gap:16px">

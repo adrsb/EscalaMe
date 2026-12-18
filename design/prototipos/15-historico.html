@@ -34,9 +34,9 @@ const EV=[
  [30,'16:05','cump','Cap BM Ferreira','Correção de cumprimento','chegou 08:00','chegou 08:12',1,'Atraso informado pelo adjunto do oficial depois do prazo de ajuste.'],
  [29,'10:31','acesso','Maj BM Andrade','Permissão avulsa','—','Sgt Lima: aprovar permutas até 31/12',0,'Férias do escalante.'],
  [28,'14:20','cad','Cap BM Ferreira','Setor alterado','ABT-005: 5 vagas','ABT-005: 6 vagas',0,''],
- [27,'11:02','quarto','Sd BM Melo','Quarto de hora trocado','Melo 02:00–03:00','Melo 04:00–05:00',0,''],
+ [27,'11:02','quarto','Sd BM Melo','Quarto de horas trocado','Melo 02:00–03:00','Melo 04:00–05:00',0,''],
  [26,'19:45','admin','Ten Cel BM Admin','Correção pelo administrador geral','Teles · ciclo 2','Teles · ciclo 1',1,'Lotação errada na transferência.']];
-const TIP={escala:['escala','br','Escala'],afast:['afast','cr','Afastamentos'],perm:['troca','ok','Permutas'],cump:['check','am','Cumprimento'],acesso:['chave','nt','Acessos'],cad:['setores','','Cadastros'],quarto:['relogio','','Quarto de hora'],admin:['escudo','cr','Admin geral']};
+const TIP={escala:['escala','br','Escala'],afast:['afast','cr','Afastamentos'],perm:['troca','ok','Permutas'],cump:['check','am','Cumprimento'],acesso:['chave','nt','Acessos'],cad:['setores','','Cadastros'],quarto:['relogio','','Quarto de horas'],admin:['escudo','cr','Admin geral']};
 const POR=[2,4,1,3,0,5,2,6,3,2,4,3,1,3];/* alterações por dia, 18/11 a 01/12 */
 const DIAS=Array.from({length:14},(_,i)=>{const d=18+i;return d>30?d-30:d});
 boot({titulo:'Histórico de alterações',nav:5,tab:3,

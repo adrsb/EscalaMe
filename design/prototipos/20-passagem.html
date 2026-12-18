@@ -44,7 +44,7 @@ boot({titulo:'Passagem de serviço',nav:1,tab:1,
    ${all.filter(m=>m[2]!==null).map(([n,,m],i)=>`<span class="pt ${st[n]==='at'?'at':''}" style="left:${Math.min(97,m/60*100)}%;top:${10+(i%3)*24}px;background:${corDe(n)};--i:${i}" title="${sob(n)} ${hm(m)}">${ini(n)}</span>`).join('')}</div>
    ${leg([['color-mix(in srgb,var(--ok) 30%,transparent)','antes das 08:00'],['var(--ambar)','atrasado']])}
    ${at.length?`<h3>${sob(at[0][0])} chegou ${at[0][2]-30} min depois da troca</h3>`:''}`,.1)}
-  ${cartao('Fechar a passagem',`${kv([['Sentinela','quarto de hora à parte'],['Assinatura','não precisa'],['Correção','escalante, a qualquer hora']])}
+  ${cartao('Fechar a passagem',`${kv([['Sentinela','quarto de horas à parte'],['Assinatura','não precisa'],['Correção','escalante, a qualquer hora']])}
    ${dep('<b>Depois:</b> salvando, o cumprimento do dia vai para as horas de cada um. Corrigir depois do prazo de ajuste pede justificativa e vira retificação.')}
    <div class="rowx"><button class="btn br" data-x="salva" ${E.salvo?'disabled':''}>${ic('check','s')}${E.salvo?'Salvo':'Salvar passagem'}</button></div>`,.14)}
   </div></div>`},

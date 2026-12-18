@@ -103,7 +103,7 @@ _Avoid_: Substituição, procuração
 ## Escala
 
 **Escala geral**:
-Todas as escalas e o quarto de hora do mês num calendário só, uma cor por tipo.
+Todas as escalas e o quarto de horas do mês num calendário só, uma cor por tipo.
 
 **Operacional**:
 Parte da escala ordinária com as guarnições de 24h; o lugar onde a escala do mês é gerada, revisada e divulgada.
@@ -138,7 +138,7 @@ _Avoid_: Escala de fim de semana
 
 **Rodízio de setor**:
 Opção em que o militar alterna entre setores de serviço a cada plantão, ciclo ou mês.
-_Avoid_: Alternar viaturas (critério do quarto de hora)
+_Avoid_: Alternar viaturas (critério do quarto de horas)
 
 **Plantão**:
 Período de serviço com início e fim (padrão 08:00 → 08:00).
@@ -206,15 +206,15 @@ _Avoid_: Log, auditoria
 
 ## Turnos
 
-**Quarto de hora**:
+**Quarto de horas**:
 Turno de vigilância revezado entre os escalados quando não há sentinela, em duas partes: diurno e noturno. Cada militar do dia fica uma vez no diurno e uma vez no noturno. Não soma horas.
-_Avoid_: Ronda, turno de guarda
+_Avoid_: Ronda, turno de guarda, quarto de hora (Adrian, 18/12: o termo da tropa é "quarto de horas")
 
 **Melhores horários**:
 Ordem dos quartos do melhor para o pior, definida pela unidade.
 _Avoid_: Horário nobre
 
-**Prioridade do quarto de hora**:
+**Prioridade do quarto de horas**:
 Critérios ordenáveis, que ligam e desligam, que decidem quem fica com os melhores horários.
 _Avoid_: Ordem de antiguidade
 
@@ -223,7 +223,7 @@ Militar responsável pelo plantão do dia, ajudando o oficial de dia. Não é pe
 _Avoid_: Xerife, xerife do dia, chefe do dia
 
 **Prazo de ajuste**:
-Horário até o qual os militares do dia trocam o quarto de hora sem autorização (padrão 10:00). Depois dele, correções do escalante exigem justificativa.
+Horário até o qual os militares do dia trocam o quarto de horas sem autorização (padrão 10:00). Depois dele, correções do escalante exigem justificativa.
 _Avoid_: Fechamento do dia
 
 **Sobreaviso**:
@@ -244,7 +244,7 @@ _Avoid_: Folga compensatória
 
 **Escala ordinária**:
 Serviço regular que compõe a carga horária mensal.
-Reúne quatro partes: **Operacional** (as guarnições do dia a dia), **Quarto de hora**, **Sobreaviso** e **Administrativa**.
+Reúne quatro partes: **Operacional** (as guarnições do dia a dia), **Quarto de horas**, **Sobreaviso** e **Administrativa**.
 _Avoid_: Escala normal
 
 **Escala extraordinária**:

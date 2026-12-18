@@ -6,7 +6,7 @@ Todos os dados do EscalaMe serão usados para análise e ciência de dados. Uma 
 
 ## Decisão
 
-- **Alterações são eventos imutáveis.** Gerar, ajustar, substituir, trocar quarto de hora, lançar afastamento: cada ação grava um registro com antes, depois, autor, momento e motivo. O estado atual é derivado desses registros, e nenhum registro é apagado.
+- **Alterações são eventos imutáveis.** Gerar, ajustar, substituir, trocar quarto de horas, lançar afastamento: cada ação grava um registro com antes, depois, autor, momento e motivo. O estado atual é derivado desses registros, e nenhum registro é apagado.
 - **Previsto, escalado e cumprido** são guardados separadamente para cada atribuição de plantão. O cumprimento é gerado pelo app a partir da escala e corrigido só pelo escalante, a qualquer momento (depois do prazo de ajuste, com justificativa e como retificação que preserva o valor anterior), com horário real só quando difere do previsto.
 - **Motivos padronizados** (lista configurável) acompanham substituições, trocas, ajustes manuais e preferências não atendidas, além do texto livre.
 - **Vigência** (válido de / até) em posto, unidade, ciclo, função principal, qualificação e parâmetros da unidade.

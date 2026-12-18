@@ -17,7 +17,7 @@ Configurações tem **7 páginas**. Cada página tem seções, navegação por �
    - Estrutura: órgãos, que só o administrador geral vê, unidades, subunidades e seções, e setores.
    - Guarnições, com as vagas em ordem e o módulo Militar de apoio.
    - Viaturas, com a frota.
-2. **Turnos e ciclos:** ciclos e regime (divisão do mês, regime, equilíbrio, plantão e troca de serviço, distribuição, prazos do ciclo), expediente (módulo), quarto de hora inteiro (módulo) e calendário (feriados, datas da corporação, recesso, operações).
+2. **Turnos e ciclos:** ciclos e regime (divisão do mês, regime, equilíbrio, plantão e troca de serviço, distribuição, prazos do ciclo), expediente (módulo), quarto de horas inteiro (módulo) e calendário (feriados, datas da corporação, recesso, operações).
 3. **Regras da escala:** jornada e horas (faixa, banco de horas), descanso e limites, gerador (o que vale primeiro e rodízios), sobreaviso (módulo) e escala extra (módulo; se a extra remunerada e a não remunerada contam na faixa do mês, padrão de cada tipo, mudável no plantão).
 4. **Ausências e pedidos:** tipos de afastamento, preferências e impedimentos, permutas e cessões (módulo), recesso (módulo) e motivos das alterações.
 5. **Listas:** postos e quadros (com a antiguidade), funções e metas, qualificações, viaturas e setores (tipos, prefixo).

@@ -4,7 +4,7 @@
 <style>
 /* VOICE work: tela 50, Escala › Geral (escalante)
    IDEA o mês inteiro de todas as escalas num lugar: onde há problema e em qual escala
-   PICTURE calendário do mês; cada dia tem uma faixa por tipo de escala (ordinária, quarto de hora, sobreaviso, extraordinária, administrativa)
+   PICTURE calendário do mês; cada dia tem uma faixa por tipo de escala (ordinária, quarto de horas, sobreaviso, extraordinária, administrativa)
    LAYOUT computador: grade do mês; celular: lista por dia; tocar num dia abre a gaveta com todas as escalas do dia */
 .g50{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .g50 .wd{font:600 11px var(--t);color:var(--suave);text-align:center;text-transform:uppercase;letter-spacing:.05em}
@@ -38,7 +38,7 @@
 <script>
 {
 const HOJE=1,N=31,WD=d=>(d+1)%7,DS=['dom','seg','ter','qua','qui','sex','sáb'];
-const TIP=[['ord','Ordinária','#f0782f','05','05-escala-ciclo.html'],['qh','Quarto de hora','#4f86e8','09','09-quarto-de-hora.html'],['sob','Sobreaviso','#9a6fd6','08','08-sobreaviso.html'],['ext','Extraordinária','#2c9f86','28','28-escala-extra.html'],['adm','Administrativa','#8a8f9c','49','49-escala-administrativa.html']];
+const TIP=[['ord','Ordinária','#f0782f','05','05-escala-ciclo.html'],['qh','Quarto de horas','#4f86e8','09','09-quarto-de-hora.html'],['sob','Sobreaviso','#9a6fd6','08','08-sobreaviso.html'],['ext','Extraordinária','#2c9f86','28','28-escala-extra.html'],['adm','Administrativa','#8a8f9c','49','49-escala-administrativa.html']];
 const FER={24:['Ponto facultativo','meio'],25:['Natal','f'],31:['Ponto facultativo','meio']};
 const FURO={15:'auxiliar da 1ª linha (Reis, licença)',18:'socorrista (Lopes, férias)',23:'socorrista (Lopes, férias)',28:'socorrista (Lopes, férias)'};
 const EXT={10:['Apoio à Defesa Civil','não remunerada','2 de 2 vagas'],13:['Prevenção no Círio','não remunerada','3 de 4 vagas',1],19:['Operação Verão','remunerada','3 de 3 vagas'],31:['Réveillon','remunerada','5 de 6 vagas',1]};

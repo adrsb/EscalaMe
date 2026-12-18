@@ -1,8 +1,8 @@
-<title>EscalaMe Quarto de hora</title>
+<title>EscalaMe Quarto de horas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-/* VOICE work: tela 09, quarto de hora (escalante e militares do dia)
+/* VOICE work: tela 09, quarto de horas (escalante e militares do dia)
    IDEA um relógio de 24h: cada militar ocupa uma fatia de dia e uma de noite
    PICTURE mostrador com fatias coloridas por militar, ponteiro do agora, lista com o critério que decidiu
    LAYOUT computador: mostrador à esquerda, lista e prioridades à direita; celular: uma coluna */
@@ -32,7 +32,7 @@ const POR=['Antiguidade','Dobra ou triplica','Alternar entre viaturas','Pior qua
 const hr=h=>dd(Math.floor(h)%24)+':'+dd(Math.round((h%1)*60));
 const di=k=>[8+k*2,10+k*2],no=k=>[k,k+1];
 function arco(a,b,r1,r2){const p=h=>{const t=(h/24)*2*Math.PI-Math.PI/2;return t};const P=(r,t)=>`${190+r*Math.cos(t)} ${190+r*Math.sin(t)}`;const t1=p(a),t2=p(b),lg=(b-a)>12?1:0;return `M${P(r2,t1)} A${r2} ${r2} 0 ${lg} 1 ${P(r2,t2)} L${P(r1,t2)} A${r1} ${r1} 0 ${lg} 0 ${P(r1,t1)}Z`}
-boot({titulo:'Quarto de hora',nav:1,tab:1,
+boot({titulo:'Quarto de horas',nav:1,tab:1,
  novo:()=>({D:D0.slice(),N:N0.slice(),sel:null,tr:null,cri:CRI.map(c=>c.slice()),trocas:0}),
  tela(){const S=E.sel,dono=h=>{if(h>=8){const k=Math.floor((h-8)/2);return E.D.indexOf(k)}return E.N.indexOf(Math.floor(h))};
   const ag=dono(AGORA),prox=dono(AGORA+2>=24?AGORA+2-24:Math.floor(AGORA/2)*2+2);
@@ -42,7 +42,7 @@ boot({titulo:'Quarto de hora',nav:1,tab:1,
    chip(`trocas até ${PRAZO}`,'relogio','am')+chip('1 diurno + 1 noturno cada','repete','')+chip(E.trocas?`${E.trocas} troca hoje`:'nenhuma troca hoje','troca',''),
    (()=>{const r=Math.round((di(E.D[ag])[1]-AGORA)*60);return anel(r,120,'br',String(r),'min p/ trocar')})())}
   <div class="g2">
-  ${cartao('Relógio do dia · toque numa fatia',`<div class="dial"><svg viewBox="0 0 380 380" role="img" aria-label="Quartos de hora em 24 horas">
+  ${cartao('Relógio do dia · toque numa fatia',`<div class="dial"><svg viewBox="0 0 380 380" role="img" aria-label="Quartos de horas em 24 horas">
     <circle cx="190" cy="190" r="178" fill="var(--cartao2)"/><circle cx="190" cy="190" r="92" fill="var(--cartao)"/>
     ${sl.map(([a,b,i,t],k)=>`<path d="${arco(a+.04,b-.04,t==='d'?112:112,t==='d'?172:150)}" fill="${corDe(MIL[i][0])}" class="${S!==null&&S!==i?'apag':''} ${S===i?'on':''}" data-x="sel:${i}" style="--i:${k}"><title>${MIL[i][0]} ${hr(a)}–${hr(b)}</title></path>`).join('')}
     ${sl.map(([a,b,i])=>{const t=((a+b)/2/24)*2*Math.PI-Math.PI/2,r=(b-a)>1.5?142:131;return `<text x="${190+r*Math.cos(t)}" y="${194+r*Math.sin(t)}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="10.5" fill="#fff" pointer-events="none">${ini(MIL[i][0])}</text>`}).join('')}

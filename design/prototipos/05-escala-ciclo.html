@@ -208,7 +208,7 @@ boot({titulo:'Escala ordinária',nav:1,tab:1,
    ${E.vw==='mes'?vMes():E.vw==='vaga'?vVaga():E.vw==='mil'?vMil():vDia()}
    ${E.vw!=='mil'?`<div class="k5r">${leg(EQC.map((c,i)=>[c,`Equipe ${i+1}`]).concat([['var(--crit)','furo ou problema']]))}</div>`:''}
    ${eu&&E.vw!=='mil'?`<div class="k5r">${av(eu)}<b>${eu}</b>${chip(`${pl(meus.length,'plantão','plantões')} · ${hrs(eu)}h`,'escala','br')}<span style="flex:1;min-width:160px;max-width:320px">${ruler(hrs(eu))}</span><button class="btn pq" data-x="eu:">${ic('x','s')}Limpar</button></div>`:''}
-   <div class="k5n">${ic('info','i')}${E.vw==='mes'?'Toque num dia para ver as guarnições, o quarto de hora e a passagem.':E.vw==='mil'?'Toque num nome para ver a ficha.':`Toque num nome para ver os plantões e as horas dele${MOB()?'':'; arraste para trocar ou mover'}.`}</div>
+   <div class="k5n">${ic('info','i')}${E.vw==='mes'?'Toque num dia para ver as guarnições, o quarto de horas e a passagem.':E.vw==='mil'?'Toque num nome para ver a ficha.':`Toque num nome para ver os plantões e as horas dele${MOB()?'':'; arraste para trocar ou mover'}.`}</div>
    ${dep(E.et[m]===2?'<b>Depois:</b> mudar um dia passado pede motivo e fica no histórico; o comandante vê a retificação.':fu.length?'<b>Depois:</b> com os furos cobertos, envie a prévia; os militares têm 48h para confirmar ou avisar impedimento.':'<b>Depois:</b> enviando a prévia, os militares têm 48h para confirmar ou avisar impedimento.')}</div>`,.08)}`},
  depois(){const q=$('#k5q');if(q)q.oninput=()=>{E.q=q.value;const g=G(),hit=E.q.length>1&&[...new Set(g.flat().map(c=>c.n).filter(Boolean))].find(n=>n.toLowerCase().includes(E.q.toLowerCase()));E.eu=hit||null;render();const n=$('#k5q');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
   const fn=$('#k5fn');if(fn)fn.onchange=()=>{E.fn=fn.value;render()};
@@ -252,8 +252,8 @@ function gDia(d){const m=E.m,g=G(),f=FER[m]&&FER[m][d],cs=g.map(r=>r[d-1]),P=pas
  abreGav(`${cab(`${DS[wd(m,d)]}, ${dd(d)}/${String(MES[m][3]+1).padStart(2,'0')} · Equipe ${(d-1)%5+1}`,`${cs.filter(c=>c.n).length} de ${cs.length} vagas${f?' · '+f[0]:''}`)}
  ${P?`<div class="dep">${ic('cadeado','s')}<span>Dia passado: qualquer mudança pede motivo e fica no histórico.</span></div>`:''}
  ${SET.map(s=>`<span class="r">${s}</span><div class="lst">${VAG.map((x,v)=>[x,v]).filter(([x])=>x[0]===s).map(([x,v])=>{const c=g[v][d-1];return c.n?lr(av(c.n),`${sob(c.n)} <small style="color:var(--suave);font-weight:500">${posto(c.n)}</small>`,`${x[1]}${c.mk?' · '+c.mk[1]:''}`,`<button class="btn pq" data-x="cel:${v}|${d}">${P?'Corrigir':'Trocar'}</button>`):lr(`<span class="av-m" style="background:var(--crit)">!</span>`,c.orig?`<s>${sob(c.orig)}</s>`:'Vaga aberta',`${x[1]} · ${c.af?c.af[1].toLowerCase():'sem ninguém'}`,`<button class="btn pq br" data-x="furo:${v}|${d}">Cobrir</button>`)}).join('')}</div>`).join('')}
- ${kv([['Quarto de hora','diurno 08:00–00:00 · noturno 00:00–08:00'],['Sobreaviso','2 militares da equipe '+((d+1)%5+1)]])}
- <div class="rowx"><button class="btn" data-x="ir:09">${ic('relogio','s')}Quarto de hora</button><button class="btn" data-x="ir:20">${ic('doc','s')}Passagem de serviço</button></div>`)}
+ ${kv([['Quarto de horas','diurno 08:00–00:00 · noturno 00:00–08:00'],['Sobreaviso','2 militares da equipe '+((d+1)%5+1)]])}
+ <div class="rowx"><button class="btn" data-x="ir:09">${ic('relogio','s')}Quarto de horas</button><button class="btn" data-x="ir:20">${ic('doc','s')}Passagem de serviço</button></div>`)}
 function gCel(v,d){const c=G()[v][d-1],n=c.n,P=pas(E.m,d),h=hrs(n),L=candidatos(v,d).filter(x=>x!==n);
  abreGav(`${cab(`${VAG[v][0]} · ${dd(d)}/${String(MES[E.m][3]+1).padStart(2,'0')}`,n)}
  <span class="r">${VAG[v][1]}${c.mk?' · '+c.mk[1]:''}</span>

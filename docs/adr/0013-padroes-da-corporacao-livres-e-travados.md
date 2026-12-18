@@ -8,7 +8,7 @@ Tudo é configurável por unidade a partir de um padrão da corporação (ADRs 0
 ## Decisão
 - (11/12/2026: a aba Corporação foi desfeita; cada item abaixo vive na aba do seu assunto, ADR 0014.) O administrador geral define:
   1. a estrutura oficial (ADR 0012);
-  2. os padrões das unidades (regime com 1 ciclo, troca de serviço, faixa de horas, metas, quarto de hora, prazos da prévia, distribuição, descanso mínimo, plantões seguidos);
+  2. os padrões das unidades (regime com 1 ciclo, troca de serviço, faixa de horas, metas, quarto de horas, prazos da prévia, distribuição, descanso mínimo, plantões seguidos);
   3. os catálogos únicos (funções, postos e graduações, quadros, qualificações, tipos de afastamento com motivos, motivos de alteração, tipos de setor);
   4. o calendário comum (feriados nacionais e estaduais, datas da corporação, datas padrão do recesso);
   5. acesso e segurança (duas etapas para gestão, tempo de sessão, regras do modo urgência);

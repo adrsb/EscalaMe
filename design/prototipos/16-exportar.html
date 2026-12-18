@@ -537,7 +537,7 @@ Object.assign(I,{down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',grade:'<rect x
 const HOJE=1,DS=['Ter','Qua','Qui','Sex','Sáb','Dom','Seg'],dd=d=>String(d).padStart(2,'0'),wd=d=>DS[(d-1)%7],fds=d=>[4,5].includes((d-1)%7);
 const FUROS=[5,10,15],CIC=[[1,15,'Ciclo 1'],[16,31,'Ciclo 2']],DIVULG=15; /* ciclo 2 ainda em rascunho */
 const MIL_DIA=8,EFETIVO=24;
-const INC=[['ord','Escala ordinária','escala'],['sob','Sobreaviso','alerta'],['qh','Quarto de hora','relogio'],['perm','Permutas do dia','troca'],['hor','Horas por militar','hist'],['ass','Assinatura do escalante','assina']];
+const INC=[['ord','Escala ordinária','escala'],['sob','Sobreaviso','alerta'],['qh','Quarto de horas','relogio'],['perm','Permutas do dia','troca'],['hor','Horas por militar','hist'],['ass','Assinatura do escalante','assina']];
 const FMT=[['pdf','PDF','Imprimir, mural e visto do comandante'],['xls','Planilha','Conferir, filtrar e somar horas'],['csv','CSV','Análise de dados e outros sistemas']];
 const HIST=[['01/12 08:31','EscalaMe','pdf','Ciclo 1 · PDF oficial v3 (automático)'],['30/11 17:02','EscalaMe','pdf','Ciclo 1 · PDF oficial v2 (automático)'],['20/11 09:12','Cap BM Ferreira','xls','Novembro · planilha'],['15/11 14:30','1º Ten BM Dias','csv','Novembro · CSV pseudonimizado']];
 const MUD=[['30/11','Rocha afastado 02 a 08/12','afast'],['01/12','Cunha entra no lugar de Rocha em 02/12','troca']];
