@@ -1,0 +1,79 @@
+<title>EscalaMe Escala geral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 50, Escala › Geral (escalante)
+   IDEA o mês inteiro de todas as escalas num lugar: onde há problema e em qual escala
+   PICTURE calendário do mês; cada dia tem uma faixa por tipo de escala (ordinária, quarto de hora, sobreaviso, extraordinária, administrativa)
+   LAYOUT computador: grade do mês; celular: lista por dia; tocar num dia abre a gaveta com todas as escalas do dia */
+.g50{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.g50 .wd{font:600 11px var(--t);color:var(--suave);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+.g50 .d5{display:flex;flex-direction:column;gap:4px;min-height:104px;padding:8px;border-radius:14px;background:var(--cartao2);border:1px solid transparent;text-align:left;color:var(--tinta);cursor:pointer}
+.g50 .d5:hover{border-color:var(--linha)}
+.g50 .d5.we{background:color-mix(in srgb,var(--noite-t) 9%,var(--cartao2))}
+.g50 .d5.fe{background:color-mix(in srgb,var(--ambar) 12%,var(--cartao2))}
+.g50 .d5.hj{border:2px solid var(--brasa)}
+.g50 .d5 .t1{display:flex;justify-content:space-between;align-items:center;font:700 13px var(--m)}
+.g50 .d5 .t1 small{font:600 10px var(--t);color:var(--ambar-t)}
+.ln5{display:flex;align-items:center;gap:5px;font:500 10.5px var(--t);color:var(--suave);white-space:nowrap;overflow:hidden}
+.ln5 i{flex:none;width:100%;max-width:14px;height:6px;border-radius:3px;background:var(--c)}
+.ln5.pb{color:var(--crit-t,var(--crit))}.ln5.pb i{background:var(--crit)}
+.ln5 span{overflow:hidden;text-overflow:ellipsis}
+.tp5{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ag5{display:flex;flex-direction:column;gap:8px}
+.ag5 .dl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:14px;background:var(--cartao2);text-align:left;color:var(--tinta);border:1px solid transparent}
+.ag5 .dl.hj{border-color:var(--brasa)}
+.ag5 .dl .dt{font:700 15px var(--m)}.ag5 .dl .dt small{display:block;font:600 10.5px var(--t);color:var(--suave);text-transform:uppercase}
+.ag5 .dl .ls{display:flex;flex-wrap:wrap;gap:6px 12px}
+.gx5{display:flex;flex-direction:column;gap:8px}
+.gx5 .bl{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--cartao2)}
+.gx5 .bl>i{width:10px;height:36px;border-radius:5px;background:var(--c)}
+.gx5 .bl b{display:block;font:600 13.5px var(--t)}.gx5 .bl small{font:500 12px var(--t);color:var(--suave)}
+.gx5 .bl.pb small{color:var(--crit-t,var(--crit))}
+@media (max-width:760px){.g50{display:none}}
+@media (min-width:761px){.ag5.mo{display:none}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const HOJE=1,N=31,WD=d=>(d+1)%7,DS=['dom','seg','ter','qua','qui','sex','sáb'];
+const TIP=[['ord','Ordinária','#f0782f','05','05-escala-ciclo.html'],['qh','Quarto de hora','#4f86e8','09','09-quarto-de-hora.html'],['sob','Sobreaviso','#9a6fd6','08','08-sobreaviso.html'],['ext','Extraordinária','#2c9f86','28','28-escala-extra.html'],['adm','Administrativa','#8a8f9c','49','49-escala-administrativa.html']];
+const FER={24:['Ponto facultativo','meio'],25:['Natal','f'],31:['Ponto facultativo','meio']};
+const FURO={15:'auxiliar da 1ª linha (Reis, licença)',18:'socorrista (Lopes, férias)',23:'socorrista (Lopes, férias)',28:'socorrista (Lopes, férias)'};
+const EXT={10:['Apoio à Defesa Civil','não remunerada','2 de 2 vagas'],13:['Prevenção no Círio','não remunerada','3 de 4 vagas',1],19:['Operação Verão','remunerada','3 de 3 vagas'],31:['Réveillon','remunerada','5 de 6 vagas',1]};
+let OK=0;const sobN=d=>d===20&&!OK?1:2,qhP=d=>d===2&&!OK?'troca pendente: Lima com Moura':'';
+const util=d=>WD(d)>0&&WD(d)<6&&!(FER[d]&&FER[d][1]==='f');
+function dia(d){const e=(d-1)%5,L=[];
+ L.push(['ord',FURO[d]?`Equipe ${e+1} · 1 furo`:`Equipe ${e+1} · 9 de 9`,!!FURO[d],FURO[d]?`Falta ${FURO[d]}`:`Equipe ${e+1} completa: ABT-005, USB-021, guarita e rádio`]);
+ L.push(['qh',qhP(d)?'1 troca pendente':'diurno e noturno',!!qhP(d),qhP(d)||'Diurno 08:00–00:00 e noturno 00:00–08:00 divididos entre os 9']);
+ L.push(['sob',`${sobN(d)} de 2`,sobN(d)<2,sobN(d)<2?'Falta 1 militar de sobreaviso (equipe '+((e+2)%5+1)+')':'2 militares da equipe '+((e+2)%5+1)]);
+ if(EXT[d])L.push(['ext',EXT[d][2],!!EXT[d][3],`${EXT[d][0]} · ${EXT[d][1]} · ${EXT[d][2]}`]);
+ if(util(d)||(FER[d]&&FER[d][1]==='meio'))L.push(['adm',FER[d]?'até 11:00':'expediente',false,FER[d]?'Expediente até 11:00 ('+FER[d][0].toLowerCase()+')':'Expediente 08:00–14:00 · 6 militares']);
+ return L}
+const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?n+'.html':arq};
+const T5=k=>TIP.find(t=>t[0]===k);
+boot({titulo:'Escala geral',nav:1,
+ topo:()=>`<button class="btn" data-x="ir:05">${ic('escala','s')}Abrir a ordinária</button>`,
+ novo:()=>({on:{ord:1,qh:1,sob:1,ext:1,adm:1},pb:false}),
+ tela(){const D=Array.from({length:N},(_,i)=>i+1),P=D.map(d=>dia(d).filter(l=>l[2])),pd=D.filter((d,i)=>P[i].length),furos=Object.keys(FURO).length,ext=Object.keys(EXT).length,abertas=Object.values(EXT).filter(x=>x[3]).length;
+  const vis=d=>dia(d).filter(l=>E.on[l[0]]),ini=(WD(1)+6)%7;
+  const tit=`Dezembro tem problema em <em class="cr">${pl(pd.length,'dia','dias')}</em>; ${furos} são furos da ordinária, o resto está completo`;
+  return `${hero('Dezembro 2026 · 1º GBM · todas as escalas',tit,
+    chip(pl(furos,'furo')+' na ordinária','alerta','cr')+chip('1 dia com sobreaviso incompleto','alerta','am')+chip(`${pl(abertas,'vaga extraordinária aberta','vagas extraordinárias abertas')} de ${ext}`,'escala','br')+chip('1 troca de quarto pendente','relogio',''),
+    anel(N-pd.length,N,pd.length?'br':'ok',`${N-pd.length}/${N}`,'dias ok',110))}
+  ${cartao('Todas as escalas do mês',`<div class="tp5">${TIP.map(t=>bchip(`<i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${t[2]};margin-right:6px"></i>${t[1]}`,'tp:'+t[0],!!E.on[t[0]])).join('')}${bchip('Só problemas','pb',E.pb,'alerta')}</div>
+   <div class="g50" role="grid" aria-label="Dezembro de 2026, todas as escalas">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span class="wd">${x}</span>`).join('')}${'<span></span>'.repeat(ini)}
+   ${D.map(d=>{const L=vis(d).filter(l=>!E.pb||l[2]);return `<button class="d5 ${WD(d)%6===0?'we':''} ${FER[d]&&FER[d][1]==='f'?'fe':''} ${d===HOJE?'hj':''}" data-x="dia:${d}" aria-label="${dd(d)}/12: ${dia(d).map(l=>T5(l[0])[1]+' '+l[1]).join(', ')}"><span class="t1">${dd(d)}${FER[d]?`<small>${FER[d][0].replace('Ponto facultativo','Ponto fac.')}</small>`:''}</span>${L.map(l=>`<span class="ln5 ${l[2]?'pb':''}" style="--c:${T5(l[0])[2]}"><i></i><span>${l[1]}</span></span>`).join('')}</button>`}).join('')}</div>
+   <div class="ag5 mo">${D.filter(d=>d>=HOJE).map(d=>{const L=vis(d).filter(l=>!E.pb||l[2]);if(E.pb&&!L.length)return '';return `<button class="dl ${d===HOJE?'hj':''}" data-x="dia:${d}"><span class="dt"><small>${DS[WD(d)]}</small>${dd(d)}</span><span class="ls">${L.map(l=>`<span class="ln5 ${l[2]?'pb':''}" style="--c:${T5(l[0])[2]}"><i></i><span>${T5(l[0])[1]}: ${l[1]}</span></span>`).join('')}</span></button>`}).join('')}</div>
+   ${leg(TIP.map(t=>[t[2],t[1]]).concat([['var(--crit)','problema']]))}
+   ${dep('<b>Depois:</b> toque num dia para ver todas as escalas dele e abrir a que precisa de ajuste. Cada escala continua sendo feita na sua página.')}`,.06)}`},
+ x(k,p){if(k==='tp'){E.on[p]=E.on[p]?0:1;render();return}if(k==='pb'){E.pb=!E.pb;render();return}
+  if(k==='ir'){fecha();const t=TIP.find(t=>t[3]===p)||TIP[0];vaiT(t[3],t[4]);return}
+  if(k==='dia'){const d=+p,L=dia(d);abreGav(`${cab(`${DS[WD(d)]}, ${dd(d)}/12${FER[d]?' · '+FER[d][0].toLowerCase():''}`,L.some(l=>l[2])?`${pl(L.filter(l=>l[2]).length,'escala precisa','escalas precisam')} de ajuste`:'Todas as escalas completas')}
+   <div class="gx5">${L.map(l=>{const t=T5(l[0]);return `<div class="bl ${l[2]?'pb':''}" style="--c:${t[2]}"><i></i><span><b>${t[1]}</b><small>${l[3]}</small></span><button class="btn pq ${l[2]?'br':''}" data-x="ir:${t[3]}">${l[2]?'Resolver':'Abrir'}</button></div>`}).join('')}</div>
+   ${dep('<b>Depois:</b> cada botão abre a escala no dia certo; o que você muda lá aparece aqui na hora.')}`)}},
+ sims:[['sem problemas',()=>{for(const k in FURO)delete FURO[k];for(const k in EXT)EXT[k][3]=0;OK=1;anima()}]]});
+}
+</script>
+<link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

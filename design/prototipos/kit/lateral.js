@@ -41,10 +41,11 @@ const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.lista}</svg>
 /* Menu aprovado (ADR 0011/0018, ordem de Adrian em 12/12): [destino, nome, ícone, contador, mostrar fechada, telas da área] */
 const CAD='estrutura guarnicoes viaturas funcoes postos qualificacoes afastamentos calendario perfis'.split(' ');
 const ESC=[['',[['03','Início','painel',0,1,'03 18 44 45'],['46','Caixa de entrada','caixa',14,1,'46']]],
- ['Operação',[['05','Escala','escala',3,1,'05 06 07 40 39 26 36 08 28 49 41 16 42 20 21 19 10c'],['09','Quarto de hora','relogio',0,1,'09'],['12','Afastamentos','afast',0,1,'12']]],
- ['Gestão',[['10','Cadastros','arvore',0,1,'10 11 30 47c'],['24','Relatórios','grafico',0,1,'24 33 48 15']]],
- ['rodape',[['47#geral','Configurações','config',0,1,'47']]]];
-const MIL=[['',[['04','Início','painel',0,1,'04'],['23','Caixa de entrada','caixa',0,1,'23 30'],['04#escala','Minha escala','escala',0,1,'04e 35'],['32','Perfil','militares',0,1,'32']]]];
+ ['Escala',[['50','Geral','grade',0,1,'50'],['05','Ordinária','escala',3,1,'05 06 07 40 39 26 36 08 09 49 41 16 20 21 19 15 10c'],['28','Extraordinária','mais',0,1,'28'],['42','Emergência','alerta2',0,1,'42'],['12','Afastamentos','afast',0,1,'12']]],
+ ['Gestão',[['10','Cadastros','arvore',0,1,'10 11 47c 48'],['33','Relatórios','grafico',0,1,'24 33 51 52 30']]],
+ ['rodape',[['47#pedidos','Configurações','config',0,1,'47']]]];
+const MIL=[['',[['04','Início','painel',0,1,'04'],['23','Caixa de entrada','caixa',0,1,'23 30'],['04#escala','Minha escala','escala',0,1,'04e 35']]]];
+P.grade='<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>';
 P.caixa='<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>';
 P.afast='<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 11h6"/>';
 P.alerta2='<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>';
@@ -64,7 +65,7 @@ function monta(nav){nav.classList.add('lx','sem-anim');nav.classList.toggle('abe
  const logo=nav.querySelector('.logo');const lg=logo?logo.outerHTML:'';
  const it=(t,n,i,c,f,m)=>{const on=noAr([0,0,0,0,0,m]);return `<button type="button" class="lx-it ${f?'':'ext'} ${on?'on':''}" data-lx="${t}" data-n="${n}" aria-label="${n}"${on?' aria-current="page"':''}>${svg(i)}<span class="lx-n">${n}</span>${c?`<span class="lx-c">${c}</span>`:''}</button>`};
  nav.innerHTML=`<div class="lx-top">${lg}<span class="lx-marca">Escala<b>Me</b></span><button type="button" class="lx-tg" data-lxtg="1" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${svg('chev')}</button></div>
-  <label class="lx-busca">${svg('busca')}<input type="search" placeholder="Buscar tela" aria-label="Buscar tela" value="${filtro.replace(/"/g,'&quot;')}"><kbd>[</kbd></label>
+  <label class="lx-busca">${svg('busca')}<input type="search" placeholder="Buscar telas, militares e ações" aria-label="Buscar telas, militares e ações" value="${filtro.replace(/"/g,'&quot;')}"><kbd>Ctrl K</kbd></label>
   <div class="lx-lista">${GR.filter(([g])=>g!=='rodape').map(([g,L])=>`${g?`<span class="lx-g">${g}</span>`:''}${L.map(x=>it(...x)).join('')}`).join('')}<span class="lx-vazio">Nenhuma tela com esse nome.</span></div>
   <div class="lx-pe">${GR.filter(([g])=>g==='rodape').map(([g,L])=>L.map(x=>it(...x)).join('')).join('')}<div class="lx-eu"><span class="lx-av">${mil?'CO':'FE'}</span><span><b>${mil?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${mil?'militar · ciclo 1':'escalante · 1º GBM'}</small></span></div></div>`;
  /* o item ativo de "Configurações" no rodapé acende nas telas de configuração */

@@ -2,6 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
+.vw12{display:flex;justify-content:flex-start;margin:0 0 14px}
 /* VOICE work: tela 12, área Afastamentos (escalante): abas Afastamentos e, em #impedimentos, Impedimentos aprovados (ADR 0018: números ficam em Relatórios)
    IDEA cada afastamento é uma barra no mês; o que importa é o furo que ele abre e quem cobre
    PICTURE gantt do mês com os plantões que viram furo marcados, coberto ou não
@@ -52,7 +53,8 @@ function pos(d){return (Math.max(1,d)-1)/31*100}
 boot({titulo:'Afastamentos',nav:4,tab:3,
  novo:()=>({L:base(),sel:1,f:null,I:IMP0(),dia:HOJE}),
  topo:()=>IMP()?`<button class="btn" data-x="caixa">${ic('lista','s')}Pedidos em análise · 2</button>`:`<button class="btn br" data-x="novo">${ic('mais','s')}Lançar afastamento</button>`,
- tela(){if(IMP())return imped();const L=E.L,fs=L.flatMap(f=>furos(f).map(d=>[f,d])),sem=fs.filter(([f,d])=>!f.cob[d]&&d>=HOJE);
+ tela(){const vs=`<div class="vw12">${seg('vw12',[['afa','Afastamentos'],['imp','Impedimentos aprovados']],IMP()?'imp':'afa')}</div>`;return vs+T.tela0()},
+ tela0(){if(IMP())return imped();const L=E.L,fs=L.flatMap(f=>furos(f).map(d=>[f,d])),sem=fs.filter(([f,d])=>!f.cob[d]&&d>=HOJE);
   const g=`<div class="gtw"><div class="gt" role="img" aria-label="Afastamentos de dezembro e os plantões que viram furo"><span></span><div class="ln cab">${Array.from({length:31},(_,i)=>`<span>${(i+1)%5===1||i===30?dd(i+1):''}</span>`).join('')}</div>
    ${L.map((f,i)=>`<span class="nm">${av(f.m)}${sob(f.m)}</span><div class="ln"><button class="bar ${TIPOS[f.t][0]} ${E.sel===i?'on':''}" data-x="sel:${i}" style="left:${pos(f.a)}%;width:${(f.b-Math.max(1,f.a)+1)/31*100}%;--i:${i}" title="${f.t}">${f.b-Math.max(1,f.a)>=4?f.t:''}</button>${furos(f).map(d=>`<span class="fu ${f.cob[d]?'ok':'no'}" style="left:${(d-.5)/31*100}%" title="${dd(d)}/12 ${f.cob[d]?'coberto por '+sob(f.cob[d]):'sem cobertura'}"></span>`).join('')}${i===0?`<span class="hoje" style="left:${(HOJE-.5)/31*100}%"></span>`:''}</div>`).join('')}</div></div>
    ${leg([['var(--crit)','furo sem cobertura'],['var(--ok)','furo coberto'],['var(--brasa)','hoje']])}`;
@@ -71,7 +73,7 @@ boot({titulo:'Afastamentos',nav:4,tab:3,
     ${leg([['var(--ambar)','afastamento'],['var(--noite-t)','impedimento']])}
     <div class="dep">${ic('cadeado','s')}<span>Atestados e documentos ficam visíveis só para o escalante, o comandante e o próprio militar.</span></div>`,.14)}
    </div>`},
- x(k,p){const L=E.L;
+ x(k,p){if(k==='vw12'){location.hash=p==='imp'?'impedimentos':'';return}const L=E.L;
   if(k==='dia'){E.dia=+p;render();return}
   if(k==='caixa'){vaiT('46','46-pedidos.html');return}
   if(k==='icob'){const i=E.I[+p];muda(()=>{i.cob='Sd BM Dias'},`Convite enviado a Dias. Aceitou na hora: ${dd(i.pl)}/12 coberto.`);return}

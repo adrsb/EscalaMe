@@ -102,6 +102,12 @@ _Avoid_: Substituição, procuração
 
 ## Escala
 
+**Escala geral**:
+Todas as escalas e o quarto de hora do mês num calendário só, uma cor por tipo.
+
+**Operacional**:
+Parte da escala ordinária com as guarnições de 24h; o lugar onde a escala do mês é gerada, revisada e divulgada.
+
 **Escala**:
 Conjunto de plantões de uma unidade num mês.
 _Avoid_: Grade, calendário, agenda
@@ -238,6 +244,7 @@ _Avoid_: Folga compensatória
 
 **Escala ordinária**:
 Serviço regular que compõe a carga horária mensal.
+Reúne quatro partes: **Operacional** (as guarnições do dia a dia), **Quarto de hora**, **Sobreaviso** e **Administrativa**.
 _Avoid_: Escala normal
 
 **Escala extraordinária**:
@@ -328,6 +335,11 @@ _Avoid_: Requerimento, solicitação
 
 **Caixa de entrada**:
 Área do escalante com tudo que espera uma decisão dele (pedidos, vagas da extraordinária, respostas da prévia, opções fora do prazo), já checado pelo app.
+Tem duas abas: **Pendências** e **Histórico** (o que já foi decidido).
+_Avoid_: Decididos
+
+**Visão salva**:
+Filtro da Caixa de entrada guardado com nome pelo escalante (por exemplo, "Permutas desta semana").
 
 **Disputa**:
 Dois pedidos que não cabem juntos (mesmo dia, mesma função); o critério da unidade diz qual fica.

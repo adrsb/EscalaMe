@@ -23,7 +23,7 @@
 const MES=[['jul',97.8],['ago',98.2],['set',98.6],['out',98.8],['nov',99.1]];
 const EQ=[['Quartos noturnos',14,19,24],['Fins de semana',18,23,28],['Feriados',2,5,6],['Dobras',0,6,8]];
 const FUR=Array.from({length:31},(_,d)=>d+1>=5&&d+1<=20?(d%3===0?2:1):0);
-boot({titulo:'Análises',nav:0,tab:0,
+boot({titulo:'Relatório geral',nav:0,tab:0,
  topo:()=>`<button class="btn" data-a="soon:csv">${ic('down','s')}CSV / Parquet</button>`,
  novo:()=>({per:5}),
  tela(){const L=MES,mn=97.5,mx=99.5,X=i=>30+i*(400/(L.length-1)),Y=v=>150-(v-mn)/(mx-mn)*120;

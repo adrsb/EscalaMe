@@ -1,0 +1,64 @@
+<title>EscalaMe Relatório por militar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 51, Relatórios › Por militar (escalante e comandante)
+   IDEA cada militar numa linha: horas na faixa, extras, banco, afastamentos e permutas do período
+   PICTURE régua 144 · 156 · 160 por militar, ordenável; tocar abre a ficha
+   LAYOUT computador: tabela com régua; celular: cartões com a régua */
+.pm{display:flex;flex-direction:column;gap:6px}
+.pm .hd,.pm .rw{display:grid;grid-template-columns:minmax(170px,1.4fr) minmax(160px,1.6fr) 70px 80px 70px 70px 70px;gap:12px;align-items:center}
+.pm .hd{font:600 10.5px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.05em;padding:0 12px}
+.pm .hd button{all:unset;cursor:pointer}.pm .hd button.on{color:var(--brasa-t)}
+.pm .rw{padding:8px 12px;border-radius:14px;background:var(--cartao2);text-align:left;color:var(--tinta);border:1px solid transparent;cursor:pointer}
+.pm .rw:hover{border-color:var(--linha)}
+.pm .nm{display:flex;gap:10px;align-items:center;min-width:0}.pm .nm .av-m{width:30px;height:30px;font-size:10.5px;flex:none}
+.pm .nm b{display:block;font:600 13px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm .nm small{font:500 11.5px var(--t);color:var(--suave)}
+.pm .nu{font:600 13px var(--m);text-align:right}.pm .nu small{display:block;font:500 10.5px var(--t);color:var(--suave)}
+.pm .nu.am{color:var(--ambar-t)}.pm .nu.cr{color:var(--crit-t,var(--crit))}.pm .nu.ok{color:var(--ok-t,var(--ok))}
+.rg51{position:relative;height:10px;border-radius:5px;background:var(--cartao)}
+.rg51 .fx{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 25%,transparent);border-radius:5px}
+.rg51 .mt{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tinta);opacity:.5}
+.rg51 .pt{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:var(--c);border:2px solid var(--cartao2)}
+.an .rg51 .pt{animation:vai51 .7s cubic-bezier(.2,.8,.2,1) both}@keyframes vai51{from{left:0!important}}
+.f51{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.f51 .inp{max-width:240px}
+@media (max-width:760px){.pm .hd{display:none}.pm .rw{grid-template-columns:minmax(0,1fr) auto;gap:8px}.pm .rw .rg51{grid-column:1/-1;order:3}.pm .rw .nu.x{display:none}}
+@media (prefers-reduced-motion:reduce){.an .rg51 .pt{animation:none}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const NM=['Lima','Moura','Rangel','Barros','Xavier','Melo','Pires','Gomes','Teles','Teixeira','Cunha','Sales','Viana','Rocha','Almeida','Ramos','Dias','Honorato','Nunes','Vaz','Lopes','Freitas','Prado','Souza','Reis','Costa','Bento','Araújo','Castro','Fontes','Siqueira','Pinto','Moraes','Arruda','Correia','Duarte','Esteves','Farias','Guedes','Hora','Jardim','Leal','Macedo','Neves','Paiva','Quintas'];
+const PO=['Sd','Sd','Cb','Sd','3º Sgt','Cb','Sd','Sd','Sd'];
+const R=i=>{let x=Math.sin(i*99.7)*10000;return x-Math.floor(x)};
+const ML=NM.map((n,i)=>{const eq=i%5,af=n==='Lopes'?30:n==='Rocha'?3:n==='Prado'?5:n==='Reis'?2:0,pl=Math.max(0,(eq===0?7:6)-Math.round(af/5)+(['Melo','Lima','Freitas'].includes(n)?1:0)),h=pl*24+(R(i)>.8?12:0);
+ return {n:`${PO[i%9]} BM ${n}`,eq:eq+1,h,ex:R(i+3)>.6?Math.round(R(i+5)*4)*6:0,rem:R(i+7)>.5,bh:Math.round((R(i+9)-.45)*40),af,pm:R(i+11)>.75?1:0,ad:['Moura','Cunha'].includes(n)}});
+const MESES=[['nov','Novembro'],['dez','Dezembro']];
+const X=h=>Math.max(0,Math.min(100,(h-120)/(200-120)*100));
+const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?n+'.html':arq};
+boot({titulo:'Relatório por militar',nav:5,
+ topo:()=>`<button class="btn" data-a="soon:planilha">${ic('down','s')}Planilha</button>`,
+ novo:()=>({m:'dez',q:'',o:'h',f:'todos'}),
+ tela(){const L0=ML.map(m=>E.m==='nov'?{...m,h:Math.min(168,m.h+(m.af?72:0)),bh:m.bh-6}:m);
+  const fora=m=>m.h>160||(m.h<144&&!m.af),cls=m=>m.h>160?'am':m.h<144&&!m.af?'cr':'ok';
+  let L=L0.filter(m=>(!E.q||m.n.toLowerCase().includes(E.q.toLowerCase()))&&(E.f==='todos'||(E.f==='fora'&&fora(m))||(E.f==='af'&&m.af)||(E.f==='ad'&&m.ad)));
+  const o=E.o;L=[...L].sort((a,b)=>o==='n'?a.n.split(' BM ')[1].localeCompare(b.n.split(' BM ')[1]):(b[o]-a[o]));
+  const ac=L0.filter(m=>m.h>160).length,ab=L0.filter(m=>m.h<144&&!m.af).length,mes=MESES.find(x=>x[0]===E.m)[1];
+  const tit=`Em ${mes.toLowerCase()}, <em class="ok">${L0.length-ac-ab} de ${L0.length}</em> ficaram entre 144h e 160h; ${ac?`<em class="am">${ac} passaram de 160h</em>`:''}${ab?` e <em class="cr">${ab} ficaram abaixo de 144h</em>`:''}`;
+  const H=(k,t)=>`<button class="${E.o===k?'on':''}" data-x="o:${k}">${t}${E.o===k?' ↓':''}</button>`;
+  return `${hero(`${mes} 2026 · 1º GBM · ${L0.length} militares do operacional`,tit,
+    chip(`${ac} acima de 160h`,'cima','am')+chip(`${ab} abaixo de 144h`,'alerta',ab?'cr':'ok')+chip(`${L0.reduce((t,m)=>t+m.ex,0)}h extras`,'mais','')+chip(`${L0.filter(m=>m.af).length} com afastamento`,'afast',''),
+    anel(L0.length-ac-ab,L0.length,'ok',`${L0.length-ac-ab}/${L0.length}`,'na faixa',110))}
+  ${cartao('Cada militar no período',`<div class="f51">${seg('m',MESES,E.m)}<input class="inp" id="q51" type="search" placeholder="Buscar militar ou matrícula" aria-label="Buscar militar" value="${esc(E.q)}">${[['todos','Todos'],['fora','Fora da faixa'],['af','Com afastamento'],['ad','Condutores com adicional']].map(([k,t])=>bchip(t,'f:'+k,E.f===k)).join('')}</div>
+   <div class="pm"><div class="hd">${H('n','Militar')}<span>Horas · faixa 144–160 · meta 156</span>${H('h','Horas')}${H('ex','Extras')}${H('bh','Banco')}${H('af','Afast.')}${H('pm','Permutas')}</div>
+   ${L.map(m=>`<button class="rw" data-x="mil:${esc(m.n)}"><span class="nm">${av(m.n)}<span><b>${m.n}</b><small>Equipe ${m.eq}${m.ad?' · adicional até 180h':''}</small></span></span>
+    <span class="rg51" title="${m.h}h"><span class="fx" style="left:${X(144)}%;width:${X(160)-X(144)}%"></span><span class="mt" style="left:${X(156)}%"></span><span class="pt" style="left:${X(m.h)}%;--c:var(--${cls(m)==='ok'?'ok':cls(m)==='am'?'ambar':'crit'})"></span></span>
+    <span class="nu ${cls(m)}">${m.h}h</span><span class="nu x">${m.ex?m.ex+'h':'–'}<small>${m.ex?(m.rem?'remunerada':'não remun.'):''}</small></span><span class="nu x ${m.bh<0?'cr':''}">${m.bh>0?'+':''}${m.bh}h</span><span class="nu x">${m.af?m.af+' d':'–'}</span><span class="nu x">${m.pm||'–'}</span></button>`).join('')||'<span class="small">Ninguém com esse filtro.</span>'}</div>
+   ${leg([['var(--ok)','na faixa'],['var(--ambar)','acima de 160h (hora extra)'],['var(--crit)','abaixo de 144h sem afastamento']])}
+   ${dep('<b>Depois:</b> toque num militar para abrir a ficha com o mês dia a dia; a planilha sai com o nome trocado por código.')}`,.06)}`},
+ x(k,p){if(k==='m'){E.m=p;render()}if(k==='o'){E.o=p;render()}if(k==='f'){E.f=p;render()}if(k==='mil')vaiT('11','11-perfil-militar.html')},
+ depois(){const q=document.getElementById('q51');q&&(q.oninput=()=>{E.q=q.value;render();const r=document.getElementById('q51');r.focus();r.setSelectionRange(r.value.length,r.value.length)})}});
+}
+</script>
+<link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

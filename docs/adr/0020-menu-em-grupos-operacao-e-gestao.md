@@ -1,6 +1,6 @@
 # 0020 · Menu em grupos: Operação e Gestão; a área Efetivo deixa de existir
 
-Data: 2026-12-12 · Status: aceita (Adrian: "gostei da ideia de operações... a parte de cadastro ou CRUD do efetivo deve ficar em cadastro"; "a única coisa que não gostei é juntar cadastros com configurações. O demais, pode aplicar")
+Data: 2026-12-12 · Status: aceita; a parte de menu foi substituída pela ADR 0021 (18/12) (Adrian: "gostei da ideia de operações... a parte de cadastro ou CRUD do efetivo deve ficar em cadastro"; "a única coisa que não gostei é juntar cadastros com configurações. O demais, pode aplicar")
 
 ## Contexto
 O menu tinha 8 áreas em fila (Início, Caixa de entrada, Escala, Quarto de hora, Efetivo, Cadastros, Relatórios, Configurações). Adrian não via um padrão: Efetivo misturava cadastro de militares (CRUD), horas, afastamentos e banco de horas.

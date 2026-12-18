@@ -22,22 +22,26 @@
 const LIM=48;
 const V=[{t:'Operação Verão',d:'Sáb 19/12 · 08:00–20:00 · Orla',h:12,rem:1,n:3,ate:'15/12',C:[['Sd BM Pires',0],['Sd BM Teles',0],['Sd BM Lopes',12],['Sd BM Vaz',24],['Sd BM Reis',40],['Sd BM Costa',0,'plantão em 19/12'],['Cb BM Melo',12]]},
  {t:'Réveillon',d:'Qui 31/12 · 18:00–06:00',h:12,rem:1,n:6,ate:'20/12',C:[['Sd BM Nunes',0],['Sd BM Barros',12],['Sd BM Souza',0],['Sd BM Lima',24],['Sd BM Viana',12]]},
- {t:'Apoio à Defesa Civil',d:'Qui 10/12 · 08:00–14:00',h:6,rem:0,n:2,ate:'08/12',C:[['Sd BM Freitas',0],['Sd BM Ramos',6]]}];
+ {t:'Apoio à Defesa Civil',d:'Qui 10/12 · 08:00–14:00',h:6,rem:0,n:2,ate:'08/12',C:[['Sd BM Freitas',0],['Sd BM Ramos',6]]},
+ {t:'Prevenção no Círio',d:'Dom 13/12 · 06:00–14:00 · Centro',h:8,rem:0,n:4,ate:'11/12',C:[['Sd BM Gomes',0],['Sd BM Moura',8],['Cb BM Prado',0]]}];
+const TP=()=>{const h=location.hash.slice(1);return h==='nao-remunerada'?0:h==='remunerada'?1:null};
+const VI=()=>V.map((x,i)=>i).filter(i=>TP()===null||V[i].rem===TP());
+addEventListener('hashchange',()=>{if(window.E){E.sel=VI()[0];render()}});
 boot({titulo:'Escala extraordinária',nav:1,tab:1,
  topo:()=>`<button class="btn br" data-a="soon:vaga">${ic('mais','s')}Abrir vaga</button>`,
- novo:()=>({sel:0,conf:{}}),
- tela(){const v=V[E.sel],ok=c=>!c[2]&&c[1]+v.h<=LIM;
+ novo:()=>({sel:VI()[0],conf:{}}),
+ tela(){if(!VI().includes(E.sel))E.sel=VI()[0];const tp=TP(),v=V[E.sel],ok=c=>!c[2]&&c[1]+v.h<=LIM;
   const L=v.C.map(c=>[...c]).sort((a,b)=>(ok(b)-ok(a))||(a[1]-b[1]));const esc=L.filter(ok).slice(0,v.n),res=L.filter(ok).slice(v.n);
   const conf=E.conf[E.sel];
   const falta=v.n-esc.length;
   const tit=conf?`<em class="ok">${v.t} fechada</em>: ${esc.map(c=>sob(c[0])).join(', ')}`:falta>0?`${v.t}: <em class="cr">faltam ${pl(falta,'voluntário','voluntários')}</em> para ${pl(v.n,'vaga','vagas')}`:`${v.t}: ${pl(v.C.length,'inscrito','inscritos')} para ${v.n}; <em class="ok">entram os ${v.n} com menos horas extras</em>`;
-  const totx=212,remx=140;
-  return `${hero('Escala extraordinária · dezembro · limite de 48h por militar',tit,
-   chip(`${totx}h extras no mês`,'mais','')+chip(`${remx}h remuneradas`,'dinheiro','ok')+chip('não remunerada conta na faixa','check','')+chip(`${V.length} vagas abertas`,'escala','br'),
-   anel(remx,totx,'ok',`${Math.round(remx/totx*100)}%`,'remuneradas'))}
+  const totx=212,remx=140,nv=VI().length;
+  return `${hero(`Escala extraordinária ${tp===0?'não remunerada':tp===1?'remunerada':''} · dezembro · limite de 48h por militar`,tit,
+   (tp===0?chip(`${totx-remx}h não remuneradas no mês`,'mais','')+chip('conta na faixa de horas','check','')+chip('entra no banco de horas','relogio',''):chip(`${remx}h remuneradas no mês`,'dinheiro','ok')+chip('não conta na faixa','check','')+chip('vai para o relatório de pagamento','down',''))+chip(pl(nv,'vaga aberta','vagas abertas'),'escala','br'),
+   anel(tp===0?totx-remx:remx,totx,tp===0?'br':'ok',`${Math.round((tp===0?totx-remx:remx)/totx*100)}%`,'das horas extras'))}
   <div class="g2 dr">
-  ${cartao('Vagas abertas',`<div class="lst">${V.map((x,i)=>{const k=x.C.filter(c=>!c[2]&&c[1]+x.h<=LIM).length;return `<button class="vx ${E.sel===i?'on':''}" data-x="sel:${i}"><b>${x.t}</b><small>${x.d} · ${x.rem?'remunerada':'não remunerada'}</small><span class="bo">${Array.from({length:Math.max(x.n,x.C.length)},(_,j)=>`<em class="${j<Math.min(x.n,k)?'cc':j<x.n?'v':''}"></em>`).join('')}</span><small>${x.n} vagas · ${x.C.length} inscritos · até ${x.ate}${E.conf[i]?' · fechada':''}</small></button>`}).join('')}</div>
-   <div class="rowx"><button class="btn" data-a="soon:pag">${ic('down','s')}Relatório para pagamento</button></div>`,.06)}
+  ${cartao('Vagas abertas',`<div class="lst">${VI().map(i=>{const x=V[i],k=x.C.filter(c=>!c[2]&&c[1]+x.h<=LIM).length;return `<button class="vx ${E.sel===i?'on':''}" data-x="sel:${i}"><b>${x.t}</b><small>${x.d} · ${x.rem?'remunerada':'não remunerada'}</small><span class="bo">${Array.from({length:Math.max(x.n,x.C.length)},(_,j)=>`<em class="${j<Math.min(x.n,k)?'cc':j<x.n?'v':''}"></em>`).join('')}</span><small>${x.n} vagas · ${x.C.length} inscritos · até ${x.ate}${E.conf[i]?' · fechada':''}</small></button>`}).join('')}</div>
+   ${tp!==0?`<div class="rowx"><button class="btn" data-a="soon:pag">${ic('down','s')}Relatório para pagamento</button></div>`:''}`,.06)}
   ${cartao(`${v.t} · ${v.d}`,`<div class="chps">${chip('misto: pelos critérios · escalante confirma','check','')}${chip(`limite ${LIM}h`,'alerta','')}${chip('soma ordinária e extra nas regras','check','')}</div>
    <div class="lst">${L.map((c,i)=>{const e=esc.includes(c),r=res.includes(c);return `<div class="cx ${e?'esc':''} ${ok(c)?'':'no'}"><span class="pos">${i+1}</span>${av(c[0])}<span><b>${c[0]}</b><small>${c[2]||(c[1]+v.h>LIM?`passaria de ${LIM}h`:e?'escolhido':'reserva')}</small></span><span class="ln" title="${c[1]}h extras no mês"><i style="width:${c[1]/LIM*100}%"></i><s style="left:${(LIM-v.h)/LIM*100}%"></s></span><span style="font:500 11.5px var(--m)">${c[1]}h</span></div>`}).join('')}</div>
    ${leg([['var(--ambar)','horas extras no mês'],['var(--crit)',`acima daqui passa de ${LIM}h`]])}

@@ -26,14 +26,15 @@
 /* cascata: previsto, afastamentos, faltas e atrasos, escala extraordinária, sobreaviso acionado, cumprido */
 const CQ=[['Previsto',6552,'t'],['Afastamentos',-312,'m'],['Faltas e atrasos',-26,'m'],['Escala extraordinária',212,'p'],['Sobreaviso acionado',48,'p']];
 const HR=[164,152,148,156,132,160,144,150,158,146,152,170,148,150,140,156,152,144,148,160,138,150,152,146,154,148,150,156,142,148,152,160,146,150,148,154,144,150,152,156,148,150];
-boot({titulo:'Relatório mensal',nav:5,tab:3,
- novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0}}),
+boot({titulo:'Relatório periódico',nav:5,tab:3,
+ novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0},per:'mes'}),
  tela(){const cum=CQ.reduce((a,c)=>a+c[1],0),mx=6800,mn=6000;
   let acc=0;const bars=CQ.map(([n,v,c])=>{const a=c==='t'?0:acc;acc+=v;return [n,v,c,a,acc]});bars.push(['Cumprido',cum,'t',0,cum]);
   const y=v=>(v-mn)/(mx-mn)*100;
   const fora=HR.filter(h=>h<140||h>160);
   const tit=`Novembro fechou com <em class="ok">${n1(cum/6552*100)}% do previsto</em>; afastamentos levaram ${-CQ[1][1]}h e a escala extraordinária devolveu ${CQ[3][1]}h`;
-  return `${hero('Relatório de novembro · 1º GBM · gerado sozinho em 01/12 às 08:00',tit,
+  const PER={mes:'Relatório de novembro · 1º GBM · gerado sozinho em 01/12 às 08:00',tri:'Relatório de setembro a novembro · 1º GBM · trimestre fechado em 01/12',ano:'Relatório de 2026 até novembro · 1º GBM · fecha o ano em 01/01'};
+  return `<div style="display:flex;margin-bottom:14px">${seg('per',[['mes','Mês'],['tri','Trimestre'],['ano','Ano']],E.per)}</div>${hero(PER[E.per],tit,
    chip('99,1% de cobertura','check','ok')+chip(`${fora.length} fora da faixa`,'alerta',fora.length?'am':'ok')+chip(E.visto?'visto do comandante':'aguarda visto',E.visto?'check':'relogio',E.visto?'ok':'am')+chip('atestado aparece só como afastado','cadeado',''),
    anel(cum,6552,'ok',`${Math.round(cum/6552*100)}%`,'cumprido'))}
   ${cartao('Do previsto ao cumprido · horas da unidade',`<div class="cq" role="img" aria-label="Cascata do previsto ao cumprido">${bars.map(([n,v,c,a,b],i)=>{const lo=Math.min(a,b),hi=Math.max(a,b),bot=c==='t'?0:y(lo),top=y(hi);return `<div class="d"><i class="${c}" style="bottom:${c==='t'?0:bot}%;height:${c==='t'?top:Math.max(1.5,top-bot)}%;--i:${i}"></i><b style="bottom:calc(${top}% + 4px)">${c==='t'?v.toLocaleString('pt-BR'):(v>0?'+':'')+v}h</b><small>${n}</small></div>`}).join('')}</div>
@@ -49,7 +50,7 @@ boot({titulo:'Relatório mensal',nav:5,tab:3,
    ${dep(E.env?'<b>Depois:</b> enviado ao comando; se alguém corrigir novembro, sai uma retificação e o visto é pedido de novo.':'<b>Depois:</b> com o visto, você envia ao comando; PDF e planilha ficam no histórico do mês.')}
    <div class="rowx">${E.visto?'':`<button class="btn" data-x="visto">${ic('check','s')}Simular visto</button>`}<button class="btn br" data-x="env" ${!E.visto||E.env?'disabled':''}>${ic('envia','s')}${E.env?'Enviado':'Enviar ao comando'}</button><button class="btn" data-a="soon:pdf">${ic('down','s')}PDF</button><button class="btn" data-a="soon:csv">${ic('down','s')}CSV</button></div>`,.12)}
   </div>`},
- x(k,p){if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado.');if(k==='env')muda(()=>{E.env=true},'Relatório de novembro enviado ao comando.');if(k==='sec'){E.sec[p]=E.sec[p]?0:1;render()}},
+ x(k,p){if(k==='per'){E.per=p;render();return}if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado.');if(k==='env')muda(()=>{E.env=true},'Relatório de novembro enviado ao comando.');if(k==='sec'){E.sec[p]=E.sec[p]?0:1;render()}},
  sims:[]});
 }
 </script>

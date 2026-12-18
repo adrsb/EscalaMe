@@ -22,6 +22,7 @@
 .k5b .bar i.sh{background:linear-gradient(135deg,color-mix(in srgb,var(--brasa) 60%,transparent) 50%,color-mix(in srgb,var(--noite-t) 60%,transparent) 50%)}
 /* etapas */
 .k5e{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.k5e .st{background:none;border:0;padding:4px 6px;border-radius:12px;cursor:pointer;text-align:left}.k5e .st:hover{background:var(--cartao2)}.k5hh{margin-top:14px;padding-top:12px;border-top:1px solid var(--linha);width:100%}
 .k5e .st{display:flex;align-items:center;gap:8px;font:600 13px var(--t);color:var(--suave)}
 .k5e .st i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--linha);font:700 11px var(--m);font-style:normal}
 .k5e .st.ok{color:var(--tinta)}.k5e .st.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -180,14 +181,14 @@ function vDia(){const m=E.m,n=MES[m][1],d=Math.min(E.dia,n),g=G(),f=FER[m]&&FER[
  <div class="k5n">${ic('escala','i')}${DS[wd(m,d)]}, ${dd(d)}/${String(MES[m][3]+1).padStart(2,'0')} · Equipe ${(d-1)%5+1}${f?' · '+f[0]:''}${pas(m,d)?' · '+ic('cadeado','i')+' dia passado':''}</div>
  ${SET.filter(s=>E.st==='todos'||s===E.st).map(s=>`<div class="cgf" style="font:700 11px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.06em;margin-top:6px">${s}</div><div class="k5l">${VAG.map((x,v)=>[x,v]).filter(([x])=>x[0]===s&&(!E.fn||x[1]===E.fn)).map(([x,v])=>{const c=g[v][d-1],mk=c.mk?MK[c.mk[0]]:null;return c.n?`<button class="k5i" data-x="cel:${v}|${d}"><span class="eqd" style="background:${corN(c.n)}"></span><span><b>${sob(c.n)} <small>${posto(c.n)}</small></b><small>${x[1]}${c.mk?' · '+c.mk[1]:''}</small></span>${mk&&mk[0]?chip(mk[0]==='cr'?'vencida':'descanso','',mk[0]):ic('seta','s')}</button>`:`<button class="k5i fu" data-x="furo:${v}|${d}"><span class="eqd" style="background:var(--crit)"></span><span><b>${c.orig?sob(c.orig):'Vaga aberta'}</b><small>${x[1]} · ${c.af?c.af[1].toLowerCase():'sem ninguém'}</small></span>${chip('Cobrir','mais','cr')}</button>`}).join('')}</div>`).join('')}`}
 function etapas(){const et=E.et[E.m],S=[['Rascunho',''],['Prévia enviada','48h para confirmar'],['Divulgada','']];
- return `<div class="k5e" role="list" aria-label="Etapas da escala">${S.map(([t,s],i)=>`${i?`<span class="ln5 ${et>=i?'ok':''}"></span>`:''}<span class="st ${et>i||et===2?'ok':et===i?'at':''}" role="listitem"><i>${et>i||et===2?'✓':i+1}</i><span>${t}${s&&et===i?`<small>${s} · 18 de 45 confirmaram</small>`:''}</span></span>`).join('')}</div>`}
+ return `<div class="k5e" role="list" aria-label="Etapas da escala">${S.map(([t,s],i)=>`${i?`<span class="ln5 ${et>=i?'ok':''}"></span>`:''}<button class="st ${et>i||et===2?'ok':et===i?'at':''}" role="listitem" data-x="ir:${['06','36','41'][i]}" title="${['Abrir Gerar','Abrir Prévia e divulgação','Abrir o documento oficial'][i]}"><i>${et>i||et===2?'✓':i+1}</i><span>${t}${s&&et===i?`<small>${s} · 18 de 45 confirmaram</small>`:''}</span></button>`).join('')}</div>`}
 function faixa(){const m=E.m,n=MES[m][1];return `<div class="k5b"><span>Ciclo único · ${dd(1)} a ${n}/${String(MES[m][3]+1).padStart(2,'0')}</span><span class="bar" style="--n:${n}">${Array.from({length:n},(_,i)=>`<i class="${we(m,i+1)?'we':''}"></i>`).join('')}</span>
  ${m===1?`<span>Condutores com adicional · 4 ciclos</span><span class="bar" style="--n:${n}">${Array.from({length:n},(_,i)=>{const d=i+1;return `<i class="${[8,16,24].includes(d)?'sh':Math.floor((d-1)/8)%2?'c2':''}" title="${[8,16,24].includes(d)?'dia compartilhado por dois ciclos':''}"></i>`}).join('')}</span>`:''}</div>
  ${m===1?`<div class="k5n">${ic('info','i')}Moura e Cunha optaram pelo adicional (até 180h); os dias 08, 16 e 24 são compartilhados entre dois ciclos deles.</div>`:''}`}
-boot({titulo:'Escala',nav:1,tab:1,
+boot({titulo:'Escala ordinária',nav:1,tab:1,
  topo:()=>{const et=E.et[E.m],fu=E.G[E.m]?G().flat().filter(c=>!c.n).length:0;
   const pri=et===0?(fu?`<button class="btn br" data-x="prox">${ic('mais','s')}Cobrir ${pl(fu,'furo','furos')}</button>`:`<button class="btn br" data-x="previa">${ic('envia','s')}Enviar prévia</button>`):et===1?`<button class="btn br" data-x="divulga">${ic('envia','s')}Divulgar</button>`:'';
-  return `${pri}<span class="k5mm"><button class="btn" data-x="mais" aria-haspopup="true" aria-expanded="${!!E.mm}">${ic('menu','s')}Mais</button>${E.mm?`<span class="mn5" role="menu"><button role="menuitem" data-x="ir:40">${ic('repete','s')}Versões</button><button role="menuitem" data-x="ir:16">${ic('down','s')}Exportar documento</button><button role="menuitem" data-x="ir:26">${ic('raio','s')}Simular mudança</button></span>`:''}</span>`},
+  return `${pri}<span class="k5mm"><button class="btn" data-x="mais" aria-haspopup="true" aria-expanded="${!!E.mm}">${ic('menu','s')}Mais</button>${E.mm?`<span class="mn5" role="menu"><button role="menuitem" data-x="ir:06">${ic('raio','s')}Gerar de novo</button><button role="menuitem" data-x="ir:40">${ic('repete','s')}Versões</button><button role="menuitem" data-x="ir:15">${ic('relogio','s')}Alterações</button><button role="menuitem" data-x="ir:41">${ic('doc','s')}Documento oficial</button><button role="menuitem" data-x="ir:16">${ic('down','s')}Exportar</button><button role="menuitem" data-x="ir:26">${ic('raio','s')}Simular mudança</button></span>`:''}</span>`},
  novo:()=>({et:{0:2,1:0,2:-1},m:1,G:{0:monta(0),1:monta(1)},vw:MOB()?'dia':'mes',st:'todos',fn:'',pb:false,q:'',eu:null,dia:HOJE,mm:false}),
  tela(){const m=E.m,M=MES[m];
   const ctl=`<div class="k5r"><span class="k5m"><button class="bt" data-x="mes:-1" aria-label="Mês anterior" ${m===0?'disabled':''}>${ic('esq','s')}</button><b>${M[0]} ${M[2]}</b><button class="bt" data-x="mes:1" aria-label="Próximo mês" ${m===2?'disabled':''}>${ic('seta','s')}</button></span>
@@ -201,9 +202,8 @@ boot({titulo:'Escala',nav:1,tab:1,
   const tit=E.et[m]===2?`${M[0]} foi divulgado com <em class="ok">${tot} vagas cobertas</em>; os dias passados ficam travados`:fu.length?`${M[0]} cobre ${ok} de ${tot} vagas; <em class="cr">${pl(fu.length,'furo')}</em> em ${dias.map(dd).join(', ').replace(/, (\d+)$/,' e $1')}/12`:`<em class="ok">${M[0]} sem furos</em>: ${tot} vagas cobertas, pronto para a prévia`;
   const eu=E.eu,meus=eu?g.flatMap(r=>r.map((c,i)=>c.n===eu?i+1:0)).filter(Boolean).sort((a,b)=>a-b):[];
   return `${hero(`${M[0]} ${M[2]} · 1º GBM · 24x96 · 5 equipes${E.et[m]===0?' · geração nº 4':''}`,tit,
-    (fu.length?chip(pl(fu.length,'furo'),'alerta','cr'):'')+(al.length?chip(pl(al.length,'alerta'),'alerta','am'):'')+(m===1?chip(`${acima.length} acima de 160h`,'cima',acima.length?'am':'ok'):'')+chip(`${cs.filter(c=>c.af).length} plantões com afastamento`,'afast',''),
+    (fu.length?chip(pl(fu.length,'furo'),'alerta','cr'):'')+(al.length?chip(pl(al.length,'alerta'),'alerta','am'):'')+(m===1?chip(`${acima.length} acima de 160h`,'cima',acima.length?'am':'ok'):'')+chip(`${cs.filter(c=>c.af).length} plantões com afastamento`,'afast','')+`<div class="k5hh">${etapas()}</div>`,
     anel(ok,tot,fu.length?'br':'ok',`${Math.round(ok/tot*100)}%`,'cobertas',110))}
-  ${cartao('Etapas',etapas(),.04)}
   ${cartao('Escala do mês',`<div class="k5c">${ctl}${faixa()}
    ${E.vw==='mes'?vMes():E.vw==='vaga'?vVaga():E.vw==='mil'?vMil():vDia()}
    ${E.vw!=='mil'?`<div class="k5r">${leg(EQC.map((c,i)=>[c,`Equipe ${i+1}`]).concat([['var(--crit)','furo ou problema']]))}</div>`:''}
@@ -227,7 +227,7 @@ boot({titulo:'Escala',nav:1,tab:1,
   if(k==='vdia'){E.dia=+p;render();return}
   if(k==='eu'){E.eu=p||null;render();return}
   if(k==='mais'){E.mm=!E.mm;render();return}
-  if(k==='ir'){E.mm=false;vaiT(p,{40:'40-versoes.html',16:'16-exportar.html',26:'26-simulacao.html','06':'06-gerar.html','09':'09-quarto-de-hora.html','20':'20-passagem.html','11':'11-perfil-militar.html','19':'19-quem-pode-cobrir.html'}[p]);return}
+  if(k==='ir'){E.mm=false;vaiT(p,{40:'40-versoes.html',16:'16-exportar.html',26:'26-simulacao.html','06':'06-gerar.html','09':'09-quarto-de-hora.html','20':'20-passagem.html','11':'11-perfil-militar.html','19':'19-quem-pode-cobrir.html','15':'15-historico.html','36':'36-divulgacao.html','41':'41-documento.html'}[p]);return}
   if(k==='mil'){vaiT('11','11-perfil-militar.html');return}
   if(k==='prox'){const v=g.findIndex(r=>r.some(c=>!c.n)),d=g[v].findIndex(c=>!c.n)+1;T.x('furo',v+'|'+d);return}
   if(k==='previa'){muda(()=>{E.et[1]=1},'Prévia enviada aos 45 militares. Eles têm 48h para confirmar.');return}
@@ -235,6 +235,7 @@ boot({titulo:'Escala',nav:1,tab:1,
   if(k==='dia')return gDia(+p);
   if(k==='cel'){const [v,d]=p.split('|').map(Number);E.eu=g[v][d-1].n;render();return gCel(v,d)}
   if(k==='furo'){const [v,d]=p.split('|').map(Number);return gFuro(v,d)}
+  if(k==='acima'){const [vd,n]=p.split('>'),[v,d]=vd.split('|').map(Number),h=hrs(n)+24;abreGav(`${cab('Passa de 160h',`${sob(n)} ficaria com ${h}h`)}<div class="dep">${ic('alerta','s')}<span>São <b>${h-160}h acima do máximo</b> do mês: viram hora extra e aparecem em Relatórios › Horas e banco. Ninguém abaixo de 160h está livre neste dia.</span></div><div class="rowx"><button class="btn br" data-x="cobre:${p}">${ic('check','s')}Escalar mesmo assim</button><button class="btn" data-x="furo:${vd}">${ic('esq','s')}Voltar</button></div>${dep('<b>Depois:</b> se preferir, abra uma vaga de escala extraordinária para o dia.')}`);return}
   if(k==='cobre'){const [vd,n]=p.split('>'),[v,d]=vd.split('|').map(Number),c=g[v][d-1];fecha();muda(()=>{c.n=n;c.mk=c.orig?['co',`Cobre ${sob(c.orig)} · ${c.af[1].toLowerCase()}`]:['mt','Escalado pelo escalante'];E.eu=n},`${sob(n)} escalado como ${VAG[v][1].toLowerCase()} em ${dd(d)}/12.`);return}
   if(k==='troca'){const [vd,n]=p.split('>'),[v,d]=vd.split('|').map(Number),c=g[v][d-1],era=c.n;fecha();muda(()=>{c.n=n;c.mk=['mt',`Troca do escalante: era ${sob(era)}`];E.eu=n},`${sob(n)} no lugar de ${sob(era)} em ${dd(d)}/12.`);return}
   if(k==='tira'){const [v,d]=p.split('|').map(Number),c=g[v][d-1],era=c.n;fecha();muda(()=>{c.orig=era;c.af=['rm','retirado pelo escalante'];c.n=null;c.mk=null;E.eu=null},`${sob(era)} saiu do plantão de ${dd(d)}/12. A vaga virou furo.`);return}
@@ -261,10 +262,10 @@ function gCel(v,d){const c=G()[v][d-1],n=c.n,P=pas(E.m,d),h=hrs(n),L=candidatos(
  :`<span class="r">Trocar por · o app já checou descanso, afastamento e função</span><div class="lst">${L.map(x=>lr(av(x),x,`folga neste dia · ficaria com ${hrs(x)+24}h`,`<button class="btn pq" data-x="troca:${v}|${d}>${esc(x)}">Trocar</button>`)).join('')||'<span class="small">Ninguém livre com descanso suficiente.</span>'}</div>
  <div class="rowx"><button class="btn" data-x="tira:${v}|${d}">${ic('x','s')}Tirar do plantão</button><button class="btn" data-x="mil:${esc(n)}">${ic('pessoa','s')}Ver ficha</button></div>
  ${dep('<b>Depois:</b> toda troca tem Desfazer e fica no histórico; o militar é avisado quando a escala for enviada.')}`}`)}
-function gFuro(v,d){const c=G()[v][d-1],L0={'Sd BM Lopes':['Sd BM Freitas','Sd BM Melo'],'Sd BM Reis':['Sd BM Viana']}[c.orig]||[],L=[...new Set(L0.concat(candidatos(v,d)))].filter(x=>pode(x,d)[0]).slice(0,3);
+function gFuro(v,d){const c=G()[v][d-1],L0={'Sd BM Lopes':['Sd BM Freitas','Sd BM Melo'],'Sd BM Reis':['Sd BM Viana']}[c.orig]||[],L=[...new Set(L0.concat(candidatos(v,d)))].filter(x=>pode(x,d)[0]).sort((a,b)=>((hrs(a)+24>160)-(hrs(b)+24>160))||hrs(a)-hrs(b)).slice(0,3);
  abreGav(`${cab(`${VAG[v][0]} · ${dd(d)}/${String(MES[E.m][3]+1).padStart(2,'0')} · furo`,`Quem cobre ${VAG[v][1].toLowerCase()}`)}
  ${c.orig?`<div class="dep">${ic(AFI[c.af[0]]||'alerta','s')}<span><b>${c.orig}</b> · ${c.af[1].toLowerCase()}.</span></div>`:''}
- <div class="lst">${L.map((x,i)=>{const h=hrs(x)+24;return lr(av(x),x,`folga · ${FUNC(x).toLowerCase()} · ficaria com ${h}h${h>160?' (hora extra)':''}`,`<button class="btn pq ${i?'':'br'}" data-x="cobre:${v}|${d}>${esc(x)}">${ic('check','s')}Escalar</button>`)}).join('')||'<span class="small">Ninguém livre. Abra uma vaga de escala extraordinária.</span>'}</div>
+ <div class="lst">${L.map((x,i)=>{const h=hrs(x)+24;return lr(av(x),x,`folga · ${FUNC(x).toLowerCase()} · ficaria com ${h}h`+(h>160?` ${chip(`+${h-160}h acima de 160h`,'cima','am')}`:''),`<button class="btn pq ${i||h>160?'':'br'}" data-x="${h>160?'acima':'cobre'}:${v}|${d}>${esc(x)}">${ic('check','s')}Escalar</button>`)}).join('')||'<span class="small">Ninguém livre. Abra uma vaga de escala extraordinária.</span>'}</div>
  <div class="rowx"><button class="btn" data-x="ir:19">${ic('militares','s')}Ver todos que podem cobrir</button></div>
  ${dep('<b>Depois:</b> escalando, o furo fecha, as horas do militar são somadas e ele recebe o aviso junto com a prévia.')}`)}
 addEventListener('click',e=>{if(E&&E.mm&&!e.target.closest('.k5mm')){E.mm=false;render()}});

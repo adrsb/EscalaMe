@@ -1,0 +1,53 @@
+<title>EscalaMe Horas e banco</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 52, Relatórios › Horas e banco (escalante e comandante)
+   IDEA onde a unidade está na faixa de horas e quanto banco de horas existe, e o que vence
+   PICTURE colunas por faixa (abaixo, na faixa, acima, adicional) e barras de saldo do banco para cada militar, de -48h a +48h
+   LAYOUT computador: as duas leituras lado a lado; celular: uma embaixo da outra */
+.hs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:200px;padding-top:10px;margin-bottom:16px}
+.hs .cl{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;text-align:center}
+.hs .cl i{width:100%;max-width:64px;border-radius:10px 10px 4px 4px;background:var(--c)}
+.hs .cl b{font:700 16px var(--m)}.hs .cl small{font:500 11px var(--t);color:var(--suave);line-height:1.2}
+.an .hs .cl i{animation:sb52 .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}@keyframes sb52{from{transform:scaleY(0)}}
+.bk{display:flex;flex-direction:column;gap:5px}
+.bk .rw{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;background:none;border:0;padding:3px 4px;border-radius:8px;color:var(--tinta);text-align:left;cursor:pointer}
+.bk .rw:hover{background:var(--cartao2)}
+.bk .rw b{font:600 12.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk .tr5{position:relative;height:12px;border-radius:6px;background:var(--cartao2)}
+.bk .tr5::before{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--linha)}
+.bk .tr5 i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--c)}
+.bk .nu{font:600 12px var(--m);text-align:right}
+.an .bk .tr5 i{animation:sx52 .6s cubic-bezier(.2,.8,.2,1) both}@keyframes sx52{from{transform:scaleX(0)}}
+.vc{display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:reduce){.an .hs .cl i,.an .bk .tr5 i{animation:none}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+const B=[['Sd BM Melo',36,'15/01'],['Cb BM Prado',30,'22/01'],['Sd BM Freitas',24,'09/02'],['Sd BM Lima',24,''],['3º Sgt BM Sales',18,'28/01'],['Sd BM Gomes',12,''],['Sd BM Pires',12,''],['Sd BM Teles',6,''],['Cb BM Cunha',6,''],['Sd BM Viana',-6,''],['Sd BM Dias',-12,''],['Sd BM Costa',-18,''],['Sd BM Nunes',-24,'']];
+const FX=[['abaixo de 144h',3,'var(--crit)','sem afastamento'],['144–156h',17,'var(--ok)','na faixa, até a meta'],['156–160h',15,'var(--ok)','na faixa, acima da meta'],['acima de 160h',9,'var(--ambar)','viram hora extra'],['adicional até 180h',2,'#4f86e8','condutores que optaram']];
+const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?n+'.html':arq};
+boot({titulo:'Horas e banco',nav:5,
+ topo:()=>`<button class="btn" data-a="soon:planilha">${ic('down','s')}Planilha</button>`,
+ novo:()=>({prog:{}}),
+ tela(){const tot=FX.reduce((t,x)=>t+x[1],0),mx=Math.max(...FX.map(x=>x[1])),pos=B.filter(b=>b[1]>0).reduce((t,b)=>t+b[1],0),neg=-B.filter(b=>b[1]<0).reduce((t,b)=>t+b[1],0),V=B.filter(b=>b[2]&&!E.prog[b[0]]);
+  const tit=V.length?`<em class="am">${pl(V.length,'saldo vence','saldos vencem')} até fevereiro</em>; ${FX[1][1]+FX[2][1]} de ${tot} militares fecharam dezembro na faixa`:`<em class="ok">Nenhum saldo vencendo</em>; ${FX[1][1]+FX[2][1]} de ${tot} militares fecharam dezembro na faixa`;
+  return `${hero('Dezembro 2026 · 1º GBM · faixa 144–160h · banco ±48h por 3 meses',tit,
+    chip(`${pos}h a compensar`,'relogio','br')+chip(`${neg}h devidas`,'alerta','')+chip(`${FX[3][1]} acima de 160h`,'cima','am')+chip(`${FX[0][1]} abaixo de 144h`,'alerta','cr'),
+    anel(FX[1][1]+FX[2][1],tot,'ok',`${FX[1][1]+FX[2][1]}/${tot}`,'na faixa',110))}
+  <div class="g2">
+  ${cartao('Horas do mês',`<div class="hs" role="img" aria-label="Militares por faixa de horas em dezembro">${FX.map(x=>`<span class="cl" style="--c:${x[2]}"><b>${x[1]}</b><i style="height:${Math.max(6,x[1]/mx*120)}px"></i><small>${x[0]}<br>${x[3]}</small></span>`).join('')}</div>
+   ${dep('<b>Depois:</b> quem passa de 160h vai para o banco ou para o pagamento, conforme Configurações; quem fica abaixo de 144h sem afastamento compensa no mês seguinte.')}
+   <div class="rowx"><button class="btn" data-x="pm">${ic('militares','s')}Ver cada militar</button></div>`,.06)}
+  ${cartao('Saldos do banco de horas',`<div class="bk">${B.map(([n,h])=>`<button class="rw" data-x="bh:${esc(n)}" title="${n}: ${h>0?'+':''}${h}h"><b>${n.split(' BM ')[1]}</b><span class="tr5"><i style="--c:${h>0?'var(--brasa)':'var(--noite-t)'};${h>0?`left:50%;width:${h/48*50}%;transform-origin:left`:`right:50%;width:${-h/48*50}%;transform-origin:right`}"></i></span><span class="nu">${h>0?'+':''}${h}h</span></button>`).join('')}</div>
+   ${leg([['var(--brasa)','a compensar (crédito)'],['var(--noite-t)','devidas (débito)']])}`,.1)}
+  </div>
+  ${cartao('Vencem nos próximos 60 dias',`<div class="vc">${V.map(([n,h,d])=>lr(av(n),n,`+${h}h · vence em ${d}`,`<button class="btn pq br" data-x="prog:${esc(n)}">${ic('escala','s')}Programar folga</button>`)).join('')||`<span class="small">${ic('check','s')} Tudo programado.</span>`}</div>
+   ${dep('<b>Depois:</b> programando, a folga entra na próxima geração e o militar recebe o aviso; saldo vencido não se perde sem você ver antes.')}`,.14)}`},
+ x(k,p){if(k==='pm')vaiT('51','51-relatorio-por-militar.html');if(k==='bh')vaiT('30','30-banco-horas.html');if(k==='prog')muda(()=>{E.prog[p]=1},`Folga de ${sob(p)} programada para janeiro.`)}});
+}
+</script>
+<link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>
