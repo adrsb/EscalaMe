@@ -321,6 +321,10 @@ _Avoid_: Escala fechada
 Troca do plantão. O app registra quem assume a partir da escala.
 _Avoid_: Rendição, troca de turno
 
+**Dia de serviço**:
+O plantão de um dia na Escala ordinária: passagem, quarto de horas, sobreaviso, mensagem do plantão e fechamento do dia, numa página só.
+_Avoid_: Tela de passagem, livro do plantão
+
 **Cumprimento**:
 Registro de que o militar cumpriu o plantão (sim, não ou parcial). Gerado pela escala; só o escalante corrige.
 _Avoid_: Ponto, frequência, presença

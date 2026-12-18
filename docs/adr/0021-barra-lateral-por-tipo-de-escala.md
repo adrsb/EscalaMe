@@ -26,3 +26,19 @@ Regras:
 - Links antigos (#escala/…, #quarto, #relatorios/men…) levam ao lugar novo.
 - Tela nova 50 (Escala geral), 51 (Relatório por militar) e 52 (Horas e banco).
 - Na Caixa de entrada: filtros que se combinam com contador (tipo, prazo, situação), busca por nome ou matrícula, ordenação (prazo, mais antigos, militar, tipo) e visões salvas; no Histórico, período, decisão, quem decidiu e tipo.
+
+## Dia de serviço e filtros da Escala geral (18/12)
+Adrian aprovou ("recomendado") a revisão da aba **Operacional › Dia de serviço** (tela 20, que substitui a antiga Passagem):
+- Seletor de dia com setas e faixa da semana, abrindo em hoje, e "Ver no Calendário"; os mesmos dados do Calendário.
+- Linha do dia: Véspera (mensagem 20:00) › Passagem 08:00 › Diurno › Noturno › Fechamento.
+- Passagem: "Todos presentes" com um toque e depois só as exceções (atrasou com horário, faltou). O adjunto do oficial marca; o escalante corrige.
+- Falta vira furo na hora, com a gaveta "quem cobre" (até 160h primeiro). **A tela 19 (Quem pode cobrir) deixa de existir.**
+- Cartões do quarto de horas (diurno e noturno, troca pendente, prazo 10:00) e do sobreaviso (quem, acionamento, código da ocorrência).
+- **Mensagem do plantão vira gaveta** desta tela (prévia do WhatsApp, Copiar, Abrir no WhatsApp; lembrete às 20:00; envio manual). **A tela 21 deixa de existir.**
+- Fechar o dia mostra só as exceções; dia passado fica com cadeado, e corrigir pede motivo. Atraso só é registrado (desconto opcional em Configurações › Ordinária).
+
+Filtros da **Escala › Geral** (tela 50), com Adrian (18/12):
+- Botões por categoria, iguais ao menu, que são legenda e filtro juntos, com a contagem de dias do mês: Ordinária (Operacional, Quarto de horas, Sobreaviso, Administrativa), Extraordinária (Remunerada, Não remunerada), Emergência, Afastamentos. Tocar na categoria liga ou desliga todas as partes.
+- **Emergência é um tipo como os outros e pode ser escondida** (Adrian respondeu "não" a deixá-la sempre visível). Os dias com emergência ganham a cor dela e a ordinária aparece como suspensa.
+- **Afastamentos** é uma camada (quem está fora em cada dia), desligada por padrão.
+- Guarnição, função e "Destacar militar" (marca os dias de plantão, sobreaviso e extraordinária dele); "Só problemas"; o app lembra a última combinação e "Limpar" volta a tudo.

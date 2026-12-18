@@ -1,0 +1,179 @@
+<title>EscalaMe Dia de serviço</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+/* VOICE work: tela 20, Escala › Ordinária › Operacional › Dia de serviço (adjunto do oficial no celular; escalante corrige)
+   IDEA o plantão de um dia contado do começo ao fim: véspera, passagem, diurno, noturno, fechamento
+   PICTURE linha do dia com a etapa atual; guarnições com "todos presentes" e só as exceções; régua de chegadas; quarto de horas em duas faixas
+   LAYOUT celular primeiro, uma coluna; computador: passagem à esquerda, chegadas, quarto e sobreaviso à direita */
+.ds20{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ds20 .wk20{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ds20 .wk20 button{flex:1;min-width:46px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:12px;background:var(--cartao2);border:1.5px solid transparent;color:var(--suave);font:600 10.5px var(--t);text-transform:uppercase}
+.ds20 .wk20 button b{font:700 15px var(--m);color:var(--tinta)}
+.ds20 .wk20 button.on{border-color:var(--brasa);background:var(--brasa-s)}.ds20 .wk20 button.on b{color:var(--brasa-t)}
+.ds20 .wk20 button.hj b::after{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--brasa);margin:2px auto 0}
+.ds20 .wk20 button.fu{box-shadow:inset 0 -3px 0 var(--crit)}
+.ln20{display:flex;align-items:flex-start;width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--linha);overflow-x:auto;scrollbar-width:none}
+.ln20 .sp20{flex:1;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font:600 11.5px var(--t);color:var(--suave);position:relative}
+.ln20 .sp20::before{content:'';position:absolute;top:12px;left:-50%;width:100%;height:2px;background:var(--linha);z-index:0}.ln20 .sp20:first-child::before{display:none}
+.ln20 .sp20.ok::before,.ln20 .sp20.at::before{background:var(--ok)}
+.ln20 .sp20 i{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--linha);background:var(--cartao);font:700 11px var(--m);font-style:normal}
+.ln20 .sp20.ok{color:var(--tinta)}.ln20 .sp20.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.ln20 .sp20.at{color:var(--brasa-t)}.ln20 .sp20.at i{border-color:var(--brasa);color:var(--brasa-t);box-shadow:0 0 0 4px var(--brasa-s)}
+.ln20 .sp20 small{font:500 10.5px var(--m);color:var(--suave)}
+.ps{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;background:var(--cartao2)}
+.ps .av-m{width:34px;height:34px;font-size:11px}.ps b{font:600 13.5px var(--t);display:block}.ps small{font:500 11.5px var(--t);color:var(--suave)}
+.ps.fu{background:color-mix(in srgb,var(--crit) 10%,var(--cartao2));border:1px dashed color-mix(in srgb,var(--crit) 55%,transparent)}
+.ps .eq{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.st3{display:flex;gap:4px}.st3 button{min-height:38px;padding:0 12px;border-radius:11px;font:600 12px var(--t);background:var(--cartao);color:var(--suave);border:1.5px solid transparent}
+.st3 button.on.ok{background:var(--ok-s);color:var(--ok)}.st3 button.on.at{background:var(--ambar-s);color:var(--ambar-t)}.st3 button.on.fl{background:var(--crit-s);color:var(--crit)}
+.st3 button:disabled{opacity:.5}
+.gt2{font:600 11px var(--t);color:var(--suave);margin:10px 0 2px;text-transform:uppercase;letter-spacing:.05em}.gt2:first-child{margin-top:0}
+.tdp{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:var(--brasa-s);margin-bottom:10px}.tdp span{flex:1;font:500 13px var(--t)}.tdp b{font-weight:700}
+.rg8{position:relative;height:104px;border-radius:16px;background:var(--cartao2)}
+.rg8 .z{position:absolute;top:0;bottom:22px;left:0;width:50%;background:color-mix(in srgb,var(--ok) 10%,transparent);border-right:2px solid var(--brasa);border-radius:16px 0 0 0}
+.rg8 small{position:absolute;bottom:4px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%)}
+.rg8 .pt{position:absolute;width:24px;height:24px;margin-left:-12px;border-radius:50%;display:grid;place-items:center;font:700 9px var(--t);color:#fff;border:2px solid var(--cartao2);transition:left .6s}
+.rg8 .pt.at{box-shadow:0 0 0 2px var(--ambar)}
+.qf{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.qf .tl{display:flex;justify-content:space-between;font:600 11.5px var(--t);color:var(--suave)}
+.qf .br20{display:flex;height:30px;border-radius:9px;overflow:hidden;gap:2px}
+.qf .br20 span{flex:1;display:grid;place-items:center;font:700 9.5px var(--t);color:#fff;min-width:0}
+.qf .br20 span.pd{outline:2px dashed var(--ambar);outline-offset:-2px}
+.sx{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:var(--cartao2)}.sx>span:nth-child(2){flex:1;min-width:0}.sx b{font:600 13px var(--t);display:block}.sx small{font:500 12px var(--t);color:var(--suave)}
+.wa{background:#0b141a;border-radius:18px;padding:14px;margin-top:8px}
+.wa .bl{background:#005c4b;color:#e9edef;border-radius:12px 12px 4px 12px;padding:10px 12px;font:400 13px/1.45 var(--t);white-space:pre-wrap}
+.vb{height:8px;border-radius:4px;background:var(--cartao2);overflow:hidden;margin:6px 0}.vb i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.cl20{display:flex;flex-direction:column;gap:16px}
+.lk20{display:inline-flex;gap:6px;align-items:center;font:600 12.5px var(--t);color:var(--brasa-t);background:none;border:0;padding:6px 4px}
+@media (max-width:760px){.k20{display:flex;flex-direction:column;gap:16px}.k20 .cl20{display:contents}.o20{order:9}.tdp{flex-wrap:wrap}.tdp .btn{width:100%;justify-content:center}.ps{grid-template-columns:34px minmax(0,1fr)}.st3{grid-column:1/-1}.st3 button{flex:1}.ds20 .lk20{width:100%;justify-content:flex-start}}
+</style>
+<body>
+<script src="kit/kit.js"></script>
+<script>
+{
+/* mesmos dados do Calendário (tela 05): 9 vagas, 5 equipes em 24x96, afastamentos e coberturas de dezembro */
+const HOJE=1,AGORA='08:05';
+const VAG=[['ABT-005','Comandante da equipe'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
+const EQ=[['1º Sgt BM Lima','Cb BM Moura','3º Sgt BM Rangel','Sd BM Barros','Cb BM Xavier','Sd BM Melo','Sd BM Pires','Sd BM Gomes','Sd BM Teles'],
+ ['2º Sgt BM Teixeira','Cb BM Cunha','3º Sgt BM Sales','Sd BM Viana','Cb BM Rocha','Sd BM Almeida','Sd BM Bento','Sd BM Dias','Sd BM Honorato'],
+ ['1º Sgt BM Otero','Cb BM Paiva','3º Sgt BM Queiroz','Sd BM Nunes','Cb BM Silveira','Sd BM Lopes','Sd BM Campos','Sd BM Neves','Sd BM Leal'],
+ ['2º Sgt BM Duarte','Cb BM Tavares','3º Sgt BM Prado','Sd BM Abreu','Cb BM Uchoa','Sd BM Brito','Sd BM Ramos','Sd BM Zanin','Sd BM Ivo'],
+ ['1º Sgt BM Esteves','Cb BM Vale','3º Sgt BM Farias','Sd BM Reis','3º Sgt BM Souza','Sd BM Freitas','Sd BM Costa','Sd BM Jesus','Sd BM Alves']];
+const EQC=['#4f86e8','#2c9f86','#9a6fd6','#c99632','#3aa7c4'];
+const AF=[['Cb BM Rocha','atestado médico',1,3],['Sd BM Lopes','férias',1,30],['3º Sgt BM Prado','curso',7,11],['Sd BM Reis','licença',14,15]];
+const COBRE={'Cb BM Rocha-2':'3º Sgt BM Souza','Sd BM Lopes-3':'Sd BM Freitas','Sd BM Lopes-8':'Sd BM Melo','Sd BM Lopes-13':'Sd BM Freitas','3º Sgt BM Prado-9':'1º Sgt BM Lima'};
+const DS=['dom','seg','ter','qua','qui','sex','sáb'],DL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const wd=d=>d<1?1:(d+1)%7; /* 01/12/2026 é terça; 30/11 é segunda */
+const lbl=d=>d<1?'30/11':dd(d)+'/12';
+const eqd=d=>((d-1)%5+5)%5;
+const SOBR=d=>{const e=(eqd(d)+2)%5;return d===20?[EQ[e][5]]:[EQ[e][5],EQ[e][6]]};
+const ACION={0:['Sd BM Freitas','03:40','OC-11873','apoio ao ABT em incêndio em vegetação']};
+function dia(d){const e=eqd(d);return VAG.map((v,i)=>{const n=EQ[e][i],a=d>=1&&AF.find(x=>x[0]===n&&d>=x[2]&&d<=x[3]);if(!a)return {v:i,n};const c=COBRE[n+'-'+d];return {v:i,n:c||null,orig:n,af:a[1]}})}
+const plt=n=>{let k=0;for(let d=1;d<=31;d++)if(dia(d).some(c=>c.n===n))k++;return k};
+const hrs=n=>plt(n)*24+(E&&E.extra[n]||0);
+const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?n+'.html':arq};
+const mm=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const ATR=['08:10','08:15','08:20','08:25','08:30','08:45','09:00'];
+const fase=d=>d<HOJE?5:d>HOJE?0:E.P[d]&&E.P[d].ok?2:1;
+const novo=()=>({d:HOJE,P:{0:{ok:1,S:{},fech:1},1:{ok:0,S:{}}},extra:{},cob:{},msg:{},cor:{},fe:{}});
+function cand(v,d){const e=eqd(d),L=[];[2,3,1,4].forEach(o=>{const n=EQ[(e+o)%5][v];const viz=[d-1,d+1].some(x=>x>=1&&x<=31&&dia(x).some(c=>c.n===n));const af=AF.find(x=>x[0]===n&&d>=x[2]&&d<=x[3]);if(!viz&&!af)L.push(n)});return L.sort((a,b)=>((hrs(a)+24>160)-(hrs(b)+24>160))||hrs(a)-hrs(b)).slice(0,3)}
+function msgTxt(d,ab){const L=dia(d),e=eqd(d),Q=L.filter(c=>c.n);let t=`Plantão de ${DL[wd(d)]}, ${lbl(d)} · 08:00 → 08:00\nAdjunto do oficial: ${EQ[e][0]}\n`;
+ ['ABT-005','USB-021','Guarita','Rádio'].forEach(s=>{t+=`\n${s}\n`+L.filter(c=>VAG[c.v][0]===s).map(c=>`• ${c.n||'(vaga aberta)'} (${VAG[c.v][1].toLowerCase()})`).join('\n')+'\n'});
+ t+=`\nQuarto de horas: diurno 08:00–00:00 e noturno 00:00–08:00, cada um no app. Trocas até 10:00.\nSobreaviso: ${SOBR(d).join(', ')}`;
+ const mu=L.filter(c=>c.orig&&c.n);if(mu.length)t+=`\nMudança: ${mu.map(c=>`${c.n} no lugar de ${c.orig}, ${c.af}`).join('; ')}.`;
+ if(ab!=='1')t+=`\n\nVer a ${ab==='3'?'escala dos próximos 3 dias':'escala da semana'}: escalame.app/1gbm`;return t}
+boot({titulo:'Dia de serviço',nav:1,tab:1,
+ topo:()=>'',
+ novo,
+ tela(){const d=E.d,L=dia(d),P=E.P[d]||{ok:0,S:{}},S=P.S,f=fase(d),pas=d<HOJE,fut=d>HOJE,e=eqd(d);
+  const at=L.filter(c=>c.n&&S[c.n]&&S[c.n][0]==='at'),fl=L.filter(c=>c.n&&S[c.n]&&S[c.n][0]==='fl'),fu=L.filter(c=>!c.n&&!E.cob[d+'-'+c.v]);
+  const furosDia=x=>dia(x).some(c=>!c.n);
+  const sel=`<div class="ds20"><button class="bt" data-x="d:${d-1}" aria-label="Dia anterior" ${d<=0?'disabled':''}>${ic('esq','s')}</button><div class="wk20" role="tablist" aria-label="Dias">${[d-3,d-2,d-1,d,d+1,d+2,d+3].filter(x=>x>=0&&x<=31).map(x=>`<button class="${x===d?'on':''} ${x===HOJE?'hj':''} ${furosDia(x)?'fu':''}" data-x="d:${x}" role="tab" aria-selected="${x===d}" title="${lbl(x)}${furosDia(x)?' · tem furo':''}">${DS[wd(x)]}<b>${x<1?30:dd(x)}</b></button>`).join('')}</div><button class="bt" data-x="d:${d+1}" aria-label="Próximo dia" ${d>=31?'disabled':''}>${ic('seta','s')}</button><button class="lk20" data-x="cal">${ic('escala','s')}Ver no Calendário</button></div>`;
+  const STP=[['Véspera','mensagem 20:00'],['Passagem','08:00'],['Diurno','08:00–00:00'],['Noturno','00:00–08:00'],['Fechamento','08:00 · dia seguinte']];
+  const linha=`<div class="ln20" role="list" aria-label="Etapas do dia">${STP.map(([t,s],i)=>{const k=i<f?'ok':i===f?'at':'';return `<span class="sp20 ${k}" role="listitem"><i>${i<f?'✓':i+1}</i>${t}<small>${s}</small></span>`}).join('')}</div>`;
+  const nom=n=>n.split(' BM ')[1];
+  const tit=pas?`<em class="ok">${DL[wd(d)].charAt(0).toUpperCase()+DL[wd(d)].slice(1)}, ${lbl(d)}, foi fechado</em>: plantão completo e sobreaviso acionado uma vez`
+   :fut?(fu.length?`${DL[wd(d)].charAt(0).toUpperCase()+DL[wd(d)].slice(1)}, ${lbl(d)}, tem <em class="cr">${pl(fu.length,'vaga sem ninguém')}</em>; cubra antes da mensagem das 20:00`:`${DL[wd(d)].charAt(0).toUpperCase()+DL[wd(d)].slice(1)}, ${lbl(d)}, está completo${L.some(c=>c.orig)?`; ${L.filter(c=>c.orig).map(c=>nom(c.n)+' cobre '+nom(c.orig)).join(', ')}`:''}`)
+   :!P.ok?`Passagem das 08:00: <em class="am">falta marcar quem assumiu</em> entre os ${L.filter(c=>c.n).length} escalados`
+   :fl.length||fu.length?`Plantão de ${DL[wd(d)]} com <em class="cr">${pl(fl.length+fu.length,'vaga em aberto','vagas em aberto')}</em>; ${fl.length?nom(fl[0].n)+' faltou':''}`
+   :`<em class="ok">Plantão de ${DL[wd(d)]} completo</em>${at.length?`; ${nom(at[0].n)} chegou ${mm(S[at[0].n][1])-480} min depois`:', sem atrasos'}`;
+  const pres=L.filter(c=>c.n&&P.ok&&(!S[c.n]||S[c.n][0]!=='fl')).length;
+  const hero2=hero(`${DL[wd(d)]}, ${lbl(d)} · equipe ${e+1} · adjunto do oficial: ${EQ[e][0]}${pas?' · fechado':''}`,tit,
+   (P.ok||pas?chip(`${pres||9} presentes`,'check','ok')+chip(pl(at.length,'atraso'),'relogio',at.length?'am':'')+chip(pl(fl.length,'falta'),'x',fl.length?'cr':''):chip(`${L.filter(c=>c.n).length} escalados`,'militares',''))+(L.some(c=>c.orig)?chip(`${L.filter(c=>c.orig).length} afastado${L.filter(c=>c.orig).length>1?'s':''} coberto${L.filter(c=>c.orig).length>1?'s':''}`,'afast',''):'')+(pas?chip('dia travado','cadeado',''):'')+linha,
+   anel(pas?9:P.ok?pres:0,9,fl.length||fu.length?'cr':P.ok||pas?'ok':'am',`${pas?9:P.ok?pres:0}/9`,pas||P.ok?'assumiram':'marcados',110));
+  /* passagem */
+  let ps='';if(!pas&&!fut&&!P.ok)ps+=`<div class="tdp">${ic('check','s')}<span><b>Todos assumiram?</b> Um toque marca os ${L.filter(c=>c.n).length}; depois marque só quem fugiu da escala.</span><button class="btn br" data-x="todos">${ic('check','s')}Todos presentes</button></div>`;
+  ['ABT-005','USB-021','Guarita','Rádio'].forEach(s=>{ps+=`<span class="gt2">${s}</span>`;L.filter(c=>VAG[c.v][0]===s).forEach(c=>{const cb=E.cob[d+'-'+c.v],n=c.n||cb;
+   if(!n){ps+=`<div class="ps fu">${av('?')}<span><b>${VAG[c.v][1]} sem ninguém</b><small>${c.orig?`${c.orig} · ${c.af}`:'faltou'}</small></span><span class="st3"><button class="btn pq br" data-x="furo:${c.v}">${ic('militares','s')}Quem cobre</button></span></div>`;return}
+   const st=S[n]?S[n][0]:P.ok||pas?'ok':'';
+   const sub=`${VAG[c.v][1]}${c.orig?` · cobre ${nom(c.orig)} (${c.af})`:''}${cb?' · cobriu a falta':''}${st==='at'?' · chegou '+S[n][1]:''}${E.cor[d+n]?' · corrigido: '+E.cor[d+n]:''}`;
+   ps+=`<div class="ps">${av(n)}<span><b><i class="eq" style="background:${EQC[EQ.findIndex(q=>q.includes(n))]||'#6d6570'}"></i>${n}</b><small>${sub}</small></span><span class="st3">${fut?`<small style="color:var(--suave);font-size:11.5px">previsto</small>`:[['ok','Presente'],['at','Atrasou'],['fl','Faltou']].map(([k,t])=>`<button class="${k} ${st===k?'on':''}" data-x="${pas?'corr':'st'}:${n}|${k}" aria-pressed="${st===k}">${pas&&k===st?ic('cadeado','s')+' ':''}${t}</button>`).join('')}</span></div>`})});
+  const cpas=cartao(fut?'Quem está escalado':pas?'Quem assumiu · dia travado, corrigir pede motivo':'Passagem · marque só o que fugiu da escala',`${ps}
+   ${dep(pas?'<b>Depois:</b> a correção fica no histórico com o seu motivo e vira retificação do cumprimento.':fut?'<b>Depois:</b> no dia, o adjunto do oficial marca a passagem pelo celular; o escalante só corrige.':'<b>Depois:</b> uma falta vira furo na hora e o app mostra quem pode cobrir; o escalante é avisado.')}`,.06);
+  /* chegadas */
+  const lst=L.map(c=>c.n||E.cob[d+'-'+c.v]).filter(Boolean),ok2=lst.filter(n=>!S[n]||S[n][0]==='ok'),at2=lst.filter(n=>S[n]&&S[n][0]==='at');
+  const cheg=(P.ok||pas)&&!fut?cartao('Chegadas · 07:30 a 08:30',`<div class="rg8" role="img" aria-label="${ok2.length} chegaram antes das 08:00${at2.length?', '+at2.length+' depois':''}"><span class="z"></span>${[0,15,30,45,60].map(m=>`<small style="left:${m/60*100}%">${dd(7+Math.floor((30+m)/60))}:${dd((30+m)%60)}</small>`).join('')}
+   ${ok2.map((n,i)=>`<span class="pt" style="left:${6+(i%5)*9}%;top:${8+Math.floor(i/5)*28}px;background:${EQC[EQ.findIndex(q=>q.includes(n))]||'#6d6570'}" title="${n}: antes das 08:00">${ini(n)}</span>`).join('')}
+   ${at2.map((n,i)=>`<span class="pt at" style="left:${Math.min(96,(mm(S[n][1])-450)/60*100)}%;top:${20+i*26}px;background:${EQC[EQ.findIndex(q=>q.includes(n))]}" title="${n}: ${S[n][1]}">${ini(n)}</span>`).join('')}</div>
+   ${leg([['color-mix(in srgb,var(--ok) 35%,transparent)','antes das 08:00'],['var(--ambar)','depois da troca']])}`,.1):'';
+  /* quarto de horas */
+  const q=lst.slice(0,9),pdq=d===HOJE?['Sd BM Barros','Sd BM Pires']:null;
+  const faixa=(t,h,arr)=>`<div class="tl"><span>${t}</span><span>${h}</span></div><div class="br20">${arr.map(n=>`<span class="${pdq&&pdq.includes(n)?'pd':''}" style="background:${EQC[EQ.findIndex(x=>x.includes(n))]||'#6d6570'}" title="${n}">${ini(n)}</span>`).join('')}</div>`;
+  const quarto=cartao('Quarto de horas',`<div class="qf">${faixa('Diurno','08:00–00:00 · 1h47 cada',q)}${faixa('Noturno','00:00–08:00 · 53 min cada',[...q].reverse())}</div>
+   ${pdq&&!E.qok?`<div class="sx" style="margin-top:10px">${av(pdq[0])}<span><b>Barros quer trocar o diurno com Pires</b><small>troca entre militares do dia, até 10:00 · faltam 1h55</small></span><button class="btn pq" data-x="qok">${ic('check','s')}Ver troca</button></div>`:pdq?`<div class="sx" style="margin-top:10px">${ic('check','s')}<span><b>Troca feita</b><small>Barros e Pires trocaram o diurno</small></span></div>`:''}
+   <div class="rowx"><button class="lk20" data-x="qh">${ic('relogio','s')}Abrir o quarto de horas do dia</button></div>`,.14);
+  /* sobreaviso */
+  const sb=SOBR(d),ac=ACION[d]||E.ac&&E.ac[d];
+  const sobr=cartao('Sobreaviso',`<div class="lst">${sb.map(n=>`<div class="sx">${av(n)}<span><b>${n}</b><small>${ac&&ac[0]===n?`acionado às ${ac[1]} · ${ac[2]} · ${ac[3]}`:'em casa, responde em 30 min'}</small></span>${ac&&ac[0]===n?chip('acionado','alerta','am'):''}</div>`).join('')}${sb.length<2?`<div class="sx" style="border:1px dashed var(--crit)">${ic('alerta','s')}<span><b>Falta 1 militar de sobreaviso</b><small>o escalante foi avisado</small></span></div>`:''}</div>
+   ${!pas&&!fut&&!ac?`<div class="rowx"><button class="btn pq" data-x="acion">${ic('alerta','s')}Registrar acionamento</button></div>`:''}`,.18);
+  /* mensagem e fechamento */
+  const amanha=d+1,ms=E.msg[amanha];
+  const msg=d<=31&&amanha<=31&&!pas?cartao(`Mensagem do plantão de amanhã · ${lbl(amanha)}`,`<div class="sx">${ic('wa','s')}<span><b>${ms?'Enviada ao grupo da escala':'Pronta para enviar'}</b><small>${ms?'enviada às '+ms+' · 18 de 24 já viram a escala no app':'lembrete às 20:00 · '+(dia(amanha).some(c=>c.orig)?'com '+pl(dia(amanha).filter(c=>c.orig).length,'mudança','mudanças'):'sem mudanças')}</small></span><button class="btn pq ${ms?'':'br'}" data-x="msg">${ms?'Ver':'Ver e enviar'}</button></div>
+   ${dep('<b>Depois:</b> o envio é manual: o app abre o WhatsApp com o texto pronto e marca a hora em que você enviou.')}`,.22):'';
+  const ex=[...at.map(c=>[c.n,`atraso de ${mm(S[c.n][1])-480} min registrado; cumpre 24h (desconto desligado em Configurações)`]),...fl.map(c=>[c.n,'faltou: 0h; vira falta no relatório do mês'])];
+  const fech=!fut?cartao(pas?'Dia fechado':'Fechar o dia · 08:00 de '+lbl(d+1),`${pas?`<div class="sx">${ic('cadeado','s')}<span><b>Fechado em ${lbl(d+1)} às 08:12</b><small>cumprimento enviado para as horas de cada um</small></span></div>`:`<div class="lst">${ex.length?ex.map(([n,t])=>`<div class="sx">${av(n)}<span><b>${n}</b><small>${t}</small></span></div>`).join(''):`<div class="sx">${ic('check','s')}<span><b>Todos cumpriram as 24h previstas</b><small>só quem fugiu do previsto aparece aqui</small></span></div>`}</div>
+   ${dep('<b>Depois:</b> fechando, o cumprimento vai para as horas de cada um e o dia fica travado; corrigir depois pede motivo.')}
+   <div class="rowx"><button class="btn br" data-x="fecha" ${P.ok?'':'disabled'}>${ic('cadeado','s')}Fechar o dia</button></div>`}`,.26):'';
+  return `${sel}${hero2}<div class="g2 k20"><div class="cl20">${cpas}<div class="o20">${fech}</div></div><div class="cl20">${cheg}${quarto}${sobr}${msg}</div></div>`},
+ x(k,p){const d=E.d;
+  if(k==='d'){E.d=Math.max(0,Math.min(31,+p));render();scrollTo(0,0);return}
+  if(k==='cal'){vaiT('05','05-escala-ciclo.html');return}
+  if(k==='qh'){vaiT('09','09-quarto-de-hora.html');return}
+  if(k==='todos'){muda(()=>{E.P[d].ok=1},'Todos marcados como presentes. Marque só quem atrasou ou faltou.');return}
+  if(k==='st'){const [n,s]=p.split('|');if(!E.P[d].ok)E.P[d].ok=1;
+   if(s==='at'){abreGav(`${cab('Atraso',`A que horas ${n.split(' BM ')[1]} chegou?`)}<div class="chps">${ATR.map(t=>`<button class="btn pq" data-x="atr:${n}|${t}">${t}</button>`).join('')}</div>${dep('<b>Depois:</b> o atraso fica registrado no dia; o cumprimento segue 24h, a não ser que o desconto esteja ligado em Configurações › Ordinária.')}`);return}
+   if(s==='fl'){const v=dia(d).find(c=>c.n===n).v;muda(()=>{E.P[d].S[n]=['fl']},`${n.split(' BM ')[1]} marcado como falta. A vaga virou furo.`);gFuro(v,n);return}
+   muda(()=>{delete E.P[d].S[n]},null);return}
+  if(k==='atr'){const [n,t]=p.split('|');fecha();muda(()=>{E.P[d].S[n]=['at',t]},`Atraso de ${n.split(' BM ')[1]} registrado: chegou ${t}.`);return}
+  if(k==='furo'){gFuro(+p,null);return}
+  if(k==='cobre'){const [v,n]=p.split('|');fecha();muda(()=>{E.cob[d+'-'+v]=n;E.extra[n]=(E.extra[n]||0)+24},`${n.split(' BM ')[1]} chamado para cobrir. Ele recebe o aviso agora.`);return}
+  if(k==='acima'){const [v,n]=p.split('|'),h=hrs(n)+24;abreGav(`${cab('Passa de 160h',`${n.split(' BM ')[1]} ficaria com ${h}h`)}<div class="dep">${ic('alerta','s')}<span>São <b>${h-160}h acima do máximo</b> do mês: viram hora extra. Ninguém abaixo de 160h está livre hoje.</span></div><div class="rowx"><button class="btn br" data-x="cobre:${p}">${ic('check','s')}Chamar mesmo assim</button><button class="btn" data-x="furo:${v}">${ic('esq','s')}Voltar</button></div>`);return}
+  if(k==='corr'){const [n,s]=p.split('|');abreGav(`${cab('Corrigir dia fechado',`${n.split(' BM ')[1]} · ${lbl(d)}`)}<label class="motl"><span>Motivo da correção <small>obrigatório: o dia já foi fechado</small></span><textarea class="inp" id="mot20" rows="3" placeholder="Ex.: chegou às 08:20, registrado errado"></textarea></label><div class="rowx"><button class="btn br" data-x="corr2:${n}|${s}">${ic('check','s')}Registrar correção</button></div>${dep('<b>Depois:</b> a correção vira retificação do cumprimento e aparece em Alterações.')}`);return}
+  if(k==='corr2'){const [n,s]=p.split('|'),m=(document.getElementById('mot20')||{}).value||'';if(!m.trim()){toast('Escreva o motivo para corrigir um dia fechado.',false);return}fecha();muda(()=>{E.P[d].S[n]=s==='ok'?undefined:[s,'08:20'];if(s==='ok')delete E.P[d].S[n];E.cor[d+n]={ok:'presente',at:'atrasou',fl:'faltou'}[s]},`Correção registrada com o motivo. Virou retificação.`);return}
+  if(k==='qok'){abreGav(`${cab('Troca no quarto de horas','Barros ⇄ Pires · diurno')}<div class="sx">${av('Sd BM Barros')}<span><b>Barros fica com 13:21–15:08</b><small>era 10:00–11:47</small></span></div><div class="sx" style="margin-top:6px">${av('Sd BM Pires')}<span><b>Pires fica com 10:00–11:47</b><small>era 13:21–15:08</small></span></div><div class="rowx"><button class="btn br" data-x="qok2">${ic('check','s')}Confirmar troca</button></div>${dep('<b>Depois:</b> militares do dia trocam entre si até 10:00 sem autorização; a troca fica registrada em nome de quem fez.')}`);return}
+  if(k==='qok2'){fecha();muda(()=>{E.qok=1},'Troca do quarto de horas confirmada.');return}
+  if(k==='acion'){abreGav(`${cab('Acionamento do sobreaviso','Quem foi chamado?')}<div class="lst">${SOBR(d).map(n=>`<button class="btn" data-x="acion2:${n}">${av(n)} ${n}</button>`).join('')}</div><label class="motl"><span>Código da ocorrência <small>do sistema de ocorrências</small></span><input class="inp" id="oc20" placeholder="OC-00000"></label>${dep('<b>Depois:</b> as horas acionadas contam inteiras; o resto do sobreaviso conta pela fração de Configurações.')}`);return}
+  if(k==='acion2'){const oc=(document.getElementById('oc20')||{}).value||'OC sem código';fecha();muda(()=>{E.ac=E.ac||{};E.ac[d]=[p,'09:30',oc,'acionamento registrado agora']},`${p.split(' BM ')[1]} acionado. As horas passam a contar inteiras.`);return}
+  if(k==='msg'){gMsg(d+1,'1');return}
+  if(k==='ab'){gMsg(d+1,p);return}
+  if(k==='env'){fecha();muda(()=>{E.msg[d+1]='18:32'},'WhatsApp aberto com o texto pronto. Envio marcado às 18:32.');return}
+  if(k==='copia'){toast('Texto copiado.',false);return}
+  if(k==='fecha'){muda(()=>{E.P[d].fech=1;E.d=d},'Dia fechado. O cumprimento foi para as horas de cada um.');return}},
+ sims:[['passagem marcada',()=>{E.P[1]={ok:1,S:{'Sd BM Barros':['at','08:25']}};anima()}],['amanhã',()=>{E.d=2;anima()}],['dia fechado',()=>{E.d=0;anima()}]]});
+function gFuro(v,quem){const d=E.d,L=cand(v,d);
+ abreGav(`${cab(`${VAG[v][0]} · ${lbl(d)}${quem?' · falta':''}`,`Quem cobre ${VAG[v][1].toLowerCase()}`)}
+ ${quem?`<div class="dep">${ic('x','s')}<span><b>${quem}</b> faltou. A vaga ficou aberta.</span></div>`:''}
+ <div class="lst">${L.map((x,i)=>{const h=hrs(x)+24;return lr(av(x),x,`de folga · ${VAG[v][1].toLowerCase()} · ficaria com ${h}h`+(h>160?` ${chip(`+${h-160}h acima de 160h`,'cima','am')}`:''),`<button class="btn pq ${i||h>160?'':'br'}" data-x="${h>160?'acima':'cobre'}:${v}|${x}">${ic('check','s')}Chamar</button>`)}).join('')||'<span class="small">Ninguém livre. Abra uma vaga de escala extraordinária.</span>'}</div>
+ ${dep('<b>Depois:</b> chamando, o militar recebe o aviso, o furo fecha e as horas dele são somadas; a mudança aparece no Calendário.')}`)}
+function gMsg(d,ab){const t=msgTxt(d,ab),ms=E.msg[d];
+ abreGav(`${cab(`Mensagem do plantão · ${lbl(d)}`,ms?'Enviada ao grupo':'Pronta para enviar')}
+ ${seg('ab',[['1','Próximo plantão'],['3','3 dias'],['7','Semana']],ab)}
+ <div class="wa"><div class="bl">${esc(t)}</div></div>
+ <small style="color:var(--suave);font-size:12px">${t.length} caracteres</small>
+ <span class="r" style="margin-top:10px;display:block">Quem já viu a escala no app</span><div class="vb"><i style="width:75%"></i></div><small style="color:var(--suave);font-size:12px">18 de 24 · Cunha assume e ainda não viu</small>
+ <div class="rowx"><button class="btn" data-x="copia">${ic('doc','s')}Copiar texto</button><button class="btn br" data-x="env">${ic('wa','s')}Abrir no WhatsApp</button></div>
+ ${dep('<b>Depois:</b> o WhatsApp abre com o texto; você escolhe o grupo e envia. Quem ainda não viu no app recebe o lembrete de novo às 20:00.')}`)}
+}
+</script>
+<link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

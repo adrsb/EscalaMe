@@ -227,7 +227,7 @@ boot({titulo:'Escala ordinária',nav:1,tab:1,
   if(k==='vdia'){E.dia=+p;render();return}
   if(k==='eu'){E.eu=p||null;render();return}
   if(k==='mais'){E.mm=!E.mm;render();return}
-  if(k==='ir'){E.mm=false;vaiT(p,{40:'40-versoes.html',16:'16-exportar.html',26:'26-simulacao.html','06':'06-gerar.html','09':'09-quarto-de-hora.html','20':'20-passagem.html','11':'11-perfil-militar.html','19':'19-quem-pode-cobrir.html','15':'15-historico.html','36':'36-divulgacao.html','41':'41-documento.html'}[p]);return}
+  if(k==='ir'){E.mm=false;vaiT(p,{40:'40-versoes.html',16:'16-exportar.html',26:'26-simulacao.html','06':'06-gerar.html','09':'09-quarto-de-hora.html','20':'20-dia-de-servico.html','11':'11-perfil-militar.html','15':'15-historico.html','36':'36-divulgacao.html','41':'41-documento.html'}[p]);return}
   if(k==='mil'){vaiT('11','11-perfil-militar.html');return}
   if(k==='prox'){const v=g.findIndex(r=>r.some(c=>!c.n)),d=g[v].findIndex(c=>!c.n)+1;T.x('furo',v+'|'+d);return}
   if(k==='previa'){muda(()=>{E.et[1]=1},'Prévia enviada aos 45 militares. Eles têm 48h para confirmar.');return}
@@ -266,7 +266,6 @@ function gFuro(v,d){const c=G()[v][d-1],L0={'Sd BM Lopes':['Sd BM Freitas','Sd B
  abreGav(`${cab(`${VAG[v][0]} · ${dd(d)}/${String(MES[E.m][3]+1).padStart(2,'0')} · furo`,`Quem cobre ${VAG[v][1].toLowerCase()}`)}
  ${c.orig?`<div class="dep">${ic(AFI[c.af[0]]||'alerta','s')}<span><b>${c.orig}</b> · ${c.af[1].toLowerCase()}.</span></div>`:''}
  <div class="lst">${L.map((x,i)=>{const h=hrs(x)+24;return lr(av(x),x,`folga · ${FUNC(x).toLowerCase()} · ficaria com ${h}h`+(h>160?` ${chip(`+${h-160}h acima de 160h`,'cima','am')}`:''),`<button class="btn pq ${i||h>160?'':'br'}" data-x="${h>160?'acima':'cobre'}:${v}|${d}>${esc(x)}">${ic('check','s')}Escalar</button>`)}).join('')||'<span class="small">Ninguém livre. Abra uma vaga de escala extraordinária.</span>'}</div>
- <div class="rowx"><button class="btn" data-x="ir:19">${ic('militares','s')}Ver todos que podem cobrir</button></div>
  ${dep('<b>Depois:</b> escalando, o furo fecha, as horas do militar são somadas e ele recebe o aviso junto com a prévia.')}`)}
 addEventListener('click',e=>{if(E&&E.mm&&!e.target.closest('.k5mm')){E.mm=false;render()}});
 }
