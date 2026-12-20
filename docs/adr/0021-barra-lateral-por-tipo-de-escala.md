@@ -65,3 +65,4 @@ Calendário (propostas aprovadas):
 - **Visão Semana**: uma linha por escala e sete colunas, com nomes e detalhes de cada dia.
 - O mapa de calor fica só na visão Ano.
 - Dias passados esmaecidos com cadeado; feriado vira uma marca no canto (o nome aparece ao apontar e no dia aberto).
+- No celular, a Escala geral abre na visão Semana; o card "Etapa da escala" leva a Gerar quando o mês está em rascunho (Adrian, 20/12, "recomendado").

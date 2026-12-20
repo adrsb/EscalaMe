@@ -6,6 +6,7 @@
    IDEA todas as escalas num lugar: onde há problema, em qual escala e em qual ciclo
    PICTURE painel de cards no topo (cobertura, furos, extraordinária, horas, pendências); calendário com navegação por mês, ano e período; faixa dos ciclos
    FILTROS (Adrian 20/12): Ordinária e Extraordinária em listas suspensas lado a lado; Emergência e Afastamentos como caixa de marcar; guarnição, função, destacar militar; Só problemas; lembra a última combinação; Limpar
+   CELULAR (Adrian 20/12): abre na visão Semana (lista dos 7 dias); o card Etapa da escala leva a Gerar quando o mês está em rascunho
    DIA: gaveta com uma seção por escala que expande ali mesmo, botão Ampliar e Abrir em cada seção */
 /* painel */
 .kp5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
@@ -307,7 +308,7 @@ function gav(s){const[y,m,d]=s.split('-').map(Number),M=m-1,L=dia(y,M,d),e=eqDe(
   ${dep('<b>Depois:</b> toque numa escala para ver os detalhes aqui; Abrir leva à página dela no dia certo para você tratar.')}`}
 boot({titulo:'Escala geral',nav:1,
  topo:()=>`<button class="btn" data-x="ir:05">${ic('escala','s')}Abrir a ordinária</button>`,
- novo:()=>{const l=lido(),b=JSON.parse(JSON.stringify(PAD));const r=l?Object.assign(b,l,{on:Object.assign(b.on,l.on||{})}):b;return Object.assign(r,{vw:'mes',dn:(()=>{try{return localStorage.getItem('d50')||'c'}catch(e){return 'c'}})(),sw:segDe(HY,HM,HD),y:HY,m:HM,de:'2026-12-01',ate:'2027-01-15',dd:null,tudo:false,lg:false,gd:null})},
+ novo:()=>{const l=lido(),b=JSON.parse(JSON.stringify(PAD));const r=l?Object.assign(b,l,{on:Object.assign(b.on,l.on||{})}):b;return Object.assign(r,{vw:matchMedia('(max-width:760px)').matches?'sem':'mes',dn:(()=>{try{return localStorage.getItem('d50')||'c'}catch(e){return 'c'}})(),sw:segDe(HY,HM,HD),y:HY,m:HM,de:'2026-12-01',ate:'2027-01-15',dd:null,tudo:false,lg:false,gd:null})},
  tela(){const D=dias();
   return `${painel(D)}
   ${cartao('Todas as escalas',`${nav(D)}${filtros(D)}${ciclos()}${E.vw==='sem'?semana(D):E.vw==='ano'?ano():E.vw==='per'?`<div class="ag5 pr">${lista(D)}</div>`:mes()}
