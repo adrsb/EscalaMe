@@ -42,3 +42,11 @@ Filtros da **Escala › Geral** (tela 50), com Adrian (18/12):
 - **Emergência é um tipo como os outros e pode ser escondida** (Adrian respondeu "não" a deixá-la sempre visível). Os dias com emergência ganham a cor dela e a ordinária aparece como suspensa.
 - **Afastamentos** é uma camada (quem está fora em cada dia), desligada por padrão.
 - Guarnição, função e "Destacar militar" (marca os dias de plantão, sobreaviso e extraordinária dele); "Só problemas"; o app lembra a última combinação e "Limpar" volta a tudo.
+
+## Escala geral como painel (20/12)
+Adrian pediu menos texto e mais painel na Escala › Geral:
+- O topo vira **cinco cards com gráfico**: cobertura (anel com % de dias sem ajuste), furos na ordinária (número e barras por dia; tocar liga "Só problemas"), extraordinária (vagas preenchidas em barra), horas dos militares (abaixo de 144h, na faixa, acima de 160h em barra empilhada) e pendências que mexem na escala (atalho para a Caixa).
+- Filtros: **Ordinária e Extraordinária em listas suspensas lado a lado** (caixas de marcar com contagem, Todas e Nenhuma); **Emergência e Afastamentos como caixas de marcar** ao lado; depois guarnição, função, destacar militar, Só problemas e Limpar.
+- **Navegação** por mês (setas, mês e ano), **Ano** (12 mini-calendários coloridos pela situação; tocar abre o mês) e **Período** (de–até, em lista agrupada por ciclo), com o botão Hoje. Meses passados aparecem fechados; o próximo, em rascunho; os seguintes, "ainda não gerada" (só feriados e afastamentos).
+- **Destaque por ciclo**: faixa dos ciclos do mês acima do calendário (e a dos condutores com adicional), barra colorida no alto de cada dia e fundo levemente tingido pela cor do ciclo; dia compartilhado leva as duas cores.
+- **Gaveta do dia**: uma seção por escala (Operacional por guarnição e vaga, Quarto de horas diurno e noturno, Sobreaviso, Administrativa, Extraordinária com inscritos e vagas abertas, Emergência, Afastamentos), recolhida com uma linha de resumo e aberta quando há problema; "Expandir tudo", **"Ampliar"** (gaveta larga em duas colunas) e **Abrir/Resolver** em cada seção, que leva à página da escala.
