@@ -66,3 +66,11 @@ Calendário (propostas aprovadas):
 - O mapa de calor fica só na visão Ano.
 - Dias passados esmaecidos com cadeado; feriado vira uma marca no canto (o nome aparece ao apontar e no dia aberto).
 - No celular, a Escala geral abre na visão Semana; o card "Etapa da escala" leva a Gerar quando o mês está em rascunho (Adrian, 20/12, "recomendado").
+
+## Card do calendário mais limpo (20/12, Adrian)
+- Compacto/Detalhado fica no canto superior direito do card, separado da navegação por tempo.
+- Sai a linha de informação abaixo da navegação; a informação vai para um card próprio abaixo do calendário, **Próximos ajustes** (título que conclui, etapa da escala e a lista dos próximos problemas com Resolver).
+- Filtros de **guarnição e função só dentro do dia aberto** (filtram as vagas da Operacional); na página ficam Ordinária, Extraordinária, Afastamentos, Destacar militar e Só problemas.
+- Legenda com a cor de cada tipo: Operacional, Quarto de horas, Sobreaviso, Administrativa, Extraordinária remunerada, Extraordinária não remunerada, Emergência, Afastamentos e Problemas (mais Hoje e Feriado).
+- A cor do ciclo é só a faixa no topo de cada dia (sem fundo tingido).
+- No Detalhado, o dia mostra só o nome de cada escala, em vermelho quando há problema; os detalhes ficam no dia aberto. No Compacto, só as barrinhas.
