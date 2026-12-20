@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
 <style>
-/* tela 42, Baixa do ciclo (ADR 0007, aprovada 10/12): aba "Emergência" da área Escala.
+/* tela 42, Baixa do ciclo (ADR 0007, aprovada 10/12): parte "Emergência" da Escala extraordinária (Adrian, 20/12).
    IDEA em emergência o ciclo é suspenso (nunca apagado), uma escala pronta entra no lugar e o app acompanha quem se apresentou
    PICTURE trilha de 4 etapas; faixa do ciclo com dias suspensos; modelos como barras de 24h; mural de convocados por estado
    LAYOUT computador: etapa atual larga + painel lateral; celular: uma coluna */
@@ -59,7 +59,7 @@ boot({titulo:'Baixa do ciclo',nav:1,tab:1,eyebrow:'Quarta, 10 de dezembro · 1º
   const fig=f===2?anel(ap,conv,ap>=conv*0.8?'ok':'',`${ap}/${conv}`,'apresentados'):f===3?anel(1,1,'ok','✓','retomado'):anel(f,3,'',`${f}/3`,'etapas');
   const chips=f===0?chip('ciclo 1 · 01 a 15/12','escala','')+chip('regras: bloqueiam','cadeado','')
    :chip(MOT.find(m=>m[0]===E.mot)[1],'alerta','cr')+chip(E.dec?'decreto '+E.dec:'sem decreto','doc','')+(f<3?chip('plantões suspensos, não apagados','pausa','am'):'')+(f===3?chip('regras voltaram a bloquear','cadeado','ok'):chip('descanso e dobra viram alerta','info','am'));
-  return `${hero('Escala · emergência · 1º GBM',titulo,chips,fig)}
+  return `${hero('Escala extraordinária · emergência · 1º GBM',titulo,chips,fig)}
   ${cartao('',`<div class="tri">${ETAPAS.map((e,i)=>`<div class="${i<f||f===3?'ok':i===f?'on':''}"><span class="n">${i<f||f===3?ic('check','s'):i+1}</span>${e}</div>`).join('')}</div>`,.04)}
   <div class="g2 dr">
    ${[f0,f1,f2,f3][f]()}

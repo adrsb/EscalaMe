@@ -9,9 +9,9 @@ O submenu de Escala misturava tipos de escala (Extraordinária, Administrativa, 
 Menu do escalante, no máximo 2 níveis na barra lateral:
 
 - **Início** (painéis) e **Caixa de entrada** › Pendências · Histórico.
-- Grupo **Escala**: Geral (todas as escalas e o quarto de horas num calendário) · Ordinária › Operacional · Quarto de horas · Sobreaviso · Administrativa · Extraordinária › Remunerada · Não remunerada · Emergência · Afastamentos.
+- Grupo **Escala**: Geral (todas as escalas e o quarto de horas num calendário) · Ordinária › Operacional · Quarto de horas · Sobreaviso · Administrativa · Extraordinária › Remunerada · Não remunerada · Emergência (desde 20/12) · Afastamentos.
 - Grupo **Gestão**: Cadastros › Militares · Unidade e subunidades · Guarnições · Viaturas · Funções · Postos e quadros · Qualificações · Tipos e motivos de afastamento · Feriados e datas · Perfis de acesso; Relatórios › Geral · Periódico · Por militar · Horas e banco.
-- Rodapé: **Configurações** › Pedidos e prazos · Escala (Geral, Ordinária, Extraordinária, Emergência, Afastamentos, Montagem automática) · Avisos e documento · Segurança e privacidade; e o **avatar** com Meu perfil, Tema e Sair.
+- Rodapé: **Configurações** › Pedidos e prazos · Escala (Geral, Ordinária, Extraordinária com a parte Emergência, Afastamentos, Montagem automática) · Avisos e documento · Segurança e privacidade; e o **avatar** com Meu perfil, Tema e Sair.
 
 Regras:
 - **Operacional** tem abas na própria página (Calendário, Dia de serviço, Ciclos e cangas): é um terceiro nível, então fica fora da barra, como as seções de Configurações (18/12). Gerar, Prévia e divulgação e Documento deixam de ser abas e viram as etapas Rascunho › Prévia enviada › Divulgada do Calendário; Versões, Alterações, Documento oficial, Exportar e Simular ficam no menu Mais. Essas telas abrem com um botão de voltar para Operacional.
@@ -50,3 +50,18 @@ Adrian pediu menos texto e mais painel na Escala › Geral:
 - **Navegação** por mês (setas, mês e ano), **Ano** (12 mini-calendários coloridos pela situação; tocar abre o mês) e **Período** (de–até, em lista agrupada por ciclo), com o botão Hoje. Meses passados aparecem fechados; o próximo, em rascunho; os seguintes, "ainda não gerada" (só feriados e afastamentos).
 - **Destaque por ciclo**: faixa dos ciclos do mês acima do calendário (e a dos condutores com adicional), barra colorida no alto de cada dia e fundo levemente tingido pela cor do ciclo; dia compartilhado leva as duas cores.
 - **Gaveta do dia**: uma seção por escala (Operacional por guarnição e vaga, Quarto de horas diurno e noturno, Sobreaviso, Administrativa, Extraordinária com inscritos e vagas abertas, Emergência, Afastamentos), recolhida com uma linha de resumo e aberta quando há problema; "Expandir tudo", **"Ampliar"** (gaveta larga em duas colunas) e **Abrir/Resolver** em cada seção, que leva à página da escala.
+
+## Emergência dentro da Extraordinária e calendário mais limpo (20/12)
+Adrian decidiu que **a escala de emergência é um tipo de escala extraordinária**, em todo o projeto:
+- Barra lateral: Extraordinária › Remunerada · Não remunerada · Emergência (tela 42); o item Emergência separado deixou de existir (links antigos levam ao lugar novo).
+- Configurações › Escala › Extraordinária é uma página com duas partes no índice: "Remunerada e não remunerada" e "Emergência" (quem aciona, convocação, horas).
+- Escala geral: a lista suspensa Extraordinária tem Remunerada, Não remunerada e Emergência; Afastamentos fica como caixa de marcar.
+
+Topo da Escala geral com **seis cards**: cobertura, furos na ordinária (com sobreaviso e quarto), etapa da escala (e a do mês seguinte), horas dos militares, extraordinária (vagas e dias de emergência) e afastamentos (por tipo e quem está fora hoje).
+
+Calendário (propostas aprovadas):
+- **Compacto** (padrão): a célula mostra uma barrinha por escala, em vermelho quando há problema, e escreve só o problema; **Detalhado** mostra todas as linhas. O app lembra a escolha.
+- **Resumo da semana** numa coluna à direita (furos, ajustes, extraordinárias, emergência), que abre a visão Semana.
+- **Visão Semana**: uma linha por escala e sete colunas, com nomes e detalhes de cada dia.
+- O mapa de calor fica só na visão Ano.
+- Dias passados esmaecidos com cadeado; feriado vira uma marca no canto (o nome aparece ao apontar e no dia aberto).

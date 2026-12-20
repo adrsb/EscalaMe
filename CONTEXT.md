@@ -248,7 +248,7 @@ Reúne quatro partes: **Operacional** (as guarnições do dia a dia), **Quarto d
 _Avoid_: Escala normal
 
 **Escala extraordinária**:
-Serviço além da ordinária, **remunerado** ou **não remunerado**, com vagas e candidaturas.
+Serviço além da ordinária, de três tipos: **remunerada** e **não remunerada** (com vagas e candidaturas) e **emergência** (convocação durante a baixa do ciclo).
 _Avoid_: Escala extra, Hora extra (como nome da escala)
 
 **Conta para a carga**:
@@ -373,8 +373,8 @@ Suspensão dos plantões ordinários por emergência na localidade, sem apagá-l
 _Avoid_: Cancelamento da escala
 
 **Escala de emergência**:
-Escala gerada de um modelo pronto que vale durante a baixa do ciclo.
-_Avoid_: Escala extraordinária, plano de chamada
+Tipo de escala extraordinária (ao lado da remunerada e da não remunerada), gerada de um modelo pronto, que vale durante a baixa do ciclo (Adrian, 20/12).
+_Avoid_: Plano de chamada
 
 **Convocação**:
 Chamada urgente dos militares para a escala de emergência, com "ciente" e "me apresentei".
