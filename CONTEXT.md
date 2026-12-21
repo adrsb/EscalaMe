@@ -105,6 +105,14 @@ _Avoid_: Substituição, procuração
 **Escala geral**:
 Todas as escalas e o quarto de horas do mês num calendário só, uma cor por tipo.
 
+**Quem pode cobrir**:
+Quantos militares de cada função sobram num dia para cobrir uma falta: os da função fora da equipe de serviço, da equipe que descansa, do sobreaviso e dos afastados. O período mostra o pior dia; com 1 ou nenhum, um atestado vira furo.
+_Avoid_: Reserva, efetivo disponível
+
+**Equilíbrio**:
+Como os serviços pesados (fins de semana, feriados e dobras) estão divididos entre os militares no período, mostrado como a menor e a maior quantidade por militar, sem índice.
+_Avoid_: Índice de justiça
+
 **Operacional**:
 Parte da escala ordinária com as guarnições de 24h; o lugar onde a escala do mês é gerada, revisada e divulgada.
 
