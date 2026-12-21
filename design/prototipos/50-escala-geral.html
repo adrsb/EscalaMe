@@ -253,7 +253,7 @@ function furo(y,m,d){const f=fase(y,m);if(f==='atual')return OK?null:FURO[d]||nu
 function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],!OK&&EXT[d][2]<EXT[d][3]]:null;if(f==='rasc')return XJ[d]?[...XJ[d],XJ[d][2]<XJ[d][3]]:null;
  if(f==='fech'&&(d===12+(m%5)*2))return ['Prevenção em evento',m%2?'rem':'nrem',3,3,false];return null}
 const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d);
-function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Nunes · férias'];if(d>=15)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=21&&d<=26)L.push('3º Sgt BM Prado · curso');return L}
+function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=21&&d<=26)L.push('3º Sgt BM Prado · curso');return L}
  const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
 const util=(y,m,d)=>{const w=wdy(y,m,d),F=FER(y,m,d);return w>0&&w<6&&!(F&&F[1]==='f')};
 /* linhas do dia: [tipo, curto, problema, detalhe] */
