@@ -667,7 +667,7 @@ function shell(b){return `<div class="app"><nav class="lat" aria-label="Menu"><d
  <main><div class="top"><div><div class="eyebrow">Terça, 1 de dezembro · 1º GBM · escalante</div><h1>Busca rápida</h1></div><div class="acoes-top"><button class="abre-b" data-abre="1" aria-label="Abrir busca rápida">${ic('busca','s')}<span class="tx">Buscar ou mandar…</span><span class="kb">Ctrl K</span></button><button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><span class="av so-pc"></span></div></div>
  ${b}
  <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular: <button class="lk" data-sim="vazia">busca vazia</button> · <button class="lk" data-sim="nada">sem resultado</button> · <button class="lk" data-sim="dia">um dia</button> · <button class="lk" data-sim="anim">rever animação</button></div></main></div>
- <div class="tabbar">${[['painel','Início'],['escala','Escala'],['busca','Buscar'],['menu','Mais']].map(([k,t],i)=>`<button class="ic ${i===2?'on':''}" aria-label="${t}" ${k==='busca'?'data-abre="1"':`data-a="soon:${t}"`}>${ic(k)}</button>`).join('')}</div>
+ <div class="tabbar">${[['painel','Geral'],['escala','Escala'],['busca','Buscar'],['menu','Mais']].map(([k,t],i)=>`<button class="ic ${i===2?'on':''}" aria-label="${t}" ${k==='busca'?'data-abre="1"':`data-a="soon:${t}"`}>${ic(k)}</button>`).join('')}</div>
  ${UI.aberta?paleta():''}`}
 let digT;
 function render(){clearInterval(digT);$('#app').innerHTML=shell(tela());document.querySelector('.app').classList.toggle('an',UI.an);$('#app').classList.toggle('an',UI.an);

@@ -8,7 +8,7 @@ O submenu de Escala misturava tipos de escala (Extraordinária, Administrativa, 
 ## Decisão
 Menu do escalante, no máximo 2 níveis na barra lateral:
 
-- **Início** (painéis) e **Caixa de entrada** › Pendências · Histórico.
+- ~~Início~~ (removido por Adrian em 21/12: a Escala geral virou a tela inicial do escalante) e **Caixa de entrada** › Pendências · Histórico, que fica logo depois de Geral, dentro do grupo Escala.
 - Grupo **Escala**: Geral (todas as escalas e o quarto de horas num calendário) · Ordinária › Operacional · Quarto de horas · Sobreaviso · Administrativa · Extraordinária › Remunerada · Não remunerada · Emergência (desde 20/12) · Afastamentos.
 - Grupo **Gestão**: Cadastros › Militares · Unidade e subunidades · Guarnições · Viaturas · Funções · Postos e quadros · Qualificações · Tipos e motivos de afastamento · Feriados e datas · Perfis de acesso; Relatórios › Geral · Periódico · Por militar · Horas e banco.
 - Rodapé: **Configurações** › Pedidos e prazos · Escala (Geral, Ordinária, Extraordinária com a parte Emergência, Afastamentos, Montagem automática) · Avisos e documento · Segurança e privacidade; e o **avatar** com Meu perfil, Tema e Sair.
@@ -19,7 +19,7 @@ Regras:
 - **Afastamentos** e **Impedimentos aprovados** são duas visões da mesma página. O organograma fica em Cadastros › Unidade e subunidades; Alterações fica na Escala ordinária.
 - Uma **busca só** (telas, militares e ações, Ctrl+K). Contador só onde há algo a fazer (Caixa de entrada e furos da Ordinária).
 - Mesmos nomes e mesma ordem dos tipos de escala na Escala e em Configurações.
-- Celular: barra de baixo Início, Caixa, Escala (Operacional), Quarto e Mais; o Mais mostra os grupos Escala, Gestão, Ajustes e Você.
+- Celular: barra de baixo Geral, Caixa, Ordinária (Operacional), Quarto e Mais (desde 21/12); o Mais mostra os grupos Escala, Gestão, Ajustes e Você.
 - Militar: Início, Caixa de entrada e Minha escala; o perfil fica no avatar.
 
 ## Consequências
@@ -89,3 +89,4 @@ Calendário (propostas aprovadas):
 - **Quatro cards de indicadores** (Adrian, 21/12, "concordo"; substitui os cinco): **Horas dos militares** (quantos estão fora da faixa, régua 144 · 156 · 160, a lista mostra quanto falta ou sobra), **Quem pode cobrir** (militares que sobram por função no pior dia, fora quem está de serviço, descansando, de sobreaviso ou afastado; com 1 avisa que um atestado vira furo), **Equilíbrio** (fins de semana, feriados e dobras por militar, mostrado como "de X a Y" em vez de índice; o noturno ficou de fora porque no plantão de 24h todos fazem a noite; sugere permuta quando a diferença passa de 1) e **Pedidos que mudam a escala** (era Pendências; só os pedidos da Caixa que mexem na escala, com botão para a Caixa). Saíram Extraordinária e Sobreaviso (vaga aberta e sobreaviso incompleto já estão nos ajustes e no card do topo; acionamentos ficam em Relatórios) e Afastamentos como contagem (entra em Quem pode cobrir). Quatro numa linha no computador, 2 × 2 no celular, todos seguindo período e ciclo.
 - **Card de ajustes com filtros próprios** (Adrian, 21/12): tipo de escala (com a quantidade), motivo (férias, licença, curso, vaga aberta, sobreaviso incompleto), função, quando (próximos ou passados) e ordem (data ou mais urgente), só com as opções que existem no período, e Limpar. Valem só para esse card, por cima dos filtros da página; o título mostra "N de M dias com ajuste".
 - **Gaveta do dia sempre ampliada e em uma coluna** (Adrian, 21/12): o botão Ampliar saiu. A largura serve para mais informação por linha: nome e posto, função, horário, horas do militar no mês contra a faixa 144 a 160 e marcas de dobra e de permuta pedida. No topo, "O que fazer neste dia" com a sugestão do app e Aplicar; cada escala mostra no título o preenchido (ex.: "Equipe 3 · 1 furo") e abre sozinha quando pede ajuste. No celular a gaveta ocupa a tela.
+- **Sem tela Início para o escalante** (Adrian, 21/12): a Escala geral é a tela inicial depois do login e o menu começa no grupo Escala com Geral, **Caixa de entrada** (logo depois de Geral), Ordinária, Extraordinária e Afastamentos. Links antigos para o Início abrem a Geral. A tela 03 (painel do escalante) foi apagada; o que já existia na Geral cobre os ciclos do período, furos, pendências, horas fora da faixa e o dia mais frágil. O militar mantém o Início dele (tela 04).

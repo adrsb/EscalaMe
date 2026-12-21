@@ -7,7 +7,7 @@ Data: 2026-12-11 · Status: aceita (Adrian: "quero só parametrizações em conf
 | --- | --- |
 | Um valor, uma chave liga/desliga, um prazo, uma ordem de critérios ou uma trava, que muda como o app se comporta | **Configurações** |
 | Uma lista de itens que se cria, edita e desativa (CRUD) | **Cadastros**, inclusive militares (ADR 0020; antes ficavam em Efetivo) |
-| Número, indicador ou acompanhamento | **Início** e **Relatórios** |
+| Número, indicador ou acompanhamento | **Escala geral** e **Relatórios** (o escalante não tem mais Início desde 21/12) |
 | Regra fixa do sistema, que ninguém muda (ex.: CID nunca guardado, exportação sempre com nome trocado por código, prefixo tipo + 3 dígitos) | Não aparece como ajuste; fica nas ADRs e, quando ajuda, como nota no lugar onde se usa |
 
 ## Decisão

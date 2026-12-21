@@ -555,7 +555,7 @@ const NAVM=[['painel','Início'],['escala','Minha escala'],['hist','Meu históri
 function shell(b){return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAVM.map((n,i)=>`<button class="ic ${i===3?'on':''}" title="${n[1]}" aria-label="${n[1]}" data-a="soon:${n[1]}">${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
  <main><div class="top"><div><div class="eyebrow">Sd BM Costa · meu perfil</div><h1>Avisos e aplicativo</h1></div><div class="acoes-top"><button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><span class="av so-pc"></span></div></div>
  ${b}
- <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · <button class="lk" data-a="anim">rever animação</button> · <button class="lk" data-a="reset">voltar ao início</button></div></main></div>
+ <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · <button class="lk" data-a="anim">rever animação</button> · <button class="lk" data-a="reset">recomeçar</button></div></main></div>
  <div class="tabbar">${[['painel','Início'],['escala','Minha escala'],['sino','Avisos'],['militares','Meu perfil']].map(([k,t],i)=>`<button class="ic ${i===3?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}</button>`).join('')}</div>`}
 function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}

@@ -62,15 +62,15 @@ const nums=a=>`<div class="nums">${a.map(([v,t,c])=>`<div class="num ${c||''}"><
 const kv=a=>`<div class="kv">${a.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>`;
 const leg=a=>`<div class="leg">${a.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
 /* ---------- shell e ciclo de vida ---------- */
-const NAVE=[['painel','Painel'],['escala','Escala'],['militares','Militares'],['setores','Setores'],['afast','Afastamentos'],['hist','Histórico']];
+const NAVE=[['painel','Geral'],['escala','Escala'],['militares','Militares'],['setores','Setores'],['afast','Afastamentos'],['hist','Histórico']];
 const NAVM=[['painel','Início'],['escala','Minha escala'],['hist','Meu histórico'],['militares','Meu perfil']];
 let T,E,snap=null;const UI={an:true};
 function shell(b){const mil=T.perfil==='mil',N=mil?NAVM:NAVE;
  return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${N.map((n,i)=>`<button class="ic ${i===T.nav?'on':''}" title="${n[1]}" aria-label="${n[1]}" data-a="soon:${n[1]}">${ic(n[0])}</button>`).join('')}<button class="ic ${T.nav===9?'on':''}" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
  <main><div class="top"><div><div class="eyebrow">${T.eyebrow||(mil?'Sd BM Costa · militar':'Terça, 1 de dezembro · 1º GBM · escalante')}</div><h1>${T.titulo}</h1></div><div class="acoes-top">${T.topo?T.topo():''}<button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><span class="av so-pc"></span></div></div>
  ${b}
- <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe${(T.sims||[]).length?' · simular: ':' · '}${(T.sims||[]).map((s,i)=>`<button class="lk" data-sim="${i}">${typeof s[0]==='function'?s[0]():s[0]}</button>`).join(' · ')}${(T.sims||[]).length?' · ':''}<button class="lk" data-sim="reset">voltar ao início</button> · <button class="lk" data-sim="anim">rever animação</button></div></main></div>
- <div class="tabbar">${(mil?[['painel','Início'],['escala','Minha escala'],['sino','Avisos'],['militares','Meu perfil']]:[['painel','Início'],['escala','Escala'],['sino','Avisos'],['menu','Mais']]).map(([k,t],i)=>`<button class="ic ${i===(T.tab??3)?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}</button>`).join('')}</div>`}
+ <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe${(T.sims||[]).length?' · simular: ':' · '}${(T.sims||[]).map((s,i)=>`<button class="lk" data-sim="${i}">${typeof s[0]==='function'?s[0]():s[0]}</button>`).join(' · ')}${(T.sims||[]).length?' · ':''}<button class="lk" data-sim="reset">recomeçar</button> · <button class="lk" data-sim="anim">rever animação</button></div></main></div>
+ <div class="tabbar">${(mil?[['painel','Início'],['escala','Minha escala'],['sino','Avisos'],['militares','Meu perfil']]:[['painel','Geral'],['escala','Escala'],['sino','Avisos'],['menu','Mais']]).map(([k,t],i)=>`<button class="ic ${i===(T.tab??3)?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}</button>`).join('')}</div>`}
 function render(){const y=scrollY;$('#app').innerHTML=shell(T.tela());document.querySelector('.app').classList.toggle('an',UI.an);scrollTo(0,y);T.depois&&T.depois()}
 function anima(){UI.an=true;render();setTimeout(()=>{UI.an=false},1500)}
 const guarda=()=>{snap=JSON.stringify(E)};
