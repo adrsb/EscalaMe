@@ -75,3 +75,4 @@ Calendário (propostas aprovadas):
 - A cor do ciclo é só a faixa no topo de cada dia (sem fundo tingido).
 - No Detalhado, o dia mostra só o nome de cada escala, em vermelho quando há problema; os detalhes ficam no dia aberto. No Compacto, só as barrinhas.
 - Problema = barrinha ou nome com **contorno vermelho**, mantendo a cor do tipo, para não depender só da cor (Adrian, 20/12, "sim").
+- Navegação ganhou **Ciclo** (Semana · Ciclo · Mês · Ano · Período): mostra só os dias do ciclo escolhido (mês, ano e ciclo), as setas passam para o ciclo anterior ou o próximo, mesmo virando o mês, e os cards do topo acompanham o ciclo (Adrian, 20/12).
