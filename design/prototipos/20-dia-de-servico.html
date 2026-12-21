@@ -47,6 +47,16 @@
 .cl20{display:flex;flex-direction:column;gap:16px}
 .lk20{display:inline-flex;gap:6px;align-items:center;font:600 12.5px var(--t);color:var(--brasa-t);background:none;border:0;padding:6px 4px}
 @media (max-width:760px){.k20{display:flex;flex-direction:column;gap:16px}.k20 .cl20{display:contents}.o20{order:9}.tdp{flex-wrap:wrap}.tdp .btn{width:100%;justify-content:center}.ps{grid-template-columns:34px minmax(0,1fr)}.st3{grid-column:1/-1}.st3 button{flex:1}.ds20 .lk20{width:100%;justify-content:flex-start}}
+.tv6{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--fundo);padding:28px 32px;display:flex;flex-direction:column;gap:20px}
+.tv6 .tp6{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.tv6 .ey6{font:600 14px var(--t);color:var(--suave)}.tv6 h1{font:600 34px/1.1 var(--d);letter-spacing:-.02em;margin:4px 0 0}.tv6 h1 em{font-style:normal;color:var(--brasa-t)}
+.tv6 .rl6{font:600 64px/1 var(--d);letter-spacing:-.03em;text-align:right}.tv6 .gr6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tv6 .cd6{background:var(--cartao);border:1px solid var(--linha);border-radius:22px;padding:18px 20px}.tv6 .cd6>b{display:block;font:600 18px var(--d);margin-bottom:6px}
+.tv6 .f6{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--linha);font-size:16px}.tv6 .f6 span{color:var(--suave)}.tv6 .f6 b{font-weight:600;text-align:right}.tv6 .f6 b.cr{color:var(--crit-t,var(--crit))}
+.tv6 .q6{grid-column:span 2}.tv6 .qg6{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.tv6 .qg6 span{display:flex;flex-direction:column;padding:8px;border-radius:12px;background:var(--cartao2);font:600 14px var(--t)}.tv6 .qg6 small{font:500 11px var(--m);color:var(--suave)}.tv6 .qg6 span.ag{background:var(--brasa);color:#fff}.tv6 .qg6 span.ag small{color:inherit}
+.tv6 .sai6{align-self:center;font:600 13px var(--t);color:var(--suave);padding:8px 16px;border-radius:999px;border:1px solid var(--linha);background:none;cursor:pointer}
+.hd6{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--linha);font-size:12.5px}.hd6 .h{font:500 12px var(--m);color:var(--suave)}.hd6 b{display:block;font-weight:600}.hd6 small{color:var(--suave)}
+@media (max-width:1100px){.tv6 .gr6{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.tv6 .q6{grid-column:auto}.tv6{padding:18px 16px}.tv6 .gr6{grid-template-columns:1fr}.tv6 h1{font-size:24px}.tv6 .rl6{font-size:40px}.tv6 .f6{font-size:14px}.tv6 .qg6{grid-template-columns:repeat(3,1fr)}}
 </style>
 <body>
 <script src="kit/kit.js"></script>
@@ -84,7 +94,7 @@ function msgTxt(d,ab){const L=dia(d),e=eqd(d),Q=L.filter(c=>c.n);let t=`Plantão
  const mu=L.filter(c=>c.orig&&c.n);if(mu.length)t+=`\nMudança: ${mu.map(c=>`${c.n} no lugar de ${c.orig}, ${c.af}`).join('; ')}.`;
  if(ab!=='1')t+=`\n\nVer a ${ab==='3'?'escala dos próximos 3 dias':'escala da semana'}: escalame.app/1gbm`;return t}
 boot({titulo:'Dia de serviço',nav:1,tab:1,
- topo:()=>'',
+ topo:()=>E.d===HOJE?`<button class="btn" data-x="tv" title="Tela cheia para a TV do quartel">${ic('olho','s')}Modo TV</button>`:'',
  novo,
  tela(){const d=E.d,L=dia(d),P=E.P[d]||{ok:0,S:{}},S=P.S,f=fase(d),pas=d<HOJE,fut=d>HOJE,e=eqd(d);
   const at=L.filter(c=>c.n&&S[c.n]&&S[c.n][0]==='at'),fl=L.filter(c=>c.n&&S[c.n]&&S[c.n][0]==='fl'),fu=L.filter(c=>!c.n&&!E.cob[d+'-'+c.v]);
@@ -135,8 +145,21 @@ boot({titulo:'Dia de serviço',nav:1,tab:1,
   const fech=!fut?cartao(pas?'Dia fechado':'Fechar o dia · 08:00 de '+lbl(d+1),`${pas?`<div class="sx">${ic('cadeado','s')}<span><b>Fechado em ${lbl(d+1)} às 08:12</b><small>cumprimento enviado para as horas de cada um</small></span></div>`:`<div class="lst">${ex.length?ex.map(([n,t])=>`<div class="sx">${av(n)}<span><b>${n}</b><small>${t}</small></span></div>`).join(''):`<div class="sx">${ic('check','s')}<span><b>Todos cumpriram as 24h previstas</b><small>só quem fugiu do previsto aparece aqui</small></span></div>`}</div>
    ${dep('<b>Depois:</b> fechando, o cumprimento vai para as horas de cada um e o dia fica travado; corrigir depois pede motivo.')}
    <div class="rowx"><button class="btn br" data-x="fecha" ${P.ok?'':'disabled'}>${ic('cadeado','s')}Fechar o dia</button></div>`}`,.26):'';
-  return `${sel}${hero2}<div class="g2 k20"><div class="cl20">${cpas}<div class="o20">${fech}</div></div><div class="cl20">${cheg}${quarto}${sobr}${msg}</div></div>`},
+  /* histórico do dia (veio do antigo Início) */
+  const H=[['15/11 10:12','Cap BM Ferreira · escalante','Escala do ciclo 1 divulgada no app e no grupo']];
+  L.filter(c=>c.orig&&c.n).forEach(c=>H.push(['30/11 16:40','Cap BM Ferreira · escalante',`${c.n} escalado no lugar de ${c.orig} (${c.af})`]));
+  if(d===HOJE){if(P.ok)H.push(['01/12 08:05',`${EQ[e][0]} · adjunto do oficial`,'Passagem marcada: todos presentes']);Object.entries(S).forEach(([n,v])=>v&&v[0]==='at'&&H.push(['01/12 08:25','Sistema',`${n} registrado com atraso (${v[1]})`]));if(E.qok)H.push(['01/12 09:10','Sd BM Barros e Sd BM Pires','Troca no quarto de horas confirmada'])}
+  if(ac)H.push([`${lbl(d)} ${ac[1]}`,'Sala de rádio',`Sobreaviso acionado: ${ac[0]}, ocorrência ${ac[2]}`]);
+  if(pas)H.push([`${lbl(d+1)} 08:12`,'Cap BM Ferreira · escalante','Dia fechado; cumprimento enviado para as horas']);
+  const hist=cartao('Histórico do dia',H.slice().reverse().map(([h,q,t])=>`<div class="hd6"><span class="h">${h}</span><span><b>${t}</b><small>${q}</small></span></div>`).join(''),.3);
+  if(E.tv&&d===HOJE){const Q=L.map(c=>c.n||E.cob[d+'-'+c.v]).filter(Boolean);return `<div class="tv6" role="dialog" aria-label="Modo TV"><div class="tp6"><div><span class="ey6">1º GBM · ${DL[wd(d)]}, ${lbl(d)} · equipe ${e+1} · adjunto do oficial: ${EQ[e][0]}</span><h1>Serviço de hoje <em>08:00 → 08:00</em></h1></div><div><div class="rl6" id="rl6">${AGORA}</div><span class="ey6">agora</span></div></div>
+   <div class="gr6">${[['ABT-005',['ABT-005']],['USB-021',['USB-021']],['Guarita e rádio',['Guarita','Rádio']]].map(([t,G])=>`<div class="cd6"><b>${t}</b>${L.filter(c=>G.includes(VAG[c.v][0])).map(c=>{const n=c.n||E.cob[d+'-'+c.v];return `<div class="f6"><span>${VAG[c.v][1]}</span><b class="${n?'':'cr'}">${n||'sem '+VAG[c.v][1].toLowerCase()}</b></div>`}).join('')}</div>`).join('')}
+   <div class="cd6"><b>Sobreaviso</b>${sb.map(n=>`<div class="f6"><span>${n}</span><b>${ac&&ac[0]===n?'acionado '+ac[1]:'de prontidão'}</b></div>`).join('')}<b style="margin-top:14px">Avisos</b><div class="f6"><span>Troca de serviço</span><b>amanhã às 08:00 · equipe ${(e+1)%5+1}</b></div><div class="f6"><span>Quarto de horas</span><b>trocas até 10:00</b></div></div>
+   <div class="cd6 q6"><b>Quarto de horas · diurno</b><div class="qg6">${Q.map((n,i)=>{const t=480+i*107;return `<span class="${i===0?'ag':''}"><small>${dd(Math.floor(t/60)%24)}:${dd(t%60)}</small>${n.split(' BM ')[1]}</span>`}).join('')}</div></div></div>
+   <button class="sai6" data-x="tv">Sair do modo TV · Esc</button></div>`}
+  return `${sel}${hero2}<div class="g2 k20"><div class="cl20">${cpas}<div class="o20">${fech}</div>${hist}</div><div class="cl20">${cheg}${quarto}${sobr}${msg}</div></div>`},
  x(k,p){const d=E.d;
+  if(k==='tv'){E.tv=!E.tv;render();scrollTo(0,0);return}
   if(k==='d'){E.d=Math.max(0,Math.min(31,+p));render();scrollTo(0,0);return}
   if(k==='cal'){vaiT('05','05-escala-ciclo.html');return}
   if(k==='qh'){vaiT('09','09-quarto-de-hora.html');return}
@@ -161,6 +184,7 @@ boot({titulo:'Dia de serviço',nav:1,tab:1,
   if(k==='copia'){toast('Texto copiado.',false);return}
   if(k==='fecha'){muda(()=>{E.P[d].fech=1;E.d=d},'Dia fechado. O cumprimento foi para as horas de cada um.');return}},
  sims:[['passagem marcada',()=>{E.P[1]={ok:1,S:{'Sd BM Barros':['at','08:25']}};anima()}],['amanhã',()=>{E.d=2;anima()}],['dia fechado',()=>{E.d=0;anima()}]]});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&E.tv){E.tv=false;render()}});
 function gFuro(v,quem){const d=E.d,L=cand(v,d);
  abreGav(`${cab(`${VAG[v][0]} · ${lbl(d)}${quem?' · falta':''}`,`Quem cobre ${VAG[v][1].toLowerCase()}`)}
  ${quem?`<div class="dep">${ic('x','s')}<span><b>${quem}</b> faltou. A vaga ficou aberta.</span></div>`:''}

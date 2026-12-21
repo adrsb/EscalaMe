@@ -18,6 +18,13 @@
 .pts small{position:absolute;bottom:-18px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%)}
 .vs{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--cartao2)}.vs .ib{width:40px;height:40px}
 @media (max-width:760px){.cq{gap:4px;height:180px}.cq .d small{font-size:9.5px}.cq .d b{font-size:9.5px}}
+.cmp6{display:flex;flex-direction:column;gap:12px}
+.cl6{display:grid;grid-template-columns:minmax(0,1fr) 200px 56px;gap:14px;align-items:end}.cl6 b{display:block;font:600 13px var(--t)}.cl6 small{color:var(--suave);font-size:12px}
+.cg6{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;height:44px;align-items:end}.cg6 i{position:relative;display:block;background:color-mix(in srgb,var(--tinta) 22%,transparent);border-radius:4px 4px 0 0;min-height:4px}.cg6 i.u{background:var(--brasa)}.cg6 i.p{background:transparent;border:1.5px dashed var(--suave);border-bottom:0}
+.cg6 i:hover:before{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--tinta);color:var(--fundo);font:600 11px var(--t);padding:4px 8px;border-radius:8px;z-index:5}
+.cv6{font:600 18px var(--d);text-align:right}.cx6 .cg6{height:auto}.cx6 .cg6 span{font:500 11px var(--t);color:var(--suave);text-align:center}
+.ct6{width:100%;border-collapse:collapse;font-size:12.5px}.ct6 th,.ct6 td{padding:7px 8px;border-top:1px solid var(--linha);text-align:right}.ct6 th:first-child{text-align:left;font-weight:500}.ct6 thead th{color:var(--suave);font:600 11px var(--t);border-top:0}
+@media (max-width:760px){.cl6{grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px}}
 </style>
 <body>
 <script src="kit/kit.js"></script>
@@ -25,9 +32,12 @@
 {
 /* cascata: previsto, afastamentos, faltas e atrasos, escala extraordinária, sobreaviso acionado, cumprido */
 const CQ=[['Previsto',6552,'t'],['Afastamentos',-312,'m'],['Faltas e atrasos',-26,'m'],['Escala extraordinária',212,'p'],['Sobreaviso acionado',48,'p']];
+/* comparar ciclos (veio do antigo Início, Adrian 21/12): os últimos 5; menor é melhor */
+const CMPC=['out 1','out 2','nov 1','nov 2','dez 1'],CMPN=['Ciclo 1 de outubro','Ciclo 2 de outubro','Ciclo 1 de novembro','Ciclo 2 de novembro','Ciclo 1 de dezembro (em andamento)'];
+const CMP=[['Furos na escala','',[9,7,6,4,1]],['Permutas','',[12,9,11,7,1]],['Tempo médio para cobrir um furo','h',[6.5,4.2,3.1,2.4,1.1]],['Militares com hora extra','',[5,4,4,2,2]],['Diferença de noturnos entre militares','',[4,3,3,2,2]]];
 const HR=[164,152,148,156,132,160,144,150,158,146,152,170,148,150,140,156,152,144,148,160,138,150,152,146,154,148,150,156,142,148,152,160,146,150,148,154,144,150,152,156,148,150];
 boot({titulo:'Relatório periódico',nav:5,tab:3,
- novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0},per:'mes'}),
+ novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0},per:'mes',ct:0}),
  tela(){const cum=CQ.reduce((a,c)=>a+c[1],0),mx=6800,mn=6000;
   let acc=0;const bars=CQ.map(([n,v,c])=>{const a=c==='t'?0:acc;acc+=v;return [n,v,c,a,acc]});bars.push(['Cumprido',cum,'t',0,cum]);
   const y=v=>(v-mn)/(mx-mn)*100;
@@ -49,8 +59,12 @@ boot({titulo:'Relatório periódico',nav:5,tab:3,
    <span class="r">Seções</span><div class="chps">${chip('resumo','check','')}${chip('horas por militar','check','')}${chip('faltas e atrasos','check','')}${bchip('equidade','sec:eq',!!E.sec.eq)}${bchip('comparar com outubro','sec:cmp',!!E.sec.cmp)}</div>
    ${dep(E.env?'<b>Depois:</b> enviado ao comando; se alguém corrigir novembro, sai uma retificação e o visto é pedido de novo.':'<b>Depois:</b> com o visto, você envia ao comando; PDF e planilha ficam no histórico do mês.')}
    <div class="rowx">${E.visto?'':`<button class="btn" data-x="visto">${ic('check','s')}Simular visto</button>`}<button class="btn br" data-x="env" ${!E.visto||E.env?'disabled':''}>${ic('envia','s')}${E.env?'Enviado':'Enviar ao comando'}</button><button class="btn" data-a="soon:pdf">${ic('down','s')}PDF</button><button class="btn" data-a="soon:csv">${ic('down','s')}CSV</button></div>`,.12)}
-  </div>`},
- x(k,p){if(k==='per'){E.per=p;render();return}if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado.');if(k==='env')muda(()=>{E.env=true},'Relatório de novembro enviado ao comando.');if(k==='sec'){E.sec[p]=E.sec[p]?0:1;render()}},
+  </div>
+  ${(()=>{const fmt=(v,u)=>String(v).replace('.',',')+(u||'');const lin=([n,u,v])=>{const mx=Math.max(...v),a=v[2],b=v[3],df=a?Math.round((b-a)/a*100):0;return `<div class="cl6"><span><b>${n}</b><small>${df<0?`caiu ${-df}%`:df>0?`subiu ${df}%`:'igual'} do ciclo 1 para o 2 de novembro</small></span><span class="cg6" role="img" aria-label="${n}: ${v.map((x,i)=>CMPC[i]+' '+fmt(x,u)).join(', ')}">${v.map((x,i)=>`<i class="${i===3?'u':''} ${i===4?'p':''}" style="height:${Math.max(8,x/mx*100)}%" data-tip="${CMPN[i]}: ${fmt(x,u)}"></i>`).join('')}</span><b class="cv6">${fmt(b,u)}</b></div>`};
+   return cartao('Comparar ciclos · os últimos 5',`<div class="rowx" style="justify-content:space-between;margin-top:0"><h3 style="margin:0">Novembro teve <em class="ok">${Math.round((1-CMP[0][2][3]/CMP[0][2][2])*100)}% menos furos</em> do ciclo 1 para o 2</h3><button class="btn" data-x="ct">${E.ct?'Ver gráfico':'Ver em tabela'}</button></div>
+   ${E.ct?`<div style="overflow:auto"><table class="ct6"><thead><tr><th></th>${CMPC.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CMP.map(([n,u,v])=>`<tr><th>${n}</th>${v.map(x=>`<td>${fmt(x,u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="cmp6">${CMP.map(lin).join('')}<div class="cl6 cx6"><span></span><span class="cg6">${CMPC.map(c=>`<span>${c}</span>`).join('')}</span><span></span></div></div>`}
+   <small style="color:var(--suave);font-size:12px">Em destaque, o ciclo 2 de novembro, o último encerrado. O ciclo 1 de dezembro está em andamento (tracejado). Em todos os números, menor é melhor.</small>`,.3)})()}`},
+ x(k,p){if(k==='ct'){E.ct=E.ct?0:1;render();return}if(k==='per'){E.per=p;render();return}if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado.');if(k==='env')muda(()=>{E.env=true},'Relatório de novembro enviado ao comando.');if(k==='sec'){E.sec[p]=E.sec[p]?0:1;render()}},
  sims:[]});
 }
 </script>

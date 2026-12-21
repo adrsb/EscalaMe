@@ -15,6 +15,7 @@
 .df2{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px;align-items:end;height:90px}
 .df2 i{border-radius:3px 3px 1px 1px;background:var(--cartao2)}.df2 i.f{background:var(--crit)}.df2 i.a{background:var(--ambar)}
 .df2w small{font:500 10px var(--m);color:var(--suave)}
+.fz6{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--linha)}.fz6>i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--ambar)}.fz6>i.cr{background:var(--crit)}.fz6 b{display:block;font:600 13.5px var(--t)}.fz6 small{display:block;color:var(--suave);font-size:12.5px;margin-top:2px}.fz6 em{display:block;font-style:normal;font-size:12.5px;color:var(--ok-t,var(--ok));margin-top:4px}.fz6 .rowx{margin-top:8px}
 </style>
 <body>
 <script src="kit/kit.js"></script>
@@ -23,6 +24,10 @@
 const MES=[['jul',97.8],['ago',98.2],['set',98.6],['out',98.8],['nov',99.1]];
 const EQ=[['Quartos noturnos',14,19,24],['Fins de semana',18,23,28],['Feriados',2,5,6],['Dobras',0,6,8]];
 const FUR=Array.from({length:31},(_,d)=>d+1>=5&&d+1<=20?(d%3===0?2:1):0);
+/* risco de fadiga (veio do antigo Início; Adrian 21/12: só em Relatórios por enquanto) */
+const FAD=[['Sd BM Nunes','cr','3 plantões de 24h seguidos','03, 04 e 05/12, depois da permuta com o Sd BM Gomes.','o Sd BM Lopes cobre o 05/12, e o Nunes fica com 2 seguidos'],
+ ['Cb BM Melo','am','8h de descanso antes do plantão','Sobreaviso acionado até 00:00 de 02/12 e plantão às 08:00.','trocar o sobreaviso de 01/12 com o Sd BM Moraes'],
+ ['2º Sgt BM Prado','am','Triplica com 186h projetadas','12, 13 e 14/12, acima do máximo do condutor com adicional (180h).','tirar o 14/12 e passar para o 3º Sgt BM Leal']];
 boot({titulo:'Relatório geral',nav:0,tab:0,
  topo:()=>`<button class="btn" data-a="soon:csv">${ic('down','s')}CSV / Parquet</button>`,
  novo:()=>({per:5}),
@@ -49,8 +54,11 @@ boot({titulo:'Relatório geral',nav:0,tab:0,
    <div class="rowx"><button class="btn br" data-a="soon:vaga">${ic('mais','s')}Abrir vaga extra</button></div>`,.14)}
   ${cartao('Por setor · novembro',`${[['ABT-005',99.6],['USB-021',97.9],['AR-052',100],['Sala de rádio',100],['Guarita',98.8]].map(([s,v],i)=>barRow(s,(v-95)/5*100,n1(v)+'%',v<98.5?'am':'ok',null,i)).join('')}
    ${dep('<b>Depois:</b> o USB-021 é o setor mais frágil; ele aparece primeiro nas pendências do painel.')}`,.18)}
+  ${cartao('Risco de fadiga · próximos 7 dias',`<h3>${FAD[0][0].replace(/^.*BM /,'')} pode entrar <em class="cr">cansado no plantão</em>; mais ${pl(FAD.length-1,'militar','militares')} em atenção</h3>
+   <small style="color:var(--suave);font-size:12.5px">Regras da unidade: no máximo 3 plantões de 24h seguidos, 24h de folga depois e 12h de descanso mínimo entre serviços.</small>
+   ${FAD.map(([n,g,t,s,sg])=>`<div class="fz6"><i class="${g}"></i><span><b>${n} · ${t}</b><small>${s}</small><em>Sugestão: ${sg}</em><span class="rowx"><button class="btn pq" data-x="ir:05">${ic('escala','s')}Ver na escala</button></span></span></div>`).join('')}`,.22)}
   </div>`},
- x(){},sims:[]});
+ x(k,p){if(k==='ir'){if(window.parent!==window)parent.postMessage({emTela:p},'*');else location.href='05-escala-ciclo.html'}},sims:[]});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>
