@@ -7,11 +7,12 @@
 /* tela 46, Caixa de entrada (escalante): tudo que espera uma decisão do escalante, já checado pelo app.
    Entram: permutas e cessões, impedimentos antecipados, impedimentos respondidos na prévia, folgas do banco de horas,
    vagas da escala extraordinária para confirmar, opção de condutor de 180h fora do prazo e recesso em disputa.
-   Furos ficam em Início › Pendências; aviso sem decisão vai para o sino. Pedido do próprio escalante vai ao comandante.
+   Furos ficam na Escala geral (Ajustes do período); aviso sem decisão vai para o sino. Pedido do próprio escalante vai ao comandante e aparece recolhido no grupo Seus pedidos.
    IDEA uma fila só, ordenada pelo prazo, que diz o que pode ser aprovado e, quando não fecha, já propõe a saída
    PICTURE barra pode/atenção/não fecha no topo; grupos por prazo; disputas lado a lado; gaveta com antes e depois
    LAYOUT abas Pendências | Histórico (#historico); filtros que se combinam com contador, ordenação, busca e visões salvas; Lista | Calendário; detalhe, resumo, recusa e encaminhar na gaveta
-   Revisões: 12/12 (Adrian aprovou 20 melhorias: resumo antes de aprovar, Resolver, prazo num formato, celular compacto...) */
+   Revisões: 21/12 (topo com número e barra que filtra; só filtro de Tipo, visões numa lista; um Aprovar só, no topo; sem linha Depois na página; grupo Seus pedidos). 12/12 (Adrian aprovou 20 melhorias: resumo antes de aprovar, Resolver, prazo num formato, celular compacto...) */
+.nb46{font:700 44px var(--m);line-height:1;margin-right:10px;vertical-align:-4px;color:var(--tinta)}.sbr .bar button{display:block;height:100%;border:0;padding:0;border-radius:999px;cursor:pointer;transition:flex-grow .6s,opacity .2s}.sbr .bar button.apg{opacity:.3}.sbr .bar .s1{background:var(--ok)}.sbr .bar .s2{background:var(--ambar)}.sbr .bar .s0{background:var(--crit)}.gq46{background:none;border:0;cursor:pointer;width:100%;padding:0}.sbr .bar{height:18px}
 .fl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fl .cnt,.ff .cnt{font:600 11px var(--m);opacity:.7;margin-left:2px}
 .ff{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ff::-webkit-scrollbar{display:none}.ff>*{flex:none}
@@ -194,8 +195,8 @@ function cont(p){const h=hrs(p),abs=`prazo: ${dd(p.vz[0])}/12 às ${dd(p.vz[1])}
  if(h<0)return [`venceu há ${-h}h`,'cr',abs];if(p.vz[0]===AG[0])return [`vence em ${h}h`,'cr',abs];
  const d=Math.ceil(h/24);return [`vence em ${d} ${d===1?'dia':'dias'}`,d<=3?'am':'',abs]}
 const espera=h=>h<24?`pedido há ${h}h`:`pedido há ${Math.floor(h/24)} ${Math.floor(h/24)===1?'dia':'dias'}`;
-const grupo=p=>E.venc&&p.id===1?0:p.t==='im'?4:p.vz[0]===AG[0]?1:p.vz[0]<=7?2:3;
-const GN=['Prazo vencido','Vence hoje','Esta semana','Próximas semanas','Lote de janeiro · até 15/12'];
+const grupo=p=>p.cmd?5:E.venc&&p.id===1?0:p.t==='im'?4:p.vz[0]===AG[0]?1:p.vz[0]<=7?2:3;
+const GN=['Prazo vencido','Vence hoje','Esta semana','Próximas semanas','Lote de janeiro · até 15/12','Seus pedidos · com o comandante'];
 const diasH=p=>!p.d.length?`<span class="dia x">180h</span><small>${p.mes}</small>`:p.t==='pe'&&p.d.length===2?`<span class="dia x">${dd(p.d[0])}</span>${ic('troca','s')}<span class="dia x">${dd(p.d[1])}</span><small>${p.mes}</small>`:p.d.slice(0,4).map(d=>`<span class="dia x">${dd(d)}</span>`).join('')+(p.d.length>4?`<span class="dia">+${p.d.length-4}</span>`:'')+`<small>${p.mes}</small>`;
 const MAT=n=>'8'+String(Math.abs([...n].reduce((h,c)=>h*31+c.charCodeAt(0)|0,7))%100000).padStart(5,'0');
 const PZ=[['todos','Qualquer prazo',()=>1],['hoje','Vence hoje',p=>p.vz[0]===AG[0]],['semana','Esta semana',p=>p.vz[0]<=7&&p.mes==='dez'],['jan','Lote de janeiro',p=>p.mes==='jan']];
@@ -205,7 +206,7 @@ const ordem=L=>L.slice().sort((a,b)=>UI.or==='antigos'?b.ha-a.ha||a.id-b.id:UI.o
 const dec=()=>location.hash==='#historico'||location.hash==='#decididos';
 const agora=()=>{E.min=(E.min||0)+1;return `hoje 12:${dd(E.min)}`};
 const avisados=L=>new Set(L.flatMap(p=>[p.a,p.b].filter(Boolean))).size;
-UI.qp='';UI.or='prazo';UI.per='ciclo';UI.qm='';UI.ft='todos';UI.vs=[['Só o que pode aprovar',{f:'todos',sit:'1',pz:'todos'}],['Permutas desta semana',{f:'pe',sit:'',pz:'semana'}],['Lote de janeiro',{f:'todos',sit:'',pz:'jan'}]];UI.sel={};UI.foc=0;UI.vw='lista';UI.cm='dez';UI.dia=0;UI.dm='dez';UI.aj=false;UI.q='';
+UI.qp='';UI.or='prazo';UI.spd=false;UI.per='ciclo';UI.qm='';UI.ft='todos';UI.vs=[['Só o que pode aprovar',{f:'todos',sit:'1',pz:'todos'}],['Permutas desta semana',{f:'pe',sit:'',pz:'semana'}],['Lote de janeiro',{f:'todos',sit:'',pz:'jan'}]];UI.sel={};UI.foc=0;UI.vw='lista';UI.cm='dez';UI.dia=0;UI.dm='dez';UI.aj=false;UI.q='';
 function linha(p){const c=cks(p),s=est(p),T=TIPO[p.t],[ct,cc,abs]=cont(p),on=!!UI.sel[p.id],w=why(p);
  const bs=p.cmd?`<span class="st cm">${ic('pessoa','s')}vai ao comandante</span>`:s===0&&p.sx?`<button class="btn rsv" data-x="ver:${p.id}" title="Ver as saídas que o app encontrou">${ic('raio','s')}<span class="rt">Resolver</span></button><button class="bt" data-x="rec:${p.id}" aria-label="Recusar" title="Recusar (R)">${ic('x','s')}</button>`
   :`<button class="bt ok" data-x="apr:${p.id}" aria-label="Aprovar" title="Aprovar (A)" ${s===0?'disabled':''}>${ic('check','s')}</button><button class="bt" data-x="rec:${p.id}" aria-label="Recusar" title="Recusar (R)">${ic('x','s')}</button>`;
@@ -220,8 +221,9 @@ function disputa(k,L){const D=DISP[k],[w,l]=L.slice().sort((a,b)=>b.ant-a.ant);
  return `<div class="dsp"><div class="dh">${ic('alerta','s')}<b>${D.tx}.</b><span class="fk" title="${D.why(w,l)}">Fica ${sob(w.a)} · ${D.cr} ${ic('info','s')}</span><span class="sp"></span><button class="btn br pq" data-x="esc:${w.id}:${l.id}">${ic('check','s')}Aplicar</button><button class="btn pq" data-x="inv:${w.id}:${l.id}">${ic('troca','s')}Inverter</button></div>${L.map(linha).join('')}</div>`}
 function lista(L){if(!L.length)return `<div class="vazio">${ic('check')}Nada aqui com esse filtro.</div>`;
  let h='',g=-1;const feitos={};
- for(const p of ordem(L)){const gg=grupo(p);if(UI.or==='prazo'&&gg!==g){g=gg;const n=L.filter(q=>grupo(q)===gg).length,pod=L.filter(q=>grupo(q)===gg&&minha(q)&&est(q)===1).length;
-   h+=`<div class="gq ${gg<2?'cr':''}">${GN[gg]}<span class="cnt">${n}</span><span class="sp"></span>${pod>1?`<button class="lk" data-x="gapr:${gg}">Aprovar os ${pod} que podem</button>`:''}</div>`}
+ for(const p of ordem(L)){const gg=grupo(p);if(UI.or==='prazo'&&gg!==g){g=gg;const n=L.filter(q=>grupo(q)===gg).length;
+   h+=gg===5?`<button class="gq gq46" data-x="spd" aria-expanded="${UI.spd}">${ic(UI.spd?'baixo':'seta','s')}${GN[gg]}<span class="cnt">${n}</span></button>`:`<div class="gq ${gg<2?'cr':''}">${GN[gg]}<span class="cnt">${n}</span></div>`}
+  if(gg===5&&!UI.spd&&UI.or==='prazo')continue;
   if(p.disp){if(feitos[p.disp])continue;feitos[p.disp]=1;const par=L.filter(q=>q.disp===p.disp);if(par.length>1){h+=disputa(p.disp,par);continue}}
   h+=linha(p)}
  return h}
@@ -230,23 +232,21 @@ function cal(){const m=UI.cm,ini=m==='dez'?2:5,P=E.P.filter(p=>p.st==='esp'&&p.m
  return `<div class="cmh">${seg('cm',[['dez','Dezembro'],['jan','Janeiro']],m)}<span class="sp"></span><small style="color:var(--suave);font-size:12px">Toque num dia para ver os pedidos dele.</small></div><div class="cmh">${leg([['var(--apoio-t)','permuta'],['var(--noite-t)','impedimento'],['var(--ambar)','banco e condutor'],['var(--brasa)','extra e recesso'],['var(--crit)','disputa no dia']])}</div>
   <div class="hc">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<small>${x}</small>`).join('')}${'<span class="v"></span>'.repeat(ini)}${Array.from({length:31},(_,i)=>{const d=i+1,L=nod(d);return `<button class="${L.length?'tem':''} ${risco(d)?'risco':''} ${m==='dez'&&d===AG[0]?'hj':''}" data-x="dia:${m}:${d}" aria-label="Dia ${d}: ${L.length} pedidos">${dd(d)}${L.length?`<span class="dt">${L.slice(0,4).map(p=>`<i class="${p.t}"></i>`).join('')}</span><span class="nn">${pl(L.length,'pedido')}</span>`:''}</button>`}).join('')}</div>`}
 function pendentes(){const esp=E.P.filter(minha),cm=E.P.filter(p=>p.st==='esp'&&p.cmd).length,n=s=>esp.filter(p=>est(p)===s).length,hoje=esp.filter(p=>grupo(p)<2).length,nd=new Set(esp.filter(p=>p.disp&&esp.filter(q=>q.disp===p.disp).length>1).map(p=>p.disp)).size;
- if(!esp.length)return cartao('',`<div class="vz"><span class="bo">${ic('check')}</span><b>Tudo em dia</b><small>Próximo prazo conhecido: impedimentos de fevereiro, até 15/01.${cm?` ${pl(cm,'pedido seu está','pedidos seus estão')} com o comandante.`:''}</small></div>${dep('<b>Depois:</b> o que pedir decisão chega aqui e no sino; o militar vê a resposta na hora.')}`,.04);
- const lim=n(1),tit=`${pl(esp.length,'decisão espera','decisões esperam')} você; <em class="${lim?'ok':'am'}">${lim?pl(lim,'pode','podem')+' ser '+(lim===1?'aprovada':'aprovadas')+' agora':'nenhuma está limpa'}</em>`;
- const L=vis(),nsel=Object.keys(UI.sel).filter(k=>UI.sel[k]&&esp.some(p=>p.id===+k)),apr=nsel.filter(k=>est(E.P.find(p=>p.id===+k))!==0);
+ if(!esp.length)return cartao('',`<div class="vz"><span class="bo">${ic('check')}</span><b>Tudo em dia</b><small>Próximo prazo conhecido: impedimentos de fevereiro, até 15/01.${cm?` ${pl(cm,'pedido seu está','pedidos seus estão')} com o comandante.`:''}</small></div>`,.04);
+ const lim=n(1),tit=`<span class="nb46">${esp.length}</span>${esp.length===1?'decisão':'decisões'}`;
+ const L=vis(),lap=L.filter(q=>minha(q)&&est(q)===1).length,nsel=Object.keys(UI.sel).filter(k=>UI.sel[k]&&esp.some(p=>p.id===+k)),apr=nsel.filter(k=>est(E.P.find(p=>p.id===+k))!==0);
  const SB=[['1','pode aprovar','s1','var(--ok)'],['2','atenção','s2','var(--ambar)'],['0','não fecha','s0','var(--crit)']];
- const fig=`<div class="sbr"><div class="bar" role="img" aria-label="${SB.map(x=>n(+x[0])+' '+x[1]).join(', ')}">${SB.map(x=>n(+x[0])?`<i class="${x[2]}" style="flex-grow:${n(+x[0])}"></i>`:'').join('')}</div><div class="lg">${SB.filter(x=>n(+x[0])).map(x=>bchip(`<i style="background:${x[3]}"></i>${n(+x[0])} ${x[1]}`,'sit:'+x[0],E.sit===x[0])).join('')}</div></div>`;
+ const fig=`<div class="sbr"><div class="bar" role="img" aria-label="${SB.map(x=>n(+x[0])+' '+x[1]).join(', ')}">${SB.map(x=>n(+x[0])?`<button class="${x[2]} ${E.sit&&E.sit!==x[0]?'apg':''}" data-x="sit:${x[0]}" style="flex-grow:${n(+x[0])}" aria-label="${n(+x[0])} ${x[1]}: filtrar" title="Filtrar: ${x[1]}"></button>`:'').join('')}</div><div class="lg">${SB.filter(x=>n(+x[0])).map(x=>bchip(`<i style="background:${x[3]}"></i>${n(+x[0])} ${x[1]}`,'sit:'+x[0],E.sit===x[0])).join('')}</div></div>`;
  return `${hero('Pendências',tit,
-   (hoje?chip(pl(hoje,'vence hoje','vencem hoje'),'relogio','cr'):'')+(nd?chip(pl(nd,'disputa de dia','disputas de dia'),'alerta','am'):'')+(cm?chip(pl(cm,'seu com o comandante','seus com o comandante'),'pessoa',''):'')+(lim?`<button class="btn br pq" data-x="todos">${ic('check','s')}Aprovar ${lim===1?'o que pode':'os '+lim+' que podem'}</button>`:''),fig)}
+   (hoje?chip(pl(hoje,'vence hoje','vencem hoje'),'relogio','cr'):'')+(nd?chip(pl(nd,'disputa de dia','disputas de dia'),'alerta','am'):'')+(lap?`<button class="btn br pq" data-x="todos">${ic('check','s')}Aprovar ${lap===1?'o que pode':'os '+lap+' que podem'}${L.length<esp.length?' no filtro':''}</button>`:''),fig)}
   ${cartao('',`${nsel.length?`<div class="lote"><b>${pl(nsel.length,'selecionado','selecionados')}</b>${apr.length<nsel.length?`<small>${pl(nsel.length-apr.length,'não fecha e fica','não fecham e ficam')} de fora da aprovação</small>`:''}<span class="sp"></span><button class="btn br pq" data-x="lapr" ${apr.length?'':'disabled'}>${ic('check','s')}Aprovar ${apr.length}</button><button class="btn pq" data-x="lrec">${ic('x','s')}Recusar ${nsel.length}</button><button class="btn pq" data-x="lclr">Limpar</button></div>`:''}
-   <div class="tb2">${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}<span class="sp"></span>${E.sit?bchip(`${SEL[+E.sit]} ${ic('x','s')}`,'sit:'+E.sit,true):''}${UI.dia?bchip(`dia ${dd(UI.dia)}/${UI.dm} ${ic('x','s')}`,'dia:0',true):''}<button class="bt qm" data-x="aj" aria-label="Atalhos de teclado" aria-pressed="${UI.aj}" title="Atalhos de teclado (?)">?</button></div>
+   <div class="tb2">${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}<span class="sp"></span>${E.pz!=='todos'?bchip(`${PZ.find(z=>z[0]===E.pz)[1]} ${ic('x','s')}`,'pz:todos',true):''}${E.sit?bchip(`${SEL[+E.sit]} ${ic('x','s')}`,'sit:'+E.sit,true):''}${UI.dia?bchip(`dia ${dd(UI.dia)}/${UI.dm} ${ic('x','s')}`,'dia:0',true):''}<button class="bt qm" data-x="aj" aria-label="Atalhos de teclado" aria-pressed="${UI.aj}" title="Atalhos de teclado (?)">?</button></div>
    ${UI.aj?`<div class="ajd">Atalhos: <kbd>↑</kbd><kbd>↓</kbd> navegar · <kbd>Enter</kbd> abrir · <kbd>A</kbd> aprovar · <kbd>R</kbd> recusar · <kbd>X</kbd> marcar · <kbd>?</kbd> mostrar ou esconder</div>`:''}
-   <div class="fb46"><input class="qd" id="qp" type="search" placeholder="Buscar nome ou matrícula" aria-label="Buscar nome ou matrícula" value="${esc(UI.qp)}"><label class="or46">Ordenar por <select id="or46" aria-label="Ordenar por">${[['prazo','Prazo mais próximo'],['antigos','Mais antigos'],['militar','Militar (A–Z)'],['tipo','Tipo']].map(([k,t])=>`<option value="${k}" ${UI.or===k?'selected':''}>${t}</option>`).join('')}</select></label></div>
+   <div class="fb46"><input class="qd" id="qp" type="search" placeholder="Buscar nome ou matrícula" aria-label="Buscar nome ou matrícula" value="${esc(UI.qp)}"><label class="or46">Ordenar por <select id="or46" aria-label="Ordenar por">${[['prazo','Prazo mais próximo'],['antigos','Mais antigos'],['militar','Militar (A–Z)'],['tipo','Tipo']].map(([k,t])=>`<option value="${k}" ${UI.or===k?'selected':''}>${t}</option>`).join('')}</select></label><label class="or46">Visão <select id="vs46" aria-label="Visões salvas"><option value="">Nenhuma</option>${UI.vs.map(([n,v],i)=>`<option value="${i}" ${E.f===v.f&&E.sit===v.sit&&E.pz===v.pz?'selected':''}>${n}</option>`).join('')}${(E.f!=='todos'||E.sit||E.pz!=='todos')&&!UI.vs.some(([n,v])=>E.f===v.f&&E.sit===v.sit&&E.pz===v.pz)?'<option value="salva">+ Salvar esta visão</option>':''}</select></label></div>
    <div class="ff"><span class="fr46">Tipo</span>${FIL.map(([k,t,f])=>{const c=E.P.filter(p=>p.st==='esp'&&bate(p)&&PZ.find(z=>z[0]===E.pz)[2](p)).filter(f).length;return k==='todos'||c?bchip(`${t}<span class="cnt">${c}</span>`,'f:'+k,E.f===k):''}).join('')}</div>
-   <div class="ff"><span class="fr46">Prazo</span>${PZ.map(([k,t,f])=>{const c=E.P.filter(p=>p.st==='esp'&&bate(p)&&FIL.find(x=>x[0]===E.f)[2](p)).filter(f).length;return k==='todos'||c?bchip(`${t}${k==='todos'?'':`<span class="cnt">${c}</span>`}`,'pz:'+k,E.pz===k):''}).join('')}<span class="fr46">Situação</span>${[['1','pode aprovar'],['2','atenção'],['0','não fecha']].map(([k,t])=>{const c=E.P.filter(p=>p.st==='esp'&&!p.cmd&&String(est(p))===k).length;return c?bchip(`${t}<span class="cnt">${c}</span>`,'sit:'+k,E.sit===k):''}).join('')}</div>
-   <div class="ff vs46"><span class="fr46">Visões</span>${UI.vs.map(([n,v],i)=>bchip(n,'vs:'+i,E.f===v.f&&E.sit===v.sit&&E.pz===v.pz)).join('')}${(E.f!=='todos'||E.sit||E.pz!=='todos')&&!UI.vs.some(([n,v])=>E.f===v.f&&E.sit===v.sit&&E.pz===v.pz)?`<button class="lk" data-x="vsalva">${ic('mais','s')} Salvar esta visão</button>`:''}${E.f!=='todos'||E.sit||E.pz!=='todos'||UI.qp?`<button class="lk" data-x="limpa">Limpar filtros</button>`:''}</div>
+   ${E.f!=='todos'||E.sit||E.pz!=='todos'||UI.qp?`<div class="fl" style="margin-top:6px"><button class="lk" data-x="limpa">Limpar filtros</button></div>`:''}
    <div style="margin-top:8px">${UI.vw==='cal'?cal():`<div class="lst2">${lista(L)}</div>`}</div>
-   <div class="fl" style="margin-top:12px"><span style="flex:1"></span><button class="lk" data-x="prazos">${ic('ajuste','s')} Prazos e regras</button></div>
-   ${dep(`<b>Depois:</b> ${lim?`aprovando ${lim===1?'o que pode':'os '+lim+' que podem'}, você confere o resumo, cada militar recebe aviso e a escala ganha uma nova versão`:'decida os pedidos com atenção'}; prazo vencido avisa você e o comandante, e nada é aprovado sozinho.`)}`,.06)}`}
+   <div class="fl" style="margin-top:12px"><span style="flex:1"></span><button class="lk" data-x="prazos">${ic('ajuste','s')} Prazos e regras</button></div>`,.06)}`}
 function decididos(){const q=UI.q.trim().toLowerCase(),dia0=w=>w.split(' ')[0],noP=w=>UI.per==='ciclo'||(UI.per==='hoje'?dia0(w)==='hoje':dia0(w)==='hoje'||dia0(w)>='29/11'),L=E.dec.filter(d=>(E.fd==='todos'||d[1]===E.fd)&&noP(d[3])&&(!UI.qm||d[2]===UI.qm)&&FIL.find(f=>f[0]===UI.ft)[2](d[0])&&(!q||(d[0].a+' '+(d[0].b||'')+' '+d[0].tit).toLowerCase().includes(q))),n=k=>E.dec.filter(d=>d[1]===k).length;
  const dia=w=>w.split(' ')[0],DN={hoje:'Hoje','30/11':'Ontem · 30/11'};let h='',g='';
  for(const [p,r,qm,w,m,lt] of L){const dd2=dia(w);if(dd2!==g){g=dd2;h+=`<div class="gq">${DN[g]||g}<span class="cnt">${L.filter(d=>dia(d[3])===g).length}</span></div>`}
@@ -257,8 +257,7 @@ function decididos(){const q=UI.q.trim().toLowerCase(),dia0=w=>w.split(' ')[0],n
   ${cartao('',`<div class="fl"><input class="qd" id="qd" type="search" placeholder="Buscar militar" aria-label="Buscar militar" value="${esc(UI.q)}">${[['todos','Todos',E.dec.length],['ok','Aprovados',n('ok')],['no','Recusados',n('no')],['aj','Devolvidos',n('aj')]].map(([k,t,c])=>bchip(`${t}<span class="cnt">${c}</span>`,'fd:'+k,E.fd===k)).join('')}</div>
    <div class="ff"><span class="fr46">Período</span>${seg('per',[['hoje','Hoje'],['sem','Últimos 3 dias'],['ciclo','Este ciclo']],UI.per)}<span class="fr46">Quem decidiu</span>${['',...new Set(E.dec.map(d=>d[2]))].map(x=>bchip(x?sob(x):'Todos','qm:'+(x||'-'),UI.qm===x)).join('')}</div>
    <div class="ff"><span class="fr46">Tipo</span>${FIL.map(([k,t,f])=>{const c=E.dec.filter(d=>f(d[0])).length;return k==='todos'||c?bchip(`${t}<span class="cnt">${c}</span>`,'ft:'+k,UI.ft===k):''}).join('')}</div>
-   <div class="lst2" style="margin-top:6px">${L.length?h:`<div class="vazio">${ic('check')}Nada aqui com esse filtro.</div>`}</div>
-   ${dep('<b>Depois:</b> as decisões entram no relatório do mês, com o tempo de resposta de cada pedido.')}`,.06)}`}
+   <div class="lst2" style="margin-top:6px">${L.length?h:`<div class="vazio">${ic('check')}Nada aqui com esse filtro.</div>`}</div>`,.06)}`}
 boot({titulo:'Caixa de entrada',nav:0,tab:0,
  novo:()=>({P:P0.map(p=>({...p,st:'esp'})),f:'todos',pz:'todos',sit:'',fd:'todos',venc:false,min:0,dec:D0.map(d=>d.slice())}),
  tela(){return dec()?decididos():pendentes()},
@@ -294,7 +293,8 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
   if(k==='cinv')confInv(+a,+b);
   if(k==='lapr'){const ids=Object.keys(UI.sel).filter(i=>UI.sel[i]).map(Number).filter(i=>{const q=E.P.find(z=>z.id===i);return q&&minha(q)&&est(q)!==0});resumo(ids,'os selecionados')}
   if(k==='lrec'){const ids=Object.keys(UI.sel).filter(i=>UI.sel[i]).map(Number).filter(i=>{const q=E.P.find(z=>z.id===i);return q&&minha(q)});recusa(ids)}
-  if(k==='todos')resumo(E.P.filter(q=>minha(q)&&est(q)===1).map(q=>q.id),'todos os que podem');
+  if(k==='todos'){const F=vis().filter(q=>minha(q)&&est(q)===1);resumo(F.map(q=>q.id),F.length<E.P.filter(q=>minha(q)&&est(q)===1).length?'os que podem no filtro':'todos os que podem')}
+  if(k==='spd'){UI.spd=!UI.spd;render()}
   if(k==='gapr')resumo(E.P.filter(q=>minha(q)&&est(q)===1&&grupo(q)===+a).map(q=>q.id),GN[+a].split(' ·')[0].toLowerCase());
   if(k==='prazos'){if(window.parent!==window)window.parent.postMessage({emCfg:'pedidos'},'*');else location.href='47-configuracoes.html#pedidos'}},
  sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>{if(!p.cmd)p.st='ok'});render()}],['histórico',()=>{location.hash='historico'}]]});
@@ -373,6 +373,7 @@ document.addEventListener('keydown',e=>{if(dec()||/INPUT|TEXTAREA|SELECT/.test(e
 document.addEventListener('focusin',e=>{const r=e.target.closest&&e.target.closest('.pd');if(r&&+r.dataset.pid!==UI.foc){UI.foc=+r.dataset.pid;document.querySelectorAll('.pd.fo').forEach(x=>x.classList.remove('fo'));r.classList.add('fo')}});
 document.addEventListener('input',e=>{const id=e.target.id;if(id!=='qd'&&id!=='qp')return;if(id==='qd')UI.q=e.target.value;else UI.qp=e.target.value;render();const i=$('#'+id);i.focus();i.setSelectionRange(i.value.length,i.value.length)});
 document.addEventListener('change',e=>{if(e.target.id!=='or46')return;UI.or=e.target.value;render()});
+document.addEventListener('change',e=>{if(e.target.id!=='vs46')return;const v=e.target.value;if(v==='salva'){const n=[E.f!=='todos'?FIL.find(f=>f[0]===E.f)[1]:'',E.pz!=='todos'?PZ.find(z=>z[0]===E.pz)[1].toLowerCase():'',E.sit?SEL[+E.sit]:''].filter(Boolean).join(' · ');UI.vs.push([n,{f:E.f,sit:E.sit,pz:E.pz}]);toast('Visão salva');render();return}if(v===''){E.f='todos';E.sit='';E.pz='todos'}else{const w=UI.vs[+v][1];E.f=w.f;E.sit=w.sit;E.pz=w.pz}render()});
 addEventListener('hashchange',()=>{fecha();UI.sel={};render();scrollTo(0,0)});
 }
 </script>
