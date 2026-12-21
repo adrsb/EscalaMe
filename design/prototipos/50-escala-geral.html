@@ -10,10 +10,28 @@
    DIA: gaveta com uma seção por escala que expande ali mesmo, botão Ampliar e Abrir em cada seção */
 /* painel */
 .kp5{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.kc5.k1{grid-column:span 2;gap:10px}.k1 .rg{gap:16px}.k1 .k1t{display:flex;flex-direction:column;gap:4px;min-width:0}.k1 .kv{font-size:34px;justify-content:flex-start}
-.k1 .anel text{font-size:20px}
+.kc5.k1{grid-column:span 3;gap:12px;padding:18px 20px;border-radius:24px;background:linear-gradient(120deg,#1d1a1e 0%,#241c1f 55%,#3e2112 100%);color:#f7f3f4;position:relative;overflow:hidden;box-shadow:var(--sombra-el)}
+:root[data-tema=claro] .kc5.k1{background:linear-gradient(120deg,#1c191d 0%,#2a2226 55%,#4a2612 100%);border:0}
+.kc5.k1:before{content:"";position:absolute;right:40px;top:-170px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,110,40,.32),transparent);pointer-events:none}
+.k1>*{position:relative}
+.k1h{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}.k1h h2{font:600 20px/1.15 var(--d);letter-spacing:-.02em;margin:0}.k1h .it{color:#ffa372}.k1h>span{font:500 12.5px var(--t);color:#c9b8be}
+.k1b{display:flex;gap:14px;align-items:stretch}.k1r{background:none;border:0;padding:0;cursor:pointer;color:inherit;display:flex;align-items:center;flex:none;border-radius:50%}.k1r:hover .anel .b{stroke:rgba(255,255,255,.18)}
+.k1 .anel .b{stroke:rgba(255,255,255,.1)}.k1 .anel text{fill:#f7f3f4;font-size:20px}.k1 .anel .f{stroke:#f06e28}.k1 .anel .f.ok{stroke:#5cc48a}
+.ms50{text-align:left;padding:10px 12px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:5px;position:relative}
+.ms50 b{font:600 13.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ms50 small{font:500 11px var(--t);color:#c9b8be}
+.mp50{position:absolute;top:-8px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e5534b;color:#fff;font:700 11px/20px var(--t);text-align:center;border:2px solid #241c1f;box-sizing:content-box}
+.mesl5{flex:1;display:flex;gap:8px;flex-wrap:wrap;min-width:0;align-items:stretch}.ms50{flex-basis:0;min-width:150px}.ms50.ng{background:transparent;border-style:dashed}
+.mh50{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 6px;padding-right:12px}.mh50 b{overflow:visible}.mh50 .st50{flex:none}
+.st50{font:600 10.5px var(--t);padding:2px 8px;border-radius:999px;white-space:nowrap;background:rgba(255,255,255,.1);color:#d9ccd1}.st50.an{background:rgba(92,196,138,.18);color:#7fd8a5}.st50.ra{background:rgba(232,170,60,.2);color:#f2c26b}.st50.dv{background:rgba(120,160,240,.2);color:#a9c2f5}.st50.ng{background:transparent;border:1px dashed rgba(255,255,255,.25);color:#c9b8be}
+.mk50.ne{color:#d9ccd1}
+.mb50{position:relative;height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin-top:auto}.mb50 i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#5cc48a}.mb50 u{position:absolute;top:-4px;width:2px;height:13px;background:#f7f3f4;border-radius:2px}
+.mm50{align-self:center;font:500 11.5px var(--t);color:#c9b8be}
+.mk50{font:600 12.5px var(--t)}.mk50.cr{color:#ff8a80}.mk50.am{color:#f2c26b}.mk50.ok{color:#7fd8a5}
+.dc50{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}.dc50 button{font:600 11px var(--m);padding:3px 7px;border-radius:8px;background:rgba(229,83,75,.18);color:#ff8a80;border:1px solid rgba(229,83,75,.35);cursor:pointer}.dc50 button:hover{background:rgba(229,83,75,.3)}.dc50 span{font:500 11px var(--t);color:#c9b8be;align-self:center}
+.k1 .dq5 i{background:rgba(92,196,138,.55)}.k1 .dq5 i.f{background:#e5534b}.k1 .dq5 i.n{background:rgba(255,255,255,.1)}.k1 .dq5 i.h{box-shadow:inset 0 -3px 0 #ffa372}
+.k1p{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.k1p .dica{font:500 12px var(--t);color:#c9b8be}
+.k1a{display:inline-flex;align-items:center;gap:4px;font:600 12.5px var(--t);color:#ffa372;background:none;border:0;cursor:pointer;padding:0}.k1a svg{width:13px;height:13px}
 .dq5{display:flex;gap:2px;height:16px;align-items:stretch}.dq5{overflow:hidden}.dq5.dn{gap:0}.dq5.dn i{min-width:0}.dq5 i{flex:1;min-width:1px;border-radius:2px;background:color-mix(in srgb,var(--ok) 55%,var(--cartao))}.dq5.dn i{border-radius:0}.dq5 i.f{background:var(--crit)}.dq5 i.n{background:var(--linha)}.dq5 i.h{box-shadow:inset 0 -3px 0 var(--brasa)}
-.k1a{display:flex;align-items:center;gap:4px;margin-top:auto}.k1a svg{width:12px;height:12px}
 #aj50{scroll-margin-top:16px;border-radius:24px}#aj50.hl50>*{animation:hl50 1s ease}@keyframes hl50{0%,40%{box-shadow:0 0 0 2px var(--brasa)}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion:reduce){#aj50.hl50>*{animation:none;box-shadow:0 0 0 2px var(--brasa)}}
 .aj5d{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--cartao2)}
@@ -153,9 +171,9 @@ button.kc5{cursor:pointer}button.kc5:hover{border-color:var(--brasa)}button.kc5.
 .qb5{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}.qb5 span{font:700 9.5px var(--t);text-align:center;padding:5px 0;border-radius:5px;background:#4f86e8;color:#fff}
 .qb5 span.pd{outline:2px dashed var(--ambar);outline-offset:-2px}
 .qr5{font:600 11px var(--t);color:var(--suave);display:flex;justify-content:space-between}
-@media (max-width:1320px){.kp5{grid-template-columns:repeat(5,minmax(0,1fr))}.kc5.k1{grid-column:1/-1}.k1 .rg{flex-wrap:wrap}.k1 .dq5{height:20px}}
-@media (max-width:1000px){.kp5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:1180px){.an5{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:760px){.g50,.sw5,.hd5 .seg2{display:none}.kc5:not(.k1) .rg{flex-direction:column;align-items:flex-start}.kp5{grid-template-columns:1fr 1fr}.an5{grid-template-columns:1fr 1fr}.cy5{grid-template-columns:1fr}.fl5 .sp{display:none}.fl5 select{flex:1 1 45%}.gav.lg5w .gx5{display:flex}.nv5 .es{display:none}}
+@media (max-width:1320px){.kp5{grid-template-columns:repeat(4,minmax(0,1fr))}.kc5.k1{grid-column:1/-1}.k1 .dq5{height:20px}}
+@media (max-width:1000px){.kp5{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:1180px){.an5{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.g50,.sw5,.hd5 .seg2{display:none}.kc5 .rg{flex-direction:column;align-items:flex-start}.k1b{flex-wrap:wrap}.k1r{width:100%;justify-content:center}.mesl5{width:100%}.ms50{min-width:130px}.kp5{grid-template-columns:1fr 1fr}.an5{grid-template-columns:1fr 1fr}.cy5{grid-template-columns:1fr}.fl5 .sp{display:none}.fl5 select{flex:1 1 45%}.gav.lg5w .gx5{display:flex}.nv5 .es{display:none}}
 @media (min-width:761px){.ag5.mo{display:none}}
 </style>
 <body>
@@ -265,6 +283,15 @@ const cel=L=>L.map(l=>`<span class="ln5 ${l[2]?'pb':''} ${l[0]==='emg'?'em':''} 
 const nomes=L=>L.map(l=>`<span class="ln5 nm5 ${l[2]?'pb':''} ${l[1]==='suspensa'?'su':''}" style="--c:${T5(l[0])[2]}"><i></i><span>${NT(T5(l[0]))}</span></span>`).join('');
 const vis=(y,m,d)=>dia(y,m,d).filter(l=>E.on[l[0]]&&(!E.pb||l[2]));
 const cyv=(y,m,d)=>{const c=cicDe(y,m,d);return `--cy:${CYC[c[0]%5]};--cy2:${CYC[(c[1]??c[0])%5]}`};
+/* um bloco por ciclo do período, no estilo de Ciclos do mês do Início (Adrian, 21/12) */
+function cicCards(D){let Gs=[],k0='';D.forEach(x=>{const c=cicDe(...x)[0],k=`${x[0]}-${x[1]}-${c}`;if(k!==k0){Gs.push({y:x[0],m:x[1],c,d:[]});k0=k}Gs[Gs.length-1].d.push(x)});
+ let mais=0;if(Gs.length>4){const M=[];Gs.forEach(g=>{const l=M[M.length-1];if(l&&l.y===g.y&&l.m===g.m)l.d.push(...g.d);else M.push({y:g.y,m:g.m,c:-1,d:[...g.d]})});
+  const imp=M.filter(g=>g.d.some(x=>fase(x[0],x[1])!=='nao'&&probl(...x))||(g.y===HY&&g.m===HM));mais=M.length-Math.min(4,imp.length);Gs=imp.slice(0,4)}
+ const ST={fech:['fechada','fe'],atual:['divulgada','dv'],rasc:['rascunho','ra'],nao:['não gerada','ng']};
+ return Gs.map(g=>{const f=fase(g.y,g.m),G=f==='nao'?[]:g.d,P=G.filter(x=>probl(...x)),F=G.filter(x=>aj(...x).some(l=>l[0]==='op')),o=P.length-F.length,hj=g.d.findIndex(x=>x[0]===HY&&x[1]===HM&&x[2]===HD);
+  const st=hj>=0?['em andamento','an']:ST[f],C=CIC(g.y,g.m),mu=Gs.some(h=>h.m!==g.m),nm=g.c<0?MESES[g.m]:C.length>1?`${mu?MESES[g.m].slice(0,3)+' · ':''}Ciclo ${g.c+1}`:mu?MESES[g.m]:'Ciclo único',cf=g.c>=0&&(E.vw==='mes'||E.vw==='cic'),d0=cf?[g.y,g.m,C[g.c][0]]:g.d[0],d1=cf?[g.y,g.m,C[g.c][1]]:g.d[g.d.length-1],nd5=cf?C[g.c][1]-C[g.c][0]+1:g.d.length;
+  const key=f==='nao'?['ainda sem escala','ne']:F.length?[[pl(F.length,'furo'),o?pl(o,'ajuste'):''].filter(Boolean).join(' · '),'cr']:o?[pl(o,'ajuste'),'am']:['completo','ok'];
+  return `<div class="ms50 ${f==='nao'?'ng':''}" style="flex-grow:${g.d.length}">${P.length?`<span class="mp50" title="${pl(P.length,'dia pede','dias pedem')} ajuste">${P.length}</span>`:''}<span class="mh50"><b>${nm}</b><span class="st50 ${st[1]}">${st[0]}</span></span><small>${dm(d0[1],d0[2])} a ${dm(d1[1],d1[2])} · ${pl(nd5,'dia','dias')}</small><span class="mk50 ${key[1]}">${key[0]}</span>${F.length?`<span class="dc50">${F.slice(0,5).map(x=>`<button data-x="dia:${iso(...x)}" title="Abrir ${dm(x[1],x[2])}">${dm(x[1],x[2])}</button>`).join('')}${F.length>5?`<span>+${F.length-5}</span>`:''}</span>`:''}<span class="mb50"><i style="width:${G.length?(G.length-P.length)/G.length*100:0}%"></i>${hj>=0?`<u style="left:${(hj+.5)/g.d.length*100}%"></u>`:''}</span></div>`}).join('')+(mais>0?`<span class="mm50">+${pl(mais,'mês completo','meses completos')}</span>`:'')}
 function painel(D){const G=D.filter(x=>fase(x[0],x[1])!=='nao'),pr=G.filter(x=>probl(...x)),fu=G.filter(x=>dia(...x).some(l=>l[0]==='op'&&l[2])),eg=G.filter(x=>emg(...x));
  const ns=G.filter(x=>dia(...x).some(l=>l[0]==='sob'&&l[2])).length,nq=G.filter(x=>dia(...x).some(l=>l[0]==='qh'&&l[2])).length;
  const X=G.map(x=>extra(...x)).filter(Boolean),vt=X.reduce((s,x)=>s+x[3],0),vp=X.reduce((s,x)=>s+x[2],0),ab=X.filter(x=>x[4]).length;
@@ -277,8 +304,11 @@ function painel(D){const G=D.filter(x=>fase(x[0],x[1])!=='nao'),pr=G.filter(x=>p
  const AF={};D.forEach(x=>afa(...x).forEach(z=>{const[n,t]=z.split(' · ');AF[n]=t}));const tps={};Object.values(AF).forEach(t=>tps[t]=(tps[t]||0)+1);const na=Object.keys(AF).length,TC={férias:'#c9a227',licença:'#d0567a',curso:'#5b8def',atestado:'#9a6fd6'};
  const hoje=afa(HY,HM,HD).length;
  return `<div class="kp5" role="group" aria-label="Resumo de ${nome()}">
-  <button class="kc5 k1" data-x="aj" title="Ver os ajustes do período"><span class="kr">Dias completos<span>${nome()}</span></span><div class="rg">${anel(G.length-pr.length,G.length||1,pr.length?'':'ok',G.length?`${Math.round((G.length-pr.length)/G.length*100)}%`:'–','',96)}<span class="k1t">${G.length?`<span class="kv">${G.length-pr.length}<small>de ${pl(G.length,'dia','dias')}</small></span><span class="ks">${pr.length?pl(pr.length,'dia pede ajuste','dias pedem ajuste'):'nenhum dia pede ajuste'}</span>`:'<span class="ks">escala ainda não gerada</span>'}</span></div><span class="dq5 ${D.length>93?'dn':''}" aria-hidden="true">${D.map(x=>`<i class="${fase(x[0],x[1])==='nao'?'n':probl(...x)?'f':''} ${x[0]===HY&&x[1]===HM&&x[2]===HD?'h':''}"></i>`).join('')}</span><span class="ks k1a">${pr.length?'Ver os ajustes':'Ver o período'}${ic('baixo','s')}</span></button>
-  <button class="kc5 ${E.pb?'on':''}" data-x="pb" aria-pressed="${E.pb}" title="Mostrar só os dias com problema"><span class="kr">Furos na ordinária</span><span class="kv ${fu.length?'cr':''}">${fu.length}<small>${pl(fu.length,'dia','dias')}</small></span><span class="sp5" aria-hidden="true">${sp}</span><span class="ks">${[ns?pl(ns,'sobreaviso incompleto','sobreavisos incompletos'):'',nq?pl(nq,'troca de quarto','trocas de quarto'):''].filter(Boolean).join(' · ')||'sem outros ajustes'}</span></button>
+  <div class="kc5 k1"><div class="k1h"><h2>Dias completos ${E.vw==='mes'?`em <span class="it">${MESES[E.m].toLowerCase()}</span>`:E.vw==='cic'?`no <span class="it">${CIC(E.y,E.m).length>1?'ciclo '+(Math.min(E.ci,CIC(E.y,E.m).length-1)+1):'ciclo único'}</span>`:E.vw==='ano'?`em <span class="it">${E.y}</span>`:E.vw==='sem'?`<span class="it">nesta semana</span>`:`<span class="it">no período</span>`}</h2><span>${G.length?`${G.length-pr.length} de ${pl(G.length,'dia','dias')} · ${pr.length?pl(pr.length,'pede ajuste','pedem ajuste'):'nada a ajustar'}`:'escala ainda não gerada'}</span></div>
+  <div class="k1b"><button class="k1r" data-x="aj" title="Ver os ajustes do período" aria-label="Ver os ajustes do período">${anel(G.length-pr.length,G.length||1,pr.length?'':'ok',G.length?`${Math.round((G.length-pr.length)/G.length*100)}%`:'–','',96)}</button>
+   <div class="mesl5">${cicCards(D)}</div></div>
+  <span class="dq5 ${D.length>93?'dn':''}" aria-hidden="true">${D.map(x=>`<i class="${fase(x[0],x[1])==='nao'?'n':probl(...x)?'f':''} ${x[0]===HY&&x[1]===HM&&x[2]===HD?'h':''}"></i>`).join('')}</span>
+  <div class="k1p"><span class="dica">${nq?`Quarto de horas fica fora da conta (${pl(nq,'troca pendente','trocas pendentes')}).`:'Quarto de horas fica fora da conta.'}</span><button class="k1a" data-x="aj">${pr.length?'Ver os ajustes':'Ver o período'}${ic('baixo','s')}</button></div></div>
   <button class="kc5" data-x="ir:${fR==='rasc'?'06':'05'}"><span class="kr">Etapa da escala<span>${MESES[mR].slice(0,3).toLowerCase()}</span></span><span class="st5">${['Rascunho','Prévia','Divulgada'].map((t,i)=>`<i class="${ET[0]>i||ET[0]===3?'ok':ET[0]===i?'at':''}" title="${t}"></i>`).join('')}</span><span class="kv" style="font-size:20px">${ET[1]}</span><span class="ks">${ET[2]}</span>${nx}</button>
   <div class="kc5"><span class="kr">Horas dos militares</span>${mh?`<span class="kv">${mh[1]}<small>de ${mh[0]+mh[1]+mh[2]} na faixa</small></span><span class="pb5"><i style="width:${mh[0]/45*100}%;background:var(--ambar)"></i><i style="width:${mh[1]/45*100}%;background:var(--ok)"></i><i style="width:${mh[2]/45*100}%;background:var(--crit)"></i></span><span class="lg5"><span><i style="background:var(--ambar)"></i>${mh[0]} abaixo de 144h</span><span><i style="background:var(--crit)"></i>${mh[2]} acima de 160h</span></span>`:'<span class="ks">sem escala gerada</span>'}</div>
   <div class="kc5"><span class="kr">Extraordinária</span><span class="kv">${vp}<small>de ${vt} vagas</small></span><span class="pb5"><i style="width:${vt?vp/vt*100:0}%;background:#2c9f86"></i></span><span class="ks">${ab?pl(ab,'escala com vaga aberta','escalas com vaga aberta'):X.length?'vagas preenchidas':'nenhuma vaga'}</span>${eg.length?`<span class="ks em5t"><i></i>emergência: ${pl(eg.length,'dia','dias')} (${eg.map(x=>p2(x[2])).join(' e ')}/${p2(eg[0][1]+1)})</span>`:''}</div>
