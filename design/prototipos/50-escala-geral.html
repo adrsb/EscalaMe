@@ -13,7 +13,7 @@
 .kc5 .kb5{display:inline;color:var(--tinta);font:700 15px var(--t)}
 .st5{display:flex;gap:4px}.st5 i{flex:1;height:6px;border-radius:3px;background:var(--linha)}.st5 i.ok{background:var(--ok)}.st5 i.at{background:var(--brasa)}
 .em5t{display:flex;align-items:center;gap:6px}.em5t i{width:8px;height:8px;border-radius:2px;background:#e0457b}
-.pl5{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}.pl5 i{width:16px;height:6px;border-radius:3px;background:var(--c)}.pl5 i.pb{background:var(--crit);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--crit) 35%,transparent)}.pl5 i.su{opacity:.35}
+.pl5{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}.pl5 i{width:16px;height:6px;border-radius:3px;background:var(--c)}.pl5 i.pb{background:var(--c);outline:2px solid var(--crit);outline-offset:1.5px}.pl5 i.su{opacity:.35}
 .af5{font:600 10px var(--t);color:#c9a227}
 .fm5{position:absolute;top:4px;right:4px;width:0;height:0;border-top:12px solid var(--ambar);border-left:12px solid transparent;border-radius:0 6px 0 0}.fm5.meio{border-top-color:color-mix(in srgb,var(--ambar) 50%,transparent)}
 .g50 .d5 .t1 svg{width:12px;height:12px;color:var(--suave);margin-left:auto}
@@ -93,7 +93,7 @@ button.kc5{cursor:pointer}button.kc5:hover{border-color:var(--brasa)}button.kc5.
 .g50 .d5 .t1 small.cyl{font:700 9.5px var(--t);color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
 .ln5{display:flex;align-items:center;gap:5px;font:500 10.5px var(--t);color:var(--suave);white-space:nowrap;overflow:hidden}
 .ln5 i{flex:none;width:100%;max-width:14px;height:6px;border-radius:3px;background:var(--c)}
-.ln5.pb{color:var(--crit-t,var(--crit))}.ln5.pb i{background:var(--crit)}
+.ln5.pb{color:var(--crit-t,var(--crit))}.ln5.pb i{background:var(--c);outline:2px solid var(--crit);outline-offset:1px}
 .ln5 span{overflow:hidden;text-overflow:ellipsis}
 .ln5.em{color:var(--tinta);font-weight:700}.ln5.su{opacity:.55;text-decoration:line-through}
 .g50 .d5.eg,.ag5 .dl.eg{background:color-mix(in srgb,#e0457b 12%,var(--cartao2))}
@@ -328,7 +328,7 @@ boot({titulo:'Escala geral',nav:1,
  tela(){const D=dias();
   return `${painel(D)}
   ${cartao('',`<div class="hd5"><span class="r">Todas as escalas</span>${E.vw==='mes'?seg('dn',[['c','Compacto'],['d','Detalhado']],E.dn):''}</div>${nav(D)}${filtros(D)}${ciclos()}${E.vw==='sem'?semana(D):E.vw==='ano'?ano():E.vw==='per'?`<div class="ag5 pr">${lista(D)}</div>`:mes()}
-   ${E.vw!=='ano'?leg(TIP.map(t=>[t[2],NT(t)]).concat([['var(--crit)','Problemas'],['var(--brasa)','Hoje'],['var(--ambar)','Feriado']])):''}
+   ${E.vw!=='ano'?leg(TIP.map(t=>[t[2],NT(t)]).concat([['transparent;box-shadow:inset 0 0 0 2px var(--crit)','Problemas (contorno vermelho)'],['var(--brasa)','Hoje'],['var(--ambar)','Feriado']])):''}
    ${dep(E.vw==='ano'?'<b>Depois:</b> toque num mês para abrir o calendário dele.':'<b>Depois:</b> toque num dia para ver todas as escalas dele, com guarnição e função. O app guarda a sua última combinação de filtros.')}`,.06)}
   ${ajustes(D)}`},
  x(k,p){if(k==='tp'){E.on[p]=E.on[p]?0:1;guarda();render();return}

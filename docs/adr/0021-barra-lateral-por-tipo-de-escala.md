@@ -74,3 +74,4 @@ Calendário (propostas aprovadas):
 - Legenda com a cor de cada tipo: Operacional, Quarto de horas, Sobreaviso, Administrativa, Extraordinária remunerada, Extraordinária não remunerada, Emergência, Afastamentos e Problemas (mais Hoje e Feriado).
 - A cor do ciclo é só a faixa no topo de cada dia (sem fundo tingido).
 - No Detalhado, o dia mostra só o nome de cada escala, em vermelho quando há problema; os detalhes ficam no dia aberto. No Compacto, só as barrinhas.
+- Problema = barrinha ou nome com **contorno vermelho**, mantendo a cor do tipo, para não depender só da cor (Adrian, 20/12, "sim").
