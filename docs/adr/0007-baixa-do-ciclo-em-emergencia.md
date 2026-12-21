@@ -15,3 +15,4 @@ Em emergências ou estado de emergência na localidade, o ciclo ordinário é in
 - Afastamentos (férias, licença) só são suspensos se o escalante decidir na convocação; os dias suspensos voltam ao militar.
 - As horas da emergência contam inteiras, marcadas com a emergência para o relatório e para a análise; o excedente vai ao banco de horas ou ao relatório de horas extras.
 - Cada baixa gera retificação do documento da escala, aviso urgente a todos e um relatório da emergência para o comando.
+- **A suspensão é escolha do escalante** (Adrian, 21/12): ao acionar a emergência (tela 42), o campo "Ciclo normal nesses dias" tem duas opções, **Manter a escala normal** (padrão) e **Suspender o ciclo**. Mantida, a escala de emergência corre junto da ordinária e nada é suspenso. Suspenso, os dias da emergência aparecem na Escala geral com um quadrinho próprio rosa "ciclo suspenso", ficam fora da conta de dias completos e o dia do calendário ganha a etiqueta **Emergência**.

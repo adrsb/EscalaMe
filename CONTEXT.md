@@ -369,11 +369,11 @@ _Avoid_: Boletim, resumo
 ## Emergência (ADR 0007)
 
 **Baixa do ciclo**:
-Suspensão dos plantões ordinários por emergência na localidade, sem apagá-los.
+Suspensão dos plantões ordinários por emergência na localidade, sem apagá-los. Só acontece se o escalante escolher "Suspender o ciclo" ao acionar a emergência; o padrão é manter a escala normal (Adrian, 21/12).
 _Avoid_: Cancelamento da escala
 
 **Escala de emergência**:
-Tipo de escala extraordinária (ao lado da remunerada e da não remunerada), gerada de um modelo pronto, que vale durante a baixa do ciclo (Adrian, 20/12).
+Tipo de escala extraordinária (ao lado da remunerada e da não remunerada), gerada de um modelo pronto (Adrian, 20/12). Corre junto da escala normal, a menos que o escalante suspenda o ciclo; aí vale no lugar dela durante a baixa do ciclo (Adrian, 21/12).
 _Avoid_: Plano de chamada
 
 **Convocação**:
