@@ -22,4 +22,4 @@ Single-context: um `CONTEXT.md` e `docs/adr/` na raiz do repositório. See `docs
 - Nada desnecessário ou redundante; cada área mostra só o que é dela.
 - Regra fixa de lugar (ADR 0018): valor, chave liga/desliga, prazo, ordem de critérios ou trava → Configurações; lista de itens com criar/editar/desativar → Cadastros (inclusive militares); o que acontece no dia a dia (escalas, quarto de horas, afastamentos) → grupo Escala (ADR 0021); números e acompanhamento → Início e Relatórios; regra fixa do sistema não vira ajuste.
 - Sempre que ajudar, gráficos ou diagramas apropriados, sem prejudicar a intuição e a facilidade de uso.
-- Storytelling nas telas de acompanhamento: título que já dá a conclusão e o que acontece depois.
+- Sem regra de storytelling (Adrian, 21/12): títulos e textos de apoio só quando ajudam; em cada tela vale o que for melhor para o uso.
