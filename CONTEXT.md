@@ -140,6 +140,10 @@ _Avoid_: Descanso proporcional, escala corrida
 **Fixa** (padrão: a mesma sequência, ciclo após ciclo) ou **rotativa** (o gerador troca só os fins de semana e feriados de cada um a cada ciclo, para dividir por igual).
 _Avoid_: Plantão fixo (sozinho)
 
+**Equipes fixas**:
+Escolha do mês em que as mesmas pessoas trabalham sempre juntas. Só é possível quando a divisão do ciclo em equipes iguais cabe na faixa de horas; sem ela, cada plantão é montado com quem está disponível.
+_Avoid_: ala, turma
+
 **Rodízio de fim de semana**:
 Opção que reparte sábados e domingos por igual, com máximo de fins de semana seguidos.
 _Avoid_: Escala de fim de semana
