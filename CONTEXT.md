@@ -350,11 +350,11 @@ Notificação ao militar quando um plantão dele muda (app, e-mail, calendário,
 _Avoid_: Alerta (que é sobre regra violada)
 
 **Pedido**:
-Solicitação do militar que o escalante decide: permuta, cessão, impedimento antecipado, folga pelo banco de horas ou recesso. Todos chegam a uma caixa única, já checados pelo app.
+Solicitação do militar que o escalante decide: permuta, cessão, impedimento antecipado ou folga pelo banco de horas. Todos chegam à Caixa de entrada, já checados pelo app. Recesso é preferência, não pedido: quem decide é o critério do gerador.
 _Avoid_: Requerimento, solicitação
 
 **Caixa de entrada**:
-Área do escalante com tudo que espera uma decisão dele (pedidos, vagas da extraordinária, respostas da prévia, opções fora do prazo), já checado pelo app.
+Área do escalante só com os pedidos dos militares que dependem do sim ou não dele, já checados pelo app. Troca de quarto de horas, vagas da extraordinária, recesso e opção de 180h ficam nas suas próprias telas.
 Uma tela só, com duas listas: **Para decidir** e **Decididos**.
 _Avoid_: Pendências, Histórico (como nome das listas)
 

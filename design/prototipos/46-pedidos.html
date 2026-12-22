@@ -2,10 +2,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css">
 <style>
-/* tela 46, Caixa de entrada (escalante): tudo que espera uma decisão dele, já checado pelo app. Segue docs/design.md.
-   Entram: troca de quarto de horas, permutas, impedimentos, folgas do banco, vagas da extraordinária, recesso e condutor de 180h.
+/* tela 46, Caixa de entrada (escalante): só o que um militar pediu e que depende do sim ou não dele, já checado pelo app. Segue docs/design.md.
+   Entram: permuta ou cessão, impedimento e folga do banco de horas. Ficam nas suas telas: troca de quarto de horas (os militares do dia resolvem, tela 20),
+   recesso (critério do gerador, tela 06), vaga da extraordinária (tela 28), opção de 180h (tela 10#ciclos) e o pedido do próprio escalante (Meu perfil, tela 32).
    Os pedidos que mudam a escala do mês são os mesmos da Escala geral (tela 50, PEN). Furo fica lá; aviso sem decisão vai para o sino.
-   Uma disputa por dia conta como uma decisão. Pedido do próprio escalante e o que ele encaminhou ficam com o comandante, fora da conta. */
+   Uma disputa por dia conta como uma decisão. O que ele encaminhou fica com o comandante, fora da conta. */
 .s1b{background:var(--ok)}.s2b{background:var(--ambar)}.s0b{background:var(--crit)}
 .ac46{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e4)}
 .tb9t .m46{min-width:165px}.tb9t .p46{min-width:165px}.tb9t .d46{white-space:nowrap}.tb9t .s46{width:30%}.tb9t .b46{white-space:nowrap}.tb9t .b46 .btn+.btn{margin-left:var(--e2)}.tb9t .s46 small{margin-top:2px;color:var(--tinta)}
@@ -13,8 +14,8 @@
 .or46{display:none;align-items:center;gap:var(--e2);font:500 var(--f1) var(--t);color:var(--suave)}.or46 select{height:var(--h2);padding:0 var(--e2);border-radius:var(--r2);border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);font:600 var(--f2) var(--t)}
 .ct46{display:none}
 .kd46{display:flex;flex-direction:column;gap:var(--e2);padding:var(--e3);border-radius:var(--r2);background:var(--cartao2);cursor:pointer}.kd46 .t{display:flex;justify-content:space-between;gap:var(--e3);align-items:center}.kd46 .t>span:last-child{flex:none}.kd46 b{font:600 var(--f3)/1.35 var(--t)}.kd46 p{margin:0;font:500 var(--f2)/1.45 var(--t);color:var(--suave)}.kd46 p.mo{color:var(--tinta)}.kd46 .t2{display:flex;flex-direction:column;gap:2px}.kd46 .bb{display:flex;gap:var(--e2)}.kd46 .bb .btn{flex:1}
-.cm46{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e2) var(--e4);padding:var(--e3) 0 0;margin-top:var(--e3);border-top:1px solid var(--linha);font:500 var(--f2) var(--t);color:var(--suave)}.cm46 b{color:var(--tinta);font-weight:600}.cm46 div{display:flex;flex-direction:column;gap:var(--e1)}
-.cm46 .lk{font:600 var(--f1) var(--t);display:inline-flex;gap:6px;align-items:center;color:var(--suave)}
+.tb9t .s46 .ef46{color:var(--suave);font:500 var(--f2)/1.45 var(--t)}
+.cm46{display:flex;flex-direction:column;gap:var(--e1);padding:var(--e3) 0 0;margin-top:var(--e3);border-top:1px solid var(--linha);font:500 var(--f2) var(--t);color:var(--suave)}.cm46 b{color:var(--tinta);font-weight:600}
 /* calendário: o mesmo desenho da Escala geral, começando na segunda */
 .m46g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e2)}.m46g button{display:flex;flex-direction:column;gap:2px;padding:var(--e3);border-radius:var(--r2);border:1px solid transparent;background:var(--cartao2);color:var(--tinta);text-align:left;font:500 var(--f2) var(--t);cursor:pointer}.m46g button:disabled{color:var(--suave);cursor:default}.m46g button:not(:disabled):hover{border-color:var(--linha)}.m46g b{font-weight:600}.m46g small{font:500 var(--f1) var(--t);color:var(--suave)}@media(max-width:760px){.m46g{grid-template-columns:1fr 1fr}}
 .g46{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--e1)}.g46>span{font:500 var(--f1) var(--t);color:var(--suave);text-align:center;padding-bottom:var(--e1)}
@@ -40,33 +41,25 @@
 <script>
 {
 /* "agora" do protótipo: terça, 01/12, 9:00. vz = [dia de dezembro, hora] do prazo; ha = horas desde o pedido.
-   t: qh troca de quarto de horas, pe permuta, pv impedimento na escala divulgada, im impedimento antecipado, bh folga do banco,
-      vg vaga da extraordinária, cd condutor de 180h, rc recesso
+   t: pe permuta, pv impedimento na escala divulgada, im impedimento antecipado, bh folga do banco
    ck: [checagem, estado, explicação]; estado 1 confere, 2 atenção (pode aprovar), 0 não fecha
-   mu: [militar, o que muda, horas antes, horas depois, máximo]; sx: saídas que o app calculou; disp: disputa; cmd: decide o comandante
+   mu: [militar, o que muda, horas antes, horas depois]; ef: efeito em uma frase, mostrado quando tudo confere; sx: saídas que o app calculou; disp: disputa; cmd: decide o comandante
    Dias de plantão de cada um seguem o rodízio de 5 grupos da Escala geral (EQ). */
 const AG=[1,9];
 const P0=[
- {id:1,t:'qh',a:'Sd BM Barros',b:'Sd BM Pires',d:[1],mes:'dez',set:'Troca o quarto diurno',vz:[1,10],ha:1,ck:[['Mesmo dia',1,'os dois estão de serviço hoje'],['Horas de descanso',1,'cada um continua com um quarto diurno e um noturno']],mu:[['Sd BM Barros','quarto diurno de Pires',156,156],['Sd BM Pires','quarto diurno de Barros',148,148]]},
- {id:2,t:'pe',a:'Sd BM Barros',b:'Sd BM Viana',d:[21,22],mes:'dez',set:'Auxiliar da 1ª linha, ABT‑005',vz:[1,18],ha:17,ck:[['Função',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'pelo menos 24h antes e depois de cada plantão'],['Horas',1,'os dois ficam como estão']],mu:[['Sd BM Barros','sai do dia 21, entra no dia 22',156,156],['Sd BM Viana','sai do dia 22, entra no dia 21',148,148]],msg:'Tenho a formatura do meu irmão no dia 21. Viana topou trocar.'},
- {id:3,t:'vg',a:'Sd BM Melo',d:[13],mes:'dez',set:'Prevenção no Círio, 1 vaga',vz:[1,20],ha:28,ins:[['Sd BM Melo','12h extras no ano'],['Sd BM Honorato','24h extras no ano'],['Sd BM Alves','60h extras no ano']],ck:[['Critérios',1,'Melo tem menos horas extras no ano'],['Descanso',1,'folga nos dias 12 e 14'],['Limite do mês',1,'chega a 12h de 48h de extraordinária']]},
- {id:4,t:'pv',a:'Cb BM Rocha',b:'3º Sgt BM Souza',d:[17],mes:'dez',set:'Consulta médica',vz:[2,12],ha:20,ck:[['Cobertura',1,'Souza tem a mesma função e está de folga'],['Descanso',1,'Souza tem 24h de folga antes e 48h depois'],['Horas',1,'Rocha compensa em janeiro']],mu:[['Cb BM Rocha','sai do dia 17',156,132],['3º Sgt BM Souza','entra no dia 17, Condutor de USB',132,156]],msg:'Consulta marcada há dois meses, não consigo remarcar.',anx:'declaracao-consulta.pdf'},
- {id:5,t:'cd',a:'Cb BM Cunha',d:[],mes:'jan',set:'Quer até 180h em janeiro',vz:[4,23],ha:30,ck:[['Prazo',2,'pediu 1 dia depois do prazo das preferências (30/11)'],['Ciclos dos condutores',1,'cabe no ciclo 2 dos condutores'],['Horas',1,'até 180h, com o adicional pago']],mu:[['Cb BM Cunha','máximo do mês passa de 160h para 180h',156,180,180]]},
- {id:6,t:'bh',a:'Sd BM Gomes',d:[11],mes:'dez',set:'Folga de 6h',vz:[4,23],ha:6,ck:[['Saldo do banco',1,'tem 20h e fica com 14h'],['Cobertura',1,'Zanin cobre a guarita das 08:00 às 14:00'],['Antecedência',1,'mais de 72h']],mu:[['Sd BM Gomes','folga das 08:00 às 14:00 do dia 11',156,150],['Sd BM Zanin','cobre a guarita no dia 11',148,154]]},
- {id:7,t:'pv',a:'Sd BM Nunes',b:'Sd BM Reis',d:[23],mes:'dez',set:'Viagem',vz:[5,23],ha:40,ck:[['Cobertura',1,'Reis tem a mesma função e está de folga'],['Descanso',1,'Reis tem 48h de folga antes e 24h depois'],['Horas',1,'os dois ficam na faixa ou compensam em janeiro']],mu:[['Sd BM Nunes','sai do dia 23',156,132],['Sd BM Reis','entra no dia 23, Auxiliar da 1ª linha',132,156]]},
+ {id:2,t:'pe',a:'Sd BM Barros',b:'Sd BM Viana',d:[21,22],mes:'dez',ef:'Os dois trocam de dia; as horas não mudam',set:'Auxiliar da 1ª linha, ABT‑005',vz:[1,18],ha:17,ck:[['Função',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Descanso',1,'pelo menos 24h antes e depois de cada plantão'],['Horas',1,'os dois ficam como estão']],mu:[['Sd BM Barros','sai do dia 21, entra no dia 22',156,156],['Sd BM Viana','sai do dia 22, entra no dia 21',148,148]],msg:'Tenho a formatura do meu irmão no dia 21. Viana topou trocar.'},
+ {id:4,t:'pv',a:'Cb BM Rocha',b:'3º Sgt BM Souza',d:[17],mes:'dez',set:'Consulta médica',ef:'Souza assume o dia 17',vz:[2,12],ha:20,ck:[['Cobertura',1,'Souza tem a mesma função e está de folga'],['Descanso',1,'Souza tem 24h de folga antes e 48h depois'],['Horas',1,'Rocha compensa em janeiro']],mu:[['Cb BM Rocha','sai do dia 17',156,132],['3º Sgt BM Souza','entra no dia 17, Condutor de USB',132,156]],msg:'Consulta marcada há dois meses, não consigo remarcar.',anx:'declaracao-consulta.pdf'},
+ {id:6,t:'bh',a:'Sd BM Gomes',d:[11],mes:'dez',set:'Folga de 6h',ef:'Zanin cobre das 08:00 às 14:00',vz:[4,23],ha:6,ck:[['Saldo do banco',1,'tem 20h e fica com 14h'],['Cobertura',1,'Zanin cobre a guarita das 08:00 às 14:00'],['Antecedência',1,'mais de 72h']],mu:[['Sd BM Gomes','folga das 08:00 às 14:00 do dia 11',156,150],['Sd BM Zanin','cobre a guarita no dia 11',148,154]]},
+ {id:7,t:'pv',a:'Sd BM Nunes',b:'Sd BM Reis',d:[23],mes:'dez',set:'Viagem',ef:'Reis assume o dia 23',vz:[5,23],ha:40,ck:[['Cobertura',1,'Reis tem a mesma função e está de folga'],['Descanso',1,'Reis tem 48h de folga antes e 24h depois'],['Horas',1,'os dois ficam na faixa ou compensam em janeiro']],mu:[['Sd BM Nunes','sai do dia 23',156,132],['Sd BM Reis','entra no dia 23, Auxiliar da 1ª linha',132,156]]},
  {id:8,t:'pv',a:'1º Sgt BM Lima',b:'1º Sgt BM Otero',d:[26],mes:'dez',set:'Curso',vz:[6,23],ha:44,ck:[['Horas',2,'Otero chega a 168h, 8h acima do máximo'],['Cobertura',1,'Otero tem a mesma função e está de folga'],['Descanso',1,'Otero tem 48h de folga antes e 24h depois']],mu:[['1º Sgt BM Lima','sai do dia 26',156,132],['1º Sgt BM Otero','entra no dia 26, Comandante da guarnição',144,168]]},
  {id:9,t:'pe',a:'Sd BM Teles',b:'Sd BM Alves',d:[26,30],mes:'dez',set:'Rádio-operador',vz:[8,23],ha:52,ck:[['Descanso',0,'Alves sai do plantão do dia 25 às 08:00 do dia 26, sem 24h de folga'],['Função',1,'os dois ocupam a função'],['Antecedência',1,'mais de 48h'],['Horas',1,'os dois ficam como estão']],mu:[['Sd BM Teles','sai do dia 26, entra no dia 30',156,156],['Sd BM Alves','sai do dia 30, entra no dia 26',148,148]],
   sx:[['Trocar pelo dia 25, em vez do dia 30','Alves folga no dia 25 e entra no 26; as horas não mudam'],['Leal assume o dia 26 no lugar de Alves','é rádio-operador, está de folga e fica com 156h']]},
- {id:15,t:'bh',a:'Cap BM Ferreira',d:[23],mes:'dez',set:'Folga de 24h',vz:[9,23],ha:3,cmd:1,ck:[['Saldo do banco',1,'tem 36h e fica com 12h'],['Cobertura',1,'o 1º Ten BM Andrade escala no dia 23']]},
- {id:10,t:'rc',a:'Cb BM Moura',d:[28,29,30,31],mes:'dez',set:'Folga no Ano-Novo, Condutor de ABT',vz:[10,23],ha:70,disp:'rec',ant:2,alt:'Se não ficar, folga na semana do Natal: ainda há 2 condutores de ABT livres.'},
- {id:11,t:'rc',a:'Cb BM Paiva',d:[28,29,30,31],mes:'dez',set:'Folga no Ano-Novo, Condutor de ABT',vz:[10,23],ha:50,disp:'rec',ant:1,alt:'Se não ficar, folga na semana do Natal: ainda há 2 condutores de ABT livres.'},
  {id:12,t:'im',a:'Sd BM Costa',d:[8,22],mes:'jan',set:'Consulta médica',vz:[15,23],ha:22,msg:'Retorno da consulta e exame no dia 22.',anx:'declaracao-consulta.pdf'},
  {id:13,t:'im',a:'Cb BM Uchoa',d:[5,6],mes:'jan',set:'Compromisso familiar, Condutor de USB',vz:[15,23],ha:46,disp:'usb5',ant:2,alt:'Se não ficar, folga só no dia 06, que tem condutores de sobra.'},
  {id:14,t:'im',a:'Cb BM Silveira',d:[5],mes:'jan',set:'Curso ou prova, Condutor de USB',vz:[15,23],ha:12,disp:'usb5',ant:1,msg:'Prova do concurso no dia 05 pela manhã.',alt:'Se não ficar, pode trocar o dia 05 com Souza, que estará de folga.'},
- {id:16,t:'im',a:'Sd BM Brito',d:[2,3,9,16,23,24,30],mes:'jan',set:'Compromisso familiar',vz:[15,23],ha:80},
+ {id:16,t:'im',a:'Sd BM Brito',d:[2,3,9,16,23,24,30],mes:'jan',set:'Compromisso familiar',vz:[15,23],ha:80,sx:[['Ficar com 6 dias, sem o dia 30','cabe no limite de 6 dias por mês']]},
  {id:17,t:'im',a:'Sd BM Reis',d:[2],mes:'jan',set:'Outro motivo',vz:[15,23],ha:9}];
-const DISP={usb5:{tx:'Só cabe 1 condutor de USB de folga no dia 05',cr:'antiguidade',why:(w,l)=>`é mais antigo que ${sob(l.a)}`},
- rec:{tx:'Só cabe 1 condutor de ABT de folga no Ano-Novo',cr:'rodízio do recesso',why:(w,l)=>`${sob(l.a)} folgou no Ano-Novo passado`}};
+const DISP={usb5:{tx:'Só cabe 1 condutor de USB de folga no dia 05',cr:'antiguidade',why:(w,l)=>`é mais antigo que ${sob(l.a)}`}};
 /* decisões anteriores: [pedido, resultado, quem, quando, motivo] */
 const D0=[[{t:'pe',a:'Sd BM Nunes',b:'Sd BM Barros',d:[8,11],mes:'dez',set:'Auxiliar da 1ª linha, ABT‑005',mu:[['Sd BM Nunes','sai do dia 8, entra no dia 11',156,156],['Sd BM Barros','sai do dia 11, entra no dia 8',156,156]]},'ok','Cap BM Ferreira','30/11 16:20',''],
  [{t:'im',a:'3º Sgt BM Prado',d:[19],mes:'dez',set:'Consulta médica'},'ok','Cap BM Ferreira','30/11 10:05',''],
@@ -74,25 +67,23 @@ const D0=[[{t:'pe',a:'Sd BM Nunes',b:'Sd BM Barros',d:[8,11],mes:'dez',set:'Auxi
  [{t:'pe',a:'Cb BM Xavier',b:'3º Sgt BM Souza',d:[16,15],mes:'dez',set:'Condutor de USB',mu:[['Cb BM Xavier','sai do dia 16, entra no dia 15',156,156],['3º Sgt BM Souza','sai do dia 15, entra no dia 16',132,132]]},'no','1º Ten BM Andrade','29/11 18:40','Descanso: Souza ficaria sem 24h de folga'],
  [{t:'pe',a:'Cb BM Cunha',b:'Cb BM Tavares',d:[12,14],mes:'dez',set:'Condutor de ABT',mu:[['Cb BM Cunha','sai do dia 12, entra no dia 14',156,156],['Cb BM Tavares','sai do dia 14, entra no dia 12',148,148]]},'aj','Cap BM Ferreira','29/11 09:12','Propor outro dia, sem dois fins de semana seguidos'],
  [{t:'bh',a:'Sd BM Teles',d:[16],mes:'dez',set:'Folga de 24h',mu:[['Sd BM Teles','folga no dia 16, pelo banco',156,132]]},'ok','Cap BM Ferreira','28/11 14:30','']];
-const TIPO={qh:'Quarto de horas',pe:'Permuta',im:'Impedimento',pv:'Impedimento',bh:'Banco de horas',vg:'Vaga extraordinária',rc:'Recesso',cd:'Condutor 180h'};
-const TF=[['qh','Quarto de horas'],['pe','Permuta'],['im','Impedimento'],['bh','Banco de horas'],['vg','Vaga extraordinária'],['rc','Recesso'],['cd','Condutor 180h']];
-const SF=[['1','Pode aprovar','ok'],['2','Atenção','am'],['0','Não fecha','cr']],PF=[['h','Vence hoje'],['s','Até 7 dias'],['d','Depois de 7 dias']];
-/* função e guarnição de cada militar: a posição no rodízio da Escala geral (EQ e VAG) */
+const TIPO={pe:'Permuta',im:'Impedimento',pv:'Impedimento',bh:'Banco de horas'};
+const TF=[['pe','Permuta'],['im','Impedimento'],['bh','Banco de horas']];
+const SF=[['1','Pode aprovar','ok'],['2','Atenção','am'],['0','Não fecha','cr']];
+/* função de cada militar: a posição no rodízio da Escala geral (EQ e VAG) */
 const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
 const EQ=['Lima Moura Rangel Barros Xavier Melo Pires Gomes Teles','Teixeira Cunha Sales Viana Rocha Almeida Bento Dias Honorato','Otero Paiva Queiroz Nunes Silveira Lopes Campos Neves Leal','Duarte Tavares Prado Abreu Uchoa Brito Ramos Zanin Ivo','Esteves Vale Farias Reis Souza Freitas Costa Jesus Alves'].map(q=>q.split(' '));
-const vagaDe=n=>VAG[EQ.map(q=>q.indexOf(sob(n))).find(i=>i>=0)]||['',''],GUA=['ABT-005','USB-021','Guarita','Rádio'],PSM=['2º Ten','1º Sgt','2º Sgt','3º Sgt','Cb','Sd'];
-const DM={g:n=>vagaDe(n)[0],u:n=>vagaDe(n)[1],o:n=>n.split(' BM ')[0]};
-const MTV=['Compromisso familiar','Consulta médica','Curso ou prova','Viagem','Outro motivo'],mtv=p=>tf(p)==='im'?(p.set.split(', ')[0]==='Curso'?'Curso ou prova':p.set.split(', ')[0]):'';
+const vagaDe=n=>VAG[EQ.map(q=>q.indexOf(sob(n))).find(i=>i>=0)]||['',''],FUN=[...new Set(VAG.map(v=>v[1]))],fun=n=>vagaDe(n)[1];
 const RES={ok:['Aprovado','ok'],no:['Recusado','cr'],aj:['Devolvido','am']},RF=Object.entries(RES).map(([k,v])=>[k,v[0]]);
 const MOT=['Cobertura da guarnição','Descanso','Horas','Fora do prazo','Limite do mês','Outro'];
 const LIM=6,EU='Cap BM Ferreira',CMD='Maj BM Tavares',MES={dez:12,jan:1};
 UI.ab='p';UI.vw='lista';UI.dia='';UI.blk='';UI.mudouPer=()=>{UI.dia='';UI.blk=''};UI.or=['pz',1];UI.oh=['w',-1];UI.dd9='';UI.fm9=false;UI.mt='';UI.fica=0;
 const doHash=()=>location.hash==='#historico'||location.hash==='#decididos'?'d':'p',dec=()=>UI.ab==='d';
-/* as duas listas ficam no mesmo card; Tipo e militar valem para as duas */
+/* as duas listas ficam no mesmo card; Tipo, Função e militar valem para as duas */
 const abas=()=>seg('ab',[['p',`Para decidir · ${unidades().filter(u=>noPer(u.ps)).length}`],['d',`Decididos · ${E.dec.filter(d=>noPer([d[0]])).length}`]],UI.ab);
 const agora=()=>{E.min=(E.min||0)+1;return `hoje 09:${dd(E.min)}`};
 const tf=p=>p.t==='pv'?'im':p.t;
-const cks=p=>p.t!=='im'&&p.ck?p.ck:[['Antecedência',1,'pedido antes do prazo de 15/12'],['Cobertura',1,'a função continua coberta'],['Limite do mês',p.d.length>LIM?2:1,p.d.length>LIM?`${p.d.length} dias; o limite é ${LIM}`:`${p.d.length} de ${LIM} dias`]];
+const cks=p=>p.t!=='im'&&p.ck?p.ck:[['Antecedência',1,'pedido antes do prazo de 15/12'],['Cobertura',1,'a função continua coberta'],['Limite do mês',p.d.length>LIM?0:1,p.d.length>LIM?`${p.d.length} dias; o limite é ${LIM}`:`${p.d.length} de ${LIM} dias`]];
 const est=p=>{const c=cks(p);return c.some(x=>x[1]===0)?0:c.some(x=>x[1]===2)?2:1};
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1),nome=n=>n.replace(' BM','');
 const venc=p=>E.venc&&p.id===2,hrs=p=>venc(p)?-1:(p.vz[0]-AG[0])*24+p.vz[1]-AG[1];
@@ -101,27 +92,24 @@ const espera=h=>h<24?`há ${h}h`:`há ${pl(Math.floor(h/24),'dia')}`;
 /* prazo com as mesmas palavras da Escala geral */
 function prazo(p){const n=p.vz[0]-AG[0],abs=`Prazo: ${dd(p.vz[0])}/12 às ${dd(p.vz[1])}:00`;if(venc(p))return ['venceu às 08:00','cr','Prazo vencido; o comandante foi avisado'];return n?[n===1?'amanhã':`em ${n} dias`,n===1?'cr':'',abs]:[`hoje, ${dd(p.vz[1])}:00`,'cr',abs]}
 const pzH=p=>{const [t,c,a]=prazo(p);return `<span class="si9 pz46 ${c}" title="${a}">${c?'<i></i>':''}${t}</span>`};
-const dias=p=>{const m='/'+dd(MES[p.mes]),D=p.d.map(d=>dd(d));if(!D.length)return 'Janeiro';if(p.t==='pe')return `${D[0]}${m} ↔ ${D[1]}${m}`;if(p.t==='rc')return `${D[0]} a ${D[D.length-1]}${m}`;if(D.length>3)return `${D.slice(0,2).join(', ')} e mais ${D.length-2}${m}`;return D.length>1?`${D.slice(0,-1).join(', ')} e ${D[D.length-1]}${m}`:D[0]+m};
-const diasT=p=>p.d.length>3&&p.t!=='rc'?`${p.d.slice(0,-1).map(d=>dd(d)).join(', ')} e ${dd(p.d[p.d.length-1])}/${dd(MES[p.mes])}`:dias(p);
+const dias=p=>{const m='/'+dd(MES[p.mes]),D=p.d.map(d=>dd(d));if(p.t==='pe')return `${D[0]}${m} ↔ ${D[1]}${m}`;if(D.length>3)return `${D.slice(0,2).join(', ')} e mais ${D.length-2}${m}`;return D.length>1?`${D.slice(0,-1).join(', ')} e ${D[D.length-1]}${m}`:D[0]+m};
+const diasT=p=>p.d.length>3?`${p.d.slice(0,-1).map(d=>dd(d)).join(', ')} e ${dd(p.d[p.d.length-1])}/${dd(MES[p.mes])}`:dias(p);
 /* unidade de decisão: um pedido, ou os dois pedidos que disputam o mesmo dia */
 const esp=()=>E.P.filter(p=>p.st==='esp'&&!p.cmd),comCmd=()=>E.P.filter(p=>p.st==='esp'&&p.cmd);
 function unidades(){const v={},o=[];for(const p of esp()){const n=p.disp&&esp().filter(q=>q.disp===p.disp).length>1;if(!n){o.push({k:String(p.id),p,ps:[p],s:est(p)});continue}if(v[p.disp])continue;const ps=esp().filter(q=>q.disp===p.disp).sort((a,b)=>b.ant-a.ant);v[p.disp]=1;o.push({k:p.disp,p:ps[0],ps,s:2,D:DISP[p.disp]})}return o}
 const tem=(id,k)=>!(E.F[id]||[]).length||E.F[id].includes(k);
-const gente=u=>u.ps.flatMap(p=>[p.a,p.t==='pe'||p.t==='qh'?p.b:'']).filter(Boolean);
-/* o mesmo militar precisa bater com guarnição, função e posto */
-const noMil=(G,sem)=>(!E.mi||G.includes(E.mi))&&G.some(n=>Object.keys(DM).every(k=>k===sem||tem(k,DM[k](n))));
-/* dias do pedido em aaaa-mm-dd; o que vale para o mês inteiro (condutor 180h) conta no dia 1º */
-const datas=p=>(p.d.length?p.d:[1]).map(d=>`${p.mes==='dez'?'2026-12':'2027-01'}-${dd(d)}`);
+const gente=u=>u.ps.flatMap(p=>[p.a,p.t==='pe'?p.b:'']).filter(Boolean);
+const noMil=(G,sem)=>(!E.mi||G.includes(E.mi))&&(sem==='u'||G.some(n=>tem('u',fun(n))));
+/* dias do pedido em aaaa-mm-dd */
+const datas=p=>p.d.map(d=>`${p.mes==='dez'?'2026-12':'2027-01'}-${dd(d)}`);
 const noPer=ps=>{const [a,b]=per9();return ps.some(p=>datas(p).some(d=>d>=a&&d<=b))};
 /* bloco do resumo em que o pedido entra: o ciclo (ou mês, no Ano) do seu primeiro dia dentro do período */
 function bloco(ps){const [a,b]=per9(),D=ps.flatMap(datas).sort(),d=D.find(x=>x>=a&&x<=b)||D[0],y=+d.slice(0,4),m=+d.slice(5,7)-1,n=+d.slice(8),p=UI.pr9,C=cic9(y,m),c=p.vw==='cic'?p.ci:C.findIndex(c=>n>=c[0]&&n<=c[1]);return p.vw==='ano'?{k:`${y}-${m}`,y,m,c:-1}:{k:`${y}-${m}-${c}`,y,m,c}}
-const noMot=ps=>!(E.F.m||[]).length||ps.some(p=>E.F.m.includes(mtv(p)));
-/* linha Militares e filtro Motivo, iguais nas duas listas. conta(id, bate) = quantos a opção traz */
-const fMot=conta=>filtro9('m','Motivo',MTV.map(k=>[k,k,conta('m',(ps)=>ps.some(p=>mtv(p)===k))]));
-const linhaMil=(conta,nomes)=>{const g=E.F.g||[],fun=[...new Set(VAG.filter(v=>!g.length||g.includes(v[0])).map(v=>v[1]))],f=(k,t,O,pl9)=>filtro9(k,t,O.map(o=>[o,o,conta(k,(ps,G)=>G.some(n=>DM[k](n)===o))]),pl9);return ['Militares',f('g','Guarnição',GUA,'marcadas')+f('u','Função',fun,'marcadas')+f('o','Posto ou graduação',PSM)+busca9(nomes)]};
-const passa=(u,sem)=>(sem==='t'||tem('t',tf(u.p)))&&(sem==='s'||tem('s',String(u.s)))&&(sem==='p'||tem('p',faixa(u.p)))&&(sem==='m'||noMot(u.ps))&&noPer(u.ps)&&noMil(gente(u),sem)&&(!UI.blk||UI.blk===bloco(u.ps).k)&&(!UI.dia||u.ps.some(p=>datas(p).includes(UI.dia)));
-const quem=u=>u.D?u.ps.map(p=>nome(p.a)).join(' ou '):nome(u.p.a)+(u.p.t==='pe'||u.p.t==='qh'?' com '+nome(u.p.b):'');
-const motivo=u=>u.D?`${u.D.tx}. Fica ${sob(u.p.a)}: ${u.D.why(...u.ps)}.`:u.s===1?(u.p.t==='pv'?`${sob(u.p.b)} assume o dia ${dd(u.p.d[0])}.`:''):cap(cks(u.p).find(x=>x[1]===u.s)[2])+'.';
+/* filtro Função, igual nas duas listas. conta(id, bate) = quantos a opção traz */
+const fFun=conta=>filtro9('u','Função',FUN.map(o=>[o,o,conta('u',(ps,G)=>G.some(n=>fun(n)===o))]),'marcadas');
+const passa=(u,sem)=>(sem==='t'||tem('t',tf(u.p)))&&(sem==='s'||tem('s',String(u.s)))&&tem('p',faixa(u.p))&&noPer(u.ps)&&noMil(gente(u),sem)&&(!UI.blk||UI.blk===bloco(u.ps).k)&&(!UI.dia||u.ps.some(p=>datas(p).includes(UI.dia)));
+const quem=u=>u.D?u.ps.map(p=>nome(p.a)).join(' ou '):nome(u.p.a)+(u.p.t==='pe'?' com '+nome(u.p.b):'');
+const motivo=u=>u.D?`${u.D.tx}. Fica ${sob(u.p.a)}: ${u.D.why(...u.ps)}.`:u.s===1?u.p.ef||'A função continua coberta':cap(cks(u.p).find(x=>x[1]===u.s)[2])+'.';
 const sit=u=>u.D?['am','Disputa']:[SF.find(x=>x[0]===String(u.s))[2],SF.find(x=>x[0]===String(u.s))[1]];
 const sitH=u=>{const [c,t]=sit(u);return `<span class="si9 ${c}"><i></i>${t}</span>`};
 const acoes=u=>u.D?`<button class="btn pq tn" data-x="fica:${u.k}:${u.p.id}">Fica ${sob(u.p.a)}</button><button class="btn pq" data-x="ver:${u.k}">Trocar</button>`:u.s===1?`<button class="btn pq tn" data-x="apr:${u.k}">Aprovar</button>`:`<button class="btn pq" data-x="ver:${u.k}">${u.s===0?'Ver saídas':'Analisar'}</button>`;
@@ -130,60 +118,59 @@ const ORD=(L,f,d)=>L.slice().sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==
 const th=(k,t,o,x)=>`<th ${o[0]===k?`aria-sort="${o[1]>0?'ascending':'descending'}"`:''}><button data-x="${x}:${k}">${t}${o[0]===k?(o[1]>0?' ↑':' ↓'):''}</button></th>`;
 const vazio=(b,t,bt='')=>`<div class="vt46">${ic('check')}<b>${b}</b>${t}${bt}</div>`;
 function lista(L){if(!L.length)return vazio(nFiltros9()||UI.dia||UI.blk?'Nenhum pedido com esses filtros':'Nada para decidir neste período','');const S=ORD(L,CH[UI.or[0]],UI.or[1]);
- return `<div class="tw9"><table class="tb9t"><thead><tr>${th('pz','Prazo',UI.or,'or')}${th('mil','Militar',UI.or,'or')}${th('ped','Pedido',UI.or,'or')}${th('dia','Dias',UI.or,'or')}${th('sit','Situação',UI.or,'or')}<th></th></tr></thead><tbody>${S.map(u=>`<tr data-u="${u.k}" tabindex="0" aria-label="Abrir pedido de ${quem(u)}"><td>${pzH(u.p)}</td><td class="m46"><b>${quem(u)}</b></td><td class="p46"><b>${TIPO[u.p.t]}</b><small>${u.D?[...new Set(u.ps.map(p=>p.set.split(', ')[p.t==='rc'?0:1]))].join(', '):u.p.set}</small></td><td class="d46">${u.D&&u.p.t==='im'?'05/01':dias(u.p)}</td><td class="s46">${sitH(u)}${motivo(u)?`<small>${motivo(u)}</small>`:''}</td><td class="b46">${acoes(u)}</td></tr>`).join('')}</tbody></table></div>
- <div class="ct46">${S.map(u=>`<div class="kd46" data-u="${u.k}"><div class="t">${pzH(u.p)}${sitH(u)}</div><div class="t2"><b>${quem(u)}</b><p>${TIPO[u.p.t]}, ${u.D&&u.p.t==='im'?'05/01':dias(u.p)}. ${u.D?'':u.p.set+'.'}</p></div>${motivo(u)?`<p class="mo">${motivo(u)}</p>`:''}<div class="bb">${acoes(u)}</div></div>`).join('')}</div>`}
+ return `<div class="tw9"><table class="tb9t"><thead><tr>${th('pz','Prazo',UI.or,'or')}${th('mil','Militar',UI.or,'or')}${th('ped','Pedido',UI.or,'or')}${th('dia','Dias',UI.or,'or')}${th('sit','Situação',UI.or,'or')}<th></th></tr></thead><tbody>${S.map(u=>`<tr data-u="${u.k}" tabindex="0" aria-label="Abrir pedido de ${quem(u)}"><td>${pzH(u.p)}</td><td class="m46"><b>${quem(u)}</b></td><td class="p46"><b>${TIPO[u.p.t]}</b><small>${u.D?[...new Set(u.ps.map(p=>p.set.split(', ')[1]))].join(', '):u.p.set}</small></td><td class="d46">${u.D?'05/01':dias(u.p)}</td><td class="s46">${u.s===1?`<span class="ef46">${motivo(u)}</span>`:`${sitH(u)}<small>${motivo(u)}</small>`}</td><td class="b46">${acoes(u)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="ct46">${S.map(u=>`<div class="kd46" data-u="${u.k}"><div class="t">${pzH(u.p)}${u.s===1?'':sitH(u)}</div><div class="t2"><b>${quem(u)}</b><p>${TIPO[u.p.t]}, ${u.D?'05/01':dias(u.p)}. ${u.D?'':u.p.set+'.'}</p></div><p class="${u.s===1?'':'mo'}">${motivo(u)}</p><div class="bb">${acoes(u)}</div></div>`).join('')}</div>`}
 function cal(L){const [a,b]=per9(),p=UI.pr9;
  if(p.vw==='ano')return `<div class="m46g">${MES9.map((t,m)=>{const n=L.filter(u=>u.ps.some(q=>datas(q).some(d=>d.startsWith(`${p.y}-${dd(m+1)}`)))).length;return `<button data-x="irm:${p.y}-${m}" ${n?'':'disabled'}><b>${t}</b><small>${n?pl(n,'decisão','decisões'):'nenhuma'}</small></button>`}).join('')}</div>`;
  const D=[];for(let d=a;d<=b;d=soma9(d,1))D.push(d);
  const no=d=>L.flatMap(u=>u.ps.filter(q=>datas(q).includes(d)).map(q=>[q,!u.D?u.s:u.ps.every(z=>datas(z).includes(d))?2:1]));
  return `<div class="g46">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat((new Date(a).getUTCDay()+6)%7)}${D.map(d=>{const N=no(d);return `<button class="${d===HOJE9?'hj':''}" data-x="dia:${d}" ${N.length?'':'disabled'} aria-label="${dm9(d)}: ${N.length?pl(N.length,'pedido')+', '+N.map(x=>sob(x[0].a)).join(', '):'nenhum pedido'}">${d.slice(8)}<div class="ee">${N.slice(0,N.length>3?2:3).map(([q,s])=>`<em title="${TIPO[q.t]}"><i class="s${s}b"></i><span>${sob(q.a)}</span></em>`).join('')}</div>${N.length>3?`<small>e mais ${N.length-2}</small>`:''}</button>`}).join('')}</div>`}
 /* resumo no desenho do Dias completos: um bloco por ciclo do período e, tracejado, o que ficou fora dele. Não muda com os filtros */
-function faixa46(U,A){const P=U.filter(u=>noPer(u.ps)),F=U.filter(u=>!noPer(u.ps)),X=E.dec.filter(d=>noPer([d[0]])).length,hj=P.filter(u=>faixa(u.p)==='h').length,[pr,nm]=nomePer9(),{vw,y,m,ci}=UI.pr9,tot=X+P.length,pc=tot?Math.round(X/tot*100):0;
+function faixa46(U,A){const P=U.filter(u=>noPer(u.ps)),F=U.filter(u=>!noPer(u.ps)),AP=P.filter(u=>u.s===1).length,hj=P.filter(u=>faixa(u.p)==='h').length,[pr,nm]=nomePer9(),{vw,y,m,ci}=UI.pr9;
  const G={},add=(k,o)=>G[k]=G[k]||{...o,L:[]};
  if(vw==='mes')cic9(y,m).forEach((_,c)=>add(`${y}-${m}-${c}`,{y,m,c}));if(vw==='cic')add(`${y}-${m}-${ci}`,{y,m,c:ci});
  P.forEach(u=>{const b=bloco(u.ps);add(b.k,b).L.push(u)});
  const seg3=L=>`<span class="s9">${L.length?[1,2,0].map(s=>{const n=L.filter(u=>u.s===s).length;return n?`<i class="v${s}" style="flex:${n}"></i>`:''}).join(''):'<i style="flex:1"></i>'}</span>`;
- const txt=(L,fora)=>{const n=s=>L.filter(u=>u.s===s).length;return L.length?`<em>${pl(L.length,'decisão','decisões')}${fora?' fora do período':''}</em>${[[1,'pronta','prontas'],[2,'atenção','atenção'],[0,'não fecha','não fecham']].filter(x=>n(x[0])).map(x=>n(x[0])+' '+x[n(x[0])===1?1:2]).join(' · ')}`:'nada para decidir'};
+ const txt=(L,fora)=>{const n=s=>L.filter(u=>u.s===s).length;return L.length?`<em>${pl(L.length,'decisão','decisões')}${fora?' fora do período':''}</em>${SF.map(([k,t])=>[t,n(+k)]).filter(x=>x[1]).map(([t,q],i)=>`${i?t.toLowerCase():t} ${q}`.replaceAll(' ','\u00a0')).join(' · ')}`:'nada para decidir'};
  const urg=L=>{if(!L.length)return '';const u=ORD(L,z=>hrs(z.p),1)[0],n=L.filter(z=>faixa(z.p)==='h').length,am=u.p.vz[0]===AG[0]+1;return `<span class="e9 ${n||am?'cr':''}" title="Prazo mais próximo">${n?`${n} hoje`:am?'amanhã':`até ${dd(u.p.vz[0])}/12`}</span>`};
  const nomeB=g=>g.c<0?MES9[g.m]:(vw==='sem'?MES9[g.m].slice(0,3)+' · ':'')+(cic9(g.y,g.m).length>1?`Ciclo ${g.c+1}`:'Ciclo único'),iv=g=>{const c=g.c<0?[1,fim9(g.y,g.m)]:cic9(g.y,g.m)[g.c],q='/'+dd(g.m+1);return `${dd(c[0])} a ${dd(c[1])}${q}`};
  const O={};F.forEach(u=>{const k=datas(u.p)[0].slice(0,7);(O[k]=O[k]||[]).push(u)});
  const bl=Object.keys(G).sort().map(k=>{const g=G[k],on=UI.blk===k;return `<button class="bk9 ${on?'on':''}" data-x="blk:${on?'':k}" aria-pressed="${on}" title="${on?'Tirar o filtro':'Mostrar só estas decisões'}"><span class="h9"><b>${nomeB(g)}</b><small>${iv(g)}</small>${urg(g.L)}</span>${seg3(g.L)}<span class="p9">${txt(g.L)}</span></button>`}).join('')
   +Object.keys(O).sort().map(k=>{const Y=+k.slice(0,4),M=+k.slice(5)-1;return `<button class="bk9 fo" data-x="irm:${Y}-${M}" title="Ir para ${MES9[M].toLowerCase()} de ${Y}"><span class="h9"><b>${MES9[M]}${Y===y?'':' de '+Y}</b>${urg(O[k])}</span>${seg3(O[k])}<span class="p9">${txt(O[k],1)}</span></button>`}).join('');
- return resumo9(anel(X,tot||1,pc>=70?'ok':'am',tot?pc+'%':'–','',72),P.length?pl(P.length,'decisão','decisões'):'Nada para decidir',`${pr} ${nm}`,
-  `${X} de ${tot} já ${tot===1?'decidida':'decididas'}${hj?` · <button data-x="hj46">${pl(hj,'vence hoje','vencem hoje')}</button>`:''}`,
-  A.length?`<button class="btn br" data-x="todos">${ic('check','s')}${A.length===1?'Aprovar a que pode':`Aprovar as ${A.length} que podem`}</button>`:'',bl)}
-const TXD=dm9;
+ return resumo9(anel(AP,P.length||1,'ok',P.length?`${AP}/${P.length}`:'–','',72),P.length?pl(P.length,'decisão','decisões'):'Nada para decidir',`${pr} ${nm}`,
+  `${P.length?`${AP||'Nenhuma'} pode${AP>1?'m':''} ser ${AP>1?'aprovadas':'aprovada'} agora`:'Quando alguém pedir uma mudança, ela aparece aqui'}${hj?` · <button data-x="hj46">${pl(hj,'vence hoje','vencem hoje')}</button>`:''}`,
+  A.length?`<button class="btn br" data-x="todos">${ic('check','s')}${A.length===1?'Aprovar 1 pedido':`Aprovar ${A.length} pedidos`}</button>`:'',bl)}
 function nomesDe(L){const c={};L.forEach(n=>c[n]=(c[n]||0)+1);return Object.keys(c).sort((a,b)=>sob(a).localeCompare(sob(b))).map(n=>[n,pl(c[n],'pedido')])}
-const comandante=()=>{const C=comCmd();return `<div class="cm46"><div>${C.map(p=>`<span>Com o comandante: <b>${p.a===EU?'seu pedido':'pedido de '+nome(p.a)}</b>, ${TIPO[p.t].toLowerCase()}, ${p.set.charAt(0).toLowerCase()+p.set.slice(1)} em ${dias(p)}</span>`).join('')}</div><button class="lk" data-x="prazos">${ic('ajuste','s')}Prazos e regras</button></div>`};
+const comandante=()=>{const C=comCmd();return C.length?`<div class="cm46">${C.map(p=>`<span>Com o comandante: <b>pedido de ${nome(p.a)}</b>, ${TIPO[p.t].toLowerCase()}, ${p.set.charAt(0).toLowerCase()+p.set.slice(1)} em ${dias(p)}</span>`).join('')}</div>`:''};
 function pendentes(){const U=unidades();
  if(!U.length)return cartao('',`<div class="ch8">${abas()}</div>`+vazio('Tudo em dia','Quando alguém pedir uma mudança, ela aparece aqui. O próximo prazo é o dos impedimentos de fevereiro, até 15/01.')+comandante(),.04);
  const NP=U.filter(u=>noPer(u.ps)).length,L=U.filter(u=>passa(u)),A=L.filter(u=>u.s===1),ct=(id,k,f)=>U.filter(u=>passa(u,id)&&f(u)===k).length,cn=(id,f)=>U.filter(u=>passa(u,id)&&f(u.ps,gente(u))).length;
- const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,u=>tf(u.p))]))+filtro9('s','Situação',SF.map(([k,t])=>[k,t,ct('s',k,u=>String(u.s))]),'marcadas')+filtro9('p','Prazo',PF.map(([k,t])=>[k,t,ct('p',k,u=>faixa(u.p))]))+fMot(cn);
- return `${barra9(nav9(),[['Pedidos',f],linhaMil(cn,nomesDe(U.flatMap(gente)))])}
+ const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,u=>tf(u.p))]))+filtro9('s','Situação',SF.map(([k,t])=>[k,t,ct('s',k,u=>String(u.s))]),'marcadas')+fFun(cn)+busca9(nomesDe(U.flatMap(gente)));
+ return `${barra9(nav9(),[['Pedidos',f]])}
  ${faixa46(U,A)}
- ${cartao('',`<div class="ch8"><div>${abas()}${L.length<NP?`<p>${L.length} de ${NP}${UI.dia?`, no dia ${TXD(UI.dia)}`:''}</p>`:''}</div><div class="ac46">${UI.dia?`<button class="lp9" data-x="dia:">Ver todos os dias</button>`:''}${UI.vw==='cal'?'':`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','Militar'],['ped','Pedido'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}</div></div>
+ ${cartao('',`<div class="ch8"><div>${abas()}${L.length<NP?`<p>${L.length} de ${NP}${UI.dia?`, no dia ${dm9(UI.dia)}`:''}</p>`:''}</div><div class="ac46">${UI.dia?`<button class="lp9" data-x="dia:">Ver todos os dias</button>`:''}${UI.vw==='cal'?'':`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','Militar'],['ped','Pedido'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}</div></div>
   ${UI.vw==='cal'?cal(L):lista(L)}${comandante()}`,.06)}`}
 const quando=w=>{const [d,h]=w.split(' ');return d==='hoje'?1e4+ +h.replace(':',''):+d.slice(3)*31+ +d.slice(0,2)+ +h.replace(':','')/1e4};
 const CD={w:d=>quando(d[3]),mil:d=>sob(d[0].a),ped:d=>TIPO[d[0].t],dia:d=>(d[0].mes==='jan'?100:0)+(d[0].d[0]||0),res:d=>RES[d[1]][0],q:d=>sob(d[2])};
-function decididos(){const g=d=>[d[0].a,d[0].t==='pe'||d[0].t==='qh'?d[0].b:''].filter(Boolean),ok=(d,s)=>(s==='t'||tem('t',tf(d[0])))&&(s==='r'||tem('r',d[1]))&&(s==='q'||tem('q',d[2]))&&(s==='m'||noMot([d[0]]))&&noPer([d[0]])&&noMil(g(d),s),ct=(id,k,f)=>E.dec.filter(d=>ok(d,id)&&f(d)===k).length,cn=(id,f)=>E.dec.filter(d=>ok(d,id)&&f([d[0]],g(d))).length,L=ORD(E.dec.filter(d=>ok(d)),CD[UI.oh[0]],UI.oh[1]),ND=E.dec.filter(d=>noPer([d[0]])).length,u=d=>`data-u="d${E.dec.indexOf(d)}"`;
- const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,d=>tf(d[0]))]))+filtro9('r','Resultado',RF.map(([k,t])=>[k,t,ct('r',k,d=>d[1])]))+filtro9('q','Quem decidiu',[...new Set(E.dec.map(d=>d[2]))].map(q=>[q,nome(q),ct('q',q,d=>d[2])]))+fMot(cn);
+function decididos(){const g=d=>[d[0].a,d[0].t==='pe'?d[0].b:''].filter(Boolean),ok=(d,s)=>(s==='t'||tem('t',tf(d[0])))&&(s==='r'||tem('r',d[1]))&&noPer([d[0]])&&noMil(g(d),s),ct=(id,k,f)=>E.dec.filter(d=>ok(d,id)&&f(d)===k).length,cn=(id,f)=>E.dec.filter(d=>ok(d,id)&&f([d[0]],g(d))).length,L=ORD(E.dec.filter(d=>ok(d)),CD[UI.oh[0]],UI.oh[1]),ND=E.dec.filter(d=>noPer([d[0]])).length,u=d=>`data-u="d${E.dec.indexOf(d)}"`;
+ const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,d=>tf(d[0]))]))+filtro9('r','Resultado',RF.map(([k,t])=>[k,t,ct('r',k,d=>d[1])]))+fFun(cn)+busca9(nomesDe(E.dec.flatMap(g)));
  const q=d=>nome(d[0].a)+(g(d).length>1?' com '+nome(d[0].b):''),r=d=>`<span class="si9 ${RES[d[1]][1]}"><i></i>${RES[d[1]][0]}</span>`;
- return `${barra9(nav9(),[['Pedidos',f],linhaMil(cn,nomesDe(E.dec.flatMap(g)))])}${cartao('',`<div class="ch8"><div>${abas()}${L.length<ND?`<p>${L.length} de ${ND}</p>`:''}</div></div>
+ return `${barra9(nav9(),[['Pedidos',f]])}${cartao('',`<div class="ch8"><div>${abas()}${L.length<ND?`<p>${L.length} de ${ND}</p>`:''}</div></div>
  ${L.length?`<div class="tw9"><table class="tb9t"><thead><tr>${[['w','Quando'],['mil','Militar'],['ped','Pedido'],['dia','Dias'],['res','Resultado'],['q','Quem decidiu']].map(([k,t])=>th(k,t,UI.oh,'oh')).join('')}</tr></thead><tbody>${L.map(d=>`<tr ${u(d)} tabindex="0" aria-label="Abrir pedido de ${q(d)}"><td class="d46">${cap(d[3])}</td><td class="m46"><b>${q(d)}</b></td><td class="p46"><b>${TIPO[d[0].t]}</b><small>${d[0].set}</small></td><td class="d46">${dias(d[0])}</td><td class="s46">${r(d)}${d[4]?`<small>${d[4]}</small>`:''}</td><td class="d46">${nome(d[2])}</td></tr>`).join('')}</tbody></table></div>
  <div class="ct46">${L.map(d=>`<div class="kd46" ${u(d)}><div class="t">${r(d)}<span style="font:500 var(--f1) var(--t);color:var(--suave)">${cap(d[3])}</span></div><div class="t2"><b>${q(d)}</b><p>${TIPO[d[0].t]}, ${dias(d[0])}. Por ${nome(d[2])}.</p></div>${d[4]?`<p class="mo">${d[4]}</p>`:''}</div>`).join('')}</div>`:vazio(nFiltros9()?'Nenhuma decisão com esses filtros':'Nenhuma decisão neste período','')}`,.04)}`}
 /* ---------- gavetas ---------- */
-const mudou=p=>p.ins?p.ins.map((x,i)=>`<div><b>${nome(x[0])}</b><span class="h ${i?'no':''}">${i?'fica de fora':'fica com a vaga'}</span><small class="w">${x[1]}</small></div>`).join(''):(p.mu||[]).map(m=>`<div><b>${nome(m[0])}</b>${horas(m[2],m[3],m[4])}<small class="w">${cap(m[1])}</small></div>`).join('')||`<div><b>${nome(p.a)}</b><span></span><small class="w">Sem plantão em ${diasT(p)}</small></div>`;
-function gavDec([p,r,q,w,m]){const par=p.t==='pe'||p.t==='qh';
+const mudou=p=>(p.mu||[]).map(m=>`<div><b>${nome(m[0])}</b>${horas(m[2],m[3])}<small class="w">${cap(m[1])}</small></div>`).join('')||`<div><b>${nome(p.a)}</b><span></span><small class="w">Sem plantão em ${diasT(p)}</small></div>`;
+function gavDec([p,r,q,w,m]){const par=p.t==='pe';
  abreGav(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,nome(p.a)+(par?' com '+nome(p.b):''))}
   <div><span class="si9 ${RES[r][1]}"><i></i>${RES[r][0]}</span></div>
   <h3>Decisão</h3><div class="mu46"><div><b>${nome(q)}</b><span class="h no">${w.replace(' ',', ')}</span>${m?`<small class="w">${m}</small>`:''}</div></div>
   <h3>${r==='ok'?'O que mudou na escala':'O que o pedido mudaria (não foi aplicado)'}</h3><div class="mu46">${mudou(p)}</div>
   ${p.msg?`<h3>Mensagem de ${sob(p.a)}</h3><p class="ms46">${p.msg}</p>`:''}
   <small style="font:500 var(--f1) var(--t);color:var(--suave)">${p.set}.</small>`)}
-const horas=(a,b,t)=>a===b?`<span class="h no">${a}h, sem mudança</span>`:`<span class="h ${b>(t||160)?'am':''}">${a}h → ${b}h</span>`;
+const horas=(a,b)=>a===b?`<span class="h no">${a}h, sem mudança</span>`:`<span class="h ${b>160?'am':''}">${a}h → ${b}h</span>`;
 const falha=x=>`<div class="av46 ${x[1]===0?'cr':''}">${ic('alerta')}<span><b>${x[0]}.</b> ${cap(x[2])}.</span></div>`;
-function gav(p){const c=cks(p),s=est(p),ok=c.filter(x=>x[1]===1),no=c.filter(x=>x[1]!==1),par=p.t==='pe'||p.t==='qh';
- const mu=p.ins||p.mu?mudou(p):`<div><b>${nome(p.a)}</b><span></span><small class="w">Fica sem plantão em ${diasT(p)} quando a escala de janeiro for gerada</small></div>`;
+function gav(p){const c=cks(p),s=est(p),ok=c.filter(x=>x[1]===1),no=c.filter(x=>x[1]!==1),par=p.t==='pe';
+ const mu=p.mu?mudou(p):`<div><b>${nome(p.a)}</b><span></span><small class="w">Fica sem plantão em ${diasT(p)} quando a escala de janeiro for gerada</small></div>`;
  abreGav(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,nome(p.a)+(par?' com '+nome(p.b):''))}
   <div>${sitH({p,s})}</div>
   <h3>O que muda na escala</h3><div class="mu46">${mu}</div>
@@ -212,7 +199,7 @@ function resumo(){const L=unidades().filter(u=>passa(u)&&u.s===1);if(!L.length)r
 /* pedido em disputa nunca é aprovado sozinho: passa por decideDisp */
 function aprova(ids){const L=ids.map(i=>E.P.find(q=>q.id===i)).filter(p=>p&&p.st==='esp'&&!p.cmd&&est(p)!==0&&!(p.disp&&esp().some(q=>q!==p&&q.disp===p.disp)));if(!L.length)return;fecha();
  const p=L[0];muda(()=>L.forEach(q=>poe(E.P.find(z=>z.id===q.id),'ok','')),L.length>1?`${L.length} aprovados. Todos foram avisados.`:`Aprovado. ${sob(p.a)}${p.b?` e ${sob(p.b)} foram avisados`:' foi avisado'}.`)}
-function recusa(p){const c=cks(p).find(x=>x[1]!==1),map={Cobertura:'Cobertura da guarnição',Prazo:'Fora do prazo'};UI.mt=c?(map[c[0]]||(MOT.includes(c[0])?c[0]:'')):'';
+function recusa(p){const c=cks(p).find(x=>x[1]!==1),map={Cobertura:'Cobertura da guarnição',Antecedência:'Fora do prazo'};UI.mt=c?(map[c[0]]||(MOT.includes(c[0])?c[0]:'')):'';
  abreGav(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,'Recusar pedido de '+sob(p.a))}
   <h3>Motivo</h3><div class="mt46">${MOT.map(m=>bchip(m,'mot:'+m,UI.mt===m)).join('')}</div>
   <h3><label for="msgR">Mensagem (opcional)</label></h3><textarea class="tx46" id="msgR" placeholder="Ex.: proponha outro dia, sem plantão no dia anterior"></textarea>
@@ -231,7 +218,7 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
  depois(){const n=unidades().length,c=document.querySelector('.lx-it[data-lx="46"] .lx-c');window.CONTA={46:n};if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')},
  x(k,v){if(filtroX(k,v)){if(k==='lp9'&&(UI.dia||UI.blk)){UI.dia=UI.blk='';render()}return}
   const [a,b]=v.split(':'),p=E.P.find(q=>q.id===+a);
-  if(k==='ab'){UI.ab=a;UI.dd9='';UI.dia=UI.blk='';(a==='d'?['s','p']:['r','q']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
+  if(k==='ab'){UI.ab=a;UI.dd9='';UI.dia=UI.blk='';(a==='d'?['s','p']:['r']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
   if(k==='or'||k==='oh'){const o=UI[k];UI[k]=[a,o[0]===a?-o[1]:1];render()}
   if(k==='vw'){UI.vw=a;UI.dia='';render()}
   if(k==='blk'){UI.blk=v;UI.dia='';render()}
@@ -250,8 +237,7 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
   if(k==='aj2'){fecha();muda(()=>poe(p,'aj','Devolvido para ajuste'),`Devolvido. ${sob(p.a)} e ${sob(p.b)} podem propor outro dia em até 48h.`)}
   if(k==='prop'){const s=p.sx[+b][0];fecha();muda(()=>poe(p,'aj','Proposta: '+s.charAt(0).toLowerCase()+s.slice(1)),`Proposta enviada a ${sob(p.a)}. Sem resposta em 48h, o pedido encerra.`)}
   if(k==='enc')encaminha(p);
-  if(k==='cenc'){fecha();muda(()=>{p.cmd=1},`Enviado a ${nome(CMD)}.`)}
-  if(k==='prazos'){if(window.parent!==window)window.parent.postMessage({emCfg:'pedidos'},'*');else location.href='47-configuracoes.html#pedidos'}},
+  if(k==='cenc'){fecha();muda(()=>{p.cmd=1},`Enviado a ${nome(CMD)}.`)}},
  sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>{if(!p.cmd)p.st='ok'});render()}],['decididos',()=>{UI.ab='d';render()}]]});
 /* a linha inteira abre o pedido */
 document.addEventListener('click',e=>{const r=e.target.closest('[data-u]');if(r&&!e.target.closest('button'))abre(r.dataset.u)});

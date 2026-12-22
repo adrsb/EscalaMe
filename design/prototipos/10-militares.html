@@ -64,6 +64,7 @@ function ciclos(){const L=E.M.filter(m=>m.at),B=bal(L),des=B.filter(b=>Math.abs(
  return `${hero(`Dezembro · 2 ciclos · ${c1+c2} militares no operacional`,`Os ciclos ${des.length?`<em class="cr">estão desequilibrados em ${lc(des[0][0])}</em>`:'<em class="ok">estão equilibrados</em>'}`,
    chip(`Ciclo 1: ${c1}`,'','br')+chip(`Ciclo 2: ${c2}`,'','sa')+chip(`${cangas(L).reduce((t,[,p])=>t+p.length,0)} cangas`,'troca',''),
    anel(ok,B.length,des.length?'br':'ok',`${ok}/${B.length}`,'equilibradas',110))}
+  ${E.op?'':cartao('Opção de 180h fora do prazo',`<div class="cg" style="grid-template-columns:minmax(0,1fr) auto"><span class="lad">${av('Cb BM Cunha')}<span><b>Cb BM Cunha quer até 180h em janeiro</b><small>pediu 1 dia depois do prazo (30/11); cabe no ciclo 2 dos condutores</small></span></span><span class="rowx" style="margin:0"><button class="btn pq" data-x="op:ok">Aceitar</button><button class="btn pq" data-x="op:no">Recusar</button></span></div>`,.04)}
   <div class="g2 dr">
   ${cartao('Ciclo 1 ⚖ Ciclo 2 por função',`<div class="bal">${B.map(([f,a,b],k)=>`<span class="f">${f}</span><span class="e">${Array.from({length:a},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span><span class="m ${Math.abs(a-b)>1?'x':''}">${a}·${b}</span><span class="d">${Array.from({length:b},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span>`).join('')}</div>
    ${leg([['var(--brasa)','ciclo 1'],['var(--noite-t)','ciclo 2']])}
@@ -75,7 +76,7 @@ function ciclos(){const L=E.M.filter(m=>m.at),B=bal(L),des=B.filter(b=>Math.abs(
   </div>`}
 boot({titulo:'Militares',nav:2,tab:2,
  topo:()=>CIC()?'':`<button class="btn" data-x="planilha">${ic('upload','s')}Importar planilha</button><button class="btn br" data-x="novo">${ic('mais','s')}Cadastrar militar</button>`,
- novo:()=>({M:M0.map(m=>({...m})),f:'todos',q:'',mx:14,cf:'todas',tp:'uni'}),
+ novo:()=>({M:M0.map(m=>({...m})),op:null,f:'todos',q:'',mx:14,cf:'todas',tp:'uni'}),
  tela(){return CIC()?ciclos():cadastro()},
  depois(){const q=$('#q');if(q){q.oninput=()=>{E.q=q.value;E.mx=14;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)}}},
  x(k,p){if(k==='f'){E.f=p;E.mx=14;render()}
@@ -99,6 +100,7 @@ boot({titulo:'Militares',nav:2,tab:2,
    ${kv([['Horas do mês','contam na unidade de origem'],['Ciclo','o escalante escolhe ao escalar']])}
    ${dep('<b>Depois:</b> ele aparece no cadastro como De apoio e pode ser escalado só dentro do período.')}
    <div class="rowx"><button class="btn br" data-x="cad">${ic('mais','s')}Cadastrar apoio</button></div>`}`)
+  if(k==='op')muda(()=>{E.op=p},p==='ok'?'Aceito. Cunha entra no ciclo 2 dos condutores em janeiro, até 180h.':'Recusado. Cunha fica com o máximo de 160h em janeiro.');
   if(k==='cad'){const v=(($('#nnm')||{}).value||'').trim()||'Novo',mt=(($('#nmat')||{}).value||'').trim()||'000.000-0';fecha();muda(()=>{E.M.unshift({n:'Sd BM '+v,mt,c:1,f:'Auxiliar da 1ª linha',ap:E.tp==='apo'?UNIS[0]:'',af:'',cv:E.tp!=='apo',at:true});E.f='todos'},E.tp==='apo'?'Militar de apoio cadastrado.':'Militar cadastrado; convite enviado.')}
   if(k==='planilha')abreGav(`${cab('Importar planilha','Vários militares de uma vez')}
    <div class="pss"><div><i>1</i><span><b>Baixe o modelo</b><small>Matrícula, nome de guerra, posto, função principal, ciclo e e-mail.</small></span></div><div><i>2</i><span><b>Preencha e envie</b><small>Excel ou CSV.</small></span></div><div><i>3</i><span><b>Confira antes de gravar</b><small>O app aponta matrícula repetida, função que não existe e e-mail inválido.</small></span></div></div>

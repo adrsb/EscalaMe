@@ -508,7 +508,7 @@ const AVT=[['mud','Mudança num plantão seu','troca',{app:2,mail:1,cal:1}],['co
  ['prev','Prévia para confirmar','check',{app:1,mail:1,cal:-1}],['vesp','Lembrete na véspera, 20:00','relogio',{app:1,mail:0,cal:-1}],['perm','Permuta proposta a você','troca',{app:1,mail:0,cal:-1}],
  ['extra','Vaga de escala extraordinária','mais',{app:1,mail:0,cal:-1}],['imp','Resposta do seu impedimento','doc',{app:1,mail:1,cal:-1}]];
 const SEMANA=[['Qua',1,4],['Qui',0,0],['Sex',2,7],['Sáb',0,0],['Dom',1,15],['Seg',1,3],['Ter',0,0]];
-function novoEstado(){return {av:Object.fromEntries(AVT.map(a=>[a[0],{...a[3]}])),sil:'22-06',inst:false,calOk:true}}
+function novoEstado(){return {av:Object.fromEntries(AVT.map(a=>[a[0],{...a[3]}])),sil:'22-06',inst:false,calOk:true,ped:true}}
 let E=novoEstado(),snap=null;
 const UI={an:true};
 const SIL={'22-06':[22,6],'23-07':[23,7],'00-06':[0,6],off:null};
@@ -550,16 +550,20 @@ function rCal(){const dias=[['Ter','01',1],['Qua','02',0],['Qui','03',0],['Sex',
  <div class="lin" style="gap:8px;flex-wrap:wrap"><button class="btn" data-a="soon:Calendário do iPhone">${ic('escala','s')}iPhone</button><button class="btn" data-a="novolink">Gerar novo link</button></div></div>`}
 function rOff(){return `<div class="c off32 entra" style="--d:.24s"><svg viewBox="0 0 36 36" class="mini-r ok"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="15" class="f" stroke-dasharray="94.2 94.2"/></svg>
  <div><span class="r">Sem internet</span><h3>Pronto: a escala abre mesmo sem sinal</h3><div class="chps">${chip('ciclo 1 salvo às 22:23','escala','')}${chip('5 próximos plantões','check','')}${chip('nada na fila','nuvem','')}</div></div></div>`}
-function tela(){return `${rTopo()}<div class="g32"><div class="col">${rMatriz()}${rSil()}</div><div class="col">${rApp()}${rCal()}${rOff()}</div></div>`}
+/* escalante: o próprio pedido fica aqui, porque quem decide é o comandante */
+const ESCAL=(()=>{try{return window.parent!==window&&localStorage.getItem('em-perfil')!=='mil'}catch(e){return false}})();
+function rPed(){return !ESCAL||!E.ped?'':`<div class="c entra" style="margin-bottom:16px"><span class="r">Meus pedidos</span><div class="lin esp" style="flex-wrap:wrap;gap:12px"><div><h3 style="margin:0">Folga de 24h no dia 23/12, pelo banco de horas</h3><span class="small">Com o Maj Tavares: quem decide o pedido do escalante é o comandante.</span></div><button class="btn" data-a="canc">Cancelar pedido</button></div></div>`}
+function tela(){return `${rPed()}${rTopo()}<div class="g32"><div class="col">${rMatriz()}${rSil()}</div><div class="col">${rApp()}${rCal()}${rOff()}</div></div>`}
 const NAVM=[['painel','Início'],['escala','Minha escala'],['hist','Meu histórico'],['militares','Meu perfil']];
 function shell(b){return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAVM.map((n,i)=>`<button class="ic ${i===3?'on':''}" title="${n[1]}" aria-label="${n[1]}" data-a="soon:${n[1]}">${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
- <main><div class="top"><div><div class="eyebrow">Sd BM Costa · meu perfil</div><h1>Avisos e aplicativo</h1></div><div class="acoes-top"><button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><span class="av so-pc"></span></div></div>
+ <main><div class="top"><div><div class="eyebrow">${ESCAL?'Cap BM Ferreira':'Sd BM Costa'} · meu perfil</div><h1>Avisos e aplicativo</h1></div><div class="acoes-top"><button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><span class="av so-pc"></span></div></div>
  ${b}
  <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · <button class="lk" data-a="anim">rever animação</button> · <button class="lk" data-a="reset">recomeçar</button></div></main></div>
  <div class="tabbar">${[['painel','Início'],['escala','Minha escala'],['sino','Avisos'],['militares','Meu perfil']].map(([k,t],i)=>`<button class="ic ${i===3?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}</button>`).join('')}</div>`}
 function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
  if(k==='anim'){anima();return}if(k==='reset'){E=novoEstado();anima();return}
+ if(k==='canc'){snap=JSON.stringify(E);E.ped=false;render();toast('Pedido cancelado. O Maj Tavares foi avisado.');return}
  if(k==='inst'){snap=JSON.stringify(E);E.inst=true;render();toast('EscalaMe instalado na tela inicial.');return}
  if(k==='novolink'){toast('Novo link gerado. O antigo parou de funcionar; assine de novo na agenda.',false);return}}
 function anima(){UI.an=true;render();setTimeout(()=>{UI.an=false},1500)}
