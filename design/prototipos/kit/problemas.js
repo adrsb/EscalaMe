@@ -1,5 +1,6 @@
 /* A escala do exemplo (dezembro de 2026 e o rascunho de janeiro) e os problemas que ela tem: furo, sobreaviso incompleto e vaga aberta.
-   Uma fonte só para a Escala geral (50) e a Caixa de entrada (46): resolver na Caixa tira o problema das duas. Carregar depois do kit.js.
+   Uma fonte só para a Escala geral (50), a Caixa de entrada (46), o Calendário (05) e o Dia de serviço (20): resolver na Caixa tira o problema de todas.
+   O que se muda no Calendário ou se corrige no Dia de serviço fica em sessionStorage 's05' (MAN) e chega às outras telas. Carregar depois do kit.js.
    O que foi decidido fica em sessionStorage 's46' e vale enquanto a aba estiver aberta. */
 const HY=2026,HM=11,HD=1,T0=Date.UTC(2026,11,1),MK0=HY*12+HM;
 const nd=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
@@ -23,7 +24,11 @@ const XJ={16:['Operação Verão','rem',3,3],30:['Prevenção no Carnaval','nrem
 const EMG={d:[8,9],mot:'Cheia do rio (decreto de emergência)',esc:'prontidão · 12 de 12',sus:true};
 let OK=0; /* simular: escala sem problemas */
 const eqDe=(y,m,d)=>((ix(y,m,d)%5)+5)%5;
-const furo=(y,m,d)=>{const f=fase(y,m);return f==='atual'?OK?null:FURO[d]||null:f==='rasc'?FJ[d]||null:null};
+/* mudanças do escalante: dia -> {vaga: [quem entrou ou null, quem saiu, por quê]} */
+let MAN={};
+const min1=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const furo=(y,m,d)=>{const f=fase(y,m),e=f==='atual'?OK?null:FURO[d]:f==='rasc'?FJ[d]:null;if(e)return e;if(f!=='atual'&&f!=='rasc')return null;
+ const z=Object.entries(MAN[iso(y,m,d)]||{}).find(z=>!z[1][0]);return z?[`${min1(VAG[z[0]][1])} (${sob(z[1][1])}, ${z[1][2]})`,...VAG[z[0]],+z[0]]:null};
 const sob1=(y,m,d)=>fase(y,m)==='atual'&&d===20&&!OK; /* falta 1 de sobreaviso */
 function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],!OK&&EXT[d][2]<EXT[d][3]]:null;if(f==='rasc')return XJ[d]?[...XJ[d],XJ[d][2]<XJ[d][3]]:null;
  if(f==='fech'&&(d===12+(m%5)*2))return ['Prevenção em evento',m%2?'rem':'nrem',3,3,false];return null}
@@ -40,7 +45,16 @@ const CYC=['#9fb3dc','#dcb48f','#9fcfb0','#cfa3d6','#d9d08c'];
 /* ---------- decisões guardadas ---------- */
 let SOL={},TRO={},DHO={}; /* SOL: problema resolvido -> quem foi escalado; TRO: dia -> {sai: entra}, dos pedidos aprovados; DHO: horas que mudaram por pedido */
 const S46=()=>{try{return JSON.parse(sessionStorage.getItem('s46'))}catch(e){return null}};
-const guarda46=v=>{try{v?sessionStorage.setItem('s46',JSON.stringify(v)):sessionStorage.removeItem('s46')}catch(e){}};
+const guarda46=v=>{try{v?sessionStorage.setItem('s46',JSON.stringify(v)):['s46','n46'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}};
+/* s05: {man, et (etapa do ciclo: 'ano-mês-ciclo' -> 0 rascunho, 1 prévia, 2 divulgada), at (atraso ou saída antes), ac (sobreaviso acionado), ms (mensagem enviada), h (histórico)} */
+const S05=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('s05'))}catch(e){}return Object.assign({man:{},et:{},at:{},ac:{},ms:{},h:[]},v||{})};
+const guarda05=v=>{try{v?sessionStorage.setItem('s05',JSON.stringify(v)):sessionStorage.removeItem('s05')}catch(e){}};
+let ETS={};{const v=S05();MAN=v.man;ETS=v.et}
+/* etapa do ciclo: -1 não gerado, 0 rascunho, 1 prévia enviada, 2 divulgada, 3 fechada */
+const etapa=(y,m,c)=>{const f=fase(y,m);return f==='fech'?3:f==='nao'?-1:ETS[`${y}-${m}-${c}`]??(f==='atual'&&c<1?2:0)};
+/* número do menu da Caixa: o que ela contou por último, com os problemas de agora */
+const abertos=()=>probs().filter(p=>!SOL[p.k]).length;
+function conta46(n){try{if(n==null){const v=S46();n=(v&&v.np!=null?v.n-v.np:11)+abertos()}sessionStorage.setItem('n46',n)}catch(e){}window.CONTA={46:n};const c=document.querySelector('.lx-it[data-lx="46"] .lx-c');if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')}
 /* aplica o que a Caixa decidiu: v = {P:[{a,b,t,d,mes,st,cmd,mu}],sol} */
 function aplica46(v){SOL=(v&&v.sol)||{};TRO={};DHO={};((v&&v.P)||[]).forEach(p=>{if(p.st!=='ok'||p.mes!=='dez')return;const t=(d,a,b)=>{const k=iso(HY,HM,d);(TRO[k]=TRO[k]||{})[a]=b};
   if(p.t==='pe'){t(p.d[0],p.a,p.b);t(p.d[1],p.b,p.a)}else if(p.t==='pv')t(p.d[0],p.a,p.b);(p.mu||[]).forEach(m=>DHO[m[0]]=(DHO[m[0]]||0)+m[3]-m[2])})}
@@ -50,14 +64,20 @@ addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 const H12={Melo:132,Souza:132,Reis:132,Viana:134,Pires:136,Freitas:136,Otero:144,Zanin:148,Alves:148,Tavares:148,Barros:156,Rocha:156,Gomes:156,Nunes:156,Lima:156,Teles:156,Cunha:156,Xavier:156,Queiroz:162,Duarte:164};
 const H01={Cunha:135,Melo:132,Pires:134,Freitas:136,Honorato:140,Jesus:141,Esteves:162,Queiroz:161};
 const plOp=(y,m,n)=>Object.entries(SOL).filter(([k,N])=>k.endsWith('|op')&&k.startsWith(iso(y,m,1).slice(0,7))&&N.includes(n)).length;
+const manH=(y,m,n)=>Object.entries(MAN).filter(([k])=>k.startsWith(iso(y,m,1).slice(0,7))).flatMap(z=>Object.values(z[1])).reduce((t,z)=>t+(z[0]===n?24:0)-(z[1]===n?24:0),0);
 function HRM(y,m,n){const f=fase(y,m);if(f==='nao'||!EQ.some(q=>q.includes(n))&&!OFD.includes(n))return null;const c=[...n].reduce((a,c)=>a+c.charCodeAt(0),0),h=144+Math.round(Math.abs(hs(c+m))*16);
- if(f==='fech')return n===EQ[0][3]?164:h;return ((f==='atual'?H12:H01)[sob(n)]??h)+24*plOp(y,m,n)+(f==='atual'?DHO[n]||0:0)}
+ if(f==='fech')return n===EQ[0][3]?164:h;return ((f==='atual'?H12:H01)[sob(n)]??h)+24*plOp(y,m,n)+(f==='atual'?DHO[n]||0:0)+manH(y,m,n)}
 /* [abaixo de 144h, na faixa, acima de 160h] */
 const MHR=(y,m)=>{if(fase(y,m)==='nao')return undefined;const H=EQ.flat().map(n=>HRM(y,m,n)),a=H.filter(h=>h<144).length,c=H.filter(h=>h>160).length;return [a,H.length-a-c,c]};
 /* oficial de dia de cada plantão: um oficial próprio ou alguém da guarnição que acumula (acúmulo de funções; horas contam uma vez). O dia se identifica pelo oficial de dia; o número da equipe só aparece com equipes fixas (Configurações do mês) */
 const OFD=['1º Ten BM Nogueira','2º Ten BM Aguiar','1º Ten BM Peixoto','2º Ten BM Aragão','2º Ten BM Vale'];
 /* quem ocupa cada vaga no dia: vazia (null), quem foi escalado para o furo, quem entrou por um pedido aprovado ou o titular */
-const ocup=(y,m,d)=>{const fu=furo(y,m,d),k=iso(y,m,d),s=SOL[k+'|op'],t=TRO[k]||{};return EQ[eqDe(y,m,d)].map((n,i)=>fu&&fu[3]===i?(s?s[0]:null):t[n]||n)};
+const ocup=(y,m,d)=>{const fu=furo(y,m,d),k=iso(y,m,d),s=SOL[k+'|op'],t=TRO[k]||{},M=MAN[k]||{};return EQ[eqDe(y,m,d)].map((n,i)=>M[i]&&M[i][0]?M[i][0]:fu&&fu[3]===i?(s?s[0]:null):M[i]?null:t[n]||n)};
+/* muda quem ocupa a vaga (null = vaga aberta). A vaga que a Caixa preencheu continua sendo dela */
+function poeVaga(y,m,d,i,n,por){const k=iso(y,m,d),fu=furo(y,m,d);if(fu&&fu[3]===i&&SOL[k+'|op']){if(n)SOL[k+'|op']=[n];else delete SOL[k+'|op'];const v=S46();if(v){v.sol=SOL;guarda46(v)}return}
+ const M=MAN[k]=MAN[k]||{},sai=M[i]?M[i][1]:ocup(y,m,d)[i];if(n===sai)delete M[i];else M[i]=[n,sai,por];if(!Object.keys(M).length)delete MAN[k]}
+/* por que quem está na vaga não é o titular */
+const notaVaga=(y,m,d,i)=>{const k=iso(y,m,d),M=(MAN[k]||{})[i],fu=furo(y,m,d),q=EQ[eqDe(y,m,d)][i],t=(TRO[k]||{})[q];if(M&&M[0])return `no lugar de ${sob(M[1])}, ${M[2]}`;if(fu&&fu[3]===i&&SOL[k+'|op']){const r=fu[0].match(/\((.+), (.+)\)$/);return `cobre ${r[1]}, ${r[2]}`}return t?`no lugar de ${sob(q)}, pedido aprovado`:''};
 /* os dois do sobreaviso; quem saiu para cobrir o furo do dia dá lugar ao próximo da lista */
 const sobre=(y,m,d)=>{const q=EQ[(eqDe(y,m,d)+2)%5],k=iso(y,m,d),op=SOL[k+'|op']||[],s=SOL[k+'|sob'];return [q[5],q[6]].map((n,i)=>i&&sob1(y,m,d)?(s?s[0]:null):op.includes(n)?q[7]:n)};
 /* ---------- problemas ---------- */
@@ -69,7 +89,7 @@ const viz=(x,n)=>{const D=new Date(Date.UTC(...x)+n*864e5);return [D.getUTCFullY
 const mai1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 /* quem pode cobrir, do mais ao menos indicado. ck: [checagem, estado, explicação]; ja: dias de outros problemas para os quais o app já indica este militar */
 function cobre(p,ja={}){const {x,e}=p,q=eqDe(...x),fora=afa(...x).map(z=>z.split(' · ')[0]),so=sobre(...x),hj=ocup(...x),an=ocup(...viz(x,-1)),pr=ocup(...viz(x,1)),op=e==='op',f=op&&p.fu[2],ins=inscr(...x),L=[];
- EQ.forEach((Q,j)=>Q.forEach((n,i)=>{if(op&&VAG[i][1]!==f||fora.includes(n)||hj.includes(n)||ins.includes(n)||e==='sob'&&(so.includes(n)||j!==(q+2)%5&&j!==(q+3)%5))return;
+ EQ.forEach((Q,j)=>Q.forEach((n,i)=>{if(op&&(VAG[i][1]!==f||n===(((MAN[iso(...x)]||{})[p.fu[3]]||[])[1]))||fora.includes(n)||hj.includes(n)||ins.includes(n)||e==='sob'&&(so.includes(n)||j!==(q+2)%5&&j!==(q+3)%5))return;
   const ha=HRM(x[0],x[1],n),hd=op?ha+24:ha,ck=[],D=ja[n]||[],dv=viz(x,-1),dp=viz(x,1);
   ck.push(['Função',1,op?`ocupa a mesma função, ${f.toLowerCase()}`:VAG[i][1].toLowerCase()]);
   ck.push(so.includes(n)&&!(SOL[p.k]||[]).includes(n)?['Disponibilidade',2,`está de sobreaviso no dia; o sobreaviso passa para ${sob(EQ[(q+2)%5][7])}`]:['Disponibilidade',1,'está de folga no dia']);

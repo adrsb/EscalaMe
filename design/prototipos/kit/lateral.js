@@ -40,7 +40,7 @@ const P={painel:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.lista}</svg>`;
 /* Menu aprovado (ADR 0011/0018, ordem de Adrian em 12/12): [destino, nome, ícone, contador, mostrar fechada, telas da área] */
 const CAD='estrutura guarnicoes viaturas funcoes postos qualificacoes afastamentos calendario perfis'.split(' ');
-const ESC=[['Escala',[['50','Geral','grade',0,1,'50 18'],['46','Caixa de entrada','caixa',20,1,'46'],['05','Ordinária','escala',0,1,'05 06 07 40 39 26 36 08 09 49 41 16 20 15 10c'],['28','Extraordinária','mais',4,1,'28 42'],['12','Afastamentos','afast',0,1,'12']]],
+const ESC=[['Escala',[['50','Geral','grade',0,1,'50 18'],['46','Caixa de entrada','caixa',21,1,'46'],['05','Ordinária','escala',0,1,'05 06 07 40 39 26 36 08 09 49 41 16 20 15 10c'],['28','Extraordinária','mais',4,1,'28 42'],['12','Afastamentos','afast',0,1,'12']]],
  ['Gestão',[['10','Cadastros','arvore',0,1,'10 11 47c 48'],['33','Relatórios','grafico',0,1,'24 33 51 52 30']]],
  ['rodape',[['47#pedidos','Configurações','config',0,1,'47']]]];
 const MIL=[['',[['04','Início','painel',0,1,'04'],['23','Caixa de entrada','caixa',0,1,'23 30'],['04#escala','Minha escala','escala',0,1,'04e 35']]]];
@@ -61,7 +61,7 @@ function ir(t){const n=t.slice(0,2),h=t.split('#')[1]||'';if(n===aqui&&!h&&!loca
  if(window.parent!==window){try{window.parent.postMessage({emTela:n},'*');return}catch(e){}}
  location.href=n+'.html'+(h?'#'+h:'')}
 /* a Caixa guarda quantas decisões restam (kit/problemas.js) */
-const guardada=c0=>{try{return (JSON.parse(sessionStorage.getItem('s46'))||{}).n??c0}catch(e){return c0}};
+const guardada=c0=>{try{return +(sessionStorage.getItem('n46')??c0)}catch(e){return c0}};
 function monta(nav){nav.classList.add('lx','sem-anim');nav.classList.toggle('aberta',aberta);nav.dataset.lx='1';
  const logo=nav.querySelector('.logo');const lg=logo?logo.outerHTML:'';
  const it=(t,n,i,c0,f,m)=>{const c=(window.CONTA||{})[t]??(t==='46'?guardada(c0):c0),on=noAr([0,0,0,0,0,m]);return `<button type="button" class="lx-it ${f?'':'ext'} ${on?'on':''}" data-lx="${t}" data-n="${n}" aria-label="${n}"${on?' aria-current="page"':''}>${svg(i)}<span class="lx-n">${n}</span>${c?`<span class="lx-c">${c}</span>`:''}</button>`};

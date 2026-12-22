@@ -338,11 +338,11 @@ Troca do plantão. O app registra quem assume a partir da escala.
 _Avoid_: Rendição, troca de turno
 
 **Dia de serviço**:
-O plantão de um dia na Escala ordinária: passagem, quarto de horas, sobreaviso, mensagem do plantão e fechamento do dia, numa página só.
+O plantão de um dia na Escala ordinária: oficial de dia, adjunto do oficial, guarnições, quarto de horas, sobreaviso e mensagem do plantão, numa página só. Encerra sozinho às 08:00 do dia seguinte.
 _Avoid_: Tela de passagem, livro do plantão
 
 **Cumprimento**:
-Registro de que o militar cumpriu o plantão (sim, não ou parcial). Gerado pela escala; só o escalante corrige.
+Registro de que o militar cumpriu o plantão (sim, não ou parcial). Gerado pela escala; ninguém marca presença. O escalante corrige só quem faltou, atrasou ou saiu antes.
 _Avoid_: Ponto, frequência, presença
 
 **Aviso de alteração**:
@@ -350,11 +350,11 @@ Notificação ao militar quando um plantão dele muda (app, e-mail, calendário,
 _Avoid_: Alerta (que é sobre regra violada)
 
 **Pedido**:
-Solicitação do militar que o escalante decide: permuta, cessão, impedimento antecipado ou folga pelo banco de horas. Todos chegam à Caixa de entrada, já checados pelo app. Recesso é preferência, não pedido: quem decide é o critério do gerador.
+Solicitação do militar que o escalante decide: permuta, cessão, impedimento antecipado, folga pelo banco de horas ou opção de 180h fora do prazo. Todos chegam à Caixa de entrada, já checados pelo app. Recesso é preferência, não pedido: quem decide é o critério do gerador.
 _Avoid_: Requerimento, solicitação
 
 **Caixa de entrada**:
-Tudo que espera uma decisão do escalante, numa lista só: os pedidos dos militares, já checados pelo app, e os problemas da escala, enviados pelo **Sistema de escala**. Troca de quarto de horas, confirmação de inscritos nas vagas, recesso e opção de 180h ficam nas suas próprias telas.
+Tudo que espera uma decisão do escalante, numa lista só: os pedidos dos militares, já checados pelo app, e os problemas da escala, enviados pelo **Sistema de escala**. Troca de quarto de horas, confirmação de inscritos nas vagas e recesso ficam nas suas próprias telas.
 Uma tela só, com duas listas: **Para decidir** e **Decididos**.
 _Avoid_: Pendências, Histórico (como nome das listas)
 

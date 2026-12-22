@@ -41,7 +41,7 @@ function filtroX(k,v){
  if(k==='fm9'){UI.fm9=!UI.fm9;render();return 1}
  if(k==='lp9'){E.F={};E.mi='';UI.dd9='';render();return 1}}
 {const lista=i=>{const b=document.getElementById('ml9'),q=semAcento(i.value.trim()),L=q?NOMES9.filter(([n])=>semAcento(n).split(/\s+/).some(w=>w.startsWith(q))||semAcento(n).replace(' bm','').startsWith(q)).slice(0,8):[];
-  b.hidden=!q;i.setAttribute('aria-expanded',!!q);b.innerHTML=L.map(([n,s],j)=>`<button class="op9 nm9 ${j?'':'on'}" role="option" aria-selected="${!j}" data-x="mi9:${n}"><b>${sob(n)}</b><small>${n.split(' BM ')[0]} · ${s}</small></button>`).join('')||'<span class="vz9">Nenhum pedido desse militar</span>'};
+  b.hidden=!q;i.setAttribute('aria-expanded',!!q);b.innerHTML=L.map(([n,s],j)=>`<button class="op9 nm9 ${j?'':'on'}" role="option" aria-selected="${!j}" data-x="mi9:${n}"><b>${sob(n)}</b><small>${n.split(' BM ')[0]} · ${s}</small></button>`).join('')||`<span class="vz9">${UI.vz9||'Nenhum pedido desse militar'}</span>`};
  document.addEventListener('input',e=>{if(e.target.id==='mi9')lista(e.target)});
  document.addEventListener('focusin',e=>{if(e.target.id==='mi9')e.target.select()});
  document.addEventListener('keydown',e=>{
