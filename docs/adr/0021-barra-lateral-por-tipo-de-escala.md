@@ -25,7 +25,7 @@ Regras:
 ## Consequências
 - Links antigos (#escala/…, #quarto, #relatorios/men…) levam ao lugar novo.
 - Tela nova 50 (Escala geral), 51 (Relatório por militar) e 52 (Horas e banco).
-- Na Caixa de entrada (Adrian, 22/12): o mesmo card de período e filtros da Escala geral e, abaixo, o resumo numa faixa lisa (três blocos por onde começar (Primeiro prazo, Para analisar e Maior espera); o que ficou fora do período é um link no pé da lista), com uma linha de filtros (Tipo, Situação, Função e busca de militar) e ordem pelo cabeçalho da tabela; em Decididos, Resultado no lugar de Situação. Só entra o que um militar pediu e que depende do sim ou não do escalante: permuta ou cessão, impedimento e folga do banco; o número de vagas a confirmar aparece em Extraordinária. Sem visões salvas.
+- Na Caixa de entrada (Adrian, 22/12): o mesmo card de período e filtros da Escala geral e, abaixo, o resumo no desenho do Dias completos (três blocos por onde começar (Primeiro prazo, Com divergência e Maior espera); o que ficou fora do período é um link no pé da lista), com uma linha de filtros (Tipo, Situação, Função e busca de militar) e ordem pelo cabeçalho da tabela; em Decididos, Resultado no lugar de Situação. Só entra o que um militar pediu e que depende do sim ou não do escalante: permuta ou cessão, impedimento e folga do banco; o número de vagas a confirmar aparece em Extraordinária. Sem visões salvas.
 
 ## Dia de serviço e filtros da Escala geral (18/12)
 Adrian aprovou ("recomendado") a revisão da aba **Operacional › Dia de serviço** (tela 20, que substitui a antiga Passagem):
