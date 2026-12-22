@@ -21,17 +21,13 @@
 @media(max-width:760px){.bk9.bn46{padding:var(--e2)}.bk9.bn46:last-child:nth-child(4){display:none}.bn46 .p9{display:none}.n46{font-size:var(--f3)}.bk9.bn46 b{font-size:var(--f1);white-space:normal}}
 .ma46{display:inline-flex;gap:4px;margin-left:6px;vertical-align:-2px;color:var(--suave)}.ma46 svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cm46 b{color:var(--tinta);font-weight:600}
-/* calendário: o mesmo desenho da Escala geral, começando na segunda */
-.m46g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e2)}.m46g button{display:flex;flex-direction:column;gap:2px;padding:var(--e3);border-radius:var(--r2);border:1px solid transparent;background:var(--cartao2);color:var(--tinta);text-align:left;font:500 var(--f2) var(--t);cursor:pointer}.m46g button:disabled{color:var(--suave);cursor:default}.m46g button:not(:disabled):hover{border-color:var(--linha)}.m46g b{font-weight:600}.m46g small{font:500 var(--f1) var(--t);color:var(--suave)}@media(max-width:760px){.m46g{grid-template-columns:1fr 1fr}}
-.g46{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--e1)}.g46>span{font:500 var(--f1) var(--t);color:var(--suave);text-align:center;padding-bottom:var(--e1)}
-.g46 button{display:flex;flex-direction:column;align-items:stretch;gap:var(--e1);min-height:92px;padding:10px 8px 8px;border-radius:var(--r2);border:2px solid transparent;background:var(--cartao2);color:var(--tinta);text-align:left;font:600 var(--f3) var(--t);cursor:pointer}.g46 button:disabled{cursor:default;color:var(--suave)}.g46 button:not(:disabled):hover{border-color:var(--linha)}.g46 button.hj{border-color:var(--brasa)}
-.g46 em{display:flex;align-items:center;gap:6px;min-width:0;font:500 var(--f1)/1.35 var(--t);font-style:normal}.g46 em i{flex:none;width:7px;height:7px;border-radius:50%}.g46 em span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g46 small{font:500 var(--f1) var(--t);color:var(--suave)}
+/* itens do dia, na gaveta */
+.it46{display:flex;flex-direction:column;gap:var(--e2);padding:var(--e3);border-radius:var(--r2);background:var(--cartao2);font:500 var(--f2)/1.45 var(--t)}.it46 .t{display:flex;justify-content:space-between;gap:var(--e3)}.it46 .t>*{flex:none}.it46 .t>b{flex:1;min-width:0}.it46 b{font-weight:600}.it46 small{display:block;font:500 var(--f1)/1.4 var(--t);color:var(--suave)}.it46 .btn{align-self:flex-start}
 /* gaveta: primeiro o que muda e o que não confere */
 .dp46{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px var(--e3);width:100%;padding:var(--e3);border-radius:var(--r2);border:1.5px solid var(--linha);background:var(--cartao2);color:var(--tinta);text-align:left;font:500 var(--f2)/1.45 var(--t);cursor:pointer}.dp46[aria-checked=true]{border-color:var(--brasa)}.dp46>i{grid-row:1/5;width:16px;height:16px;box-sizing:border-box;margin-top:2px;border-radius:50%;border:1.5px solid var(--suave)}.dp46[aria-checked=true]>i{border:5px solid var(--brasa)}.dp46 b{font:600 var(--f3) var(--t)}.dp46 small{font:500 var(--f1)/1.45 var(--t);color:var(--suave)}
 .vt46{display:flex;flex-direction:column;align-items:center;gap:var(--e2);padding:var(--e6);text-align:center;color:var(--suave);font:500 var(--f2)/1.5 var(--t)}.vt46 b{font:600 var(--f4) var(--ft);color:var(--tinta)}.vt46 svg{width:24px;height:24px;color:var(--ok-t,var(--ok))}
 @media(max-width:1000px){.tw9{display:none}.ct46{display:flex;flex-direction:column;gap:var(--e2)}.or46{display:flex}}
-@media(max-width:760px){.ac46{width:100%;justify-content:space-between;gap:var(--e2)}.ac46 .seg2 button{padding:0 9px}.or46 span{display:none}.g46 button{min-height:52px;padding:6px 2px;align-items:center;gap:3px;font-size:var(--f2)}.g46 em span,.g46 small{display:none}.g46 .ee{display:flex;gap:3px}}
-@media(min-width:761px){.g46 .ee{display:contents}}
+@media(max-width:760px){.ac46{width:100%;justify-content:space-between;gap:var(--e2)}.ac46 .seg2 button{padding:0 9px}.or46 span{display:none}}
 /* remetente Sistema de escala */
 .si46{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:6px;background:var(--cartao2);color:var(--brasa-t);vertical-align:middle}.si46 svg{width:13px;height:13px}
 .tb9t .m46{min-width:150px}
@@ -78,7 +74,7 @@ const D0=[[{t:'pe',a:'Sd BM Nunes',b:'Sd BM Barros',d:[8,11],mes:'dez',set:'Auxi
  [{t:'sb',sis:1,a:SIS,d:[12],mes:'dez',set:'Faltava 1 de 2',mu:[['Sd BM Ramos','entra no sobreaviso do dia 12',156,156]]},'rs','1º Ten BM Andrade','30/11 14:05','Ramos escalado, pela tela Sobreaviso']];
 const RES={ok:['Aprovado','ok'],no:['Negado','cr'],aj:['Devolvido','am'],rs:['Resolvido','ok']},RF=Object.entries(RES).map(([k,v])=>[k,v[0]]);
 const LIM=6,EU='Cap BM Ferreira',CMD='Maj BM Tavares',MES={dez:12,jan:1};
-UI.ab='p';UI.vw='lista';UI.dia='';UI.mudouPer=()=>{UI.dia='';delete E.F.p};UI.or=['pz',1];UI.oh=['w',-1];UI.dd9='';UI.fm9=false;UI.mt='';UI.fica=0;
+UI.ab='p';UI.vw='lista';UI.mudouPer=()=>{delete E.F.p};UI.or=['pz',1];UI.oh=['w',-1];UI.dd9='';UI.fm9=false;UI.mt='';UI.fica=0;
 const doHash=()=>location.hash==='#historico'||location.hash==='#decididos'?'d':'p',dec=()=>UI.ab==='d';
 /* as duas listas ficam no mesmo card; Tipo, Função e militar valem para as duas */
 const abas=()=>seg('ab',[['p',`Para decidir · ${unidades().filter(u=>noPer(u.ps)).length}`],['d',`Decididos · ${E.dec.filter(d=>noPer([d[0]])).length}`]],UI.ab);
@@ -116,7 +112,7 @@ const datas=p=>p.d.map(d=>`${p.mes==='dez'?'2026-12':'2027-01'}-${dd(d)}`);
 const noPer=ps=>{const [a,b]=per9();return ps.some(p=>datas(p).some(d=>d>=a&&d<=b))};
 /* filtro Função, igual nas duas listas. conta(id, bate) = quantos a opção traz */
 const fFun=conta=>filtro9('u','Função',FUN.map(o=>[o,o,conta('u',(ps,G)=>G.some(n=>fun(n)===o))]),'marcadas');
-const passa=(u,sem)=>(sem==='e'||tem('e',de(u.p)))&&(sem==='t'||tem('t',tf(u.p)))&&(sem==='s'||tem('s',sk(u)))&&tem('p',String(u.p.vz[0]))&&noPer(u.ps)&&noMil(gente(u),sem)&&(!UI.dia||u.ps.some(p=>datas(p).includes(UI.dia)));
+const passa=(u,sem)=>(sem==='e'||tem('e',de(u.p)))&&(sem==='t'||tem('t',tf(u.p)))&&(sem==='s'||tem('s',sk(u)))&&tem('p',String(u.p.vz[0]))&&noPer(u.ps)&&noMil(gente(u),sem);
 const quem=u=>u.p.sis?SIS:u.D?u.ps.map(p=>nome(p.a)).join(' ou '):nome(u.p.a)+(u.p.t==='pe'?' com '+nome(u.p.b):'');
 const motivo=u=>u.p.sis?`${u.p.quem?`${sob(u.p.quem)} está de ${u.p.por}. `:''}${u.p.N.length?`${lst(u.p.N.map(sob))} ${u.p.N.length>1?'podem':'pode'} cobrir.`:'Ninguém de folga pode cobrir.'}`:u.D?`${u.D.tx}. Fica ${sob(u.p.a)}: ${u.D.why(...u.ps)}.`:u.s===1?u.p.ef||'A função continua coberta':cap(cks(u.p).find(x=>x[1]===u.s)[2])+'.';
 /* aviso de que há mensagem ou anexo para ler antes de aprovar */
@@ -130,15 +126,35 @@ const CH={pz:u=>hrs(u.p),mil:u=>sob(u.p.a),ped:u=>TIPO[u.p.t],dia:u=>(u.p.mes===
 const ORD=(L,f,d)=>L.slice().sort((a,b)=>{const x=f(a),y=f(b);return (typeof x==='string'?x.localeCompare(y):x-y)*d});
 const th=(k,t,o,x)=>`<th ${o[0]===k?`aria-sort="${o[1]>0?'ascending':'descending'}"`:''}><button data-x="${x}:${k}">${t}${o[0]===k?(o[1]>0?' ↑':' ↓'):''}</button></th>`;
 const vazio=(b,t,bt='')=>`<div class="vt46">${ic('check')}<b>${b}</b>${t}${bt}</div>`;
-function lista(L){if(!L.length)return vazio(nFiltros9()||UI.dia?'Nada com esses filtros':'Nada para decidir neste período','');const S=ORD(L,CH[UI.or[0]],UI.or[1]);
+function lista(L){if(!L.length)return vazio(nFiltros9()?'Nada com esses filtros':'Nada para decidir neste período','');const S=ORD(L,CH[UI.or[0]],UI.or[1]);
  return `<div class="tw9"><table class="tb9t"><thead><tr>${th('pz','Prazo',UI.or,'or')}${th('mil','De',UI.or,'or')}${th('ped','Assunto',UI.or,'or')}${th('dia','Dias',UI.or,'or')}${th('sit','Situação',UI.or,'or')}<th></th></tr></thead><tbody>${S.map(u=>`<tr data-u="${u.k}" tabindex="0" aria-label="Abrir ${oque(u)}"><td>${pzH(u.p)}</td><td class="m46">${icS(u.p)}<b>${quem(u)}</b>${msgH(u)}</td><td class="p46"><b>${TIPO[u.p.t]}</b><small>${u.D?[...new Set(u.ps.map(p=>p.set.split(', ')[1]))].join(', '):u.p.set}</small></td><td class="d46">${u.D?'05/01':dias(u.p)}</td><td class="s46">${u.s===1?`<span class="ef46">${motivo(u)}</span>`:`${sitH(u)}<small>${motivo(u)}</small>`}</td><td class="b46">${acoes(u)}</td></tr>`).join('')}</tbody></table></div>
  <div class="ct46">${S.map(u=>`<div class="kd46" data-u="${u.k}"><div class="t">${pzH(u.p)}${u.s===1?'':sitH(u)}</div><div class="t2"><b>${icS(u.p)}${quem(u)}${msgH(u)}</b><p>${TIPO[u.p.t]}, ${u.D?'05/01':dias(u.p)}. ${u.D?'':u.p.set+'.'}</p></div><p class="${u.s===1?'':'mo'}">${motivo(u)}</p><div class="bb">${acoes(u)}</div></div>`).join('')}</div>`}
-const nC=q=>q.sis?{fu:'Furo',sb:'Sobreaviso',vg:'Vaga'}[q.t]:sob(q.a);
+/* calendário de itens (kit/sistema.css, .cg9): cada item no dia em que mexe na escala. A etiqueta abre o item; o dia abre tudo que há nele */
+const curto=q=>q.sis?{fu:()=>['Furo',q.pr.fu[2]],sb:()=>['Sobreaviso','falta 1'],vg:()=>['Vaga',q.pr.ex[0].split(' no ').pop()]}[q.t]():[q.t==='bh'?'Folga do banco':TIPO[q.t],q.t==='pe'?`${sob(q.a)} e ${sob(q.b)}`:sob(q.a)];
+/* itens do dia: [pedido ou problema, unidade, gravidade: 0 grave, 2 atenção, 1 tudo confere] */
+const doDia=(L,d)=>L.flatMap(u=>u.ps.filter(q=>datas(q).includes(d)).map(q=>[q,u,!u.D?u.s:u.ps.every(z=>datas(z).includes(d))?2:1]));
+const etq=([q,u,s])=>{const [a,b]=curto(q);return `<button class="ct9 s${s}" data-x="ver:${u.k}" data-l9="${q.id}" title="${s===1?'Tudo confere':motivo(u)}" aria-label="Analisar ${oque({...u,p:q})}"><b>${a}</b>${b}</button>`};
+const cicN=d=>{const C=cic9(+d.slice(0,4),+d.slice(5,7)-1),n=+d.slice(8);return [C,C.map((c,i)=>i).filter(i=>n>=C[i][0]&&n<=C[i][1])]};
+const DSC=['dom','seg','ter','qua','qui','sex','sáb'],dsm=d=>DSC[new Date(d).getUTCDay()];
+const cyc=d=>{const [,k]=cicN(d);return `--cy:${CYC[k[0]%5]};--cy2:${CYC[(k[1]??k[0])%5]}`};
+const ferD=d=>FER(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8));
+const cabD=(d,N,corpo)=>N.length?`<button class="cn9" data-x="dia46:${d}" aria-label="Ver o dia ${dm9(d)}, ${pl(N.length,'item','itens')}">${corpo}</button>`:`<span class="cn9">${corpo}</span>`;
 function cal(L){const [a,b]=per9(),p=UI.pr9;
- if(p.vw==='ano')return `<div class="m46g">${MES9.map((t,m)=>{const n=L.filter(u=>u.ps.some(q=>datas(q).some(d=>d.startsWith(`${p.y}-${dd(m+1)}`)))).length;return `<button data-x="irm:${p.y}-${m}" ${n?'':'disabled'}><b>${t}</b><small>${n?pl(n,'decisão','decisões'):'nenhuma'}</small></button>`}).join('')}</div>`;
- const D=[];for(let d=a;d<=b;d=soma9(d,1))D.push(d);
- const no=d=>L.flatMap(u=>u.ps.filter(q=>datas(q).includes(d)).map(q=>[q,!u.D?u.s:u.ps.every(z=>datas(z).includes(d))?2:1]));
- return `<div class="g46">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat((new Date(a).getUTCDay()+6)%7)}${D.map(d=>{const N=no(d);return `<button class="${d===HOJE9?'hj':''}" data-x="dia:${d}" ${N.length?'':'disabled'} aria-label="${dm9(d)}: ${N.length?pl(N.length,'item','itens')+', '+N.map(x=>nC(x[0])).join(', '):'nada para decidir'}">${d.slice(8)}<div class="ee">${N.slice(0,N.length>3?2:3).map(([q,s])=>`<em title="${TIPO[q.t]}"><i class="s${s}b"></i><span>${nC(q)}</span></em>`).join('')}</div>${N.length>3?`<small>e mais ${N.length-2}</small>`:''}</button>`}).join('')}</div>`}
+ if(p.vw==='ano')return `<div class="ca9">${MES9.map((t,m)=>{const pre=`${p.y}-${dd(m+1)}`,n=L.filter(u=>u.ps.some(q=>datas(q).some(d=>d.startsWith(pre)))).length;
+  return `<button data-x="irm:${p.y}-${m}" ${n?'':'disabled'} class="${HOJE9.startsWith(pre)?'at':''}"><span class="h">${t}<small>${n?pl(n,'decisão','decisões'):'nenhuma'}</small></span><span class="q">${'<i class="v"></i>'.repeat((new Date(pre+'-01').getUTCDay()+6)%7)}${Array.from({length:fim9(p.y,m)},(_,i)=>{const d=`${pre}-${dd(i+1)}`,S=doDia(L,d).map(x=>x[2]);return `<i class="${S.length?'s'+(S.includes(0)?0:S.includes(2)?2:1):''} ${d===HOJE9?'hj':''}"></i>`}).join('')}</span></button>`}).join('')}</div>`+legC(1);
+ const D=[];for(let d=a;d<=b;d=soma9(d,1))D.push([d,doDia(L,d)]);
+ if(!D.some(x=>x[1].length))return vazio(nFiltros9()?'Nada com esses filtros':'Nada para decidir neste período','');
+ const dia=([d,N])=>{const F=ferD(d),[C,k]=cicN(d),n=+d.slice(8),w=new Date(d).getUTCDay();return `<div class="cd9 ${N.length?'':'z9'} ${d===HOJE9?'hj':''} ${w%6?'':'we'} ${F&&F[1]==='f'?'fe':''}" style="${cyc(d)}">${F?`<span class="cf9 ${F[1]}" title="${F[0]}"></span>`:''}${cabD(d,N,`${dd(n)}${C.length>1&&C.some(c=>c[0]===n)?`<small>${k.map(i=>'C'+(i+1)).join('/')}</small>`:''}`)}${N.slice(0,N.length>3?2:3).map(etq).join('')}${N.length>3?`<span class="cm9">e mais ${N.length-2}</span>`:''}</div>`};
+ const T=TF.filter(([t])=>D.some(x=>x[1].some(z=>tf(z[0])===t)));
+ const g=p.vw==='sem'?`<div class="cw9"><span></span>${D.map(([d,N])=>`<div class="cd9 ${d===HOJE9?'hj':''} ${N.length?'':'z9'}">${cabD(d,N,`<small>${dsm(d)}</small>${dm9(d)}`)}</div>`).join('')}${T.map(([t,n])=>`<span class="cr9">${n}</span>${D.map(([d,N])=>`<div class="cc9">${N.filter(z=>tf(z[0])===t).map(etq).join('')}</div>`).join('')}`).join('')}</div>`
+  :`<div class="cg9">${['seg','ter','qua','qui','sex','sáb','dom'].map(x=>`<span class="wd9">${x}</span>`).join('')}${'<span></span>'.repeat((new Date(a).getUTCDay()+6)%7)}${D.map(dia).join('')}</div>`;
+ return `${g}<div class="cl9">${D.filter(x=>x[1].length).map(([d,N])=>`<div style="${cyc(d)}">${cabD(d,N,`<small>${dsm(d)}</small>${dm9(d)}`)}<span class="ls9">${N.map(etq).join('')}</span></div>`).join('')}</div>${legC()}`}
+const legC=ano=>`<details class="lg9"><summary>${ic('info','s')}Legenda</summary>${leg([['var(--crit)','Furo ou divergência grave'],['var(--ambar)','Atenção'],['var(--suave)','Tudo confere'],['var(--brasa)','Hoje'],...(ano||UI.pr9.vw==='sem'?[]:[[CYC[0],'Ciclo, na faixa do alto do dia'],['color-mix(in srgb,var(--ambar) 60%,var(--cartao))','Feriado, no canto do dia']])])}</details>`;
+/* o dia inteiro: tudo que espera decisão nele e quem está de serviço */
+function gavDia(d){const N=doDia(unidades(),d),x=[+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)],F=ferD(d),U=[...new Set(N.map(z=>z[1]))],G=fase(...x)!=='nao'&&!sus(...x),fo=G?afa(...x):[];
+ abre8d(`${cab(`${pl(U.length,'item espera','itens esperam')} sua decisão`,diaS(d)+(F?`, ${F[0].toLowerCase()}`:''))}
+  <div class="cl8d"><div>${U.map(u=>`<div class="it46"><div class="t"><b>${u.p.sis?TIPO[u.p.t]:quem(u)}<small>${u.p.sis?SIS:TIPO[u.p.t]}, ${u.D?'disputa pelo dia 05/01':u.p.set}</small></b>${pzH(u.p)}</div><div>${sitH(u)}<small>${motivo(u)}</small></div>${acoes(u)}</div>`).join('')}</div>
+  <div>${G?`<dl class="dl8d"><dt>Oficial de dia</dt><dd>${nome(OFD[eqDe(...x)])}</dd><dt>Sobreaviso</dt><dd>${sobre(...x).map(n=>n?sob(n):'falta 1').join(', ')}</dd>${fo.length?`<dt>Afastados</dt><dd>${fo.map(z=>z.split(' · ')).map(([n,m])=>`${sob(n)}, ${m}`).join('<br>')}</dd>`:''}</dl><h3>Quem está de serviço${x[1]===0?', no rascunho':''}</h3>${equipe(x,()=>'')}`:''}</div></div>`,1)}
 /* resumo: quantas decisões estão sem divergência e, à direita, por onde começar: prazo, divergência e espera. Não muda com os filtros; o bloco filtra ou abre */
 function faixa46(U){const P=U.filter(u=>noPer(u.ps)),AP=P.filter(pronto).length,PP=P.filter(u=>!u.p.sis),PS=P.filter(u=>u.p.sis),[pr,nm]=nomePer9();let bl='';
  if(P.length){const c=f=>P.filter(f).length,lig=(id,K)=>K.length>0&&(E.F[id]||[]).length===K.length&&K.every(k=>E.F[id].includes(k)),
@@ -162,7 +178,7 @@ function pendentes(){const U=unidades();
  const f=filtro9('e','De',DE.map(([k,t])=>[k,t,ct('e',k,u=>de(u.p))]))+filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,u=>tf(u.p))]))+filtro9('s','Situação',SF.map(([k,t])=>[k,t,ct('s',k,sk)]),'marcadas')+fFun(cn)+busca9(nomesDe(U.flatMap(gente)));
  return `${barra9(nav9(),[['',f]])}
  ${faixa46(U)}
- ${cartao('',`<div class="ch8"><div>${abas()}${L.length<NP?`<p>${L.length} de ${NP}${UI.dia?`, no dia ${dm9(UI.dia)}`:''}</p>`:''}</div><div class="ac46">${UI.dia?`<button class="lp9" data-x="dia:">Ver todos os dias</button>`:''}${UI.vw==='cal'?'':`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','De'],['ped','Assunto'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}</div></div>
+ ${cartao('',`<div class="ch8"><div>${abas()}${L.length<NP?`<p>${L.length} de ${NP}</p>`:''}</div><div class="ac46">${UI.vw==='cal'?'':`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','De'],['ped','Assunto'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}</div></div>
   ${UI.vw==='cal'?cal(L):lista(L)}${foraPer(U)}${comandante()}`,.06)}`}
 const quando=w=>{const [d,h]=w.split(' ');return d==='hoje'?1e4+ +h.replace(':',''):+d.slice(3)*31+ +d.slice(0,2)+ +h.replace(':','')/1e4};
 const CD={w:d=>quando(d[3]),mil:d=>sob(d[0].a),ped:d=>TIPO[d[0].t],dia:d=>(d[0].mes==='jan'?100:0)+(d[0].d[0]||0),res:d=>RES[d[1]][0],q:d=>sob(d[2])};
@@ -283,22 +299,22 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
  tela(){aplica46(E);return dec()?decididos():pendentes()},
  /* o número do menu é o mesmo da página */
  depois(){const n=unidades().length;guarda46({n,P:E.P.map(({id,a,b,t,d,mes,st,cmd,mu})=>({id,a,b,t,d,mes,st,cmd,mu})),sol:E.sol,dec:E.dec,min:E.min});const c=document.querySelector('.lx-it[data-lx="46"] .lx-c');window.CONTA={46:n};if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')},
- x(k,v){if(decisaoX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&UI.dia){UI.dia='';render()}return}
+ x(k,v){if(decisaoX(k,v))return;if(filtroX(k,v))return;
   const [a,b]=v.split(':'),p=E.P.find(q=>q.id===+a);
-  if(k==='ab'){UI.ab=a;UI.dd9='';UI.dia='';(a==='d'?['s','p']:['r']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
+  if(k==='ab'){UI.ab=a;UI.dd9='';(a==='d'?['s','p']:['r']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
   if(k==='or'||k==='oh'){const o=UI[k];UI[k]=[a,o[0]===a?-o[1]:1];render()}
-  if(k==='vw'){UI.vw=a;UI.dia='';render()}
+  if(k==='vw'){UI.vw=a;render()}
   if(k==='irm'){const [y,m]=v.split('-').map(Number);trocaPer9({vw:'mes',y,m,ci:0})}
-  if(k==='pz46'){E.F.p=(E.F.p||[])[0]===v?[]:[v];UI.dia='';render()}
-  if(k==='an46'){const S=E.F.s||[];E.F.s=S.length===2&&!S.includes('1')?[]:['2','3'];UI.dia='';render()}
-  if(k==='fg46'){const S=E.F.e||[];E.F.e=S.length===1&&S[0]==='s'?[]:['s'];UI.dia='';render()}
+  if(k==='pz46'){E.F.p=(E.F.p||[])[0]===v?[]:[v];render()}
+  if(k==='an46'){const S=E.F.s||[];E.F.s=S.length===2&&!S.includes('1')?[]:['2','3'];render()}
+  if(k==='fg46'){const S=E.F.e||[];E.F.e=S.length===1&&S[0]==='s'?[]:['s'];render()}
   if(k==='cb46')escolheS(a,b);
   if(k==='ou46')outroS(a);
   if(k==='sol')resolve(a);
   if(k==='csol')resolve(a,1);
   if(k==='vs46')gavS(a,UI.sc);
   if(k==='vt46'){try{sessionStorage.setItem('vt50','1')}catch(e){}if(window.parent!==window)parent.postMessage({emTela:'50'},'*');else location.href=/\/\d\d\.html$/.test(location.pathname)?'50.html':'50-escala-geral.html';return}
-  if(k==='dia'){UI.dia=v;UI.vw='lista';render()}
+  if(k==='dia46')gavDia(v);
   if(k==='ver')abre(a);
   if(k==='esc')gavDisp(a,+b);
   if(k==='fica')decideDisp(a,+b);
@@ -313,11 +329,14 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
  sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>{if(!p.cmd)p.st='ok'});PR().forEach(p=>E.sol[p.id]=p.N);render()}],['decididos',()=>{UI.ab='d';render()}]]});
 /* veio da Escala geral: abre direto o item, no mês dele. A chave é o nome do militar (pedido) ou dia|escala (problema) */
 if(cheg){const p=esp().find(z=>z.sis?z.id===cheg:z.a===cheg);if(p){if(p.mes==='jan')trocaPer9({vw:'mes',y:2027,m:0,ci:0});setTimeout(()=>abre(unidades().find(u=>u.ps.some(z=>z.id===p.id)).k),300)}}
+/* um item de vários dias (permuta, impedimento) acende em todos eles */
+const liga9=(e,on)=>{const t=e.target.closest&&e.target.closest('[data-l9]');if(t)document.querySelectorAll(`[data-l9="${t.dataset.l9}"]`).forEach(x=>x.classList.toggle('hv9',on))};
+['mouseover','focusin'].forEach(v=>document.addEventListener(v,e=>liga9(e,true)));['mouseout','focusout'].forEach(v=>document.addEventListener(v,e=>liga9(e,false)));
 /* a linha inteira abre o pedido */
 document.addEventListener('click',e=>{const r=e.target.closest('[data-u]');if(r&&!e.target.closest('button'))abre(r.dataset.u)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-u]'))abre(e.target.dataset.u)});
 document.addEventListener('change',e=>{if(e.target.id==='or46'){UI.or=[e.target.value,1];render()}});
-addEventListener('hashchange',()=>{fecha();UI.ab=doHash();E.F={};E.mi='';UI.dd9='';UI.dia='';render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{fecha();UI.ab=doHash();E.F={};E.mi='';UI.dd9='';render();scrollTo(0,0)});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

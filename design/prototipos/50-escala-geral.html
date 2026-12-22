@@ -324,8 +324,6 @@ const TIP=[['op','Operacional','#f0782f','05','05-escala-ciclo.html','ord'],['qh
 const T5=k=>TIP.find(t=>t[0]===k);
 const NT=t=>t[0]==='rem'||t[0]==='nrem'?'Extraordinária '+t[1].toLowerCase():t[1];
 const ADM=['Cap BM Ferreira','1º Ten BM Matos','2º Sgt BM Guedes','Cb BM Lacerda','Sd BM Pontes','Sd BM Arruda'];
-const FN={'0-1':'Confraternização','2-19':'São José','3-21':'Tiradentes','4-1':'Dia do Trabalho','8-7':'Independência','8-13':'Criação do Território','9-12':'N. Sra. Aparecida','10-2':'Finados','10-15':'Proclamação','10-20':'Consciência Negra','11-25':'Natal'};
-const FER=(y,m,d)=>{const f=FN[m+'-'+d];if(f)return [f,'f'];if(m===11&&(d===24||d===31))return ['Ponto facultativo','meio'];return null};
 const tOf=n=>n.replace(/^\d+º /,'').replace(' BM ',' ');
 const GUA=['ABT-005','USB-021','Guarita','Rádio'];
 /* postos e graduações de quem concorre à escala, do maior para o menor */
@@ -333,7 +331,6 @@ const PSM=['Cel','Ten Cel','Maj','Cap','1º Ten','2º Ten','Asp','Subten','1º S
 const MEX={'Sd BM Barros':[31],'Cb BM Xavier':[13],'Cb BM Cunha':[19]};
 /* pendências da Caixa (fictícias): [tipo, militar, pedido, prazo, vence hoje] */
 const PEN=[['impedimentos','Cb BM Rocha','Impedimento em 17/12 · consulta médica','até 02/12',0],['impedimentos','Sd BM Nunes','Impedimento em 23/12 · viagem','até 05/12',0],['impedimentos','1º Sgt BM Lima','Impedimento em 26/12 · curso','até 06/12',0],['permutas','Sd BM Barros com Sd BM Viana','Permuta 21/12 ↔ 22/12','até 01/12',1],['permutas','Sd BM Teles com Sd BM Alves','Permuta 26/12 ↔ 30/12','até 08/12',0],['banco de horas','Sd BM Gomes','Folga de 6h do banco em 11/12','até 04/12',0],['vagas extras','Sd BM Melo','Vaga na Prevenção no Círio (13/12)','até 01/12',1]];
-const CYC=['#9fb3dc','#dcb48f','#9fcfb0','#cfa3d6','#d9d08c'];
 const CIC=(y,m)=>{const n=nd(y,m);return y*12+m===MK0||y*12+m===MK0+1?[[1,16],[16,n]]:[[1,n]]};
 const cicDe=(y,m,d)=>CIC(y,m).map((c,i)=>[c,i]).filter(([c])=>d>=c[0]&&d<=c[1]).map(([,i])=>i);
 const CND=(y,m)=>y*12+m===MK0?[[1,8],[8,16],[16,24],[24,31]]:null;

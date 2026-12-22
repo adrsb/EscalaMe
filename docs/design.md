@@ -56,6 +56,8 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 ## 5. Componentes
 
+**Calendário de itens.** Quando a tela mostra só parte da escala, usa o desenho da Escala geral com etiquetas (`.cg9`, `.cw9`, `.ca9` e, no celular, `.cl9`, em `kit/sistema.css`): assunto em negrito e nome embaixo; vermelho grave, âmbar atenção, neutro quando confere; dia sem item apagado. A etiqueta abre o item, o dia abre a gaveta do dia.
+
 **Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; na Caixa de entrada, primeiro prazo, falta gente, divergência e maior espera.
 
 **Card de número.** Nome do indicador, número de destaque com a explicação logo ao lado, e uma barra ou lista curta. O card inteiro é clicável e leva ao detalhe.

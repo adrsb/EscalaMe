@@ -32,6 +32,11 @@ const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d),sus=(y,m,d)=>emg(y,m,d
 function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('3º Sgt BM Prado · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
  if(fase(y,m)==='rasc'){const L=[];if(d>=5&&d<=9)L.push('Cb BM Tavares · curso');if(d===1)L.push('Sd BM Lopes · férias');if(d>=18&&d<=26)L.push('Sd BM Campos · curso');L.push('Sd BM Vieira · férias');return L}
  const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
+/* feriados: 'mês-dia' (mês a partir de 0); f = feriado, meio = ponto facultativo */
+const FN={'0-1':'Confraternização','2-19':'São José','3-21':'Tiradentes','4-1':'Dia do Trabalho','8-7':'Independência','8-13':'Criação do Território','9-12':'N. Sra. Aparecida','10-2':'Finados','10-15':'Proclamação','10-20':'Consciência Negra','11-25':'Natal'};
+const FER=(y,m,d)=>{const f=FN[m+'-'+d];if(f)return [f,'f'];if(m===11&&(d===24||d===31))return ['Ponto facultativo','meio'];return null};
+/* cor de cada ciclo na faixa do dia */
+const CYC=['#9fb3dc','#dcb48f','#9fcfb0','#cfa3d6','#d9d08c'];
 /* ---------- decisões guardadas ---------- */
 let SOL={},TRO={},DHO={}; /* SOL: problema resolvido -> quem foi escalado; TRO: dia -> {sai: entra}, dos pedidos aprovados; DHO: horas que mudaram por pedido */
 const S46=()=>{try{return JSON.parse(sessionStorage.getItem('s46'))}catch(e){return null}};
