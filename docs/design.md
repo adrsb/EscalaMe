@@ -2,7 +2,7 @@
 
 Como as telas devem parecer e se comportar. Criado em 22/12/2026 a pedido de Adrian, a partir da Escala geral (tela 50), que é a tela de referência. Os valores ficam em `design/prototipos/kit/sistema.css` (medidas e componentes) e `design/prototipos/kit/kit.css` (cores). Este guia diz quando usar cada um.
 
-Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: tela 50.
+Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: telas 50 e 46.
 
 O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de experiência, na ADR 0010.
 
@@ -67,16 +67,17 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 - Nada marcado significa todos. Cada opção mostra quantos dias ou militares ela traz.
 - Filtro não muda o percentual do mês.
 - Busca de militar sugere nomes ao digitar, sem depender de acento.
+- Telas novas usam `kit/filtro.js` (`barra9`, `filtro9`, `busca9`) e as classes `9` do `sistema.css`; a Escala geral mantém os seus, com o mesmo desenho.
 
 **Calendário.** Número do dia, oficial de dia à direita e, embaixo, a etiqueta do que falta. Hoje tem contorno laranja. Clicar abre a gaveta do dia.
 
-**Tabela.** Para lista que se compara ou ordena. Linhas separadas por fio, cabeçalho em 12 que ordena ao clicar, coluna de ação por último à direita. No celular vira lista de cartões.
+**Tabela.** Para lista que se compara ou ordena. Linhas separadas por fio, cabeçalho em 12 que ordena ao clicar, coluna de ação por último à direita. No celular vira lista de cartões. O motivo aparece inteiro na linha; a cor fica no ponto e no nome da situação (`.tb9t`, `.si9`).
 
 **Abas dentro do card.** Para separar assuntos da mesma lista, com a quantidade no nome (Problemas · 7).
 
 **Botões.** Principal: laranja cheio (`br`), um por área. Suave: fundo laranja claro (`tn`), para ação que se repete em linhas. Neutro: só contorno, para abrir ou voltar. O nome é o verbo do que acontece (Aplicar, Escalar Melo, Decidir).
 
-**Gaveta.** Detalhe sem sair da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela.
+**Gaveta.** Detalhe sem sair da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Num pedido: primeiro o que muda na escala, depois o que não confere; o que confere vira uma linha que abre. Os botões ficam presos no rodapé (`.rg9`).
 
 **Vazio.** Diz o estado e o próximo passo ("Tudo completo neste período. O próximo problema é em 13/12").
 

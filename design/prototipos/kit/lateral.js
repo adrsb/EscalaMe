@@ -62,7 +62,7 @@ function ir(t){const n=t.slice(0,2),h=t.split('#')[1]||'';if(n===aqui&&!h&&!loca
  location.href=n+'.html'+(h?'#'+h:'')}
 function monta(nav){nav.classList.add('lx','sem-anim');nav.classList.toggle('aberta',aberta);nav.dataset.lx='1';
  const logo=nav.querySelector('.logo');const lg=logo?logo.outerHTML:'';
- const it=(t,n,i,c,f,m)=>{const on=noAr([0,0,0,0,0,m]);return `<button type="button" class="lx-it ${f?'':'ext'} ${on?'on':''}" data-lx="${t}" data-n="${n}" aria-label="${n}"${on?' aria-current="page"':''}>${svg(i)}<span class="lx-n">${n}</span>${c?`<span class="lx-c">${c}</span>`:''}</button>`};
+ const it=(t,n,i,c0,f,m)=>{const c=(window.CONTA||{})[t]??c0,on=noAr([0,0,0,0,0,m]);return `<button type="button" class="lx-it ${f?'':'ext'} ${on?'on':''}" data-lx="${t}" data-n="${n}" aria-label="${n}"${on?' aria-current="page"':''}>${svg(i)}<span class="lx-n">${n}</span>${c?`<span class="lx-c">${c}</span>`:''}</button>`};
  nav.innerHTML=`<div class="lx-top">${lg}<span class="lx-marca">Escala<b>Me</b></span><button type="button" class="lx-tg" data-lxtg="1" aria-label="${aberta?'Fechar':'Abrir'} menu" aria-expanded="${aberta}" title="Abrir e fechar o menu ( [ )">${svg('chev')}</button></div>
   <label class="lx-busca">${svg('busca')}<input type="search" placeholder="Buscar telas, militares e ações" aria-label="Buscar telas, militares e ações" value="${filtro.replace(/"/g,'&quot;')}"><kbd>Ctrl K</kbd></label>
   <div class="lx-lista">${GR.filter(([g])=>g!=='rodape').map(([g,L])=>`${g?`<span class="lx-g">${g}</span>`:''}${L.map(x=>it(...x)).join('')}`).join('')}<span class="lx-vazio">Nenhuma tela com esse nome.</span></div>

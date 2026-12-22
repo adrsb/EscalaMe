@@ -10,7 +10,7 @@
  --h1:32px;--h2:36px;
  /* só duas fontes: Sora nos títulos, Inter no resto, com números da mesma largura */
  --ft:"Sora",system-ui,sans-serif;--m:var(--t);--serif:var(--ft)} /* --ft em vez de --d: o cartão usa --d para o atraso da animação */
-:root[data-tema=claro]{--ambar-t:#7a5004}
+:root[data-tema=claro]{--ambar-t:#7a5004;--brasa:#c24b0b}
 @media(max-width:760px){:root{--h1:40px;--h2:44px}}
 :root body{font-variant-numeric:tabular-nums}
 :root main{gap:var(--e4)}
@@ -32,3 +32,28 @@
 :root .seg2 button{min-height:calc(var(--h2) - 8px);padding:0 14px;font-size:var(--f2)}
 :root :is(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--brasa-t);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){:root *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* filtros (kit/filtro.js): primeiro card, preso no topo, colunas iguais */
+:root .tb9{position:sticky;top:8px;z-index:30;padding:var(--e4) var(--e5);box-shadow:0 10px 24px -14px rgba(0,0,0,.7);overflow:visible}
+.fr9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e2)}.fb9{display:none}
+.dd9,.ms9{position:relative;min-width:0}
+.dt9{display:flex;align-items:center;gap:var(--e2);width:100%;height:var(--h2);padding:0 var(--e3);border-radius:var(--r2);border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);font:600 var(--f2) var(--t);white-space:nowrap;cursor:pointer}
+.dt9 small{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font:500 var(--f1) var(--t);color:var(--suave)}.dt9 svg{flex:none}
+.dt9:hover,.dd9.ab .dt9,.dd9.on .dt9,.ms9.on{border-color:var(--brasa)}.dd9.on .dt9 small{color:var(--brasa-t)}
+.pp9,.ml9{position:absolute;z-index:31;top:calc(100% + 6px);left:0;min-width:100%;max-height:min(420px,60vh);overflow:auto;box-sizing:border-box;padding:6px;border-radius:var(--r2);background:var(--cartao);border:1px solid var(--linha);box-shadow:0 12px 30px rgba(0,0,0,.35)}.ml9[hidden]{display:none}
+.op9{display:flex;align-items:center;gap:var(--e2);width:100%;min-height:var(--h2);padding:0 var(--e2);border:0;border-radius:var(--r2);background:none;color:var(--tinta);font:500 var(--f2) var(--t);text-align:left;white-space:nowrap;cursor:pointer}.op9:hover,.op9.on{background:var(--cartao2)}
+.op9 small{margin-left:auto;padding-left:var(--e3);font:500 var(--f1) var(--t);color:var(--suave)}.op9 b{font-weight:600}.op9.z9{color:var(--suave)}.vz9{display:block;padding:var(--e2);font:500 var(--f1) var(--t);color:var(--suave)}
+.cb9{flex:none;width:16px;height:16px;box-sizing:border-box;border-radius:4px;border:1.5px solid var(--suave);display:grid;place-items:center}.op9[aria-checked=true] .cb9{background:var(--brasa);border-color:var(--brasa)}.op9[aria-checked=true] .cb9::after{content:'';width:7px;height:3px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ms9{display:flex;align-items:center;gap:var(--e2);height:var(--h2);box-sizing:border-box;padding:0 var(--e3);border-radius:var(--r2);border:1px solid var(--linha);background:var(--cartao)}.ms9 svg{flex:none;color:var(--suave)}.ms9 input{flex:1;width:100%;min-width:0;border:0;outline:none;padding:0;background:none;color:var(--tinta);font:600 var(--f2) var(--t)}.ms9 input::placeholder{color:var(--suave);opacity:1}.ms9:focus-within{border-color:var(--brasa)}
+.xm9{display:grid;border:0;background:none;padding:var(--e1);cursor:pointer}.lp9{border:0;background:none;padding:var(--e2) 0;color:var(--brasa-t);font:600 var(--f1) var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:1000px){.fr9{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){:root .tb9{position:relative;top:0;padding:var(--e3) var(--e4)}.fb9{display:block}.fb9 .btn{width:100%}.tb9:not(.fm) .fr9{display:none}.tb9.fm .fr9{margin-top:var(--e3)}.dd9,.ms9{position:static}.pp9,.ml9{left:var(--e4);right:var(--e4);top:100%;min-width:0;margin-top:-8px}.dt9{padding:0 10px;gap:6px}}
+/* tabela: fio entre linhas, cabeçalho ordena, ação por último; vira cartões no celular */
+.tw9{overflow-x:auto}.tb9t{width:100%;border-collapse:collapse;font:500 var(--f2)/1.4 var(--t)}
+.tb9t th{text-align:left;padding:0 var(--e3) var(--e2);white-space:nowrap;font:500 var(--f1) var(--t);color:var(--suave)}.tb9t th button{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.tb9t th button:hover,.tb9t th[aria-sort] button{color:var(--brasa-t)}
+.tb9t td{padding:var(--e3);border-top:1px solid var(--linha);vertical-align:middle}.tb9t :is(th,td):first-child{padding-left:0}.tb9t :is(th,td):last-child{padding-right:0;text-align:right}
+.tb9t b{font-weight:600}.tb9t small{display:block;font:500 var(--f1)/1.4 var(--t);color:var(--suave)}.tb9t tr[data-u]{cursor:pointer}.tb9t tbody tr:hover td{background:color-mix(in srgb,var(--brasa) 6%,transparent)}
+/* situação e prazo: ponto e texto na cor do significado */
+.si9{display:inline-flex;align-items:center;gap:6px;font:600 var(--f2) var(--t);color:var(--tinta);white-space:nowrap}.si9 i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}.si9.ok{color:var(--ok-t,var(--ok))}.si9.am{color:var(--ambar-t)}.si9.cr{color:var(--crit-t,var(--crit))}
+/* rodapé da gaveta: os botões ficam sempre à vista */
+.rg9{position:sticky;bottom:-20px;z-index:2;margin:auto -22px -20px;padding:var(--e4) 22px;display:flex;flex-wrap:wrap;gap:var(--e2);background:var(--cartao);border-top:1px solid var(--linha)}.rg9 .btn{flex:1}
