@@ -1,14 +1,11 @@
-/* Período Dia do Operacional (05): resumo do plantão, quem está de serviço, afastados, mensagem de amanhã e modo TV.
+/* Período Dia do Operacional (05): resumo do plantão, quem está de serviço, afastados e mensagem de amanhã. O Modo TV fica na Escala geral (kit/tv.js).
    Quarto de horas, sobreaviso e histórico ficam só nas telas deles (Adrian, 22/12).
    Depois de filtro.js, decisao.js e plantao.js. O dia fica em UI.pr9.d; correções e mensagens em E.s (sessionStorage s05). Em dia futuro a linha tem Trocar (gCel da 05); hoje e antes, Corrigir. */
 {
 /* "agora" do protótipo: terça, 01/12, 9:00 */
-const AG='09:00',QD='01/12 09:00',cap=t=>t.charAt(0).toUpperCase()+t.slice(1),lst=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'';
+const QD='01/12 09:00',cap=t=>t.charAt(0).toUpperCase()+t.slice(1),lst=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'';
 const K=()=>UI.pr9.d,dt=x=>dm(x[1],x[2]),fala=x=>`${cap(DL9[wd9(x)])}, ${dt(x)}`,nm=n=>n.replace(' BM',''),hoje=x=>iso(...x)===HOJE9;
-const hm=t=>{t=Math.round(t)%1440;return `${p2(Math.floor(t/60))}:${p2(t%60)}`},min=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
 const furoA=x=>{if(!gera9(x))return null;const f=furo(...x);return f&&!SOL[iso(...x)+'|op']?f:null};
-/* quarto de horas: [militar, começo e fim do diurno, começo e fim do noturno], em minutos; o noturno segue a ordem inversa */
-const quarto=x=>{const Q=ocup(...x).filter(Boolean),a=960/Q.length,b=480/Q.length,N=Q.length;return Q.map((n,i)=>[n,480+i*a,480+(i+1)*a,(N-1-i)*b,(N-i)*b])};
 /* correções do dia: {militar: ['at'|'sa', hora, motivo]}; falta fica em MAN */
 const AT=()=>E.s.at[K()]||{},falt=(x,i)=>{const z=(MAN[iso(...x)]||{})[i];return z&&!z[0]&&z[2]==='falta'?z[1]:''};
 const notaC=n=>{const c=AT()[n];return c?`<em>${c[0]==='at'?'chegou':'saiu'} às ${c[1]}</em>`:''};
@@ -19,19 +16,10 @@ const tit=(t,p='',dir='')=>`<div class="ch8"><div><h2>${t}</h2>${p?`<p>${p}</p>`
 function msgTxt(k){const x=px9(k),O=ocup(...x),[o,,a]=ofi9(x);let t=`Plantão de ${DL9[wd9(x)]}, ${dt(x)}, 08:00 às 08:00\nOficial de dia: ${o}\nAdjunto do oficial: ${a}\n`,g='';
  VAG.forEach((v,i)=>{if(v[0]!==g)t+=`\n${g=v[0]}\n`;t+=`• ${O[i]||'(vaga aberta)'}, ${min1(v[1])}\n`});
  t+=`\nSobreaviso: ${sobre(...x).filter(Boolean).join(', ')}\nQuarto de horas no app, trocas até 10:00.`;const m=mud(x);if(m.length)t+=`\nMudança: ${m.map(i=>`${O[i]} ${notaVaga(...x,i)}`).join('; ')}.`;return t}
-function tv(x){const O=ocup(...x),[o,,a]=ofi9(x),Q=quarto(x),t=min(AG);
- return `<div class="tv20" role="dialog" aria-label="Modo TV"><header><div><p>1º GBM · ${fala(x)}</p><h1>Serviço de hoje, 08:00 às 08:00</h1></div><div class="rl">${AG}</div></header>
- <div class="gr"><div class="cx"><h2>Comando do dia</h2><p><span>Oficial de dia</span><b>${nm(o)}</b></p><p><span>Adjunto do oficial</span><b>${nm(a)}</b></p><p><span>Sobreaviso</span><b>${sobre(...x).filter(Boolean).map(sob).join(' e ')}</b></p></div>
- ${[['ABT‑005',['ABT-005']],['USB‑021',['USB-021']]].map(([h,G])=>`<div class="cx"><h2>${h}</h2>${VAG.map((v,i)=>G.includes(v[0])?`<p><span>${v[1]}</span><b class="${O[i]?'':'cr'}">${O[i]?nm(O[i]):'vaga aberta'}</b></p>`:'').join('')}</div>`).join('')}
- <div class="cx"><h2>Guarita e rádio</h2>${[7,8].map(i=>`<p><span>${VAG[i][1]}</span><b class="${O[i]?'':'cr'}">${O[i]?nm(O[i]):'vaga aberta'}</b></p>`).join('')}</div>
- <div class="cx dq"><h2>Quarto de horas, diurno</h2><div class="qg">${Q.map(q=>`<span class="${t>=q[1]&&t<q[2]?'ag':''}"><small>${hm(q[1])}</small>${sob(q[0])}</span>`).join('')}</div></div></div>
- <button class="btn" data-x="tv">Sair do modo TV</button></div>`}
-/* o que a 05 usa: tira de dias, corpo, botão do topo e ações (devolve 1 quando a ação é daqui) */
+/* o que a 05 usa: tira de dias, corpo e ações (devolve 1 quando a ação é daqui) */
 window.DIA={
  semana:()=>`<div class="wk20">${[-3,-2,-1,0,1,2,3].map(n=>{const j=soma9(K(),n),y=px9(j);return `<button class="${n?'':'on'} ${j===HOJE9?'hj':''} ${furoA(y)?'fu':''}" data-x="d:${j}" aria-pressed="${!n}" aria-label="${fala(y)}${furoA(y)?', tem vaga aberta':''}"><small>${DS9[wd9(y)]}</small>${dt(y)}</button>`}).join('')}</div>`,
- topo:()=>K()===HOJE9&&innerWidth>760?`<button class="btn" data-x="tv" title="Tela cheia para a TV do quartel">${ic('olho','s')}Modo TV</button>`:'',
  corpo(barra){const k=K(),x=px9(k),p=pas9(x),h=hoje(x),fu=furoA(x),ger=gera9(x);
-  if(E.tv&&h)return tv(x);
   const nav=barra;
   if(!ger)return nav+vazio('Escala não gerada',`${fala(x)} ainda não tem escala.`);
   const O=ocup(...x),n=O.filter(Boolean).length,nc=nCor(x),dn=Math.round((Date.parse(k)-Date.parse(HOJE9))/864e5);
@@ -58,8 +46,7 @@ window.DIA={
   <div class="g20">${cartao('',tit('Afastados')+(F.length?`<div class="pt9">${F.map(z=>z.split(' · ')).map(([n,t])=>lin9(n,cap(t))).join('')}</div>`:'<p class="nt20">Ninguém neste dia.</p>'),.11)}
   ${h&&gera9(xa)?cartao('',tit('Mensagem de amanhã')+`<p class="nt20">${ms?`Enviada às ${ms}.`:`Pronta para o WhatsApp, ${ma?`com ${pl(ma,'mudança','mudanças')}`:'sem mudanças'}. O app lembra às 20:00.`}</p><button class="btn pe20 ${ms?'':'tn'}" data-x="msg:${am}">${ms?'Ver':'Ver e enviar'}</button>`,.12):''}
 </div>`},
- x(k,v){const x=px9(K());if(!['tv','d','od','anv','co','cr','cs','msg','env','cop'].includes(k))return 0;
-  if(k==='tv'){E.tv=!E.tv;render();scrollTo(0,0)}
+ x(k,v){const x=px9(K());if(!['d','od','anv','co','cr','cs','msg','env','cop'].includes(k))return 0;
   if(k==='d')vaiDia9(v);
   if(k==='od'){UI.od9=UI.od9===v?'':v;render()}
   if(k==='anv')UI.sai(K()+'|op');
@@ -81,5 +68,4 @@ function salva(){leCor();const c=UI.co,k=K(),x=px9(k),p=pas9(x),s=sob(c.n),m=c.m
  const f=furo(...x);if(c.r==='fl'&&!p&&f&&f[3]!==c.i){toast('Este dia já tem uma vaga aberta. Resolva essa primeiro na Caixa de entrada.',false);return}
  const T={fl:`${s} faltou`,at:`${s} chegou às ${c.h||'08:20'}`,sa:`${s} saiu às ${c.h||'18:00'}`,ok:`${s} cumpriu como na escala`}[c.r];fecha();
  muda(()=>{const A=E.s.at[k]=E.s.at[k]||{};delete A[c.n];if(falt(x,c.i)&&c.r!=='fl')poeVaga(...x,c.i,c.n,'');if(c.r==='fl'&&!falt(x,c.i))poeVaga(...x,c.i,null,'falta');if(c.r==='at'||c.r==='sa')A[c.n]=[c.r,c.h||(c.r==='at'?'08:20':'18:00'),m];E.s.h.push([k,QD,T+(m?`. Motivo: ${m}`:'')])},c.r==='fl'&&!p?`${s} faltou. A vaga foi para a Caixa de entrada.`:`Correção salva: ${T}.`)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&E.tv){E.tv=false;render()}});
 }

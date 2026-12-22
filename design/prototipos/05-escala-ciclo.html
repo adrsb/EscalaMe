@@ -140,8 +140,8 @@ const lugar=()=>({pr:UI.pr9,dia:UI.dia,F:E.F,mi:E.mi,pb:E.pb,vw:E.vw});
 UI.sai=k=>caixa9(k,'05',lugar());
 const vai5=n=>{try{sessionStorage.setItem('vt05','1');sessionStorage.setItem('v05',JSON.stringify(lugar()))}catch(e){}tela9(n,ARQ[n])};
 boot({titulo:'Operacional',nav:1,tab:1,
- topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="ir:15" title="Alterações e versões da escala">${ic('hist','s')}Histórico</button><button class="btn" data-x="ir:41" title="Documento oficial e outros formatos">${ic('down','s')}Exportar</button>`,
- novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga',tv:false}},
+ topo:()=>`<button class="btn" data-x="ir:15" title="Alterações e versões da escala">${ic('hist','s')}Histórico</button><button class="btn" data-x="ir:41" title="Documento oficial e outros formatos">${ic('down','s')}Exportar</button>`,
+ novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga'}},
  tela(){MAN=E.s.man;ETS=E.s.et;SOL=E.sol;if(UI.pr9.vw==='dia')return DIA.corpo(`<div class="c tb9 dd5" role="region" aria-label="Período"><div class="nv9">${nav9()}</div>${DIA.semana()}</div>`);const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');
   const N=(f)=>TOD.filter(n=>vagaDe(n)>=0&&f(VAG[vagaDe(n)])).length;
   const f=filtro9('g','Guarnição',GUA.map(g=>[g,nb(g),N(v=>v[0]===g)]),'marcadas')+filtro9('u','Função',FUN.map(u=>[u,u,N(v=>v[1]===u)]),'marcadas')+`<button class="dt9 lg9b" data-x="pb" aria-pressed="${!!E.pb}">${ic('alerta','s')}Só problemas</button>`+busca9(TOD.map(n=>[n,vagaDe(n)<0?'Oficial de dia':VAG[vagaDe(n)][1]]));

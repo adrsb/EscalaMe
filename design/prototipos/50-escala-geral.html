@@ -1,7 +1,7 @@
 <title>EscalaMe Escala geral</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="kit/kit.css">
-<link rel="stylesheet" href="kit/sistema.css">
+<link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/tv.css">
 <style>
 /* VOICE work: tela 50, Escala › Geral (escalante)
    IDEA todas as escalas num lugar: onde há problema, em qual escala e em qual ciclo
@@ -312,7 +312,7 @@ button.kc5{cursor:pointer}button.kc5:hover{border-color:var(--brasa)}button.kc5.
 @media(max-width:760px){.g50 .d5,.g50 .d5.cp{padding:8px 2px 4px}.g50 .d5 .t1{font-size:var(--f2)}.tb5,.kp5 .kc5,.kc5.k1{padding:var(--e4)}.fb5{height:var(--h2);margin-bottom:0}.tb5.fm .fb5{margin-bottom:var(--e3)}.ag5 .dl{padding:var(--e2) var(--e4)}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/plantao.js"></script><script src="kit/tv.js"></script>
 <script>
 {
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -606,14 +606,15 @@ function ajustes(D0){const D=D0.filter(naF),G=D.filter(gen),fut=x=>x[0]*12+x[1]>
  const corpo=!G.length?'':ab?(PJ.length?tabJ:vazio('check','Ninguém pediu mudança neste período',temF?limp:'')):na?it2:temF&&NA?vazio('filtro',`O período tem ${pl(NA,'dia com problema','dias com problema')} fora do filtro`,limp):vazio('check','Tudo completo neste período',prox?`O próximo problema é em ${prox}.`:'');
  return W('Problemas e ajustes',tit,corpo,'',G.length?abas:'')}
 boot({titulo:'Escala geral',nav:1,
- topo:()=>'',
+ topo:()=>innerWidth>760?`<button class="btn" data-x="tv" title="O serviço de hoje em tela cheia, para a TV do quartel">${ic('olho','s')}Modo TV</button>`:'',
  novo:()=>{const l=lido(),b=JSON.parse(JSON.stringify(PAD));const r=l?Object.assign(b,l,{on:Object.assign(b.on,l.on||{})}):b;r.mo=(r.mo||[]).filter(z=>'ajgufpe'.includes(z[0])&&z!=='a:troca pendente'&&z!=='j:troca de quarto de horas');if(!TIP.some(t=>t[5]!=='afa'&&r.on[t[0]]))TIP.forEach(t=>{if(t[5]!=='afa')r.on[t[0]]=1});if(abriu){guarda46(null);guarda05(null);MAN={};ETS={}}const v0=abriu?{}:volta50();abriu=1;aplica46(S46());return Object.assign(r,{res:Object.keys(SOL)},{vw:matchMedia('(max-width:760px)').matches?'sem':'mes',dn:(()=>{try{return localStorage.getItem('d50')||'c'}catch(e){return 'c'}})(),sw:segDe(HY,HM,HD),y:HY,m:HM,de:'2026-12-01',ate:'2027-01-15',dd:null,tudo:false,lg:false,gd:null,dgu:'',ab:'p',ci:0,af:null},v0)},
  tela(){if(E.vw==='per'||(E.vw==='cic'&&CIC(E.y,E.m).length<2))E.vw='mes';const D=dias(),nf=(tipF()?1:0)+(E.pb?1:0)+(E.pj?1:0)+(E.mi?1:0)+(E.mo||[]).length+(E.on.afa&&!mok('f').length?1:0);
   return `${painel(D).replace('<!--tb-->',`<div class="tb5 ${E.fm?'fm':''}" role="region" aria-label="Período e filtros da página">${nav(D)}<button class="fb5" data-x="fm" aria-expanded="${!!E.fm}">${ic('filtro','s')}Filtros${nf?` · ${nf}`:''}</button>${nf?'<button class="lp5 lm8" data-x="limpa">Limpar filtros</button>':''}${filtros(D)}</div>`)}
   <div class="lay5"><div class="lc5">${cartao('',`<div class="ch8 hd5"><div><h2>Calendário</h2><p class="r">${E.mi&&E.vw!=='ano'?resM(D):tipF()?TIP.filter(t=>t[5]!=='afa'&&E.on[t[0]]).map(NT).join(', '):'Todas as escalas'}</p></div>${E.vw==='mes'||E.vw==='cic'?seg('dn',[['c','Compacto'],['d','Detalhado']],E.dn):''}</div>${E.vw==='sem'?semana(D):E.vw==='ano'?ano():E.vw==='per'?`<div class="ag5 pr">${lista(D)}</div>`:mes()}
    ${E.vw!=='ano'?`<details class="lgd5" ${E.lgo?'open':''}><summary>${ic('info','s')}Legenda</summary>${leg(TIP.filter(t=>E.on[t[0]]).map(t=>[t[2],NT(t)]).concat([['var(--crit)','Falta gente no operacional (texto vermelho)'],['var(--brasa)','Hoje'],['var(--ambar)','Feriado']]))}<p class="lr6"><span class="rg5 sm ok" style="margin:0"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="var(--ok)" stroke-width="4"/></svg></span> Texto âmbar é outro problema ou ajuste pedido. O nome no canto do dia é o oficial de dia. Semana e Detalhado usam o círculo: verde é o que está preenchido e o número diz quantas vagas faltam.</p></details>`:''}`,.06)}</div>
   ${ajustes(D)}</div>`},
- x(k,p){if(k==='mk'){E.hl=E.hl===p?null:p;render();const c=document.querySelector('.d5.hl5');c&&c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return}
+ x(k,p){if(k==='tv'){abreTV();return}
+  if(k==='mk'){E.hl=E.hl===p?null:p;render();const c=document.querySelector('.d5.hl5');c&&c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return}
   if(k==='cnd'){E.cnd=!E.cnd;render();return}
   if(k==='fal'){E.fa={t:[],mo:[],fu:[],q:'',or:E.fa.or||'d'};render();return}
   if(k==='mo'){const a=E.mo||(E.mo=[]),i=a.indexOf(p);i<0?a.push(p):a.splice(i,1);if(p[0]==='f'&&i<0)E.on.afa=1;if(i<0&&'aj'.includes(p[0]))E.ab=p[0]==='a'?'p':'j';if(p[0]==='g'){const G=mok('g');E.mo=E.mo.filter(z=>z[0]!=='u'||!G.length||VAG.some(v=>G.includes(v[0])&&v[1]===z.slice(2)))}guarda();render();return}
