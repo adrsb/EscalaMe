@@ -80,10 +80,17 @@ const D0=[[{t:'pe',a:'Sd BM Nunes',b:'Sd BM Barros',d:[8,11],mes:'dez',set:'Auxi
 const TIPO={qh:'Quarto de horas',pe:'Permuta',im:'Impedimento',pv:'Impedimento',bh:'Banco de horas',vg:'Vaga extraordinária',rc:'Recesso',cd:'Condutor 180h'};
 const TF=[['qh','Quarto de horas'],['pe','Permuta'],['im','Impedimento'],['bh','Banco de horas'],['vg','Vaga extraordinária'],['rc','Recesso'],['cd','Condutor 180h']];
 const SF=[['1','Pode aprovar','ok'],['2','Atenção','am'],['0','Não fecha','cr']],PF=[['h','Vence hoje'],['s','Até 7 dias'],['d','Depois de 7 dias']];
+/* função e guarnição de cada militar: a posição no rodízio da Escala geral (EQ e VAG) */
+const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
+const EQ=['Lima Moura Rangel Barros Xavier Melo Pires Gomes Teles','Teixeira Cunha Sales Viana Rocha Almeida Bento Dias Honorato','Otero Paiva Queiroz Nunes Silveira Lopes Campos Neves Leal','Duarte Tavares Prado Abreu Uchoa Brito Ramos Zanin Ivo','Esteves Vale Farias Reis Souza Freitas Costa Jesus Alves'].map(q=>q.split(' '));
+const vagaDe=n=>VAG[EQ.map(q=>q.indexOf(sob(n))).find(i=>i>=0)]||['',''],GUA=['ABT-005','USB-021','Guarita','Rádio'],PSM=['2º Ten','1º Sgt','2º Sgt','3º Sgt','Cb','Sd'];
+const DM={g:n=>vagaDe(n)[0],u:n=>vagaDe(n)[1],o:n=>n.split(' BM ')[0]};
+const MTV=['Compromisso familiar','Consulta médica','Curso ou prova','Viagem','Outro motivo'],mtv=p=>tf(p)==='im'?(p.set.split(', ')[0]==='Curso'?'Curso ou prova':p.set.split(', ')[0]):'';
+const MS=[['','Todos os meses'],['dez','Dezembro 2026'],['jan','Janeiro 2027']];
 const RES={ok:['Aprovado','ok'],no:['Recusado','cr'],aj:['Devolvido','am']},RF=Object.entries(RES).map(([k,v])=>[k,v[0]]);
 const MOT=['Cobertura da guarnição','Descanso','Horas','Fora do prazo','Limite do mês','Outro'];
 const LIM=6,EU='Cap BM Ferreira',CMD='Maj BM Tavares',MES={dez:12,jan:1};
-UI.ab='p';UI.vw='lista';UI.cm='dez';UI.dia='';UI.or=['pz',1];UI.oh=['w',-1];UI.dd9='';UI.fm9=false;UI.mt='';UI.fica=0;
+UI.ab='p';UI.vw='lista';UI.mes='';UI.dia='';UI.or=['pz',1];UI.oh=['w',-1];UI.dd9='';UI.fm9=false;UI.mt='';UI.fica=0;
 const doHash=()=>location.hash==='#historico'||location.hash==='#decididos'?'d':'p',dec=()=>UI.ab==='d';
 /* as duas listas ficam no mesmo card; Tipo e militar valem para as duas */
 const abas=()=>seg('ab',[['p',`Para decidir · ${unidades().length}`],['d',`Decididos · ${E.dec.length}`]],UI.ab);
@@ -105,7 +112,16 @@ const esp=()=>E.P.filter(p=>p.st==='esp'&&!p.cmd),comCmd=()=>E.P.filter(p=>p.st=
 function unidades(){const v={},o=[];for(const p of esp()){const n=p.disp&&esp().filter(q=>q.disp===p.disp).length>1;if(!n){o.push({k:String(p.id),p,ps:[p],s:est(p)});continue}if(v[p.disp])continue;const ps=esp().filter(q=>q.disp===p.disp).sort((a,b)=>b.ant-a.ant);v[p.disp]=1;o.push({k:p.disp,p:ps[0],ps,s:2,D:DISP[p.disp]})}return o}
 const tem=(id,k)=>!(E.F[id]||[]).length||E.F[id].includes(k);
 const gente=u=>u.ps.flatMap(p=>[p.a,p.t==='pe'||p.t==='qh'?p.b:'']).filter(Boolean);
-const passa=(u,sem)=>(sem==='t'||tem('t',tf(u.p)))&&(sem==='s'||tem('s',String(u.s)))&&(sem==='p'||tem('p',faixa(u.p)))&&(!E.mi||gente(u).includes(E.mi))&&(!UI.dia||u.ps.some(p=>UI.dia===p.mes+p.d.find(d=>UI.dia===p.mes+d)));
+/* o mesmo militar precisa bater com guarnição, função e posto */
+const noMil=(G,sem)=>(!E.mi||G.includes(E.mi))&&G.some(n=>Object.keys(DM).every(k=>k===sem||tem(k,DM[k](n))));
+const noMes=ps=>!mesV()||ps.some(p=>p.mes===mesV()),noMot=ps=>!(E.F.m||[]).length||ps.some(p=>E.F.m.includes(mtv(p)));
+/* o calendário mostra um mês por vez; a lista pode mostrar todos */
+const mesV=()=>UI.mes||(!dec()&&UI.vw==='cal'?'dez':'');
+const topo=()=>{const c=!dec()&&UI.vw==='cal',L=c?MS.slice(1):MS,i=L.findIndex(m=>m[0]===mesV());return `<button class="bt" data-x="mes:${i>0?L[i-1][0]:''}" ${i>0?'':'disabled'} aria-label="Mês anterior">${ic('esq','s')}</button><select id="ms46" aria-label="Mês dos pedidos">${L.map(([k,t])=>`<option value="${k}" ${k===mesV()?'selected':''}>${t}</option>`).join('')}</select><button class="bt" data-x="mes:${(L[i+1]||[''])[0]}" ${L[i+1]?'':'disabled'} aria-label="Próximo mês">${ic('seta','s')}</button>${limpar9()}<span class="es"></span>${dec()?'':seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}`};
+/* linha Militares e filtro Motivo, iguais nas duas listas. conta(id, bate) = quantos a opção traz */
+const fMot=conta=>filtro9('m','Motivo',MTV.map(k=>[k,k,conta('m',(ps)=>ps.some(p=>mtv(p)===k))]));
+const linhaMil=(conta,nomes)=>{const g=E.F.g||[],fun=[...new Set(VAG.filter(v=>!g.length||g.includes(v[0])).map(v=>v[1]))],f=(k,t,O,pl9)=>filtro9(k,t,O.map(o=>[o,o,conta(k,(ps,G)=>G.some(n=>DM[k](n)===o))]),pl9);return ['Militares',f('g','Guarnição',GUA,'marcadas')+f('u','Função',fun,'marcadas')+f('o','Posto ou graduação',PSM)+busca9(nomes)]};
+const passa=(u,sem)=>(sem==='t'||tem('t',tf(u.p)))&&(sem==='s'||tem('s',String(u.s)))&&(sem==='p'||tem('p',faixa(u.p)))&&(sem==='m'||noMot(u.ps))&&noMes(u.ps)&&noMil(gente(u),sem)&&(!UI.dia||u.ps.some(p=>UI.dia===p.mes+p.d.find(d=>UI.dia===p.mes+d)));
 const quem=u=>u.D?u.ps.map(p=>nome(p.a)).join(' ou '):nome(u.p.a)+(u.p.t==='pe'||u.p.t==='qh'?' com '+nome(u.p.b):'');
 const motivo=u=>u.D?`${u.D.tx}. Fica ${sob(u.p.a)}: ${u.D.why(...u.ps)}.`:u.s===1?(u.p.t==='pv'?`${sob(u.p.b)} assume o dia ${dd(u.p.d[0])}.`:''):cap(cks(u.p).find(x=>x[1]===u.s)[2])+'.';
 const sit=u=>u.D?['am','Disputa']:[SF.find(x=>x[0]===String(u.s))[2],SF.find(x=>x[0]===String(u.s))[1]];
@@ -118,27 +134,27 @@ const vazio=(b,t,bt='')=>`<div class="vt46">${ic('check')}<b>${b}</b>${t}${bt}</
 function lista(L){if(!L.length)return vazio('Nenhum pedido com esses filtros','');const S=ORD(L,CH[UI.or[0]],UI.or[1]);
  return `<div class="tw9"><table class="tb9t"><thead><tr>${th('pz','Prazo',UI.or,'or')}${th('mil','Militar',UI.or,'or')}${th('ped','Pedido',UI.or,'or')}${th('dia','Dias',UI.or,'or')}${th('sit','Situação',UI.or,'or')}<th></th></tr></thead><tbody>${S.map(u=>`<tr data-u="${u.k}" tabindex="0" aria-label="Abrir pedido de ${quem(u)}"><td>${pzH(u.p)}</td><td class="m46"><b>${quem(u)}</b></td><td class="p46"><b>${TIPO[u.p.t]}</b><small>${u.D?[...new Set(u.ps.map(p=>p.set.split(', ')[p.t==='rc'?0:1]))].join(', '):u.p.set}</small></td><td class="d46">${u.D&&u.p.t==='im'?'05/01':dias(u.p)}</td><td class="s46">${sitH(u)}${motivo(u)?`<small>${motivo(u)}</small>`:''}</td><td class="b46">${acoes(u)}</td></tr>`).join('')}</tbody></table></div>
  <div class="ct46">${S.map(u=>`<div class="kd46" data-u="${u.k}"><div class="t">${pzH(u.p)}${sitH(u)}</div><div class="t2"><b>${quem(u)}</b><p>${TIPO[u.p.t]}, ${u.D&&u.p.t==='im'?'05/01':dias(u.p)}. ${u.D?'':u.p.set+'.'}</p></div>${motivo(u)?`<p class="mo">${motivo(u)}</p>`:''}<div class="bb">${acoes(u)}</div></div>`).join('')}</div>`}
-function cal(L){const m=UI.cm,ini=m==='dez'?1:4,no=d=>L.flatMap(u=>u.ps.filter(p=>p.mes===m&&p.d.includes(d)).map(p=>[p,u.D&&(u.p.t==='rc'||d===5)?2:u.D?1:u.s]));
+function cal(L){const m=mesV(),ini=m==='dez'?1:4,no=d=>L.flatMap(u=>u.ps.filter(p=>p.mes===m&&p.d.includes(d)).map(p=>[p,u.D&&(u.p.t==='rc'||d===5)?2:u.D?1:u.s]));
  return `<div class="g46">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<span>${x}</span>`).join('')}${'<i></i>'.repeat(ini)}${Array.from({length:31},(_,i)=>{const d=i+1,N=no(d);return `<button class="${m==='dez'&&d===AG[0]?'hj':''}" data-x="dia:${m}${d}" ${N.length?'':'disabled'} aria-label="Dia ${d}: ${N.length?pl(N.length,'pedido')+', '+N.map(x=>sob(x[0].a)).join(', '):'nenhum pedido'}">${dd(d)}<div class="ee">${N.slice(0,N.length>3?2:3).map(([p,s])=>`<em title="${TIPO[p.t]}"><i class="s${s}b"></i><span>${sob(p.a)}</span></em>`).join('')}</div>${N.length>3?`<small>e mais ${N.length-2}</small>`:''}</button>`}).join('')}</div>`}
 const TXD=d=>`${dd(+d.slice(3))}/${dd(MES[d.slice(0,3)])}`;
 function nomesDe(L){const c={};L.forEach(n=>c[n]=(c[n]||0)+1);return Object.keys(c).sort((a,b)=>sob(a).localeCompare(sob(b))).map(n=>[n,pl(c[n],'pedido')])}
 const comandante=()=>{const C=comCmd();return `<div class="cm46"><div>${C.map(p=>`<span>Com o comandante: <b>${p.a===EU?'seu pedido':'pedido de '+nome(p.a)}</b>, ${TIPO[p.t].toLowerCase()}, ${p.set.charAt(0).toLowerCase()+p.set.slice(1)} em ${dias(p)}</span>`).join('')}</div><button class="lk" data-x="prazos">${ic('ajuste','s')}Prazos e regras</button></div>`};
 function pendentes(){const U=unidades(),n=s=>U.filter(u=>u.s===s).length;
  if(!U.length)return cartao('',`<div class="ch8">${abas()}</div>`+vazio('Tudo em dia','Quando alguém pedir uma mudança, ela aparece aqui. O próximo prazo é o dos impedimentos de fevereiro, até 15/01.')+comandante(),.04);
- const L=U.filter(u=>passa(u)),A=L.filter(u=>u.s===1),ct=(id,k,f)=>U.filter(u=>passa(u,id)&&f(u)===k).length;
- const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,u=>tf(u.p))]))+filtro9('s','Situação',SF.map(([k,t])=>[k,t,ct('s',k,u=>String(u.s))]),'marcadas')+filtro9('p','Prazo',PF.map(([k,t])=>[k,t,ct('p',k,u=>faixa(u.p))]))+busca9(nomesDe(U.flatMap(gente)));
- return `${barra9(f)}
+ const L=U.filter(u=>passa(u)),A=L.filter(u=>u.s===1),ct=(id,k,f)=>U.filter(u=>passa(u,id)&&f(u)===k).length,cn=(id,f)=>U.filter(u=>passa(u,id)&&f(u.ps,gente(u))).length;
+ const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,u=>tf(u.p))]))+filtro9('s','Situação',SF.map(([k,t])=>[k,t,ct('s',k,u=>String(u.s))]),'marcadas')+filtro9('p','Prazo',PF.map(([k,t])=>[k,t,ct('p',k,u=>faixa(u.p))]))+fMot(cn);
+ return `${barra9(topo(),[['Pedidos',f],linhaMil(cn,nomesDe(U.flatMap(gente)))])}
  <section class="c entra fx46" aria-label="Resumo"><h2><b>${U.length}</b>${U.length===1?'decisão':'decisões'}</h2>
   <div class="br46"><div class="bb" aria-hidden="true">${SF.map(([k])=>n(+k)?`<i class="s${k}b" style="flex:${n(+k)}"></i>`:'').join('')}</div><div class="ll">${SF.map(([k,t])=>n(+k)?`<button class="${(E.F.s||[]).includes(k)?'on':''}" data-x="fv9:s:${k}" aria-pressed="${(E.F.s||[]).includes(k)}" title="Mostrar só estes"><i class="s${k}b"></i>${n(+k)} ${k==='1'?(n(1)===1?'pode ser aprovada':'podem ser aprovadas'):k==='2'?(n(2)===1?'pede atenção':'pedem atenção'):(n(0)===1?'não fecha':'não fecham')}</button>`:'').join('')}</div></div>
   ${A.length?`<button class="btn br" data-x="todos">${ic('check','s')}${A.length===1?'Aprovar a que pode':`Aprovar as ${A.length} que podem`}</button>`:'<span></span>'}</section>
- ${cartao('',`<div class="ch8"><div>${abas()}${L.length<U.length?`<p>${L.length} de ${U.length}${UI.dia?`, no dia ${TXD(UI.dia)}`:''}</p>`:''}</div><div class="ac46">${UI.dia?`<button class="lp9" data-x="dia:">Ver todos os dias</button>`:''}${limpar9()}${UI.vw==='cal'?seg('cm',[['dez','Dezembro'],['jan','Janeiro']],UI.cm):`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','Militar'],['ped','Pedido'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}</div></div>
+ ${cartao('',`<div class="ch8"><div>${abas()}${L.length<U.length?`<p>${L.length} de ${U.length}${UI.dia?`, no dia ${TXD(UI.dia)}`:''}</p>`:''}</div><div class="ac46">${UI.dia?`<button class="lp9" data-x="dia:">Ver todos os dias</button>`:''}${UI.vw==='cal'?'':`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','Militar'],['ped','Pedido'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}</div></div>
   ${UI.vw==='cal'?cal(L):lista(L)}${comandante()}`,.06)}`}
 const quando=w=>{const [d,h]=w.split(' ');return d==='hoje'?1e4+ +h.replace(':',''):+d.slice(3)*31+ +d.slice(0,2)+ +h.replace(':','')/1e4};
 const CD={w:d=>quando(d[3]),mil:d=>sob(d[0].a),ped:d=>TIPO[d[0].t],dia:d=>(d[0].mes==='jan'?100:0)+(d[0].d[0]||0),res:d=>RES[d[1]][0],q:d=>sob(d[2])};
-function decididos(){const g=d=>[d[0].a,d[0].t==='pe'||d[0].t==='qh'?d[0].b:''].filter(Boolean),ok=(d,s)=>(s==='t'||tem('t',tf(d[0])))&&(s==='r'||tem('r',d[1]))&&(s==='q'||tem('q',d[2]))&&(!E.mi||g(d).includes(E.mi)),ct=(id,k,f)=>E.dec.filter(d=>ok(d,id)&&f(d)===k).length,L=ORD(E.dec.filter(d=>ok(d)),CD[UI.oh[0]],UI.oh[1]),u=d=>`data-u="d${E.dec.indexOf(d)}"`;
- const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,d=>tf(d[0]))]))+filtro9('r','Resultado',RF.map(([k,t])=>[k,t,ct('r',k,d=>d[1])]))+filtro9('q','Quem decidiu',[...new Set(E.dec.map(d=>d[2]))].map(q=>[q,nome(q),ct('q',q,d=>d[2])]))+busca9(nomesDe(E.dec.flatMap(g)));
+function decididos(){const g=d=>[d[0].a,d[0].t==='pe'||d[0].t==='qh'?d[0].b:''].filter(Boolean),ok=(d,s)=>(s==='t'||tem('t',tf(d[0])))&&(s==='r'||tem('r',d[1]))&&(s==='q'||tem('q',d[2]))&&(s==='m'||noMot([d[0]]))&&noMes([d[0]])&&noMil(g(d),s),ct=(id,k,f)=>E.dec.filter(d=>ok(d,id)&&f(d)===k).length,cn=(id,f)=>E.dec.filter(d=>ok(d,id)&&f([d[0]],g(d))).length,L=ORD(E.dec.filter(d=>ok(d)),CD[UI.oh[0]],UI.oh[1]),u=d=>`data-u="d${E.dec.indexOf(d)}"`;
+ const f=filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,d=>tf(d[0]))]))+filtro9('r','Resultado',RF.map(([k,t])=>[k,t,ct('r',k,d=>d[1])]))+filtro9('q','Quem decidiu',[...new Set(E.dec.map(d=>d[2]))].map(q=>[q,nome(q),ct('q',q,d=>d[2])]))+fMot(cn);
  const q=d=>nome(d[0].a)+(g(d).length>1?' com '+nome(d[0].b):''),r=d=>`<span class="si9 ${RES[d[1]][1]}"><i></i>${RES[d[1]][0]}</span>`;
- return `${barra9(f)}${cartao('',`<div class="ch8"><div>${abas()}${L.length<E.dec.length?`<p>${L.length} de ${E.dec.length}</p>`:''}</div><div class="ac46">${limpar9()}</div></div>
+ return `${barra9(topo(),[['Pedidos',f],linhaMil(cn,nomesDe(E.dec.flatMap(g)))])}${cartao('',`<div class="ch8"><div>${abas()}${L.length<E.dec.length?`<p>${L.length} de ${E.dec.length}</p>`:''}</div></div>
  ${L.length?`<div class="tw9"><table class="tb9t"><thead><tr>${[['w','Quando'],['mil','Militar'],['ped','Pedido'],['dia','Dias'],['res','Resultado'],['q','Quem decidiu']].map(([k,t])=>th(k,t,UI.oh,'oh')).join('')}</tr></thead><tbody>${L.map(d=>`<tr ${u(d)} tabindex="0" aria-label="Abrir pedido de ${q(d)}"><td class="d46">${cap(d[3])}</td><td class="m46"><b>${q(d)}</b></td><td class="p46"><b>${TIPO[d[0].t]}</b><small>${d[0].set}</small></td><td class="d46">${dias(d[0])}</td><td class="s46">${r(d)}${d[4]?`<small>${d[4]}</small>`:''}</td><td class="d46">${nome(d[2])}</td></tr>`).join('')}</tbody></table></div>
  <div class="ct46">${L.map(d=>`<div class="kd46" ${u(d)}><div class="t">${r(d)}<span style="font:500 var(--f1) var(--t);color:var(--suave)">${cap(d[3])}</span></div><div class="t2"><b>${q(d)}</b><p>${TIPO[d[0].t]}, ${dias(d[0])}. Por ${nome(d[2])}.</p></div>${d[4]?`<p class="mo">${d[4]}</p>`:''}</div>`).join('')}</div>`:vazio('Nenhuma decisão com esses filtros','')}`,.04)}`}
 /* ---------- gavetas ---------- */
@@ -204,8 +220,8 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
   if(k==='ab'){UI.ab=a;UI.dd9='';UI.dia='';(a==='d'?['s','p']:['r','q']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
   if(k==='or'||k==='oh'){const o=UI[k];UI[k]=[a,o[0]===a?-o[1]:1];render()}
   if(k==='vw'){UI.vw=a;UI.dia='';render()}
-  if(k==='cm'){UI.cm=a;render()}
-  if(k==='dia'){UI.dia=v;UI.vw='lista';render()}
+  if(k==='mes'){UI.mes=a;UI.dia='';render()}
+  if(k==='dia'){UI.dia=v;UI.mes=v.slice(0,3);UI.vw='lista';render()}
   if(k==='ver')abre(a);
   if(k==='esc')gavDisp(a,+b);
   if(k==='fica')decideDisp(a,+b);
@@ -224,7 +240,7 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
 /* a linha inteira abre o pedido */
 document.addEventListener('click',e=>{const r=e.target.closest('[data-u]');if(r&&!e.target.closest('button'))abre(r.dataset.u)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-u]'))abre(e.target.dataset.u)});
-document.addEventListener('change',e=>{if(e.target.id==='or46'){UI.or=[e.target.value,1];render()}});
+document.addEventListener('change',e=>{if(e.target.id==='or46'){UI.or=[e.target.value,1];render()}if(e.target.id==='ms46'){UI.mes=e.target.value;UI.dia='';render()}});
 addEventListener('hashchange',()=>{fecha();UI.ab=doHash();E.F={};E.mi='';UI.dd9='';UI.dia='';render();scrollTo(0,0)});
 }
 </script>

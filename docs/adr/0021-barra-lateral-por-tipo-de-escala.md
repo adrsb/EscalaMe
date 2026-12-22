@@ -25,7 +25,7 @@ Regras:
 ## Consequências
 - Links antigos (#escala/…, #quarto, #relatorios/men…) levam ao lugar novo.
 - Tela nova 50 (Escala geral), 51 (Relatório por militar) e 52 (Horas e banco).
-- Na Caixa de entrada (Adrian, 22/12): filtros Tipo, Situação, Prazo e busca de militar, e ordem pelo cabeçalho da tabela; em Decididos, Tipo, Resultado, Quem decidiu e busca de militar. Sem visões salvas.
+- Na Caixa de entrada (Adrian, 22/12): o mesmo card de período e filtros da Escala geral, com Pedidos (Tipo, Situação, Prazo, Motivo) e Militares (Guarnição, Função, Posto ou graduação, busca), e ordem pelo cabeçalho da tabela; em Decididos, Tipo, Resultado, Quem decidiu e busca de militar. Sem visões salvas.
 
 ## Dia de serviço e filtros da Escala geral (18/12)
 Adrian aprovou ("recomendado") a revisão da aba **Operacional › Dia de serviço** (tela 20, que substitui a antiga Passagem):
