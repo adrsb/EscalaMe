@@ -56,7 +56,7 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 ## 5. Componentes
 
-**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; na Caixa de entrada, primeiro prazo, análise e maior espera.
+**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; a Caixa de entrada usa uma faixa lisa e baixa no lugar (`.rs46`), sem anel nem degradê, com número, ação e três blocos.
 
 **Card de número.** Nome do indicador, número de destaque com a explicação logo ao lado, e uma barra ou lista curta. O card inteiro é clicável e leva ao detalhe.
 
