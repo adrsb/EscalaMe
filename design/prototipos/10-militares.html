@@ -35,7 +35,7 @@
 <script src="kit/kit.js"></script>
 <script>
 {
-const FUNS=['Comandante da equipe','Condutor de ABT','Auxiliar da 1ª linha','Socorrista','Sentinela'];
+const FUNS=['Comandante da guarnição','Condutor de ABT','Auxiliar da 1ª linha','Socorrista','Sentinela'];
 const SOBR=['Costa','Pires','Rocha','Melo','Reis','Viana','Nunes','Barros','Teles','Lima','Souza','Cunha','Freitas','Lopes','Prado','Ramos','Alves','Bento','Dias','Farias','Gomes','Honorato','Ivo','Jesus','Leal','Moura','Neves','Otero','Paiva','Queiroz','Rangel','Sales','Tavares','Uchoa','Vale','Xavier','Zanin','Abreu','Brito','Campos','Duarte','Esteves'];
 const UNIS=['2º GBM','3º GBM','COBOM'];
 const M0=SOBR.map((n,i)=>({n:(i%9===0?'1º Sgt BM ':i%7===0?'Cb BM ':i%5===0?'3º Sgt BM ':'Sd BM ')+n,mt:`${(100+i*7)%900+100}.${(i*37)%900+100}-${i%10}`,c:i%2+1,f:FUNS[i%5===0?0:i%4===1?1:i%3===0?3:i%7===3?4:2],ap:[40,41].includes(i)?UNIS[i%2]:'',af:{2:'férias até 18/12',13:'licença médica até 09/12'}[i]||'',cv:[7,23,35].includes(i),at:true}));
