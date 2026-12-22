@@ -338,7 +338,7 @@ Troca do plantão. O app registra quem assume a partir da escala.
 _Avoid_: Rendição, troca de turno
 
 **Dia de serviço**:
-O plantão de um dia na Escala ordinária: oficial de dia, adjunto do oficial, guarnições, quarto de horas, sobreaviso e mensagem do plantão, numa página só. Encerra sozinho às 08:00 do dia seguinte.
+O plantão de um dia na Escala ordinária, no período Dia do Operacional: oficial de dia, adjunto do oficial, guarnições, quarto de horas, sobreaviso e mensagem do plantão, numa página só. Encerra sozinho às 08:00 do dia seguinte.
 _Avoid_: Tela de passagem, livro do plantão
 
 **Cumprimento**:

@@ -11,21 +11,24 @@ const nFiltros9=()=>Object.values(E.F).filter(a=>a.length).length+(E.mi?1:0);
 /* cartão inteiro: linha de período (topo) e uma linha por assunto, [rótulo, filtros]; com uma linha só, o rótulo fica vazio; no celular as linhas recolhem no botão Filtros */
 const barra9=(topo,linhas)=>{const n=nFiltros9();return `<div class="c tb9 ${UI.fm9?'fm':''}" role="region" aria-label="Período e filtros"><div class="nv9">${topo}</div><div class="fb9"><button class="btn" data-x="fm9" aria-expanded="${!!UI.fm9}">${ic('filtro','s')}Filtros${n?` · ${n}`:''}</button></div>${linhas.map(([r,c])=>`<div class="fr9 ${r?'':'sr9'}" role="group" aria-label="${r||'Filtros'}">${r?`<span class="rl9">${r}</span>`:''}${c}</div>`).join('')}</div>`};
 const limpar9=()=>nFiltros9()?'<button class="lp9" data-x="lp9">Limpar filtros</button>':'';
-/* período, igual ao da Escala geral: setas, mês, ano, Hoje e Semana · Ciclo · Mês · Ano. Fica em UI.pr9; datas são textos aaaa-mm-dd */
+/* período, igual ao da Escala geral: setas, mês, ano, Hoje e Semana · Ciclo · Mês · Ano. Fica em UI.pr9; datas são textos aaaa-mm-dd.
+   Com UI.comDia entra antes o período Dia (Operacional, 05), guardado em UI.pr9.d */
 const MES9=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],HOJE9='2026-12-01';
 const iso9=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10),soma9=(i,n)=>new Date(Date.parse(i)+n*864e5).toISOString().slice(0,10),dm9=i=>i.slice(8)+'/'+i.slice(5,7);
 const seg9=i=>soma9(i,-((new Date(i).getUTCDay()+6)%7)),fim9=(y,m)=>+iso9(y,m+1,0).slice(8);
 /* ciclos do mês no protótipo: dezembro e janeiro têm 2 */
 const cic9=(y,m)=>{const t=y*12+m,n=fim9(y,m);return t===24323||t===24324?[[1,16],[16,n]]:[[1,n]]};
-const hoje9=vw=>({vw,y:+HOJE9.slice(0,4),m:+HOJE9.slice(5,7)-1,ci:0,sw:seg9(HOJE9)});UI.pr9=hoje9('mes');
+const hoje9=vw=>({vw,y:+HOJE9.slice(0,4),m:+HOJE9.slice(5,7)-1,ci:0,sw:seg9(HOJE9),d:HOJE9});UI.pr9=hoje9('mes');
 /* [primeiro dia, último dia] do período */
-function per9(){const {vw,y,m,ci,sw}=UI.pr9;if(vw==='sem')return [sw,soma9(sw,6)];if(vw==='ano')return [y+'-01-01',y+'-12-31'];const c=vw==='cic'?cic9(y,m)[ci]:[1,fim9(y,m)];return [iso9(y,m,c[0]),iso9(y,m,c[1])]}
-const nomePer9=()=>{const {vw,y,m,ci}=UI.pr9;return vw==='sem'?['na','semana']:vw==='ano'?['em',String(y)]:vw==='cic'?['no',cic9(y,m).length>1?'ciclo '+(ci+1):'ciclo único']:['em',MES9[m].toLowerCase()]};
-function nav9(){const p=UI.pr9,[a,b]=per9(),C=cic9(p.y,p.m),r={sem:['Semana anterior','Próxima semana'],cic:['Ciclo anterior','Próximo ciclo'],mes:['Mês anterior','Próximo mês'],ano:['Ano anterior','Próximo ano']}[p.vw],op=(id,l,L,s)=>`<select id="${id}" aria-label="${l}">${L.map(([v,t])=>`<option value="${v}" ${String(v)===String(s)?'selected':''}>${t}</option>`).join('')}</select>`;
- return `<button class="bt" data-x="nv9:-1" aria-label="${r[0]}">${ic('esq','s')}</button>${p.vw==='sem'?`<b class="wk9">${dm9(a)} a ${dm9(b)}/${b.slice(0,4)}</b>`:(p.vw==='ano'?'':op('ms9','Mês',MES9.map((t,i)=>[i,t]),p.m))+op('an9','Ano',[2025,2026,2027].map(x=>[x,x]),p.y)+(p.vw==='cic'?op('ci9','Ciclo',C.map((c,i)=>[i,`${C.length>1?'Ciclo '+(i+1):'Ciclo único'} · ${dd(c[0])} a ${dd(c[1])}/${dd(p.m+1)}`]),p.ci):'')}<button class="bt" data-x="nv9:1" aria-label="${r[1]}">${ic('seta','s')}</button><button class="hj9" data-x="hj9">Hoje</button>${limpar9()}<span class="es"></span>${seg('pv9',[['sem','Semana'],...(C.length>1||p.vw==='cic'?[['cic','Ciclo']]:[]),['mes','Mês'],['ano','Ano']],p.vw)}`}
+function per9(){const {vw,y,m,ci,sw,d}=UI.pr9;if(vw==='dia')return [d,d];if(vw==='sem')return [sw,soma9(sw,6)];if(vw==='ano')return [y+'-01-01',y+'-12-31'];const c=vw==='cic'?cic9(y,m)[ci]:[1,fim9(y,m)];return [iso9(y,m,c[0]),iso9(y,m,c[1])]}
+const nomePer9=()=>{const {vw,y,m,ci,d}=UI.pr9;return vw==='dia'?['em',dm9(d)]:vw==='sem'?['na','semana']:vw==='ano'?['em',String(y)]:vw==='cic'?['no',cic9(y,m).length>1?'ciclo '+(ci+1):'ciclo único']:['em',MES9[m].toLowerCase()]};
+function nav9(){const p=UI.pr9,[a,b]=per9(),C=cic9(p.y,p.m),r={dia:['Dia anterior','Próximo dia'],sem:['Semana anterior','Próxima semana'],cic:['Ciclo anterior','Próximo ciclo'],mes:['Mês anterior','Próximo mês'],ano:['Ano anterior','Próximo ano']}[p.vw],op=(id,l,L,s)=>`<select id="${id}" aria-label="${l}">${L.map(([v,t])=>`<option value="${v}" ${String(v)===String(s)?'selected':''}>${t}</option>`).join('')}</select>`;
+ return `<button class="bt" data-x="nv9:-1" aria-label="${r[0]}">${ic('esq','s')}</button>${p.vw==='dia'?`<b class="wk9">${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date(p.d).getUTCDay()]}, ${dm9(p.d)}/${p.d.slice(0,4)}</b>`:p.vw==='sem'?`<b class="wk9">${dm9(a)} a ${dm9(b)}/${b.slice(0,4)}</b>`:(p.vw==='ano'?'':op('ms9','Mês',MES9.map((t,i)=>[i,t]),p.m))+op('an9','Ano',[2025,2026,2027].map(x=>[x,x]),p.y)+(p.vw==='cic'?op('ci9','Ciclo',C.map((c,i)=>[i,`${C.length>1?'Ciclo '+(i+1):'Ciclo único'} · ${dd(c[0])} a ${dd(c[1])}/${dd(p.m+1)}`]),p.ci):'')}<button class="bt" data-x="nv9:1" aria-label="${r[1]}">${ic('seta','s')}</button><button class="hj9" data-x="hj9">Hoje</button>${limpar9()}<span class="es"></span>${seg('pv9',[...(UI.comDia?[['dia','Dia']]:[]),['sem','Semana'],...(C.length>1||p.vw==='cic'?[['cic','Ciclo']]:[]),['mes','Mês'],['ano','Ano']],p.vw)}`}
 /* a página pode limpar o que depende do período em UI.mudouPer */
 const trocaPer9=o=>{Object.assign(UI.pr9,o);const p=UI.pr9;p.ci=Math.min(p.ci,cic9(p.y,p.m).length-1);UI.dd9='';UI.mudouPer&&UI.mudouPer();render()};
-function anda9(n){const p=UI.pr9;if(p.vw==='sem')return trocaPer9({sw:soma9(p.sw,7*n)});if(p.vw==='ano')return trocaPer9({y:Math.min(2027,Math.max(2025,p.y+n))});
+/* o mês, o ciclo e a semana acompanham o dia, para sair do Dia sem perder o lugar */
+const vaiDia9=d=>{d=d<'2025-01-01'?'2025-01-01':d>'2027-12-31'?'2027-12-31':d;const y=+d.slice(0,4),m=+d.slice(5,7)-1,n=+d.slice(8);trocaPer9({vw:'dia',d,y,m,sw:seg9(d),ci:Math.max(0,cic9(y,m).findIndex(c=>n>=c[0]&&n<=c[1]))})};
+function anda9(n){const p=UI.pr9;if(p.vw==='dia')return vaiDia9(soma9(p.d,n));if(p.vw==='sem')return trocaPer9({sw:soma9(p.sw,7*n)});if(p.vw==='ano')return trocaPer9({y:Math.min(2027,Math.max(2025,p.y+n))});
  if(p.vw==='cic'&&cic9(p.y,p.m)[p.ci+n])return trocaPer9({ci:p.ci+n});
  const t=Math.min(24335,Math.max(24300,p.y*12+p.m+n)),y=Math.floor(t/12),m=t%12;if(t===p.y*12+p.m)return;trocaPer9({y,m,ci:n<0?cic9(y,m).length-1:0})}
 document.addEventListener('change',e=>{const v=+e.target.value;if(e.target.id==='ms9')trocaPer9({m:v,ci:0});if(e.target.id==='an9')trocaPer9({y:v,ci:0});if(e.target.id==='ci9')trocaPer9({ci:v})});
@@ -34,7 +37,7 @@ const resumo9=(anelH,tit,dest,apoio,acao,blocos)=>`<section class="rs9 entra" ar
 function filtroX(k,v){
  if(k==='nv9'){anda9(+v);return 1}
  if(k==='hj9'){const vw=UI.pr9.vw;trocaPer9(hoje9(vw==='ano'?'mes':vw));return 1}
- if(k==='pv9'){trocaPer9({vw:v});return 1}
+ if(k==='pv9'){if(v==='dia'){const [a,b]=per9();vaiDia9(UI.dia>=a&&UI.dia<=b?UI.dia:HOJE9>=a&&HOJE9<=b?HOJE9:a)}else trocaPer9({vw:v});return 1}
  if(k==='dd9'){UI.dd9=UI.dd9===v?'':v;render();return 1}
  if(k==='fv9'){const i=v.indexOf(':'),id=v.slice(0,i),o=v.slice(i+1),s=E.F[id]=E.F[id]||[];s.includes(o)?s.splice(s.indexOf(o),1):s.push(o);render();document.querySelector(`[data-x="fv9:${v}"]`)?.focus();return 1}
  if(k==='mi9'){E.mi=v;UI.dd9='';render();return 1}

@@ -1,4 +1,4 @@
-/* Quem está de serviço em um dia, igual no Calendário (05) e no Dia de serviço (20). Depois de kit/problemas.js.
+/* Quem está de serviço em um dia, igual no Dia e no Calendário do Operacional (05). Depois de kit/problemas.js.
    Primeiro o oficial de dia, depois o adjunto do oficial, depois as guarnições; quem acumula aparece nas duas linhas */
 const px9=k=>{const [y,m,d]=k.split('-').map(Number);return [y,m-1,d]},kx9=x=>iso(...x);
 const psN9=n=>n.split(' BM ')[0],gera9=x=>fase(x[0],x[1])!=='nao'&&!sus(...x);

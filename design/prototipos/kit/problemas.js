@@ -1,6 +1,6 @@
 /* A escala do exemplo (dezembro de 2026 e o rascunho de janeiro) e os problemas que ela tem: furo, sobreaviso incompleto e vaga aberta.
-   Uma fonte só para a Escala geral (50), a Caixa de entrada (46), o Calendário (05) e o Dia de serviço (20): resolver na Caixa tira o problema de todas.
-   O que se muda no Calendário ou se corrige no Dia de serviço fica em sessionStorage 's05' (MAN) e chega às outras telas. Carregar depois do kit.js.
+   Uma fonte só para a Escala geral (50), a Caixa de entrada (46), e o Operacional (05): resolver na Caixa tira o problema de todas.
+   O que se muda ou corrige no Operacional fica em sessionStorage 's05' (MAN) e chega às outras telas. Carregar depois do kit.js.
    O que foi decidido fica em sessionStorage 's46' e vale enquanto a aba estiver aberta. */
 const HY=2026,HM=11,HD=1,T0=Date.UTC(2026,11,1),MK0=HY*12+HM;
 const nd=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();

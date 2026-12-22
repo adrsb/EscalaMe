@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css">
 <style>
-/* VOICE work: tela 10, Cadastros › Militares (CRUD do efetivo) e, em #ciclos, Escala › Ciclos e cangas
+/* VOICE work: tela 10, Cadastros › Militares (CRUD do efetivo) e, em #ciclos, a primeira etapa de Gerar, Ciclos e cangas (ADR 0024)
    IDEA cadastro = quem existe e em que situação está; ciclos = uma balança entre ciclos e os pares de canga
    PICTURE lista com situação em selo; em #ciclos (guia docs/design.md), resumo com anel, barras por função e tabela de cangas. Nomes e funções vêm de kit/problemas.js. O pedido de 180h fora do prazo fica na Caixa de entrada (46)
    LAYOUT computador: lista em tabela; celular: linhas compactas, uma coluna (ADR 0018: horas ficam na ficha e em Relatórios) */
@@ -63,13 +63,14 @@ function ciclos(){const L=E.M.filter(m=>m.at&&!m.ap),B=bal(L),des=B.filter(b=>Ma
   ${V.length?`<table class="tb9t t10"><thead><tr><th>Função</th><th>Ciclo 1</th><th>Ciclo 2</th><th></th></tr></thead><tbody>${V.map(([f,a,b])=>`<tr><td class="f10">${f}</td><td>${cel(a)}</td><td>${cel(b)}</td><td><button class="btn pq" data-x="troca:${esc(a.n)}|${esc(b.n)}" aria-label="Trocar ${sob(a.n)} e ${sob(b.n)} de ciclo">Trocar</button></td></tr>`).join('')}</tbody></table>`:''}
   ${SV.length?`<p class="sc10"><b>Sem canga:</b> ${SV.map(m=>`${sob(m.n)} (${lc(m.f)}, ciclo ${m.c})`).join(', ')}.</p>`:''}${!V.length&&!SV.length?'<p class="sc10">Nenhuma canga com esses filtros.</p>':''}`,.08)}</div>`}
 boot({titulo:'Militares',nav:2,tab:2,
- topo:()=>CIC()?'':`<button class="btn" data-x="planilha">${ic('upload','s')}Importar planilha</button><button class="btn br" data-x="novo">${ic('mais','s')}Cadastrar militar</button>`,
+ topo:()=>CIC()?`<button class="btn br" data-x="gerar" title="Próxima etapa">Continuar para Gerar${ic('seta','s')}</button>`:`<button class="btn" data-x="planilha">${ic('upload','s')}Importar planilha</button><button class="btn br" data-x="novo">${ic('mais','s')}Cadastrar militar</button>`,
  novo:()=>({M:M0.map(m=>({...m})),F:{},mi:'',f:'todos',q:'',mx:14,tp:'uni'}),
  tela(){T.titulo=CIC()?'Ciclos e cangas':'Militares';return CIC()?ciclos():cadastro()},
  depois(){const q=$('#q');if(q){q.oninput=()=>{E.q=q.value;E.mx=14;render();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)}}},
  x(k,p){if(filtroX(k,p))return;if(k==='f'){E.f=p;E.mx=14;render()}
   if(k==='mais'){E.mx+=14;render()}
   if(k==='ficha')vaiT('11','11-perfil-militar.html')
+  if(k==='gerar')vaiT('06','06-gerar.html')
   if(k==='cfgc')vaiC('ordinaria','47-configuracoes.html#ordinaria')
   if(k==='troca'){const [a,b]=p.split('|'),A=E.M.find(m=>m.n===a),B=E.M.find(m=>m.n===b);muda(()=>{const x=A.c;A.c=B.c;B.c=x},`${sob(a)} e ${sob(b)} trocaram de ciclo.`)}
   if(k==='equil'){const f=FUNS.find(f=>{const a=E.M.filter(m=>m.f===f&&m.c===1&&!m.ap).length,b=E.M.filter(m=>m.f===f&&m.c===2&&!m.ap).length;return Math.abs(a-b)>1});if(!f)return;const a=E.M.filter(m=>m.f===f&&m.c===1&&!m.ap).length,b=E.M.filter(m=>m.f===f&&m.c===2&&!m.ap).length,de=a>b?1:2,m=E.M.find(m=>m.f===f&&m.c===de&&!m.af&&!m.ap);muda(()=>{E.M.find(z=>z.n===m.n).c=de===1?2:1},`${sob(m.n)} passou para o ciclo ${de===1?2:1}.`)}

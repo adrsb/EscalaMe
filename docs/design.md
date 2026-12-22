@@ -2,7 +2,7 @@
 
 Como as telas devem parecer e se comportar. Criado em 22/12/2026 a pedido de Adrian, a partir da Escala geral (tela 50), que é a tela de referência. Os valores ficam em `design/prototipos/kit/sistema.css` (medidas e componentes) e `design/prototipos/kit/kit.css` (cores). Este guia diz quando usar cada um.
 
-Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: telas 50, 46, 05, 20 e 10#ciclos.
+Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: telas 50, 46, 05 (com `kit/dia.js`) e 10#ciclos.
 
 O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de experiência, na ADR 0010.
 
@@ -59,6 +59,8 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 **Calendário de itens.** Quando a tela mostra só parte da escala, usa o desenho da Escala geral com etiquetas (`.cg9`, `.cw9`, `.ca9` e, no celular, `.cl9`, em `kit/sistema.css`): assunto em negrito e nome embaixo; vermelho grave, âmbar atenção, neutro quando confere; dia sem item apagado. A etiqueta abre o item, o dia abre a gaveta do dia.
 
 **Quem está de serviço** (`lista9`, `kit/plantao.js`). Oficial de dia, adjunto do oficial e depois as guarnições, sempre nessa ordem. Quem acumula aparece nas duas linhas com "Também". A linha tem um botão neutro só; vaga aberta tem contorno tracejado e Analisar.
+
+**Uma navegação por vez** (ADR 0024). Tela sem abas próprias: o que muda é o período e a visão. Nada de botão Mais: ação tem nome e fica junto do que ela muda. `UI.comDia=1` liga o período Dia em `nav9`.
 
 **Grade por vaga** (tela 05). Uma linha por vaga, uma coluna por dia. Nome em fundo neutro, sem cor por equipe; ponto laranja onde alguém mudou; vaga aberta tracejada em vermelho.
 

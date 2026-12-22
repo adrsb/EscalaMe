@@ -99,7 +99,10 @@ Calendário (propostas aprovadas):
 - **Ordinária com 2 ciclos em dezembro** (Adrian, 21/12, "recomendado"): o Calendário da Ordinária › Operacional segue a mesma divisão da Escala geral (dezembro e janeiro: ciclo 1 de 01 a 16 e ciclo 2 de 16 a 31, dia 16 compartilhado). A faixa mostra os dois ciclos com a etapa de cada um; tocar num ciclo leva as etapas (Rascunho › Prévia enviada › Divulgada) e os botões Enviar prévia e Divulgar para esse ciclo.
 
 ## Operacional no guia de design (22/12)
-Adrian aprovou ("aplique") a revisão das três abas de Ordinária › Operacional:
+Adrian aprovou ("aplique") a revisão das três abas de Ordinária › Operacional.
+
+> No mesmo dia as abas e o botão Mais saíram: ver ADR 0024. Vale daqui o conteúdo de cada parte.
+
 - **Uma fonte de dados.** Calendário e Dia de serviço usam a mesma escala da Escala geral e da Caixa de entrada; mudar em uma aparece em todas.
 - **Calendário é onde se mexe na escala.** Mesmo card de período e filtros da Geral (Guarnição, Função, Só problemas, Buscar militar) e resumo com vagas cobertas, vagas abertas, militares fora da faixa e a etapa de cada ciclo. O botão principal é Enviar prévia ou Divulgar; vaga aberta avisa, não impede. Abre em **Por vaga** (arrastar troca dois plantões da mesma função); depois Por militar (dias e horas) e Por dia (calendário). No celular, Por dia e Por militar.
 - **Vaga aberta se resolve só na Caixa de entrada** (ADR 0023): Analisar leva até lá e volta com os mesmos filtros. Escalar e cobrir saem do Calendário e do Dia de serviço.

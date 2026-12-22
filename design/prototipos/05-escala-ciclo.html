@@ -1,11 +1,11 @@
-<title>EscalaMe Calendário</title>
+<title>EscalaMe Operacional</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/dia.css">
 <style>
-/* tela 05, Ordinária › Operacional › Calendário (escalante): onde se monta e se mexe na escala. Segue docs/design.md.
+/* tela 05, Ordinária › Operacional (escalante): uma tela só, sem abas. Período Dia = o plantão do dia (kit/dia.js); Semana, Ciclo, Mês e Ano = onde se mexe na escala. Segue docs/design.md.
    Dados de kit/problemas.js, os mesmos da Escala geral (50) e da Caixa de entrada (46). Vaga aberta se resolve na Caixa: Analisar leva para lá e volta.
-   Abre em Por vaga (arrastar troca dois plantões); Por militar mostra os dias e as horas de cada um; Por dia é o calendário e, no celular, a visão inicial. */
-.mais5{position:relative}.mais5 .mn5{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:220px;padding:6px;border-radius:var(--r2);background:var(--cartao);border:1px solid var(--linha);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+   Abre em Por vaga (arrastar troca dois plantões); Por militar mostra os dias e as horas de cada um; Calendário leva ao dia. No celular abre no período Dia. */
+.bl9:has(.ge5) .bn9{justify-content:flex-start}.ge5{align-self:flex-start;margin-top:2px;padding:0;min-height:24px;border:0;background:none;color:#ff9a5c;font:600 var(--f1) var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ci5{all:unset;display:flex;flex-direction:column;gap:2px;cursor:pointer}.ci5:focus-visible{outline:2px solid var(--brasa);outline-offset:3px;border-radius:4px}
 /* por vaga */
 .gv5{overflow-x:auto;padding-bottom:var(--e1)}.tv5{display:grid;grid-template-columns:172px repeat(var(--n),minmax(78px,1fr));gap:3px;min-width:max-content}
 .tv5 .l5{position:sticky;left:0;z-index:3;display:flex;align-items:center;padding-right:var(--e2);background:var(--cartao);box-shadow:3px 0 0 var(--cartao);font:500 var(--f2)/1.25 var(--t)}
@@ -23,20 +23,20 @@ button.ce5{cursor:pointer}button.ce5:hover{border-color:var(--brasa)}.ce5.of5{ba
 .hr5{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:var(--e2);align-items:center;font:600 var(--f2) var(--t);text-align:right}.hr5.lo b{color:var(--ambar-t)}.hr5.hi b{color:var(--crit-t,var(--crit))}.hr5 b{font-weight:600}.hr5 span{position:relative;height:6px;border-radius:3px;background:var(--cartao2)}.hr5 span::before{content:'';position:absolute;left:40%;width:26.6%;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 45%,transparent)}.hr5 span i{position:absolute;top:-3px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--tinta)}.hr5.lo span i{background:var(--ambar)}.hr5.hi span i{background:var(--crit)}
 /* por dia */
 .of5d{margin-left:auto;font:500 var(--f1) var(--t);color:var(--suave);overflow:hidden;text-overflow:ellipsis}.cd9 .cn9{width:100%}.cd9 .nm5{position:relative;margin-top:auto;font:500 var(--f1)/1.35 var(--t);color:var(--suave)}
-.fd5{display:none;gap:var(--e1);overflow-x:auto;scrollbar-width:none;margin-bottom:var(--e4)}.fd5 button{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;width:46px;padding:6px 0 10px;border:1.5px solid transparent;border-radius:var(--r2);background:var(--cartao2);color:var(--tinta);font:600 var(--f3) var(--t)}.fd5 small{font:500 var(--f1) var(--t);color:var(--suave)}.fd5 .on{border-color:var(--brasa);background:var(--brasa-s)}.fd5 .fu::after{content:'';position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--crit)}
-.dm5{display:none}.vt5{display:flex;flex-direction:column;align-items:center;gap:var(--e2);padding:var(--e6);text-align:center;color:var(--suave);font:500 var(--f2)/1.5 var(--t)}.vt5 b{font:600 var(--f4) var(--ft);color:var(--tinta)}
-.so-m{display:none}
-@media(max-width:760px){.seg2 .so-m,.so-m{display:inline-flex}.so-c{display:none!important}.cg9.dg5{display:none}.fd5{display:flex}.dm5{display:block}
- .pm5 .r5{grid-template-columns:minmax(0,1fr) 130px;gap:6px var(--e3);padding:var(--e2) 0}.r5 .q5{grid-column:1/-1;grid-row:2;gap:1px}.r5.hd5{grid-template-columns:1fr}.r5.hd5>:not(.q5){display:none}.r5>button{min-height:32px}.ch8 .seg2{width:100%}.ch8 .seg2 button{flex:1;justify-content:center}}
+/* celular: mês compacto, o toque abre o dia */
+.mc5{display:none;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mc5 span{font:500 var(--f1) var(--t);color:var(--suave);text-align:center}.mc5 button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:48px;padding:0;border:1.5px solid transparent;border-top:3px solid var(--cy);border-radius:var(--r1);background:var(--cartao2);color:var(--tinta);font:600 var(--f3) var(--t)}.mc5 .we{background:color-mix(in srgb,var(--noite-t) 9%,var(--cartao2))}.mc5 .fu{background:var(--crit-s);color:var(--crit-t,var(--crit))}.mc5 .hj{border-color:var(--brasa)}.mc5 .su{color:var(--suave);font-weight:500}.mc5 .z9{opacity:.35}
+.vt5{display:flex;flex-direction:column;align-items:center;gap:var(--e2);padding:var(--e6);text-align:center;color:var(--suave);font:500 var(--f2)/1.5 var(--t)}.vt5 b{font:600 var(--f4) var(--ft);color:var(--tinta)}
+@media(max-width:760px){.cg9.dg5{display:none}.mc5{display:grid}
+ .pm5 .r5{grid-template-columns:minmax(0,1fr) 130px;gap:6px var(--e3);padding:var(--e2) 0}.r5 .q5{grid-column:1/-1;grid-row:2;gap:1px}.r5.hd5{grid-template-columns:1fr}.r5.hd5>:not(.q5){display:none}.r5>button{min-height:32px}.ch8 .seg2{width:100%}.ch8 .seg2 button{flex:1;text-align:center}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/dia.js"></script>
 <script>
 {
 const MOB=()=>innerWidth<=760,GUA=[...new Set(VAG.map(v=>v[0]))],FUN=[...new Set(VAG.map(v=>v[1]))],TOD=EQ.flat().concat(OFD.filter(n=>!EQ.flat().includes(n)));
 const vagaDe=n=>EQ.map(q=>q.indexOf(n)).find(i=>i>=0)??-1,cap=t=>t.charAt(0).toUpperCase()+t.slice(1),lst=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'';
 const nb=t=>t.replace('-','‑'),dm5=x=>dm(x[1],x[2]);
-UI.vz9='Nenhum militar com esse nome';UI.dia=HOJE9;UI.mudouPer=()=>{UI.rol=0;const [a,b]=per9();if(UI.dia<a||UI.dia>b)UI.dia=HOJE9>=a&&HOJE9<=b?HOJE9:a};
+UI.comDia=1;UI.vz9='Nenhum militar com esse nome';UI.dia=HOJE9;UI.mudouPer=()=>{UI.rol=0;const [a,b]=per9();if(UI.dia<a||UI.dia>b)UI.dia=HOJE9>=a&&HOJE9<=b?HOJE9:a};
 const F=id=>E.F[id]||[],vis=i=>(!F('g').length||F('g').includes(VAG[i][0]))&&(!F('u').length||F('u').includes(VAG[i][1])),temF=()=>F('g').length||F('u').length;
 const dias=()=>{const [a,b]=per9(),L=[];for(let k=a;k<=b;k=soma9(k,1))L.push(px9(k));return L};
 /* furo aberto do dia, se a vaga passa nos filtros */
@@ -52,13 +52,20 @@ const ciclos=D=>{const R=[];D.forEach(x=>{const [C,k]=cicX(x);k.forEach(c=>{if(U
 const nmC=([y,m,c,,t])=>t>1?`ciclo ${c+1}`:'ciclo único';
 const diasC=([y,m,c,[a,b]])=>Array.from({length:b-a+1},(_,i)=>[y,m,a+i]),furosC=C=>diasC(C).filter(x=>gera9(x)&&furo(...x)&&!SOL[iso(...x)+'|op']);
 /* ---------- resumo ---------- */
+/* a geração abre 30 dias antes do mês */
+const abre=(y,m)=>soma9(iso9(y,m,1),-30);
+/* bloco do ciclo: etapa, dias e Gerar enquanto não foi enviado */
+function blocoC(c,i,C){const [y,m,n,[a,b],t]=c,g=fase(y,m)==='nao',e=g?-1:etapa(y,m,n),id=`${y}-${m}-${n}`,on=UI.pr9.vw==='cic',ab=abre(y,m),
+  corpo=`<b>${cap(nmC(c))}${C.some(z=>z[1]!==c[1])?', '+MES9[m].toLowerCase():''}</b><span class="n9">${ETN[e]}</span><span class="p9">${p2(a)} a ${p2(b)}/${p2(m+1)}${e===1?' · 18 de 45 confirmaram':''}${g&&ab>HOJE9?` · gera a partir de ${dm9(ab)}`:''}</span><span class="s9">${[0,1,2].map(i=>`<i class="${e>i||e===2?'v1':e===i?'v2':''}"></i>`).join('')}</span>`;
+ return `<div class="bk9 bn9 ${on&&t>1?'on':''}" style="cursor:default">${t>1?`<button class="ci5" data-x="cic:${id}" aria-pressed="${on}" title="${on?'Voltar para o mês':'Ver só este ciclo'}">${corpo}</button>`:corpo}${g&&ab<=HOJE9?`<button class="ge5" data-x="ger:${id}">Gerar</button>`:e===0?`<button class="ge5" data-x="ger:${id}">Gerar de novo</button>`:''}</div>`}
 function resumo(D){const G=D.filter(gera9),ab=G.filter(x=>furo(...x)&&!SOL[iso(...x)+'|op']),su=D.filter(x=>fase(x[0],x[1])!=='nao'&&sus(...x)),t=G.length*9,ok=t-ab.length,[pr,nm]=nomePer9();
- if(!G.length)return resumo9(anel(0,1,'','–','',72),'Escala não gerada',`${pr} ${nm}`,'A geração abre 30 dias antes','','');
- const C=UI.pr9.vw==='ano'?[]:ciclos(D),prox=C.find(c=>{const e=etapa(...c);return e===0||e===1}),mh=UI.pr9.vw==='ano'?null:MHR(...mesH()),pc=Math.floor(ok/t*100);
+ const C=UI.pr9.vw==='ano'?[]:ciclos(D);
+ if(!G.length)return resumo9(anel(0,1,'','–','',72),'Escala não gerada',`${pr} ${nm}`,'A geração abre 30 dias antes do mês','',C.slice(0,2).map(blocoC).join(''));
+ const prox=C.find(c=>{const e=etapa(...c);return e===0||e===1}),mh=UI.pr9.vw==='ano'?null:MHR(...mesH()),pc=Math.floor(ok/t*100);
  const bk=(t,x,on,n,ap,cr,dica,ex='')=>`<button class="bk9 bn9 ${on?'on':''}" ${x?`data-x="${x}"`:'disabled'} ${on===null?'':`aria-pressed="${on}"`} title="${dica}"><b>${t}</b><span class="n9 ${cr?'cr':''}">${n}</span><span class="p9">${ap}</span>${ex}</button>`;
  const bl=bk('Vagas abertas',ab.length?`an:${iso(...ab[0])}`:'',null,ab.length||'Nenhuma',ab.length?`${lst(ab.slice(0,4).map((x,i,L)=>x[1]===(L[i+1]||[])[1]?p2(x[2]):dm5(x)))}${ab.length>4?` e mais ${ab.length-4}`:''}`:'escala completa',ab.length,ab.length?'Analisar a primeira na Caixa de entrada':'')
   +(mh?bk('Fora da faixa','ff:',E.vw==='mil'&&!!E.pb,mh[0]+mh[2]||'Nenhum',mh[0]+mh[2]?`${mh[0]} abaixo · ${mh[2]} acima`:'todos de 144h a 160h',0,'Ver quem está fora de 144h a 160h'):'')
-  +C.slice(0,2).map(c=>{const e=etapa(...c);return bk(cap(nmC(c))+(C.some(z=>z[1]!==c[1])?', '+MES9[c[1]].toLowerCase():''),c[4]>1?`cic:${c[0]}-${c[1]}-${c[2]}`:'',c[4]>1?UI.pr9.vw==='cic':null,ETN[e],`${p2(c[3][0])} a ${p2(c[3][1])}/${p2(c[1]+1)}${e===1?' · 18 de 45 confirmaram':''}`,0,c[4]>1?UI.pr9.vw==='cic'?'Voltar para o mês':'Ver só este ciclo':'',`<span class="s9">${[0,1,2].map(i=>`<i class="${e>i||e===2?'v1':e===i?'v2':''}"></i>`).join('')}</span>`)}).join('');
+  +C.slice(0,2).map(blocoC).join('');
  return resumo9(anel(ok,t,ab.length?pc>=90?'':'cr':'ok',`${pc}%`,'',72),'Vagas cobertas',`${pr} ${nm}`,`${ok} de ${t}${su.length?` · ${pl(su.length,'dia suspenso','dias suspensos')}`:''}`,prox?`<button class="btn" data-x="et:${prox.slice(0,3).join('-')}">${etapa(...prox)?'Divulgar':'Enviar prévia do'}${etapa(...prox)?' o':''} ${nmC(prox)}</button>`:'',bl)}
 /* ---------- visões ---------- */
 const cabD=x=>{const f=FER9(x),w=wd9(x);return `class="h5 ${w%6?'':'we'} ${f&&f[1]==='f'?'fe':''} ${hojeX(x)?'hj':''}" style="${cyc(x)}" ${f?`title="${f[0]}"`:''}`};
@@ -77,23 +84,18 @@ function porMil(D){const [y,m]=mesH(),L=TOD.filter(n=>{const i=vagaDe(n);return 
  <details class="lg9"><summary>${ic('info','s')}Legenda</summary>${leg([['color-mix(in srgb,var(--tinta) 62%,var(--cartao))','Plantão'],['var(--ambar)','Afastado, ou abaixo de 144h'],['var(--crit)','Acima de 160h'],['color-mix(in srgb,var(--ok) 45%,transparent)','Faixa de 144h a 160h']])}</details>`}
 function porDia(D){const cel=x=>{const k=iso(...x),f=FER9(x),w=wd9(x),G=gera9(x),fu=aberto(x),[C,c]=cicX(x),O=G?ocup(...x):[],N=E.mi?(O.includes(E.mi)?[VAG[O.indexOf(E.mi)][1]]:G&&OFD[eqDe(...x)]===E.mi?['Oficial de dia']:[]):temF()?O.filter((n,i)=>n&&vis(i)).map(sob):[],ap=E.pb?!fu:E.mi?!N.length:0;
   return `<div class="cd9 ${ap?'z9':''} ${hojeX(x)?'hj':''} ${w%6?'':'we'} ${f&&f[1]==='f'?'fe':''}" style="${cyc(x)}">${f?`<span class="cf9 ${f[1]}" title="${f[0]}"></span>`:''}<button class="cn9" data-x="dia:${k}" aria-label="Ver o dia ${dm5(x)}">${p2(x[2])}${C.length>1&&C.some(z=>z[0]===x[2])?`<small>${c.map(i=>'C'+(i+1)).join('/')}</small>`:''}${G?`<span class="of5d" title="Oficial de dia">${sob(OFD[eqDe(...x)])}</span>`:''}</button>${G?'':`<span class="nm5">${fase(x[0],x[1])==='nao'?'Não gerada':'Suspensa, emergência'}</span>`}${N.length?`<span class="nm5">${N.slice(0,3).join(', ')}${N.length>3?` e mais ${N.length-3}`:''}</span>`:''}${fu?`<button class="ct9 s0" data-x="an:${k}" title="Analisar na Caixa de entrada" aria-label="Analisar vaga aberta de ${min1(fu[2])}, ${dm5(x)}"><b>Vaga aberta</b>${fu[2]}</button>`:''}</div>`};
- const x=px9(UI.dia);
- return `<div class="cg9 dg5">${['seg','ter','qua','qui','sex','sáb','dom'].map(t=>`<span class="wd9">${t}</span>`).join('')}${'<span></span>'.repeat((wd9(D[0])+6)%7)}${D.map(cel).join('')}</div>
- <div class="fd5" id="fd5">${D.map(x=>`<button class="${iso(...x)===UI.dia?'on':''} ${aberto(x)?'fu':''}" data-x="vd:${iso(...x)}" aria-pressed="${iso(...x)===UI.dia}" aria-label="${DL9[wd9(x)]}, ${dm5(x)}${aberto(x)?', tem vaga aberta':''}"><small>${DS9[wd9(x)]}</small>${p2(x[2])}</button>`).join('')}</div>
- <div class="dm5">${corpoDia(x)}</div>`}
-const corpoDia=x=>fase(x[0],x[1])==='nao'?vaz('Escala não gerada',''):sus(...x)?vaz('Plantão suspenso',`${EMG.mot}. Os plantões ficam guardados e voltam quando a emergência acabar.`):lista9(x,{vis:(i,n)=>vis(i)&&(!E.mi||n===E.mi),topo:!temF()&&!E.mi,bt:i=>`<button class="btn pq" data-x="ce:${iso(...x)}|${i}">${pas9(x)?'Corrigir':'Trocar'}</button>`,vaz:()=>`<button class="btn pq" data-x="an:${iso(...x)}">Analisar</button>`});
+ const mini=x=>{const G=gera9(x),fu=aberto(x),O=G?ocup(...x):[],fo=E.pb?!fu:E.mi?!(O.includes(E.mi)||G&&OFD[eqDe(...x)]===E.mi):0;return `<button class="${wd9(x)%6?'':'we'} ${fu?'fu':''} ${hojeX(x)?'hj':''} ${G?'':'su'} ${fo?'z9':''}" style="${cyc(x)}" data-x="dia:${iso(...x)}" aria-label="${diaT(x)}${fu?', tem vaga aberta':G?'':', sem plantão'}">${p2(x[2])}</button>`};
+ const v='<span></span>'.repeat((wd9(D[0])+6)%7),w=['seg','ter','qua','qui','sex','sáb','dom'];
+ return `<div class="cg9 dg5">${w.map(t=>`<span class="wd9">${t}</span>`).join('')}${v}${D.map(cel).join('')}</div>
+ <div class="mc5">${w.map(t=>`<span>${t}</span>`).join('')}${v}${D.map(mini).join('')}</div>`}
 function ano(){const y=UI.pr9.y;return `<div class="ca9">${MES9.map((t,m)=>{const g=fase(y,m)!=='nao',N=Array.from({length:fim9(y,m)},(_,i)=>[y,m,i+1]),f=N.filter(aberto).length;return `<button data-x="mes:${y}-${m}" ${g?'':'disabled'} class="${HOJE9.startsWith(iso9(y,m,1).slice(0,7))?'at':''}"><span class="h">${t}<small>${g?f?pl(f,'vaga aberta','vagas abertas'):'completo':'não gerado'}</small></span><span class="q">${'<i class="v"></i>'.repeat((wd9(N[0])+6)%7)}${N.map(x=>`<i class="${aberto(x)?'s0':g&&gera9(x)?'s1':''} ${hojeX(x)?'hj':''}"></i>`).join('')}</span></button>`}).join('')}</div>`}
 /* ---------- gavetas ---------- */
 const diaT=x=>`${cap(DL9[wd9(x)])}, ${dm5(x)}`;
-function gDia(k){const x=px9(k),f=FER9(x),g=gera9(x),A=g?afa(...x):[],fu=g&&aberto(x);
- abre8d(`${cab(diaT(x)+(f?', '+f[0].toLowerCase():''),!g?'Sem plantão neste dia':fu?'Falta 1 militar':pas9(x)?'Plantão cumprido':'Guarnições completas')}
- <div class="cl8d"><div>${corpoDia(x)}</div><div>${g?`<h3>Sobreaviso</h3><div class="pt9">${sobre(...x).map(n=>n?lin9(n,'Em casa'):'<p class="nd8d">Falta 1 militar.</p>').join('')}</div><h3>Afastados</h3>${A.length?`<div class="pt9">${A.map(z=>z.split(' · ')).map(([n,t])=>lin9(n,cap(t))).join('')}</div>`:'<p class="nd8d">Ninguém.</p>'}`:''}</div></div>
- <div class="rg9"><button class="btn" data-x="ds:${k}">Abrir o Dia de serviço</button></div>`,1)}
 /* quem pode entrar no lugar: a mesma conferência da Caixa de entrada */
 const cand=(x,i)=>cobre({k:iso(...x)+'|op',x,e:'op',fu:['','',VAG[i][1],i]});
 const hTx=(a,b)=>`<span class="h ${b>160?'am':''}">${a}h → ${b}h</span>`;
 function gCel(id){const [k,i0]=id.split('|'),i=+i0,x=px9(k),n=ocup(...x)[i],h=HRM(x[0],x[1],n),nt=notaVaga(...x,i),tit=`${VAG[i][1]}, ${diaT(x).toLowerCase()}`;
- if(pas9(x))return abre8d(`${cab(tit,'Corrigir plantão cumprido')}<p class="nd8d">${n.replace(' BM','')} cumpriu este plantão. Quem faltou, atrasou ou foi substituído se corrige no Dia de serviço, com o motivo.</p><div class="rg9"><button class="btn br" data-x="ds:${k}">Abrir o Dia de serviço</button></div>`);
+ if(pas9(x))return abre8d(`${cab(tit,'Corrigir plantão cumprido')}<p class="nd8d">${n.replace(' BM','')} cumpriu este plantão. Quem faltou, atrasou ou foi substituído se corrige no dia, com o motivo.</p><div class="rg9"><button class="btn br" data-x="dia:${k}">Abrir o dia</button></div>`);
  const L=cand(x,i).slice(0,5);
  abre8d(`${cab(tit,n.replace(' BM',''))}
  ${nt?`<p class="nd8d">${cap(nt)}.</p>`:''}<div class="mu8d"><div><b>${h}h em ${MES9[x[1]].toLowerCase()}</b><span class="si9 ${foraF(h)?h>160?'cr':'am':'ok'}"><i></i>${h<144?'Abaixo de 144h':h>160?'Acima de 160h':'Na faixa'}</span></div></div>
@@ -107,7 +109,7 @@ function tira(id){const [k,i0]=id.split('|'),i=+i0,x=px9(k),n=ocup(...x)[i],f=fu
  fecha();muda(()=>{poeVaga(...x,i,null,'retirado');foi(x,`${sob(n)} saiu do plantão`)},`${sob(n)} saiu do plantão de ${dm5(x)}. A vaga foi para a Caixa de entrada.`)}
 /* arrastar: troca dois plantões da mesma função. [impede, divergências] */
 function chk(a,b){const [k1,i1]=a.split('|'),[k2,i2]=b.split('|'),x1=px9(k1),x2=px9(k2),A=ocup(...x1)[+i1],B=ocup(...x2)[+i2];
- if(pas9(x1)||pas9(x2))return ['dia passado se corrige no Dia de serviço'];if(!B)return ['vaga aberta se resolve em Analisar'];if(k1===k2&&VAG[i1][1]===VAG[i2][1]||A===B)return ['não muda nada'];if(VAG[i1][1]!==VAG[i2][1])return [`a função é outra, ${min1(VAG[i2][1])}`];
+ if(pas9(x1)||pas9(x2))return ['dia passado se corrige abrindo o dia'];if(!B)return ['vaga aberta se resolve em Analisar'];if(k1===k2&&VAG[i1][1]===VAG[i2][1]||A===B)return ['não muda nada'];if(VAG[i1][1]!==VAG[i2][1])return [`a função é outra, ${min1(VAG[i2][1])}`];
  const D=[];for(const [n,vem,vai] of [[A,x1,x2],[B,x2,x1]]){const s=sob(n),af=afa(...vai).find(z=>z.startsWith(n+' ·'));if(af)return [`${s} está de ${af.split(' · ')[1]} em ${dm5(vai)}`];const em=y=>iso(...y)!==iso(...vem)&&gera9(y)&&ocup(...y).includes(n);if(em(vai))return [`${s} já está escalado em ${dm5(vai)}`];if(em(viz(vai,-1))||em(viz(vai,1)))D.push([`Descanso de ${s}`,0,`fica sem 24h de folga perto do dia ${dm5(vai)}`])}return [null,D]}
 function permuta(v,conf){const [a,b]=v.split('>'),[no,D]=chk(a,b);if(no){toast(`Não dá para trocar: ${no}.`,false);return}const [k1,i1]=a.split('|'),[k2,i2]=b.split('|'),x1=px9(k1),x2=px9(k2),A=ocup(...x1)[+i1],B=ocup(...x2)[+i2];
  if(D.length&&!conf)return aviso8d(`${dm5(x1)} e ${dm5(x2)}`,D,v,{tit:`Trocar ${sob(A)} e ${sob(B)}?`,txt:'Se confirmar, a troca vale mesmo assim e a divergência fica no histórico.',x:'cpe',rot:'Trocar mesmo assim',volta:'fec'});
@@ -116,18 +118,23 @@ function permuta(v,conf){const [a,b]=v.split('>'),[no,D]=chk(a,b);if(no){toast(`
 function anda(v,conf){const [y,m,c]=v.split('-').map(Number),C=cic9(y,m),K=[y,m,c,C[c],C.length],e=etapa(y,m,c),f=furosC(K),nm=nmC(K),q=e?'Divulgar':'Enviar a prévia de';
  if(f.length&&!conf)return aviso8d(`${cap(nm)}, ${p2(C[c][0])} a ${p2(C[c][1])}/${p2(m+1)}`,[['Vagas abertas',2,`falta gente em ${lst(f.map(x=>p2(x[2])))}/${p2(m+1)}`]],v,{tit:`${e?'Divulgar':'Enviar a prévia'} com ${pl(f.length,'vaga aberta','vagas abertas')}?`,txt:'As vagas abertas aparecem assim para os militares e continuam na Caixa de entrada.',x:'cet',rot:e?'Divulgar mesmo assim':'Enviar mesmo assim',volta:'fec'});
  fecha();muda(()=>{E.s.et[v]=e+1},e?`Escala do ${nm} divulgada. O documento oficial foi gerado.`:`Prévia do ${nm} enviada. Os militares têm 48h para confirmar.`)}
-const V0=volta9('05');if(V0){Object.assign(UI.pr9,V0.pr);UI.dia=V0.dia}let lido=0;
-boot({titulo:'Calendário',nav:1,tab:1,
- topo:()=>`<span class="mais5"><button class="btn" data-x="mais" aria-haspopup="true" aria-expanded="${!!UI.mm}">${ic('menu','s')}Mais</button>${UI.mm?`<span class="mn5" role="menu">${[['06','Gerar de novo','06-gerar.html'],['40','Versões','40-versoes.html'],['15','Alterações','15-historico.html'],['41','Documento oficial','41-documento.html'],['16','Exportar','16-exportar.html'],['26','Simular mudança','26-simulacao.html']].map(([n,t])=>`<button class="op9" role="menuitem" data-x="ir:${n}">${t}</button>`).join('')}</span>`:''}</span>`,
- novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga'}},
- tela(){MAN=E.s.man;ETS=E.s.et;SOL=E.sol;const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');
+/* d05: outra tela pediu o dia de hoje (Geral); senão, volta para onde estava */
+let V0=volta9('05'),d05=null;try{d05=sessionStorage.getItem('d05');sessionStorage.removeItem('d05')}catch(e){}if(d05)V0=null;if(V0){Object.assign(UI.pr9,V0.pr);UI.dia=V0.dia}else if(d05||MOB())Object.assign(UI.pr9,hoje9('dia'));let lido=0;
+const ARQ={'06':'06-gerar.html','09':'09-quarto-de-hora.html','10#ciclos':'10-militares.html#ciclos',15:'15-historico.html',41:'41-documento.html',42:'42-baixa-ciclo.html'};
+/* o que restaurar ao voltar para cá */
+const lugar=()=>({pr:UI.pr9,dia:UI.dia,F:E.F,mi:E.mi,pb:E.pb,vw:E.vw});
+UI.sai=k=>caixa9(k,'05',lugar());
+const vai5=n=>{try{sessionStorage.setItem('vt05','1');sessionStorage.setItem('v05',JSON.stringify(lugar()))}catch(e){}tela9(n,ARQ[n])};
+boot({titulo:'Operacional',nav:1,tab:1,
+ topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="ir:15" title="Alterações e versões da escala">${ic('hist','s')}Histórico</button><button class="btn" data-x="ir:41" title="Documento oficial e outros formatos">${ic('down','s')}Exportar</button>`,
+ novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga',tv:false}},
+ tela(){MAN=E.s.man;ETS=E.s.et;SOL=E.sol;if(UI.pr9.vw==='dia')return DIA.corpo(`<div class="c tb9 dd5" role="region" aria-label="Período"><div class="nv9">${nav9()}</div>${DIA.semana()}</div>`);const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');
   const N=(f)=>TOD.filter(n=>vagaDe(n)>=0&&f(VAG[vagaDe(n)])).length;
   const f=filtro9('g','Guarnição',GUA.map(g=>[g,nb(g),N(v=>v[0]===g)]),'marcadas')+filtro9('u','Função',FUN.map(u=>[u,u,N(v=>v[1]===u)]),'marcadas')+`<button class="dt9 lg9b" data-x="pb" aria-pressed="${!!E.pb}">${ic('alerta','s')}Só problemas</button>`+busca9(TOD.map(n=>[n,vagaDe(n)<0?'Oficial de dia':VAG[vagaDe(n)][1]]));
   return `${barra9(nav9(),[['',f]])}${resumo(D)}
-  ${cartao('',a?`<div class="ch8"><h2>Escala de ${UI.pr9.y}</h2></div>${ano()}`:!ge?`${vaz(`${cap(MES9[D[0][1]])} ainda não foi gerado`,'A geração abre 30 dias antes do mês começar.',`<button class="btn" data-x="ir:06">Abrir Gerar</button>`)}`:`<div class="ch8"><div><h2>Escala</h2><p>${v==='vaga'?'Arraste um nome para outro dia para trocar os dois':v==='mil'?E.pb?'Só quem está fora de 144h a 160h':'Dias de plantão e horas de cada um':'<span class="so-c">Toque no dia para ver as guarnições</span><span class="so-m">'+diaT(px9(UI.dia))+'</span>'}</p></div>${seg('vw',[...(MOB()?[]:[['vaga','Por vaga']]),...(MOB()?[['dia','Por dia'],['mil','Por militar']]:[['mil','Por militar'],['dia','Por dia']])],v)}</div>${v==='vaga'?porVaga(D):v==='mil'?porMil(D):porDia(D)}`,.06)}`},
- depois(){guarda05(E.s);conta46();
+  ${cartao('',a?`<div class="ch8"><h2>Escala de ${UI.pr9.y}</h2></div>${ano()}`:!ge?`${vaz(`${cap(MES9[D[0][1]])} ainda não foi gerado`,'Enquanto isso, dá para dividir os militares nos ciclos.',`<button class="btn" data-x="ir:10#ciclos">Preparar ciclos e cangas</button>`)}`:`<div class="ch8"><div><h2>Escala</h2><p>${v==='vaga'?'Arraste um nome para outro dia para trocar os dois':v==='mil'?E.pb?'Só quem está fora de 144h a 160h':'Dias de plantão e horas de cada um':MOB()?'Toque num dia para abrir. Em vermelho, vaga aberta':'Toque num dia para abrir o plantão'}</p></div>${seg('vw',[...(MOB()?[]:[['vaga','Por vaga']]),['mil','Por militar'],['dia','Calendário']],v)}</div>${v==='vaga'?porVaga(D):v==='mil'?porMil(D):porDia(D)}`,.06)}`},
+ depois(){guarda05(E.s);conta46();document.querySelectorAll('.dd5 .lp9').forEach(b=>b.remove());
   const w=$('#gv5');if(w){if(UI.sx!=null&&UI.rol)w.scrollLeft=UI.sx;else{const h=w.querySelector('.h5.hj');w.scrollLeft=h?Math.max(0,h.offsetLeft-w.offsetLeft-180):0}UI.rol=1;UI.sx=w.scrollLeft;w.onscroll=()=>{UI.sx=w.scrollLeft}}
-  const s=$('#fd5'),o=s&&s.querySelector('.on');if(o)s.scrollLeft=o.offsetLeft-s.offsetLeft-120;
   document.querySelectorAll('[data-dg]').forEach(el=>{const id=el.dataset.dg,lim=()=>el.classList.remove('ok5','no5');
    el.addEventListener('dragstart',e=>{UI.dg=id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',id)});
    el.addEventListener('dragover',e=>{if(!UI.dg||UI.dg===id)return;e.preventDefault();el.classList.add(chk(UI.dg,id)[0]?'no5':'ok5')});
@@ -137,22 +144,20 @@ boot({titulo:'Calendário',nav:1,tab:1,
   if(k==='pb'){E.pb=!E.pb;render()}
   if(k==='vw'){E.vw=v;UI.rol=0;render()}
   if(k==='ff'){const on=E.vw==='mil'&&E.pb;E.pb=!on;if(!on)E.vw='mil';render()}
-  if(k==='vd'){UI.dia=v;const s=$('#fd5').scrollLeft;render();$('#fd5').scrollLeft=s}
   if(k==='cic'){const [y,m,c]=v.split('-').map(Number);trocaPer9(UI.pr9.vw==='cic'?{vw:'mes'}:{vw:'cic',y,m,ci:c})}
   if(k==='mes'){const [y,m]=v.split('-').map(Number);trocaPer9({vw:'mes',y,m,ci:0})}
-  if(k==='mais'){UI.mm=!UI.mm;render()}
-  if(k==='ir'){UI.mm=0;tela9(v,{'06':'06-gerar.html',40:'40-versoes.html',15:'15-historico.html',41:'41-documento.html',16:'16-exportar.html',26:'26-simulacao.html'}[v])}
+  if(UI.pr9.vw==='dia'&&DIA.x(k,v))return;
+  if(k==='ger'){try{sessionStorage.setItem('g06',v)}catch(e){}vai5(fase(...v.split('-').map(Number))==='nao'?'10#ciclos':'06')}
+  if(k==='ir')vai5(v);
   if(k==='mil')tela9('11','11-perfil-militar.html');
-  if(k==='an')caixa9(v+'|op','05',{pr:UI.pr9,dia:UI.dia,F:E.F,mi:E.mi,pb:E.pb,vw:E.vw});
-  if(k==='ds'){try{sessionStorage.setItem('d20',v)}catch(e){}tela9('20','20-dia-de-servico.html')}
-  if(k==='dia')gDia(v);
+  if(k==='an')UI.sai(v+'|op');
+  if(k==='dia'){fecha();vaiDia9(v);scrollTo(0,0)}
   if(k==='ce')gCel(v);
   if(k==='ce2')gCel(v.split('|').slice(0,2).join('|'));
   if(k==='tr')troca(v);if(k==='ctr')troca(v,1);if(k==='ti')tira(v);
   if(k==='cpe')permuta(v,1);if(k==='fec')fecha();
   if(k==='et')anda(v);if(k==='cet')anda(v,1)},
- sims:[['sem vagas abertas',()=>{const P=plano();Object.keys(P).filter(k=>k.endsWith('|op')).forEach(k=>E.sol[k]=P[k].N);render()}],['prévia enviada',()=>{E.s.et['2026-11-1']=1;render()}]]});
-document.addEventListener('click',e=>{if(UI.mm&&!e.target.closest('.mais5')){UI.mm=0;render()}});
+ sims:[['sem vagas abertas',()=>{const P=plano();Object.keys(P).filter(k=>k.endsWith('|op')).forEach(k=>E.sol[k]=P[k].N);render()}],['prévia enviada',()=>{E.s.et['2026-11-1']=1;render()}],['uma falta hoje',()=>{if(!furo(...px9(HOJE9))){poeVaga(...px9(HOJE9),3,null,'falta');E.s.h.push([HOJE9,'01/12 09:00','Barros faltou'])}vaiDia9(HOJE9)}]]});
 let larg=MOB();addEventListener('resize',()=>{if(larg!==MOB()){larg=MOB();render()}});
 }
 </script>

@@ -293,7 +293,7 @@ const abre=k=>{if(/^d\d+$/.test(k))return gavDec(E.dec[+k.slice(1)]);if(k.includ
 UI.ab=doHash();
 /* o que já foi decidido nesta aba continua decidido; "recomeçar" volta ao início */
 let lido46=0,cheg='',de46='50';try{cheg=sessionStorage.getItem('em46')||'';de46=sessionStorage.getItem('vt46')||'50';['em46','vt46'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}
-const VT={50:['a Geral','50-escala-geral.html'],'05':['o Calendário','05-escala-ciclo.html'],20:['o Dia de serviço','20-dia-de-servico.html']}[de46];
+const VT={50:['a Geral','50-escala-geral.html'],'05':['o Operacional','05-escala-ciclo.html']}[de46];
 boot({titulo:'Caixa de entrada',nav:0,tab:0,
  topo:()=>cheg?`<button class="btn" data-x="vt46">${ic('esq','s')} Voltar para ${VT[0]}</button>`:'',
  novo:()=>{const v=lido46?null:S46();if(lido46){guarda05(null);MAN={};ETS={}}lido46=1;const st=p=>{const q=v&&(v.P||[]).find(z=>z.id===p.id);return q?{st:q.st,cmd:q.cmd||0}:{st:'esp'}};return {P:P0.map(p=>({...p,...st(p)})),F:{},mi:'',venc:false,min:v?v.min:0,sol:v?v.sol:{},dec:v?v.dec:D0.map(d=>d.slice())}},
