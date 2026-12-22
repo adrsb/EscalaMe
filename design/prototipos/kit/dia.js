@@ -1,4 +1,4 @@
-/* Período Dia do Operacional (05): resumo do plantão, quem está de serviço, afastados e mensagem de amanhã. O Modo TV fica na Escala geral (kit/tv.js).
+/* Período Dia do Operacional (05): resumo do plantão, quem está de serviço e, no topo, a mensagem de amanhã. O Modo TV fica na Escala geral (kit/tv.js).
    Quarto de horas, sobreaviso e histórico ficam só nas telas deles (Adrian, 22/12).
    Depois de filtro.js, decisao.js e plantao.js. O dia fica em UI.pr9.d; correções e mensagens em E.s (sessionStorage s05). Em dia futuro a linha tem Trocar (gCel da 05); hoje e antes, Corrigir. */
 {
@@ -16,36 +16,35 @@ const tit=(t,p='',dir='')=>`<div class="ch8"><div><h2>${t}</h2>${p?`<p>${p}</p>`
 function msgTxt(k){const x=px9(k),O=ocup(...x),[o,,a]=ofi9(x);let t=`Plantão de ${DL9[wd9(x)]}, ${dt(x)}, 08:00 às 08:00\nOficial de dia: ${o}\nAdjunto do oficial: ${a}\n`,g='';
  VAG.forEach((v,i)=>{if(v[0]!==g)t+=`\n${g=v[0]}\n`;t+=`• ${O[i]||'(vaga aberta)'}, ${min1(v[1])}\n`});
  t+=`\nSobreaviso: ${sobre(...x).filter(Boolean).join(', ')}\nQuarto de horas no app, trocas até 10:00.`;const m=mud(x);if(m.length)t+=`\nMudança: ${m.map(i=>`${O[i]} ${notaVaga(...x,i)}`).join('; ')}.`;return t}
-/* o que a 05 usa: tira de dias, corpo e ações (devolve 1 quando a ação é daqui) */
+/* o que a 05 usa: tira de dias, botão da mensagem, corpo e ações (devolve 1 quando a ação é daqui) */
 window.DIA={
  semana:()=>`<div class="wk20">${[-3,-2,-1,0,1,2,3].map(n=>{const j=soma9(K(),n),y=px9(j);return `<button class="${n?'':'on'} ${j===HOJE9?'hj':''} ${furoA(y)?'fu':''}" data-x="d:${j}" aria-pressed="${!n}" aria-label="${fala(y)}${furoA(y)?', tem vaga aberta':''}"><small>${DS9[wd9(y)]}</small>${dt(y)}</button>`}).join('')}</div>`,
+ /* só hoje: a mensagem do plantão de amanhã, com destaque até ser enviada */
+ topo:()=>{const am=soma9(HOJE9,1);if(K()!==HOJE9||!gera9(px9(am)))return '';const ms=E.s.ms[am];return `<button class="btn ${ms?'':'tn'}" data-x="msg:${am}" aria-label="Mensagem de amanhã" title="${ms?`Enviada às ${ms}`:'Pronta para o WhatsApp. O app lembra às 20:00'}">${ic(ms?'check':'envia','s')}<span class="so20">Mensagem de amanhã</span></button>`},
  corpo(barra){const k=K(),x=px9(k),p=pas9(x),h=hoje(x),fu=furoA(x),ger=gera9(x);
   const nav=barra;
   if(!ger)return nav+vazio('Escala não gerada',`${fala(x)} ainda não tem escala.`);
   const O=ocup(...x),n=O.filter(Boolean).length,nc=nCor(x),dn=Math.round((Date.parse(k)-Date.parse(HOJE9))/864e5);
-  const M=mud(x),fx=Object.values(MAN[k]||{}).filter(z=>z[2]==='falta'),FF=O.filter(n=>{const q=n&&HRM(x[0],x[1],n);return q&&(q<144||q>160)}),bk=(t,n,ap,cr)=>`<div class="bk9 bn9" style="cursor:default"><b>${t}</b><span class="n9 ${cr?'cr':''}">${n}</span><span class="p9">${ap}</span></div>`,tres=L=>L.length>3?`${L.slice(0,3).join(', ')} e mais ${L.length-3}`:lst(L);
+  const M=mud(x),fx=Object.values(MAN[k]||{}).filter(z=>z[2]==='falta'),F=afa(...x),bk=(t,n,ap,cr,go)=>`<${go?`button data-x="${go}" title="Abrir ${t}"`:'div'} class="bk9 bn9"${go?'':' style="cursor:default"'}><b>${t}</b><span class="n9 ${cr?'cr':''}">${n}</span><span class="p9">${ap}</span></${go?'button':'div'}>`,tres=L=>L.length>3?`${L.slice(0,3).join(', ')} e mais ${L.length-3}`:lst(L);
   const res=resumo9(anel(n,9,fu?'':'ok',`${n}/9`,'',72),fu?'Falta 1 militar':p?'Plantão cumprido':'Plantão completo',h?'hoje':`em ${dt(x)}`,h?'Turno diurno, até 00:00':p?'Encerrado, horas lançadas':dn===1?'Começa amanhã, às 08:00':`Começa em ${dn} dias, às 08:00`,fu&&!p?`<button class="btn" data-x="anv">Analisar vaga aberta</button>`:'',
    (p||h?bk('Faltas e atrasos',nc||'Nenhum',nc?tres([...fx.map(z=>sob(z[1])+' faltou'),...Object.entries(AT()).map(([n,c])=>`${sob(n)} ${c[0]==='at'?'atrasou':'saiu antes'}`)]):'como na escala',fx.length):'')
    +bk('Mudanças na escala',M.length||'Nenhuma',M.length?tres(M.map(i=>sob(O[i]))):'como foi montada')
-   +bk('Fora da faixa de horas',FF.length||'Ninguém',FF.length?tres(FF.map(sob)):'todos de 144h a 160h'));
+   +bk('Afastados',F.length||'Ninguém',F.length?tres(F.map(z=>z.split(' · ')).map(([n,t])=>`${sob(n)}, ${t} até ${volta(n,x)}`)):'todos disponíveis',0,'ir:12'));
   /* comando do dia, lado a lado, acima das guarnições */
   const [o,io,ad,ia]=ofi9(x),so=semOf(...x);
   const pes=(c,t,n,l)=>`<div class="ps20 ${c}">${av(n)}<div><span>${t}</span><b>${sob(n)} <small>${psN9(n)}</small></b>${l}</div></div>`,tb=i=>i<0?'':`<p>Também ${min1(VAG[i][1])}, ${VAG[i][0].replace('-','‑')}</p>`;
   const cmd=`<div class="cm20">${pes('of20','Oficial de dia',o,so?`<p class="am">${ic('alerta','s')}Dia sem oficial: o mais antigo assume</p>`:tb(io))}${ad?pes('','Adjunto do oficial',ad,tb(ia)):''}</div>`;
   /* tabela: um grupo por guarnição; ordenada por horas, os grupos somem e a guarnição vai para a função */
+  const folga=n=>{for(let j=1;j<16;j++){const y=viz(x,-j);if(gera9(y)&&ocup(...y).includes(n))return (j-1)*24}return null},GR=v=>/Guarita|Rádio/.test(v[0])?'Guarita e rádio':v[0];
   const od=UI.od9||'',hr=n=>HRM(x[0],x[1],n),fz=fu&&fu[0].match(/\((.+), (.+)\)$/);
-  const lin=i=>{const n=O[i],v=VAG[i],gu=od?`${v[0].replace('-','‑')} · `:'';if(!n){const fl=falt(x,i);return `<tr class="fu20"><td><span class="mi20"><span class="vz">${ic('alerta')}</span><b>Vaga aberta</b></span></td><td colspan="2">${gu}${v[1]}<small>${fl?`${sob(fl)} faltou`:fz&&fu[3]===i?`${fz[1]}, ${fz[2]}`:'sem ninguém escalado'}</small></td><td>${fl||p?`<button class="tx20" data-x="co:${i}">Corrigir</button>`:''}${p?'':'<button class="btn pq" data-x="anv">Analisar</button>'}</td></tr>`}
-    const H=hr(n),cv=EXG[v[1]],nt=[cv?`carteira ${cv}`:'',notaVaga(...x,i),notaC(n)].filter(Boolean).join(' · ');
-    return `<tr><td><span class="mi20">${av(n)}<b>${sob(n)} <i>${psN9(n)}</i></b></span></td><td>${gu}${v[1]}${nt?`<small>${nt}</small>`:''}</td><td data-l="Horas no mês" class="${H<144||H>160?'am':''}">${H}h<i class="rh20" aria-hidden="true"><i style="left:${Math.max(0,Math.min(100,(H-120)/.6))}%"></i></i>${H<144?`<small>faltam ${144-H}h</small>`:H>160?`<small>${H-160}h acima</small>`:''}</td><td><button class="tx20" data-x="${p||h?`co:${i}`:`ce:${k}|${i}`}" aria-label="${p||h?'Corrigir':'Trocar'} ${nm(n)}">${p||h?'Corrigir':'Trocar'}</button></td></tr>`};
+  const lin=i=>{const n=O[i],v=VAG[i],gu=od?`${v[0].replace('-','‑')} · `:'';if(!n){const fl=falt(x,i);return `<tr class="fu20"><td><span class="mi20"><span class="vz">${ic('alerta')}</span><b>Vaga aberta</b></span></td><td colspan="3">${gu}${v[1]}<small>${fl?`${sob(fl)} faltou`:fz&&fu[3]===i?`${fz[1]}, ${fz[2]}`:'sem ninguém escalado'}</small></td><td>${fl||p?`<button class="tx20" data-x="co:${i}">Corrigir</button>`:''}${p?'':'<button class="btn pq" data-x="anv">Analisar</button>'}</td></tr>`}
+    const H=hr(n),fo=folga(n),cv=EXG[v[1]],nt=[cv?`carteira ${cv}`:'',notaVaga(...x,i),notaC(n)].filter(Boolean).join(' · ');
+    return `<tr><td><span class="mi20">${av(n)}<b>${sob(n)} <i>${psN9(n)}</i></b></span></td><td>${gu}${v[1]}${nt?`<small>${nt}</small>`:''}</td><td data-l="Horas no mês" class="${H<144||H>160?'am':''}">${H}h<i class="rh20" aria-hidden="true"><i style="left:${Math.max(0,Math.min(100,(H-120)/.6))}%"></i></i>${H<144?`<small>faltam ${144-H}h</small>`:H>160?`<small>${H-160}h acima</small>`:''}</td><td data-l="Folga antes" class="${fo!=null&&fo<24?'am':''}">${fo==null?'–':fo+'h'}${fo!=null&&fo<24?'<small>menos de 24h</small>':''}</td><td><a class="wa9" href="https://wa.me/" target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp de ${nm(n)}">${ic('wa','s')}</a><button class="tx20" data-x="${p||h?`co:${i}`:`ce:${k}|${i}`}" aria-label="${p||h?'Corrigir':'Trocar'} ${nm(n)}">${p||h?'Corrigir':'Trocar'}</button></td></tr>`};
   const V=VAG.map((v,i)=>i),val=i=>O[i]?hr(O[i]):1e6;let gr='';
-  const linhas=od?[...V].sort((a,b)=>val(a)-val(b)).map(lin).join(''):V.map(i=>{const g=VAG[i][0],I=V.filter(j=>VAG[j][0]===g),c=I.filter(j=>O[j]).length,cb=g===gr?'':`<tr class="gr20"><th colspan="4" scope="rowgroup">${(gr=g).replace('-','‑')}<span class="${c<I.length?'cr':''}">${c} de ${I.length}</span></th></tr>`;return cb+lin(i)}).join('');
+  const linhas=od?[...V].sort((a,b)=>val(a)-val(b)).map(lin).join(''):V.map(i=>{const g=GR(VAG[i]),I=V.filter(j=>GR(VAG[j])===g),c=I.filter(j=>O[j]).length,cb=g===gr?'':`<tr class="gr20"><th colspan="5" scope="rowgroup">${(gr=g).replace('-','‑')}<span class="${c<I.length?'cr':''}">${c} de ${I.length}</span></th></tr>`;return cb+lin(i)}).join('');
   const th=(k,t)=>`<th${od===k?' aria-sort="ascending"':''}><button data-x="od:${k}" title="${od===k?'Voltar para a ordem das guarnições':'Ordenar por esta coluna'}">${t}${od===k?ic('baixo','s'):''}</button></th>`;
-  const tab=`<table class="tb9t sv20"><thead><tr><th>Militar</th><th>Função</th>${th('ho','Horas no mês')}<th></th></tr></thead><tbody>${linhas}</tbody></table>`;
-  const F=afa(...x),am=soma9(k,1),xa=px9(am),ms=E.s.ms[am],ma=gera9(xa)?mud(xa).length:0;
-  return `${nav}${res}${cartao('',tit('Quem está de serviço',p?'Dia encerrado: corrigir pede motivo.':h?'Corrija só quem faltou, atrasou ou saiu antes.':'')+cmd+tab,.05)}
-  <div class="g20">${cartao('',tit('Afastados')+(F.length?`<div class="pt9">${F.map(z=>z.split(' · ')).map(([n,t])=>lin9(n,cap(t))).join('')}</div>`:'<p class="nt20">Ninguém neste dia.</p>'),.11)}
-  ${h&&gera9(xa)?cartao('',tit('Mensagem de amanhã')+`<p class="nt20">${ms?`Enviada às ${ms}.`:`Pronta para o WhatsApp, ${ma?`com ${pl(ma,'mudança','mudanças')}`:'sem mudanças'}. O app lembra às 20:00.`}</p><button class="btn pe20 ${ms?'':'tn'}" data-x="msg:${am}">${ms?'Ver':'Ver e enviar'}</button>`,.12):''}
-</div>`},
+  const tab=`<table class="tb9t sv20"><thead><tr><th>Militar</th><th>Função</th>${th('ho','Horas no mês')}<th>Folga antes</th><th></th></tr></thead><tbody>${linhas}</tbody></table>`;
+  return `${nav}${res}${cartao('',tit('Quem está de serviço',p?'Dia encerrado: corrigir pede motivo.':h?'Corrija só quem faltou, atrasou ou saiu antes.':'')+cmd+tab,.05)}`},
  x(k,v){const x=px9(K());if(!['d','od','anv','co','cr','cs','msg','env','cop'].includes(k))return 0;
   if(k==='d')vaiDia9(v);
   if(k==='od'){UI.od9=UI.od9===v?'':v;render()}
@@ -53,7 +52,7 @@ window.DIA={
   if(k==='co'){const i=+v,f=falt(x,i),n=f||ocup(...x)[i],c=AT()[n];UI.co={i,n,r:f?'fl':c?c[0]:'',h:c?c[1]:'',m:''};gCor()}
   if(k==='cr'){leCor();UI.co.r=v;gCor()}
   if(k==='cs')salva();
-  if(k==='msg'){const ms=E.s.ms[v],y=px9(v);abre8d(`${cab('Mensagem do plantão',fala(y))}<div class="wa20"><div>${esc(msgTxt(v))}</div></div><p class="nd8d">O envio é manual: o WhatsApp abre com o texto pronto e você escolhe o grupo.</p><div class="rg9"><button class="btn br" data-x="env:${v}">Abrir no WhatsApp</button><button class="btn" data-x="cop">Copiar texto</button></div>`)}
+  if(k==='msg'){const ms=E.s.ms[v],y=px9(v);abre8d(`${cab(ms?`Enviada às ${ms}`:'Lembrete às 20:00',`Mensagem de amanhã, ${dt(y)}`)}<div class="wa20"><div>${esc(msgTxt(v))}</div></div><p class="nd8d">O envio é manual: o WhatsApp abre com o texto pronto e você escolhe o grupo.</p><div class="rg9"><button class="btn br" data-x="env:${v}">Abrir no WhatsApp</button><button class="btn" data-x="cop">Copiar texto</button></div>`)}
   if(k==='env'){fecha();muda(()=>{E.s.ms[v]='09:05'},'WhatsApp aberto com o texto pronto. Envio marcado às 09:05.')}
   if(k==='cop')toast('Texto copiado.',false);return 1}};
 const leCor=()=>{const h=$('#hc20'),m=$('#mc20');if(h)UI.co.h=h.value;if(m)UI.co.m=m.value};

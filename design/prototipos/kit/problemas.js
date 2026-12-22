@@ -43,7 +43,7 @@ function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],
 const inscr=(y,m,d)=>{const x=extra(y,m,d),e=eqDe(y,m,d);return x?EQ[(e+1)%5].slice(0,x[2]).concat(EQ[(e+3)%5].slice(0,Math.max(0,x[2]-9))):[]};
 const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d);
 function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('2º Sgt BM Duarte · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
- if(fase(y,m)==='rasc'){const L=[];if(d>=5&&d<=9)L.push('Cb BM Tavares · curso');if(d===1)L.push('Sd BM Lopes · férias');if(d>=18&&d<=26)L.push('Sd BM Campos · curso');L.push('Sd BM Vieira · férias');return L}
+ if(fase(y,m)==='rasc'){const L=[];if(d>=5&&d<=9)L.push('Cb BM Tavares · curso');if(d===1)L.push('Sd BM Lopes · férias');if(d>=18&&d<=26)L.push('Sd BM Campos · curso');L.push('Sd BM Vieira · curso');return L}
  const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
 /* feriados: 'mês-dia' (mês a partir de 0); f = feriado, meio = ponto facultativo */
 const FN={'0-1':'Confraternização','2-19':'São José','3-21':'Tiradentes','4-1':'Dia do Trabalho','8-7':'Independência','8-13':'Criação do Território','9-12':'N. Sra. Aparecida','10-2':'Finados','10-15':'Proclamação','10-20':'Consciência Negra','11-25':'Natal'};
@@ -101,6 +101,8 @@ const NP={op:'Furo',sob:'Sobreaviso incompleto',rem:'Vaga aberta',nrem:'Vaga abe
 function probs(){const R=[];for(let i=0;i<nd(HY,HM)-HD+1+31;i++){const D=new Date(T0+i*864e5),x=[D.getUTCFullYear(),D.getUTCMonth(),D.getUTCDate()],s=iso(...x),fu=furo(...x),ex=extra(...x);
   if(fu)R.push({k:s+'|op',x,e:'op',n:1,fu});if(sob1(...x))R.push({k:s+'|sob',x,e:'sob',n:1});if(ex&&ex[4])R.push({k:s+'|'+ex[1],x,e:ex[1],n:ex[3]-ex[2],ex})}return R}
 const viz=(x,n)=>{const D=new Date(Date.UTC(...x)+n*864e5);return [D.getUTCFullYear(),D.getUTCMonth(),D.getUTCDate()]};
+/* último dia do afastamento que o militar está cumprindo em x */
+const volta=(n,x)=>{const m=z=>afa(...z).find(q=>q.startsWith(n+' ·')),t=m(x);let y=x;for(let i=0;i<120&&m(viz(y,1))===t;i++)y=viz(y,1);return dm(y[1],y[2])};
 const mai1=t=>t.charAt(0).toUpperCase()+t.slice(1);
 /* quem pode cobrir, do mais ao menos indicado. ck: [checagem, estado, explicação]; ja: dias de outros problemas para os quais o app já indica este militar */
 function cobre(p,ja={}){const {x,e}=p,q=eqDe(...x),fora=afa(...x).map(z=>z.split(' · ')[0]),so=sobre(...x),hj=ocup(...x),an=ocup(...viz(x,-1)),pr=ocup(...viz(x,1)),op=e==='op',f=op&&p.fu[2],ins=inscr(...x),L=[];

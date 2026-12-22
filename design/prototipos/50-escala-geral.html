@@ -613,7 +613,7 @@ boot({titulo:'Escala geral',nav:1,
   <div class="lay5"><div class="lc5">${cartao('',`<div class="ch8 hd5"><div><h2>Calendário</h2><p class="r">${E.mi&&E.vw!=='ano'?resM(D):tipF()?TIP.filter(t=>t[5]!=='afa'&&E.on[t[0]]).map(NT).join(', '):'Todas as escalas'}</p></div>${E.vw==='mes'||E.vw==='cic'?seg('dn',[['c','Compacto'],['d','Detalhado']],E.dn):''}</div>${E.vw==='sem'?semana(D):E.vw==='ano'?ano():E.vw==='per'?`<div class="ag5 pr">${lista(D)}</div>`:mes()}
    ${E.vw!=='ano'?`<details class="lgd5" ${E.lgo?'open':''}><summary>${ic('info','s')}Legenda</summary>${leg(TIP.filter(t=>E.on[t[0]]).map(t=>[t[2],NT(t)]).concat([['var(--crit)','Falta gente no operacional (texto vermelho)'],['var(--brasa)','Hoje'],['var(--ambar)','Feriado']]))}<p class="lr6"><span class="rg5 sm ok" style="margin:0"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="var(--ok)" stroke-width="4"/></svg></span> Texto âmbar é outro problema ou ajuste pedido. O nome no canto do dia é o oficial de dia. Semana e Detalhado usam o círculo: verde é o que está preenchido e o número diz quantas vagas faltam.</p></details>`:''}`,.06)}</div>
   ${ajustes(D)}</div>`},
- x(k,p){if(k==='tv'){abreTV();return}
+ x(k,p){if(k==='tv'){abreTV({adm:ADM});return}
   if(k==='mk'){E.hl=E.hl===p?null:p;render();const c=document.querySelector('.d5.hl5');c&&c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return}
   if(k==='cnd'){E.cnd=!E.cnd;render();return}
   if(k==='fal'){E.fa={t:[],mo:[],fu:[],q:'',or:E.fa.or||'d'};render();return}
