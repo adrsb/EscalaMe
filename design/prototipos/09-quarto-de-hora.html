@@ -24,7 +24,7 @@
 <script>
 {
 const AGORA=9.25,PRAZO='10:00';
-const MIL=[['Sd BM Costa','ABT-005'],['3º Sgt BM Souza','ABT-005 · dobra'],['Sd BM Nunes','ABT-005'],['Sd BM Barros','USB-021'],['Cb BM Melo','USB-021'],['Sd BM Reis','AR-052'],['Sd BM Teles','Guarita'],['1º Sgt BM Lima','ABT-005']];
+const MIL=[['Sd BM Costa','ABT-005'],['3º Sgt BM Souza','ABT-005 · dobra'],['Sd BM Nunes','ABT-005'],['Sd BM Barros','USB-021'],['Sd BM Pires','USB-021'],['Sd BM Reis','AR-052'],['Sd BM Teles','Guarita'],['1º Sgt BM Lima','ABT-005']];
 const CRI=[['Dobra ou triplica',1],['Pior quarto no plantão anterior',1],['Alternar entre viaturas',1],['Antiguidade',1],['Menos quartos no ciclo',0],['Adjunto do oficial em turno fixo',1]];
 /* diurno 08–24 (16h, 2h cada) e noturno 00–08 (8h, 1h cada); D[i]=índice da fatia diurna, N[i]=da noturna */
 const D0=[3,0,2,4,5,6,7,1],N0=[2,0,5,6,4,7,3,1];
@@ -53,7 +53,7 @@ boot({titulo:'Quarto de horas',nav:1,tab:1,
     <text x="190" y="214" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--suave)">${S!==null?`${hr(di(E.D[S])[0])} e ${hr(no(E.N[S])[0])}`:'agora'}</text></svg></div>
    ${leg([['var(--suave)','fora: diurno 08–24 (2h)'],['var(--suave)','dentro: noturno 00–08 (1h)'],['var(--brasa)','agora']])}`,.06)}
   <div style="display:flex;flex-direction:column;gap:16px">
-  ${cartao('Quem fica com cada horário',`${E.tr!==null?`<div class="priv am">${ic('troca','s')}<span>Escolha com quem ${sob(MIL[E.tr][0])} troca.</span></div>`:''}
+  ${cartao('Quem fica com cada horário',`${!E.trocas&&E.tr===null?`<div class="priv">${ic('troca','s')}<span>Barros e Pires combinam a troca do quarto diurno, até ${PRAZO}, sem autorização.</span></div>`:''}${E.tr!==null?`<div class="priv am">${ic('troca','s')}<span>Escolha com quem ${sob(MIL[E.tr][0])} troca.</span></div>`:''}
    <div class="lst">${MIL.map((m,i)=>`<button class="qm ${S===i?'on':''} ${E.tr===i?'tr':''}" data-x="${E.tr!==null&&E.tr!==i?'com':'sel'}:${i}">${av(m[0])}<span><b>${m[0]}</b><small>${m[1]} · ${POR[i].toLowerCase()}</small></span><span class="hh">${hr(di(E.D[i])[0])}</span><span class="hh n">${hr(no(E.N[i])[0])}</span></button>`).join('')}</div>
    ${S!==null?dep(`<b>${sob(MIL[S][0])}</b> ficou com esses horários por <b>${POR[S].toLowerCase()}</b>. Qualquer militar do dia troca até ${PRAZO}, sem autorização; a troca fica registrada.`)+`<div class="rowx"><button class="btn br" data-x="troca:${S}">${ic('troca','s')}Trocar com alguém</button></div>`:''}`,.1)}
   ${cartao('Prioridade dos melhores horários',`<div class="lst">${E.cri.map(([c,on],k)=>`<div class="pri ${on?'':'off'}"><span class="n">${on?k+1:'–'}</span><span>${c}</span><span style="display:flex;gap:4px"><button class="bt" data-x="sobe:${k}" aria-label="Subir" ${k?'':'disabled'}>${ic('cima','s')}</button></span>${tg('liga:'+k,on,c)}</div>`).join('')}</div>

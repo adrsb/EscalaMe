@@ -60,7 +60,7 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 **Quem está de serviço** (`lista9`, `kit/plantao.js`). Oficial de dia, adjunto do oficial e depois as guarnições, sempre nessa ordem. Quem acumula aparece nas duas linhas com "Também". A linha tem um botão neutro só; vaga aberta tem contorno tracejado e Analisar.
 
-No período Dia (`kit/dia.js`), o oficial de dia (leve destaque), o adjunto e quem está no quarto de horas ficam lado a lado (`.cm20`), acima de uma tabela agrupada por guarnição (`.sv20`): militar, função, horas no mês com régua, quarto diurno e quarto noturno. Ordenar por horas ou por quarto desfaz os grupos e leva a guarnição para a função. Dado normal não ganha legenda; só o que foge da regra. Em tela estreita cada militar vira um bloco.
+No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto ficam lado a lado (`.cm20`), acima de uma tabela agrupada por guarnição (`.sv20`): militar, função e horas no mês com régua. Ordenar por horas desfaz os grupos e leva a guarnição para a função. Dado normal não ganha legenda; só o que foge da regra. Em tela estreita cada militar vira um bloco. Quarto de horas, sobreaviso e histórico não se repetem aqui.
 
 **Uma navegação por vez** (ADR 0024). Tela sem abas próprias: o que muda é o período e a visão. Nada de botão Mais: ação tem nome e fica junto do que ela muda. `UI.comDia=1` liga o período Dia em `nav9`.
 

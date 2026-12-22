@@ -27,7 +27,7 @@
 {
 /* [dia, hora, tipo, quem, título, antes, depois, retro, justificativa] */
 const EV=[
- [1,'09:12','escala','Cap BM Ferreira','Substituição no ABT-005','Sd BM Rocha','Sd BM Souza',0,'Rocha afastado (atestado).'],
+ [1,'08:52','escala','Cap BM Ferreira','Substituição no ABT-005','Sd BM Rocha','Sd BM Souza',0,'Rocha afastado (atestado).'],
  [1,'08:40','afast','Cap BM Ferreira','Afastamento lançado','—','Rocha · 01–03/12',0,''],
  [1,'07:40','escala','Cap BM Ferreira','Escala divulgada','versão 2','versão 3',0,''],
  [30,'21:40','perm','Sd BM Pires','Permuta aceita pelo colega','Costa 12/12','Pires 12/12',0,''],
@@ -38,6 +38,8 @@ const EV=[
  [26,'19:45','admin','Ten Cel BM Admin','Correção pelo administrador geral','Teles · ciclo 2','Teles · ciclo 1',1,'Lotação errada na transferência.']];
 const TIP={escala:['escala','br','Escala'],afast:['afast','cr','Afastamentos'],perm:['troca','ok','Permutas'],cump:['check','am','Cumprimento'],acesso:['chave','nt','Acessos'],cad:['setores','','Cadastros'],quarto:['relogio','','Quarto de horas'],admin:['escudo','cr','Admin geral']};
 const POR=[2,4,1,3,0,5,2,6,3,2,4,3,1,3];/* alterações por dia, 18/11 a 01/12 */
+/* o que foi trocado ou corrigido no Operacional nesta visita */
+try{(JSON.parse(sessionStorage.getItem('s05'))||{h:[]}).h.forEach(([k,q,t])=>{const [a,b]=t.split('. Motivo: ');EV.unshift([1,q.slice(-5),/no lugar de/.test(a)?'escala':'cump','Cap BM Ferreira',/no lugar de/.test(a)?'Troca no plantão':'Correção de cumprimento',`como na escala de ${k.slice(8)}/${k.slice(5,7)}`,a,k<'2026-12-01'?1:0,b||'']);POR[13]++})}catch(e){}
 const DIAS=Array.from({length:14},(_,i)=>{const d=18+i;return d>30?d-30:d});
 boot({titulo:'Histórico de alterações',nav:5,tab:3,
  novo:()=>({f:'tudo',sel:0,q:''}),
