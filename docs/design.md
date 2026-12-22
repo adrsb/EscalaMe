@@ -1,0 +1,106 @@
+# Guia de design do EscalaMe
+
+Como as telas devem parecer e se comportar. Criado em 22/12/2026 a pedido de Adrian, a partir da Escala geral (tela 50), que é a tela de referência. Os valores ficam em `design/prototipos/kit/sistema.css` (medidas e componentes) e `design/prototipos/kit/kit.css` (cores). Este guia diz quando usar cada um.
+
+Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: tela 50.
+
+O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de experiência, na ADR 0010.
+
+## 1. Princípios
+
+1. **O normal fica quieto.** Dia completo é só número e oficial de dia. Cor, etiqueta e botão aparecem onde há algo a resolver.
+2. **Uma informação, um lugar.** Se o número está na aba, não se repete no título.
+3. **Cada cor tem um significado.** Nenhuma cor é enfeite, e nenhuma informação depende só da cor: há sempre texto ou ícone junto.
+4. **Uma ação principal por área.** Ação que se repete em lista usa o botão suave.
+5. **Mesma função, mesmo desenho** em todas as telas.
+
+## 2. Cor
+
+| Uso | Variável | Quando |
+|---|---|---|
+| Laranja | `--brasa`, `--brasa-t` (texto), `--brasa-s` (fundo suave) | ação, item selecionado, hoje |
+| Vermelho | `--crit` | falta gente no operacional, hora acima do máximo, prazo que vence hoje ou amanhã |
+| Âmbar | `--ambar`, `--ambar-t` | outro problema, ajuste que espera decisão, abaixo do mínimo, rascunho, feriado |
+| Verde | `--ok` | completo, na faixa, em andamento |
+| Rosa | `#c72f64` | emergência |
+| Texto | `--tinta` principal, `--suave` apoio | `--fraco` só em traço e ícone desligado, nunca em texto |
+| Fundo | `--fundo` página, `--cartao` card, `--cartao2` item dentro do card | |
+
+- Cada tipo de escala tem a sua cor, usada só no quadradinho antes do nome (operacional, quarto de horas, sobreaviso, administrativa, remunerada, não remunerada).
+- O ciclo aparece como fio de 3px no topo do dia, com "C1", "C2" no primeiro dia.
+- O tema escuro é o principal; toda tela também funciona no claro.
+- Contraste mínimo do texto: 4,5 para 1. Sem imagens de fogo.
+
+## 3. Texto
+
+Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, com algarismos da mesma largura para alinhar em coluna.
+
+| Tamanho | Variável | Uso |
+|---|---|---|
+| 28 | `--f6` | título da página |
+| 24 | `--f5` | número ou nome de destaque do card |
+| 18 | `--f4` | título do card |
+| 15 | `--f3` | número do dia, subtítulo |
+| 13 | `--f2` | texto, botão, filtro, tabela |
+| 12 | `--f1` | apoio e etiqueta; nada menor que isso |
+
+- Pesos: 400, 500 e 600.
+- Maiúscula só no começo da frase. Não usar palavras inteiras em maiúsculas nem itálico decorativo.
+- Frases curtas, com os termos do `CONTEXT.md` e a unidade junto do número (156h, 7 dias).
+
+## 4. Espaço, cantos e alturas
+
+- Espaços: 4, 8, 12, 16, 20 e 24 (`--e1` a `--e6`). Entre cards, 16. Dentro do card, 20 no computador e 16 no celular.
+- Cantos: 6 em etiqueta (`--r1`), 10 em campo e item (`--r2`), 20 em card (`--r3`). Totalmente redondo só em botão de ação, seletor de visão e situação.
+- Alturas: 36 em botão e campo (`--h2`), 32 em botão dentro de linha (`--h1`). No celular, 44 e 40.
+
+## 5. Componentes
+
+**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal.
+
+**Card de número.** Nome do indicador, número de destaque com a explicação logo ao lado, e uma barra ou lista curta. O card inteiro é clicável e leva ao detalhe.
+
+**Filtros.** Primeiro card da página, preso no topo ao rolar.
+- Primeira linha: período à esquerda, visões à direita. "Limpar filtros" aparece ao lado de "Hoje" só quando há filtro.
+- Depois, uma linha por assunto (na Escala geral, Dias e Militares), com o rótulo à esquerda e colunas iguais na largura toda.
+- Botão: nome à esquerda; opção marcada e seta à direita. Uma opção marcada mostra o nome; várias, a quantidade.
+- Nada marcado significa todos. Cada opção mostra quantos dias ou militares ela traz.
+- Filtro não muda o percentual do mês.
+- Busca de militar sugere nomes ao digitar, sem depender de acento.
+
+**Calendário.** Número do dia, oficial de dia à direita e, embaixo, a etiqueta do que falta. Hoje tem contorno laranja. Clicar abre a gaveta do dia.
+
+**Tabela.** Para lista que se compara ou ordena. Linhas separadas por fio, cabeçalho em 12 que ordena ao clicar, coluna de ação por último à direita. No celular vira lista de cartões.
+
+**Abas dentro do card.** Para separar assuntos da mesma lista, com a quantidade no nome (Problemas · 7).
+
+**Botões.** Principal: laranja cheio (`br`), um por área. Suave: fundo laranja claro (`tn`), para ação que se repete em linhas. Neutro: só contorno, para abrir ou voltar. O nome é o verbo do que acontece (Aplicar, Escalar Melo, Decidir).
+
+**Gaveta.** Detalhe sem sair da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela.
+
+**Vazio.** Diz o estado e o próximo passo ("Tudo completo neste período. O próximo problema é em 13/12").
+
+**Gráfico.** Só quando compara melhor que o número. Barra empilhada para partes, anel para percentual, sempre com o valor escrito.
+
+## 6. Comportamento
+
+- Aplicar acontece na hora e deixa Desfazer. Confirmação só para o que não volta atrás.
+- Toda sugestão diz o porquê.
+- Foco do teclado visível; Esc fecha lista e gaveta.
+- Animação curta e só para mostrar mudança; some quando o aparelho pede menos movimento.
+
+## 7. Celular
+
+- Abre na visão Semana. O que precisa de decisão vem antes do calendário.
+- Filtros recolhidos no botão "Filtros", que mostra quantos estão ativos; abertos, em duas colunas.
+- Dia completo ocupa uma linha; só o que foge do normal é detalhado.
+- Nada corta nem rola para o lado em 390px.
+
+## 8. Conferência antes de entregar uma tela
+
+1. Uma ação principal por área?
+2. Só os tamanhos, espaços e cantos do guia?
+3. Alguma informação repetida?
+4. Funciona em 1366, 1440 e 390px, no escuro e no claro?
+5. Contraste de 4,5 para 1 em todo texto?
+6. Dá para usar só com o teclado?

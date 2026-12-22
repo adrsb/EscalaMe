@@ -14,6 +14,10 @@ Usa os cinco rótulos padrão: `needs-triage`, `needs-info`, `ready-for-agent`, 
 
 Single-context: um `CONTEXT.md` e `docs/adr/` na raiz do repositório. See `docs/agents/domain.md`.
 
+### Guia de design
+
+Cores, texto, espaços, componentes e conferência de cada tela em `docs/design.md`; tela de referência: 50. Ler antes de criar ou revisar uma tela.
+
 ## Princípios de interface (Adrian, 10/12/2026)
 
 - Aplicação profissional: padrão de produto comercial, consistente em todas as telas.

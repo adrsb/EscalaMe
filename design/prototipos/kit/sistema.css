@@ -1,0 +1,34 @@
+/* Sistema visual do EscalaMe (docs/design.md). A tela que já segue o guia carrega este arquivo depois do kit.css. */
+:root{
+ /* texto: seis tamanhos */
+ --f1:12px;--f2:13px;--f3:15px;--f4:18px;--f5:24px;--f6:28px;
+ /* espaço: múltiplos de 4 */
+ --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;
+ /* cantos: etiqueta, controle, card */
+ --r1:6px;--r2:10px;--r3:20px;
+ /* altura de botão e campo; no celular, o dedo */
+ --h1:32px;--h2:36px;
+ /* só duas fontes: Sora nos títulos, Inter no resto, com números da mesma largura */
+ --ft:"Sora",system-ui,sans-serif;--m:var(--t);--serif:var(--ft)} /* --ft em vez de --d: o cartão usa --d para o atraso da animação */
+:root[data-tema=claro]{--ambar-t:#7a5004}
+@media(max-width:760px){:root{--h1:40px;--h2:44px}}
+:root body{font-variant-numeric:tabular-nums}
+:root main{gap:var(--e4)}
+:root h1{font-size:var(--f6)}
+:root .it{font-style:normal;font-weight:600;font-size:1em;letter-spacing:inherit}
+/* card */
+:root .c{border-radius:var(--r3);padding:var(--e5)}
+@media(max-width:760px){:root .c{padding:var(--e4)}}
+/* título de card: nome à esquerda, apoio embaixo, ações à direita */
+.ch8{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--e2) var(--e4);margin-bottom:var(--e4)}
+:root .ch8 h2,:root .ch8 h3{margin:0;font:600 var(--f4)/1.25 var(--ft);letter-spacing:-.01em}
+:root .ch8 p{margin:2px 0 0;font:500 var(--f2)/1.4 var(--t);color:var(--suave);text-transform:none;letter-spacing:0;display:block}
+/* botão: um principal (br) por área; o que se repete em lista é tonal (tn) ou neutro */
+:root .btn{min-height:var(--h2);padding:0 14px;font-size:var(--f2)}
+:root .btn.pq{min-height:var(--h1);padding:0 12px;font-size:var(--f2)}
+:root .btn.tn{background:var(--brasa-s);color:var(--brasa-t);border-color:transparent}
+:root .btn.tn:hover{background:color-mix(in srgb,var(--brasa) 26%,var(--cartao))}
+/* escolha entre visões */
+:root .seg2 button{min-height:calc(var(--h2) - 8px);padding:0 14px;font-size:var(--f2)}
+:root :is(button,select,input,summary,[tabindex]):focus-visible{outline:2px solid var(--brasa-t);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){:root *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
