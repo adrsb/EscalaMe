@@ -56,7 +56,7 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 ## 5. Componentes
 
-**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal.
+**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e um bloco por ciclo.
 
 **Card de número.** Nome do indicador, número de destaque com a explicação logo ao lado, e uma barra ou lista curta. O card inteiro é clicável e leva ao detalhe.
 
@@ -67,7 +67,7 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 - Nada marcado significa todos. Cada opção mostra quantos dias ou militares ela traz.
 - Filtro não muda o percentual do mês.
 - Busca de militar sugere nomes ao digitar, sem depender de acento.
-- Telas novas usam `kit/filtro.js` (`barra9`, `filtro9`, `busca9`) e as classes `9` do `sistema.css`; a Escala geral mantém os seus, com o mesmo desenho.
+- Telas novas usam `kit/filtro.js` (`barra9`, `nav9` para o período, `filtro9`, `busca9`) e as classes `9` do `sistema.css`; a Escala geral mantém os seus, com o mesmo desenho.
 
 **Calendário.** Número do dia, oficial de dia à direita e, embaixo, a etiqueta do que falta. Hoje tem contorno laranja. Clicar abre a gaveta do dia.
 

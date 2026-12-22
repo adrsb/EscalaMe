@@ -3,7 +3,7 @@
 const semAcento=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 /* ops: [chave, nome, quantidade] */
 function filtro9(id,nome,ops,plural){const s=E.F[id]||[],ab=UI.dd9===id,l=ops.filter(o=>s.includes(o[0]));
- return `<div class="dd9 ${ab?'ab':''} ${s.length?'on':''}"><button class="dt9" data-x="dd9:${id}" aria-expanded="${ab}" aria-haspopup="true">${nome}<small class="${l.length?'':'td9'}">${!l.length?(plural==='marcadas'?'Todas':'Todos'):l.length===1?l[0][1]:`${l.length} ${plural||'marcados'}`}</small>${ic('baixo','s')}</button>${ab?`<div class="pp9" role="group" aria-label="${nome}">${ops.map(([k,t,n])=>`<button class="op9 ${n?'':'z9'}" data-x="fv9:${id}:${k}" role="checkbox" aria-checked="${s.includes(k)}"><i class="cb9"></i>${t}<small>${n}</small></button>`).join('')}</div>`:''}</div>`}
+ return `<div class="dd9 ${ab?'ab':''} ${s.length?'on':''}"><button class="dt9" data-x="dd9:${id}" aria-expanded="${ab}" aria-haspopup="true">${nome}${!l.length?'':`<small>${l.length===1?l[0][1]:`${l.length} ${plural||'marcados'}`}</small>`}${ic('baixo','s')}</button>${ab?`<div class="pp9" role="group" aria-label="${nome}">${ops.map(([k,t,n])=>`<button class="op9 ${n?'':'z9'}" data-x="fv9:${id}:${k}" role="checkbox" aria-checked="${s.includes(k)}"><i class="cb9"></i>${t}<small>${n}</small></button>`).join('')}</div>`:''}</div>`}
 /* nomes: [nome completo, texto de apoio] */
 let NOMES9=[];
 function busca9(nomes){NOMES9=nomes;return `<div class="ms9 ${E.mi?'on':''}">${ic('busca','s')}<input id="mi9" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ml9" placeholder="Buscar militar" aria-label="Buscar militar: digite o nome" value="${E.mi?E.mi.replace(' BM',''):''}">${E.mi?`<button class="xm9" data-x="mi9:" aria-label="Tirar ${sob(E.mi)} do filtro">${ic('x','s')}</button>`:''}<div class="ml9" id="ml9" role="listbox" hidden></div></div>`}
@@ -11,7 +11,30 @@ const nFiltros9=()=>Object.values(E.F).filter(a=>a.length).length+(E.mi?1:0);
 /* cartão inteiro: linha de período (topo) e uma linha por assunto, [rótulo, filtros]; no celular as linhas recolhem no botão Filtros */
 const barra9=(topo,linhas)=>{const n=nFiltros9();return `<div class="c tb9 ${UI.fm9?'fm':''}" role="region" aria-label="Período e filtros"><div class="nv9">${topo}</div><div class="fb9"><button class="btn" data-x="fm9" aria-expanded="${!!UI.fm9}">${ic('filtro','s')}Filtros${n?` · ${n}`:''}</button></div>${linhas.map(([r,c])=>`<div class="fr9" role="group" aria-label="${r}"><span class="rl9">${r}</span>${c}</div>`).join('')}</div>`};
 const limpar9=()=>nFiltros9()?'<button class="lp9" data-x="lp9">Limpar filtros</button>':'';
+/* período, igual ao da Escala geral: setas, mês, ano, Hoje e Semana · Ciclo · Mês · Ano. Fica em UI.pr9; datas são textos aaaa-mm-dd */
+const MES9=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],HOJE9='2026-12-01';
+const iso9=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10),soma9=(i,n)=>new Date(Date.parse(i)+n*864e5).toISOString().slice(0,10),dm9=i=>i.slice(8)+'/'+i.slice(5,7);
+const seg9=i=>soma9(i,-((new Date(i).getUTCDay()+6)%7)),fim9=(y,m)=>+iso9(y,m+1,0).slice(8);
+/* ciclos do mês no protótipo: dezembro e janeiro têm 2 */
+const cic9=(y,m)=>{const t=y*12+m,n=fim9(y,m);return t===24323||t===24324?[[1,16],[16,n]]:[[1,n]]};
+const hoje9=vw=>({vw,y:+HOJE9.slice(0,4),m:+HOJE9.slice(5,7)-1,ci:0,sw:seg9(HOJE9)});UI.pr9=hoje9('mes');
+/* [primeiro dia, último dia] do período */
+function per9(){const {vw,y,m,ci,sw}=UI.pr9;if(vw==='sem')return [sw,soma9(sw,6)];if(vw==='ano')return [y+'-01-01',y+'-12-31'];const c=vw==='cic'?cic9(y,m)[ci]:[1,fim9(y,m)];return [iso9(y,m,c[0]),iso9(y,m,c[1])]}
+const nomePer9=()=>{const {vw,y,m,ci}=UI.pr9;return vw==='sem'?['na','semana']:vw==='ano'?['em',String(y)]:vw==='cic'?['no',cic9(y,m).length>1?'ciclo '+(ci+1):'ciclo único']:['em',MES9[m].toLowerCase()]};
+function nav9(){const p=UI.pr9,[a,b]=per9(),C=cic9(p.y,p.m),r={sem:['Semana anterior','Próxima semana'],cic:['Ciclo anterior','Próximo ciclo'],mes:['Mês anterior','Próximo mês'],ano:['Ano anterior','Próximo ano']}[p.vw],op=(id,l,L,s)=>`<select id="${id}" aria-label="${l}">${L.map(([v,t])=>`<option value="${v}" ${String(v)===String(s)?'selected':''}>${t}</option>`).join('')}</select>`;
+ return `<button class="bt" data-x="nv9:-1" aria-label="${r[0]}">${ic('esq','s')}</button>${p.vw==='sem'?`<b class="wk9">${dm9(a)} a ${dm9(b)}/${b.slice(0,4)}</b>`:(p.vw==='ano'?'':op('ms9','Mês',MES9.map((t,i)=>[i,t]),p.m))+op('an9','Ano',[2025,2026,2027].map(x=>[x,x]),p.y)+(p.vw==='cic'?op('ci9','Ciclo',C.map((c,i)=>[i,`${C.length>1?'Ciclo '+(i+1):'Ciclo único'} · ${dd(c[0])} a ${dd(c[1])}/${dd(p.m+1)}`]),p.ci):'')}<button class="bt" data-x="nv9:1" aria-label="${r[1]}">${ic('seta','s')}</button><button class="hj9" data-x="hj9">Hoje</button>${limpar9()}<span class="es"></span>${seg('pv9',[['sem','Semana'],...(C.length>1||p.vw==='cic'?[['cic','Ciclo']]:[]),['mes','Mês'],['ano','Ano']],p.vw)}`}
+/* a página pode limpar o que depende do período em UI.mudouPer */
+const trocaPer9=o=>{Object.assign(UI.pr9,o);const p=UI.pr9;p.ci=Math.min(p.ci,cic9(p.y,p.m).length-1);UI.dd9='';UI.mudouPer&&UI.mudouPer();render()};
+function anda9(n){const p=UI.pr9;if(p.vw==='sem')return trocaPer9({sw:soma9(p.sw,7*n)});if(p.vw==='ano')return trocaPer9({y:Math.min(2027,Math.max(2025,p.y+n))});
+ if(p.vw==='cic'&&cic9(p.y,p.m)[p.ci+n])return trocaPer9({ci:p.ci+n});
+ const t=Math.min(24335,Math.max(24300,p.y*12+p.m+n)),y=Math.floor(t/12),m=t%12;if(t===p.y*12+p.m)return;trocaPer9({y,m,ci:n<0?cic9(y,m).length-1:0})}
+document.addEventListener('change',e=>{const v=+e.target.value;if(e.target.id==='ms9')trocaPer9({m:v,ci:0});if(e.target.id==='an9')trocaPer9({y:v,ci:0});if(e.target.id==='ci9')trocaPer9({ci:v})});
+/* card de resumo principal, o mesmo desenho do Dias completos: anel, título com destaque, apoio e blocos à direita */
+const resumo9=(anelH,tit,dest,apoio,acao,blocos)=>`<section class="rs9 entra" aria-label="Resumo"><div class="an9">${anelH}</div><div class="ti9"><h2>${tit} <span>${dest}</span></h2><p>${apoio}</p>${acao}</div><div class="bl9">${blocos}</div></section>`;
 function filtroX(k,v){
+ if(k==='nv9'){anda9(+v);return 1}
+ if(k==='hj9'){const vw=UI.pr9.vw;trocaPer9(hoje9(vw==='ano'?'mes':vw));return 1}
+ if(k==='pv9'){trocaPer9({vw:v});return 1}
  if(k==='dd9'){UI.dd9=UI.dd9===v?'':v;render();return 1}
  if(k==='fv9'){const i=v.indexOf(':'),id=v.slice(0,i),o=v.slice(i+1),s=E.F[id]=E.F[id]||[];s.includes(o)?s.splice(s.indexOf(o),1):s.push(o);render();document.querySelector(`[data-x="fv9:${v}"]`)?.focus();return 1}
  if(k==='mi9'){E.mi=v;UI.dd9='';render();return 1}
