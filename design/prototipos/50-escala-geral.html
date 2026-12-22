@@ -312,68 +312,36 @@ button.kc5{cursor:pointer}button.kc5:hover{border-color:var(--brasa)}button.kc5.
 @media(max-width:760px){.g50 .d5,.g50 .d5.cp{padding:8px 2px 4px}.g50 .d5 .t1{font-size:var(--f2)}.tb5,.kp5 .kc5,.kc5.k1{padding:var(--e4)}.fb5{height:var(--h2);margin-bottom:0}.tb5.fm .fb5{margin-bottom:var(--e3)}.ag5 .dl{padding:var(--e2) var(--e4)}}
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script>
 <script>
 {
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DS=['dom','seg','ter','qua','qui','sex','sáb'];
-const HY=2026,HM=11,HD=1,T0=Date.UTC(2026,11,1),MK0=HY*12+HM;
-const nd=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
 const wdy=(y,m,d)=>new Date(Date.UTC(y,m,d)).getUTCDay();
-const ix=(y,m,d)=>Math.round((Date.UTC(y,m,d)-T0)/864e5);
-const fase=(y,m)=>{const k=y*12+m-MK0;return k<0?'fech':k===0?'atual':k===1?'rasc':'nao'};
-const hs=n=>{let x=Math.imul((n+7)^0x5bd1e995,2654435761)>>>0;x^=x>>>15;return (x%1000)/1000};
-const p2=n=>String(n).padStart(2,'0');
 const segDe=(y,m,d)=>{const t=Date.UTC(y,m,d)-((new Date(Date.UTC(y,m,d)).getUTCDay()+6)%7)*864e5,x=new Date(t);return `${x.getUTCFullYear()}-${String(x.getUTCMonth()+1).padStart(2,'0')}-${String(x.getUTCDate()).padStart(2,'0')}`};
-const dm=(m,d)=>`${p2(d)}/${p2(m+1)}`;
-const iso=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`;
 const TIP=[['op','Operacional','#f0782f','05','05-escala-ciclo.html','ord'],['qh','Quarto de horas','#4f86e8','09','09-quarto-de-hora.html','ord'],['sob','Sobreaviso','#9a6fd6','08','08-sobreaviso.html','ord'],['adm','Administrativa','#8a8f9c','49','49-escala-administrativa.html','ord'],
  ['rem','Remunerada','#2c9f86','28','28-escala-extra.html','ext'],['nrem','Não remunerada','#78c2a4','28','28-escala-extra.html','ext'],['emg','Emergência','#e0457b','42','42-baixa-ciclo.html','ext'],['afa','Afastamentos','#c9a227','12','12-afastamentos.html','afa']];
 const T5=k=>TIP.find(t=>t[0]===k);
 const NT=t=>t[0]==='rem'||t[0]==='nrem'?'Extraordinária '+t[1].toLowerCase():t[1];
-const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
-const EQ=[['1º Sgt BM Lima','Cb BM Moura','3º Sgt BM Rangel','Sd BM Barros','Cb BM Xavier','Sd BM Melo','Sd BM Pires','Sd BM Gomes','Sd BM Teles'],
- ['2º Sgt BM Teixeira','Cb BM Cunha','3º Sgt BM Sales','Sd BM Viana','Cb BM Rocha','Sd BM Almeida','Sd BM Bento','Sd BM Dias','Sd BM Honorato'],
- ['1º Sgt BM Otero','Cb BM Paiva','3º Sgt BM Queiroz','Sd BM Nunes','Cb BM Silveira','Sd BM Lopes','Sd BM Campos','Sd BM Neves','Sd BM Leal'],
- ['2º Sgt BM Duarte','Cb BM Tavares','3º Sgt BM Prado','Sd BM Abreu','Cb BM Uchoa','Sd BM Brito','Sd BM Ramos','Sd BM Zanin','Sd BM Ivo'],
- ['1º Sgt BM Esteves','2º Ten BM Vale','3º Sgt BM Farias','Sd BM Reis','3º Sgt BM Souza','Sd BM Freitas','Sd BM Costa','Sd BM Jesus','Sd BM Alves']];
 const ADM=['Cap BM Ferreira','1º Ten BM Matos','2º Sgt BM Guedes','Cb BM Lacerda','Sd BM Pontes','Sd BM Arruda'];
 const FN={'0-1':'Confraternização','2-19':'São José','3-21':'Tiradentes','4-1':'Dia do Trabalho','8-7':'Independência','8-13':'Criação do Território','9-12':'N. Sra. Aparecida','10-2':'Finados','10-15':'Proclamação','10-20':'Consciência Negra','11-25':'Natal'};
 const FER=(y,m,d)=>{const f=FN[m+'-'+d];if(f)return [f,'f'];if(m===11&&(d===24||d===31))return ['Ponto facultativo','meio'];return null};
-/* dezembro de 2026 (mês atual do exemplo) */
-const FURO={15:['auxiliar da 1ª linha (Reis, licença)','ABT-005','Auxiliar da 1ª linha',3],18:['socorrista (Lopes, férias)','USB-021','Socorrista',5],23:['socorrista (Lopes, férias)','USB-021','Socorrista',5],28:['socorrista (Lopes, férias)','USB-021','Socorrista',5]};
-const EXT={10:['Apoio à Defesa Civil','nrem',2,2],13:['Prevenção no Círio','nrem',3,4],19:['Operação Verão','rem',3,3],31:['Réveillon','rem',5,6]};
-/* sus: o escalante decidiu suspender o ciclo normal nesses dias (tela 42) */
-const EMG={d:[8,9],mot:'Cheia do rio (decreto de emergência)',esc:'prontidão · 12 de 12',sus:true};
-/* janeiro de 2027 (rascunho) */
-const FJ={9:['condutor de ABT (Cunha, curso)','ABT-005','Condutor de ABT',1],22:['socorrista (Neves, férias)','USB-021','Socorrista',5]};
-const XJ={16:['Operação Verão','rem',3,3],30:['Prevenção no Carnaval','nrem',2,4]};
 const tOf=n=>n.replace(/^\d+º /,'').replace(' BM ',' ');
 const GUA=['ABT-005','USB-021','Guarita','Rádio'];
-/* oficial de dia de cada plantão: um oficial próprio ou alguém da guarnição que acumula (acúmulo de funções; horas contam uma vez). O dia se identifica pelo oficial de dia; o número da equipe só aparece com equipes fixas (Configurações do mês) */
-const OFD=['1º Ten BM Nogueira','2º Ten BM Aguiar','1º Ten BM Peixoto','2º Ten BM Aragão','2º Ten BM Vale'];
 /* postos e graduações de quem concorre à escala, do maior para o menor */
 const PSM=['Cel','Ten Cel','Maj','Cap','1º Ten','2º Ten','Asp','Subten','1º Sgt','2º Sgt','3º Sgt','Cb','Sd'].filter(p=>[...EQ.flat(),...OFD].some(n=>n.split(' BM ')[0]===p));
 const MEX={'Sd BM Barros':[31],'Cb BM Xavier':[13],'Cb BM Cunha':[19]};
 /* pendências da Caixa (fictícias): [tipo, militar, pedido, prazo, vence hoje] */
 const PEN=[['impedimentos','Cb BM Rocha','Impedimento em 17/12 · consulta médica','até 02/12',0],['impedimentos','Sd BM Nunes','Impedimento em 23/12 · viagem','até 05/12',0],['impedimentos','1º Sgt BM Lima','Impedimento em 26/12 · curso','até 06/12',0],['permutas','Sd BM Barros com Sd BM Viana','Permuta 21/12 ↔ 22/12','até 01/12',1],['permutas','Sd BM Teles com Sd BM Alves','Permuta 26/12 ↔ 30/12','até 08/12',0],['banco de horas','Sd BM Gomes','Folga de 6h do banco em 11/12','até 04/12',0],['vagas extras','Sd BM Melo','Vaga na Prevenção no Círio (13/12)','até 01/12',1]];
 const CYC=['#9fb3dc','#dcb48f','#9fcfb0','#cfa3d6','#d9d08c'];
-let OK=0;
-const eqDe=(y,m,d)=>((ix(y,m,d)%5)+5)%5;
 const CIC=(y,m)=>{const n=nd(y,m);return y*12+m===MK0||y*12+m===MK0+1?[[1,16],[16,n]]:[[1,n]]};
 const cicDe=(y,m,d)=>CIC(y,m).map((c,i)=>[c,i]).filter(([c])=>d>=c[0]&&d<=c[1]).map(([,i])=>i);
 const CND=(y,m)=>y*12+m===MK0?[[1,8],[8,16],[16,24],[24,31]]:null;
-function furo(y,m,d){const f=fase(y,m);if(f==='atual')return OK?null:FURO[d]||null;if(f==='rasc')return FJ[d]||null;return null}
-function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],!OK&&EXT[d][2]<EXT[d][3]]:null;if(f==='rasc')return XJ[d]?[...XJ[d],XJ[d][2]<XJ[d][3]]:null;
- if(f==='fech'&&(d===12+(m%5)*2))return ['Prevenção em evento',m%2?'rem':'nrem',3,3,false];return null}
-const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d),sus=(y,m,d)=>emg(y,m,d)&&EMG.sus;
-function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=21&&d<=26)L.push('3º Sgt BM Prado · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
- const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
 const util=(y,m,d)=>{const w=wdy(y,m,d),F=FER(y,m,d);return w>0&&w<6&&!(F&&F[1]==='f')};
 /* linhas do dia: [tipo, curto, problema, detalhe] */
 function dia(y,m,d){const f=fase(y,m),L=[],e=eqDe(y,m,d),F=FER(y,m,d);
  if(f==='nao'){L.push(['afa',pl(afa(y,m,d).length,'fora','fora'),false,afa(y,m,d).join(', ')]);return L}
- const fu=furo(y,m,d),fv=fu,qp=f==='atual'&&d===1&&!OK,sn=f==='atual'&&d===20&&!OK?1:2;
+ const fu=furo(y,m,d),fv=fu,qp=f==='atual'&&d===1&&!OK,sn=sob1(y,m,d)?1:2;
  if(sus(y,m,d)){L.push(['emg',EMG.esc,false,`${EMG.mot}: ${EMG.esc}; ciclo suspenso, plantões guardados`]);L.push(['op','suspensa',false,'Plantão suspenso pela emergência'])}
  else{if(emg(y,m,d))L.push(['emg',EMG.esc,false,`${EMG.mot}: ${EMG.esc}; escala normal mantida`]);L.push(['op',fv?'1 furo':'9 de 9',!!fv,fv?`Falta ${fu[0]}`:`Guarnições completas${f==='fech'?' · cumprido':''}`]);
   L.push(['qh',qp?'troca até 10:00':'diurno e noturno',0,qp?'Barros e Pires combinam a troca do diurno até 10:00':'Diurno 08:00–00:00 e noturno 00:00–08:00 divididos entre os '+(fu&&!(E.res||[]).includes(iso(y,m,d)+'|op')?8:9)]);
@@ -391,8 +359,6 @@ const pMo=(y,m,d,l)=>{const S=E.mo||[];if(!S.length)return true;const T=tgs(y,m,
 /* equipes fixas: escolha do escalante nas Configurações do mês; só quando a divisão do mês permite (aqui, mês de 1 ciclo) */
 let EQF=0;
 const FIX=(y,m)=>!!EQF&&CIC(y,m).length===1;
-/* quem ocupa cada vaga no dia: vazia (null), substituto aplicado ou o titular */
-const ocup=(y,m,d)=>{const e=eqDe(y,m,d),fu=OK?null:furo(y,m,d),apl=(E.res||[]).includes(iso(y,m,d)+'|op');return EQ[e].map((n,i)=>!fu||fu[3]!==i?n:apl?(SUG([y,m,d],['op'])||[n])[0]:null)};
 /* filtro Militares (g guarnição, u função): nomes que ele mostra em cada dia */
 const psN=n=>n.split(' BM ')[0],posF=n=>{const P=mok('p');return !P.length||P.includes(psN(n))};
 /* o oficial de dia entra quando a função dele é marcada, ou quando só o posto filtra */
@@ -402,7 +368,9 @@ const recM=()=>!!(mok('g').length||mok('u').length||mok('p').length);
 const nmDia=(y,m,d)=>{if(!recM()||fase(y,m)==='nao'||sus(y,m,d))return [];const N=ocup(y,m,d).filter((n,i)=>n&&vagF(i)&&posF(n)),of=OFD[eqDe(y,m,d)];if(ofcF(of)&&!N.includes(of))N.unshift(of);return N};
 const nm7=(y,m,d,q=2)=>{const N=nmDia(y,m,d).map(sob);return N.length?`<span class="nm7" title="${N.join(', ')}">${N.slice(0,q).join(', ')}${N.length>q?' +'+(N.length-q):''}</span>`:''};
 /* ajustes: mudanças pedidas que esperam decisão (permuta, impedimento). A troca de quarto de horas é dos militares do dia: aqui é só aviso */
-const PEDS=()=>[...PEN.filter(p=>p[0]==='permutas'||p[0]==='impedimentos').map(p=>{const D=[...p[2].matchAll(/(\d\d)\/12/g)].map(z=>+z[1]),n=+p[3].slice(4,6)-HD;return {k:p[0]==='permutas'?'permuta':'impedimento',D,q:p[1],t:p[0]==='permutas'?p[2].replace('Permuta ',''):p[2].split(' · ')[1].replace(/^./,c=>c.toUpperCase()),pz:[p[4]?0:n,p[4]||!n?'hoje':n===1?'amanhã':`em ${n} dias`],e:'op',ir:'46'}})];
+/* os já decididos na Caixa saem daqui */
+const DEC46=()=>((S46()||{}).P||[]).filter(p=>p.mes==='dez'&&(p.st!=='esp'||p.cmd)).map(p=>p.a);
+const PEDS=()=>[...PEN.filter(p=>(p[0]==='permutas'||p[0]==='impedimentos')&&!DEC46().includes(p[1].split(' com ')[0])).map(p=>{const D=[...p[2].matchAll(/(\d\d)\/12/g)].map(z=>+z[1]),n=+p[3].slice(4,6)-HD;return {k:p[0]==='permutas'?'permuta':'impedimento',D,q:p[1],t:p[0]==='permutas'?p[2].replace('Permuta ',''):p[2].split(' · ')[1].replace(/^./,c=>c.toUpperCase()),pz:[p[4]?0:n,p[4]||!n?'hoje':n===1?'amanhã':`em ${n} dias`],e:'op',ir:'46'}})];
 const pedP=r=>{const J=mok('j'),N=mFil();return !!E.on[r.e]&&(!J.length||J.includes(r.k))&&(!N||r.q.split(' com ').some(n=>N.includes(n)))};
 const pedD=(y,m,d)=>fase(y,m)==='atual'?PEDS().filter(r=>r.D.includes(d)):[];
 /* dia completo: o quarto de horas não entra na conta (Adrian, 21/12) */
@@ -432,7 +400,7 @@ function vg(y,m,d){const f=fase(y,m);if(f==='nao')return {ng:1};if(sus(y,m,d))re
  const s=iso(y,m,d),R=E.res||[],G=[];let t=0,o=0;
  const add=(k,tot,fil,mot)=>{if(!E.on[k])return;if(R.includes(s+'|'+k))fil=tot;t+=tot;o+=fil;if(fil<tot)G.push([k,tot-fil,mot])};
  const fu=furo(y,m,d);add('op',9,fu?8:9,fu?'falta '+fu[0].split(' (')[0]+' na '+fu[1]:'');
- add('sob',2,f==='atual'&&d===20&&!OK?1:2,'falta 1 de sobreaviso');
+ add('sob',2,sob1(y,m,d)?1:2,'falta 1 de sobreaviso');
  const F=FER(y,m,d);if(util(y,m,d)||(F&&F[1]==='meio'))add('adm',6,6,'');
  const x=extra(y,m,d);if(x)add(x[1],x[3],x[4]?x[2]:x[3],pl(x[3]-x[2],'vaga aberta','vagas abertas')+' na '+(x[1]==='rem'?'remunerada':'não remunerada'));
  return {t,o,G,rs:f==='rasc'}}
@@ -444,18 +412,8 @@ const rg=(y,m,d,cl='')=>{const v=vg(y,m,d),r=11,C=2*Math.PI*r,arc=(a,b,c,x='')=>
  v.G.forEach(([k,q])=>{const b=a+gl(q);h+=arc(a+1.2,b-1.2,T5(k)[2]);a=b});
  const tip=`${v.o} de ${pl(v.t,'vaga','vagas')}${v.G.length?' · '+v.G.map(g=>g[2]).join(' · '):' · dia completo'}${v.rs?' · rascunho':''}`;
  return `<span class="rg5 ${fa?'ab':'ok'} ${v.rs?'rs':''} ${cl}" title="${tip}"><svg viewBox="0 0 30 30" aria-hidden="true">${h}</svg><b>${fa?fa:ic('check','s')}</b></span>`};
-/* sugestão do app para um ajuste: [militar, por quê] */
-const SUG=(x,l)=>{const e=eqDe(...x),fora=afa(...x).map(z=>z.split(' · ')[0]);
- if(l[0]==='op'){const f=furo(...x),i=f?f[3]:0;let n=EQ[(e+3)%5][i];if(fora.includes(n))n=EQ[(e+4)%5][i];return [n,`${f?f[2].toLowerCase():'mesma função'}, folga há 2 dias`]}
- if(l[0]==='sob')return [EQ[(e+2)%5][7],'de folga no dia'];
- if(l[0]==='rem'||l[0]==='nrem')return [EQ[(e+3)%5][2],'menos horas extras no mês'];return null};
 const probl=(y,m,d)=>ajR(y,m,d).length>0;
 const futD=x=>x[0]*12+x[1]>MK0||(x[0]*12+x[1]===MK0&&x[2]>=HD);
-/* horas do mês: quem está abaixo e acima da faixa (fictício) */
-const HAB=[136,138,140,142,141,139],HAC=[164,162,161];
-const HLO=()=>[EQ[1][2],EQ[2][4],EQ[3][1],EQ[4][7],EQ[0][6],EQ[2][8]],HHI=()=>[EQ[0][3],EQ[3][5],EQ[1][4]];
-const HRM=(y,m,n)=>{const mh=MHR(y,m);if(!mh||ADM.includes(n)||!(EQ.flat().includes(n)||OFD.includes(n)))return null;const i=HLO().indexOf(n),j=HHI().indexOf(n);if(i>=0&&i<mh[0])return HAB[i];if(j>=0&&j<mh[2])return HAC[j];return 144+Math.round(Math.abs(hs([...n].reduce((a,c)=>a+c.charCodeAt(0),0)+m))*16)};
-const MHR=(y,m)=>({fech:[0,44,1],atual:[4,39,2],rasc:[6,37,2]})[fase(y,m)];
 /* dobras do mês por militar */
 const DOB={'Cb BM Xavier':2,'Sd BM Barros':1,'Cb BM Rocha':1};
 const TDM=[...new Set([...EQ.flat(),...OFD,...ADM,'Sd BM Vieira'])].sort((a,b)=>sob(a).localeCompare(sob(b)));
@@ -469,6 +427,11 @@ const resM=D=>{const C={};D.forEach(x=>{const t=mDia(...x);if(t)C[t]=(C[t]||0)+1
 const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?n+'.html':arq};
 const PAD={on:{op:1,qh:1,sob:1,adm:1,rem:1,nrem:1,emg:1,afa:0},pb:false,pj:false,mi:'',mo:[]};
 const CHV=['on','pb','pj','mi','mo'];
+/* o que volta igual quando ele vem da Caixa por Voltar para a Geral */
+const VOL=['on','pb','pj','mi','mo','vw','dn','sw','y','m','ci','ab','af','fa','ex6'];
+let VOLTOU=null;
+function volta50(){let v=null;try{if(sessionStorage.getItem('vt50')){v=JSON.parse(sessionStorage.getItem('v50'));sessionStorage.removeItem('vt50');sessionStorage.removeItem('v50')}}catch(e){}if(v){VOLTOU=v.ys||0;delete v.ys}return v||{}}
+let abriu=0;
 const guarda=()=>{try{localStorage.setItem('f50',JSON.stringify(Object.fromEntries(CHV.map(k=>[k,E[k]]))))}catch(e){}};
 const lido=()=>{try{return JSON.parse(localStorage.getItem('f50'))}catch(e){return null}};
 /* dias visíveis conforme a visão */
@@ -590,13 +553,13 @@ function gav(s){const[y,m,d]=s.split('-').map(Number),M=m-1,L=dia(y,M,d),e=eqDe(
  const tags=n=>{const T=[];if(f==='atual'&&DOB[n])T.push(`<span class="tg6">${pl(DOB[n],'dobra','dobras')} no mês</span>`);PM.forEach(([N,D])=>{if(f==='atual'&&N.includes(n)&&D.includes(d))T.push('<span class="tg6 pm">permuta pedida</span>')});return `<span class="tgs6">${T.join('')}</span>`};
  const hm=n=>{const h=HRM(y,M,n);if(h==null)return '<span class="hm6"><b>—</b></span>';const c=h<144?'lo':h>160?'hi':'';return `<span class="hm6 ${c}" title="${h}h no mês · faixa 144 a 160h"><span><i style="width:${Math.min(100,(h-120)/50*100)}%"></i><s style="left:${(144-120)/50*100}%"></s><s style="left:${(160-120)/50*100}%"></s></span><b>${h}h</b></span>`};
  const mr=(n,fn,hor,lado='')=>`<div class="v vr6">${av(n)}<span><b>${sob(n)}</b><small>${pos6(n)}</small><small class="mf6">${fn} · ${hor}</small></span><span class="fn6">${fn}</span><span class="hr6">${hor}</span>${lado||hm(n)}${tags(n)}</div>`;
- const vz=(tit,sub,x,k,bt)=>{const l=L.find(z=>z[0]===k),g=l&&!pas&&SUG([y,M,d],l);return `<div class="v fu"><span class="em5"></span><span><b>${tit}</b><small>${sub}</small>${g?`<em class="sg10">${ic('raio','s')}${sob(g[0])} · ${g[1]}</em>`:''}</span>${g?`<button class="btn pq br" data-x="ap:${s}|${k}">Escalar ${sob(g[0])}</button>`:bt}</div>`};
+ const vz=(tit,sub,x,k,bt)=>{const l=L.find(z=>z[0]===k),g=l&&!pas&&SUG([y,M,d],l);return `<div class="v fu"><span class="em5"></span><span><b>${tit}</b><small>${sub}</small>${g?`<em class="sg10">${ic('raio','s')}${sob(g[0])} · ${g[1]}</em>`:''}</span>${g?`<button class="btn pq" data-x="ir:46 ${s}|${k}">Analisar</button>`:bt}</div>`};
  const occ=ocup(y,M,d);
  const eqv=()=>{const of=OFD[e],io=EQ[e].indexOf(of),ia=occ.findIndex((n,i)=>n&&i!==io),tb=t=>`<em class="ac11" title="Acúmulo de funções: as horas contam uma vez">também ${t}</em>`;let g='',h=!E.dgu||E.dgu==='Oficial de dia'?`<span class="gh5">Oficial de dia</span>${mr(of,'Oficial de dia'+(io>=0?tb(VAG[io][1]):''),'08:00 → 08:00')}${ia>=0?`<span class="gh5">Adjunto do oficial</span>${mr(occ[ia],'Adjunto do oficial'+tb(VAG[ia][1]),'08:00 → 08:00')}`:''}`:'';VAG.forEach((v,i)=>{if(E.dgu&&v[0]!==E.dgu)return;if(v[0]!==g){h+=`<span class="gh5">${v[0]}</span>`;g=v[0]}const vazio=!occ[i];h+=vazio?vz('Vaga sem ninguém',v[1],0,'op','<button class="btn pq br" data-x="ir:05">Cobrir</button>'):mr(occ[i],v[1]+(i===io?tb('oficial de dia'):i===ia?tb('adjunto do oficial'):''),'08:00 → 08:00')});const vz6=occ.findIndex(n=>!n),fz=vz6>=0?VAG[vz6][0]:'';return `<div class="dg6" role="group" aria-label="Guarnição">${['','Oficial de dia',...GUA].map(o=>`<button class="chp ${(E.dgu||'')===o?'on':''}" data-x="dg:${o}" aria-pressed="${(E.dgu||'')===o}"${o&&o===fz?' title="Tem vaga sem ninguém"':''}>${o||'Todas'}${o&&o===fz?'<i class="fz6"></i>':''}</button>`).join('')}</div><div class="vg5">${h}</div>`};
  const qh=()=>{const q=occ.filter(Boolean).map(n=>ini(n)),hq=h=>{const t=Math.round(h*60/q.length);return t<60?t+' min':Math.floor(t/60)+'h'+(t%60?p2(t%60):'')},gq=`style="grid-template-columns:repeat(${q.length},minmax(0,1fr))"`,pd=f==='atual'&&d===1&&!OK;return `<span class="qr5"><span>Diurno</span><span>08:00–00:00 · ${hq(16)} cada</span></span><div class="qb5" ${gq}>${q.map((x,i)=>`<span class="${pd&&(i===3||i===6)?'pd':''}">${x}</span>`).join('')}</div><span class="qr5"><span>Noturno</span><span>00:00–08:00 · ${hq(8)} cada</span></span><div class="qb5" ${gq}>${q.slice().reverse().map(x=>`<span>${x}</span>`).join('')}</div>${pd?`<span class="ks" style="font:500 12px var(--t);color:var(--suave)">Barros e Pires combinam a troca do diurno até 10:00</span>`:''}`};
- const so=()=>{const q=(e+2)%5,sn=f==='atual'&&d===20&&!OK&&!(E.res||[]).includes(s+'|sob');return `<div class="vg5">${[EQ[q][5],EQ[q][6]].map((n,i)=>sn&&i===1?vz('Vaga sem ninguém','Sobreaviso',0,'sob','<button class="btn pq br" data-x="ir:08">Escolher</button>'):mr(n,'Sobreaviso','em casa')).join('')}</div>`};
+ const so=()=>`<div class="vg5">${sobre(y,M,d).map(n=>!n?vz('Vaga sem ninguém','Sobreaviso',0,'sob','<button class="btn pq br" data-x="ir:08">Escolher</button>'):mr(n,'Sobreaviso','em casa')).join('')}</div>`;
  const ad=()=>`<div class="vg5">${ADM.map(n=>mr(n,'Expediente',F?'08:00–11:00':'08:00–14:00','<span class="hm6"><b>fora da faixa</b></span>')).join('')}</div>`;
- const ex=k=>{const x=extra(y,M,d);if(!x||x[1]!==k)return '';const nm=EQ[(e+1)%5].slice(0,x[2]).concat(EQ[(e+3)%5].slice(0,Math.max(0,x[2]-9)));return `<div class="vg5">${nm.map(n=>mr(n,x[0],'inscrito')).join('')}${x[4]&&!(E.res||[]).includes(s+'|'+k)?vz(pl(x[3]-x[2],'vaga aberta','vagas abertas'),'inscrições até a véspera',0,k,'<button class="btn pq br" data-x="ir:28">Abrir vaga</button>'):''}</div>`};
+ const ex=k=>{const x=extra(y,M,d);if(!x||x[1]!==k)return '';const nm=inscr(y,M,d);return `<div class="vg5">${nm.map(n=>mr(n,x[0],'inscrito')).join('')}${(SOL[s+'|'+k]||[]).map(n=>mr(n,x[0],'escalado')).join('')}${x[4]&&!(E.res||[]).includes(s+'|'+k)?vz(pl(x[3]-x[2],'vaga aberta','vagas abertas'),'inscrições até a véspera',0,k,'<button class="btn pq br" data-x="ir:28">Abrir vaga</button>'):''}</div>`};
  const em=()=>`<div class="vg5"><div class="v">${ic('escudo','s')}<span><b>${EMG.mot}</b><small>12 militares em prontidão · convocação respondida por 12</small></span><small>${sus(y,M,d)?'ciclo suspenso':'escala normal mantida'}</small></div></div>`;
  const af=()=>`<div class="vg5">${afa(y,M,d).map(z=>{const[n,t]=z.split(' · ');let a=0,b=0;for(let k=1;k<=nd(y,M);k++)if(afa(y,M,k).some(w=>w.startsWith(n+' ·'))){a=a||k;b=k}return mr(n,t,`${dm(M,a)} a ${dm(M,b)}`,'<span class="hm6"><b>fora</b></span>')}).join('')}</div>`;
  
@@ -610,7 +573,7 @@ function ajustes(D0){const D=D0.filter(naF),G=D.filter(gen),fut=x=>x[0]*12+x[1]>
  const row=(x,c,tit,sub,acoes,cls='')=>`<div class="aj6 ${fut(x)?'':'ps'} ${E.hl===iso(...x)?'hl':''} ${cls}" style="--c:${c}">${dt(x)}<i></i><span class="tx6"><b>${tit}</b>${sub}</span><span class="ac6">${acoes}</span></div>`;
  if(E.af==='hor'){const N6=mFil(),mh=MHR(E.vw==='mes'||E.vw==='cic'?E.y:HY,E.vw==='mes'||E.vw==='cic'?E.m:HM);
   if(!mh)return W('Horas dos militares','Sem escala gerada','');
-  const ab=HLO().map((n,k)=>[n,HAB[k]]).slice(0,mh[0]).filter(z=>!N6||N6.includes(z[0])),ac=HHI().map((n,k)=>[n,HAC[k]]).slice(0,mh[2]).filter(z=>!N6||N6.includes(z[0]));
+  const hy=E.vw==='mes'||E.vw==='cic'?[E.y,E.m]:[HY,HM],HT=EQ.flat().map(n=>[n,HRM(...hy,n)]).filter(z=>!N6||N6.includes(z[0])),ab=HT.filter(z=>z[1]<144).sort((a,b)=>a[1]-b[1]),ac=HT.filter(z=>z[1]>160).sort((a,b)=>b[1]-a[1]);
   const r=(n,h,lo)=>`<div class="aj5m" style="--c:${lo?'var(--ambar)':'var(--crit)'}">${av(n)}<span><b>${sob(n)}</b><small>${h}h${fh?'':' projetadas'} · ${lo?`faltam ${144-h}h`:`${h-160}h acima`}</small></span><span class="hb50"><i style="width:${Math.min(100,h/180*100)}%"></i><s style="left:${144/180*100}%"></s><s style="left:${160/180*100}%"></s></span>${btn(lo?'Dar plantão':'Tirar plantão','tn','ir:05')}</div>`;
   const fh=fase(E.vw==='mes'||E.vw==='cic'?E.y:HY,E.vw==='mes'||E.vw==='cic'?E.m:HM)==='fech';
   return W('Horas dos militares',`${ab.length+ac.length} ${ab.length+ac.length===1?(fh?'fechou':'vai fechar'):(fh?'fecharam':'vão fechar')} o mês fora da faixa`,(fh?'':`<p class="aj5g">Projeção: soma os plantões já escalados até o fim do mês</p>`)+(ab.length?`<p class="aj5g">Abaixo de 144h</p>`+ab.map(([n,h])=>r(n,h,1)).join(''):'')+(ac.length?`<p class="aj5g">Acima de 160h</p>`+ac.map(([n,h])=>r(n,h,0)).join(''):''))}
@@ -624,11 +587,6 @@ function ajustes(D0){const D=D0.filter(naF),G=D.filter(gen),fut=x=>x[0]*12+x[1]>
  const ord=I0.length?`<button class="bt or6" data-x="for" title="${FA.or==='u'?'Ordem de urgência: furo do operacional, emergência, sobreaviso, extraordinária, depois a data':'Ordem por data'} · tocar para trocar" aria-label="Ordenar por ${FA.or==='u'?'mais urgente':'data'}">${ic('troca','s')}<small>${FA.or==='u'?'Urgência':'Data'}</small></button>`:'';
  const grp=[],ix={};I.forEach(([x,l])=>{const k=l[0]+'|'+l[3]+'|'+fut(x)+(FA.or==='u'?'':'');if(ix[k]===undefined){ix[k]=grp.length;grp.push([])}grp[ix[k]].push([x,l])});
  const nx=I.find(p=>fut(p[0]));
- const it=grp.map(g=>{const[x,l]=g[0],t=T5(l[0]),f=fut(x),S=f?g.map(([y,z])=>SUG(y,z)).filter(Boolean):[],ks=g.map(([y])=>iso(...y)+'|'+l[0]).join(','),nm=[...new Set(S.map(z=>sob(z[0])))];
-  const sub=`<small class="cr5">${l[3]}</small>${g.length>1?`<span class="dc6">${g.map(([y])=>`<button data-x="mk:${iso(...y)}">${dm(y[1],y[2])}</button>`).join('')}</span>`:''}${S.length?`<em>${ic('raio','s')}Sugestão: ${nm.join(', ')}${g.length===1?` · ${S[0][1]}`:''}</em>`:''}`;
-  const ac=(S.length?btn(g.length>1?`Aplicar nos ${g.length}`:'Aplicar','tn','ap:'+ks):'')+btn(f?'Abrir':'Ver','','ir:'+t[3]);
-  return g.length>1?`<div class="aj6 g6 ${f?'':'ps'} ${nx&&g.some(([y])=>y===nx[0])?'nx':''} ${g.some(([y])=>E.hl===iso(...y))?'hl':''}" style="--c:${t[2]}"><span class="dt6 n6"><small>${g.length} dias</small>${dm(x[1],x[2])}+</span><i></i><span class="tx6"><b>${NT(t)} · mesma causa</b>${sub}</span><span class="ac6">${ac}</span></div>`
-   :row(x,t[2],NT(t),sub,ac,nx&&nx[0]===x&&nx[1]===l?'nx':'')}).join('');
  const sc=FA.sc||'urg',sd=FA.sd||1,EX6=E.ex6||(E.ex6={}),cap6=z=>z?z[0].toUpperCase()+z.slice(1):'–';
  const G6=grp.map(g=>{const[x,l]=g[0],f=fut(x),S=f?g.map(([y,z])=>SUG(y,z)).filter(Boolean):[];return {g,x,l,t:T5(l[0]),f,S,ks:g.map(([y])=>iso(...y)+'|'+l[0]).join(','),u:(PU[l[0]]??7),mo:mot(g[0]),fu:fun(g[0]),k:l[0]+'|'+l[3]+'|'+iso(...x)}});
  const fz6=x=>Math.round((Date.UTC(...x)-T0)/864e5),fx6=r=>!r.f?3:fz6(r.x)<=1?0:fz6(r.x)<=7?1:2,pz6=r=>{const n=fz6(r.x);return !r.f?'passou':n===0?'hoje':n===1?'amanhã':`em ${n} dias`};
@@ -636,8 +594,9 @@ function ajustes(D0){const D=D0.filter(naF),G=D.filter(gen),fut=x=>x[0]*12+x[1]>
  G6.sort((a,b)=>{const A=KEY[sc](a),B=KEY[sc](b);return (A<B?-1:A>B?1:kd(a.x)-kd(b.x))*sd});
  const th=(k,n)=>`<th aria-sort="${sc===k?(sd>0?'ascending':'descending'):'none'}"><button data-x="so6:${k}">${n}${sc===k?ic(sd>0?'baixo':'cima','s'):''}</button></th>`;
  const dts=r=>r.g.length>1?`<button class="ex6" data-x="ex6:${r.k}" aria-expanded="${!!EX6[r.k]}">${ic(EX6[r.k]?'baixo':'seta','s')}</button>${r.g.map(([y])=>`<button class="dd6" data-x="mk:${iso(...y)}">${dm(y[1],y[2])}</button>`).join('')}`:`<button class="dd6" data-x="mk:${iso(...r.x)}">${DS[wdy(...r.x)]} ${dm(r.x[1],r.x[2])}</button>`;
- const acs=r=>(r.S.length?btn(r.g.length>1?`Aplicar nos ${r.g.length}`:'Aplicar','tn','ap:'+r.ks):'')+btn(r.f?'Abrir':'Ver','','ir:'+r.t[3]);
- const tr=(r,sub)=>`<tr class="${r.f?'':'ps'} ${r.g.some(([y])=>E.hl===iso(...y))?'hl':''} ${sub?'sb6':''}" data-d="${r.g.map(([y])=>iso(...y)).join(' ')}" style="--c:${r.t[2]}"><td><span class="ug6 u${fx6(r)}">${pz6(r)}</span></td><td class="dc7">${dts(r)}</td><td><span class="es6" title="${NT(r.t)}"><i></i>${r.t[1]}</span></td><td class="fa7">${r.l[3]}</td><td class="sg6">${r.S.length?`${ic('raio','s')}<span><b>${[...new Set(r.S.map(z=>sob(z[0])))].join(', ')}</b><small>${r.S[0][1]}</small></span>`:'<small>–</small>'}</td><td class="ac7">${acs(r)}</td></tr>`;
+ /* só Analisar: o problema abre na Caixa de entrada; vários dias com a mesma causa abrem pelo primeiro */
+ const acs=r=>r.f&&NP[r.l[0]]?btn('Analisar','','ir:46 '+iso(...r.x)+'|'+r.l[0]):btn(r.f?'Abrir':'Ver','','ir:'+r.t[3]);
+ const tr=(r,sub)=>`<tr class="${r.f?'':'ps'} ${r.g.some(([y])=>E.hl===iso(...y))?'hl':''} ${sub?'sb6':''}" data-d="${r.g.map(([y])=>iso(...y)).join(' ')}" style="--c:${r.t[2]}"><td><span class="ug6 u${fx6(r)}">${pz6(r)}</span></td><td class="dc7">${dts(r)}</td><td><span class="es6" title="${NT(r.t)}"><i></i>${r.t[1]}</span></td><td class="fa7">${r.l[3]}</td><td class="sg6">${r.S.length?`${ic('raio','s')}<span><b>${[...new Set(r.S.map(z=>sob(z[0])))].join(', ')}</b><small>${r.g.length>1?'um em cada dia':r.S[0][1]}</small></span>`:'<small>–</small>'}</td><td class="ac7">${acs(r)}</td></tr>`;
  const tab=G6.length?`<div class="tw6"><table class="tb6"><thead><tr>${th('urg','Prazo')}${th('dia','Dia')}${th('esc','Escala')}${th('fal','O que falta')}${th('sug','Sugestão')}<th></th></tr></thead><tbody>${G6.map(r=>tr(r)+(r.g.length>1&&EX6[r.k]?r.g.map(gg=>tr(Object.assign({},r,{g:[gg],x:gg[0],ks:iso(...gg[0])+'|'+r.l[0],S:r.S.length?[SUG(gg[0],gg[1])].filter(Boolean):[]}),1)).join(''):'')).join('')}</tbody></table></div>`:'';
  const osel=`<label class="os6">Ordenar por <select id="fa_sc">${[['urg','Prazo'],['dia','Dia'],['esc','Escala'],['fal','O que falta'],['sug','Com sugestão']].map(([k,n])=>`<option value="${k}" ${sc===k?'selected':''}>${n}</option>`).join('')}</select></label>`;
  const itm=G6.map(r=>{const sub=`<small class="cr5">${r.l[3]}</small><small class="pz7 u${fx6(r)}">${pz6(r)}</small>${r.g.length>1?`<span class="dc6">${r.g.map(([y])=>`<button data-x="mk:${iso(...y)}">${dm(y[1],y[2])}</button>`).join('')}</span>`:''}${r.S.length?`<em>${ic('raio','s')}Sugestão: ${[...new Set(r.S.map(z=>sob(z[0])))].join(', ')}</em>`:''}`;return r.g.length>1?`<div class="aj6 g6 ${r.f?'':'ps'}" style="--c:${r.t[2]}"><span class="dt6 n6"><small>${r.g.length} dias</small>${dm(r.x[1],r.x[2])}+</span><i></i><span class="tx6"><b>${NT(r.t)} · mesma causa</b>${sub}</span><span class="ac6">${acs(r)}</span></div>`:row(r.x,r.t[2],NT(r.t),sub,acs(r))}).join('');
@@ -653,14 +612,13 @@ function ajustes(D0){const D=D0.filter(naF),G=D.filter(gen),fut=x=>x[0]*12+x[1]>
  return W('Problemas e ajustes',tit,corpo,'',G.length?abas:'')}
 boot({titulo:'Escala geral',nav:1,
  topo:()=>'',
- novo:()=>{const l=lido(),b=JSON.parse(JSON.stringify(PAD));const r=l?Object.assign(b,l,{on:Object.assign(b.on,l.on||{})}):b;r.mo=(r.mo||[]).filter(z=>'ajgufpe'.includes(z[0])&&z!=='a:troca pendente'&&z!=='j:troca de quarto de horas');if(!TIP.some(t=>t[5]!=='afa'&&r.on[t[0]]))TIP.forEach(t=>{if(t[5]!=='afa')r.on[t[0]]=1});return Object.assign(r,{vw:matchMedia('(max-width:760px)').matches?'sem':'mes',dn:(()=>{try{return localStorage.getItem('d50')||'c'}catch(e){return 'c'}})(),sw:segDe(HY,HM,HD),y:HY,m:HM,de:'2026-12-01',ate:'2027-01-15',dd:null,tudo:false,lg:false,gd:null,dgu:'',ab:'p',ci:0,af:null})},
+ novo:()=>{const l=lido(),b=JSON.parse(JSON.stringify(PAD));const r=l?Object.assign(b,l,{on:Object.assign(b.on,l.on||{})}):b;r.mo=(r.mo||[]).filter(z=>'ajgufpe'.includes(z[0])&&z!=='a:troca pendente'&&z!=='j:troca de quarto de horas');if(!TIP.some(t=>t[5]!=='afa'&&r.on[t[0]]))TIP.forEach(t=>{if(t[5]!=='afa')r.on[t[0]]=1});if(abriu)guarda46(null);const v0=abriu?{}:volta50();abriu=1;aplica46(S46());return Object.assign(r,{res:Object.keys(SOL)},{vw:matchMedia('(max-width:760px)').matches?'sem':'mes',dn:(()=>{try{return localStorage.getItem('d50')||'c'}catch(e){return 'c'}})(),sw:segDe(HY,HM,HD),y:HY,m:HM,de:'2026-12-01',ate:'2027-01-15',dd:null,tudo:false,lg:false,gd:null,dgu:'',ab:'p',ci:0,af:null},v0)},
  tela(){if(E.vw==='per'||(E.vw==='cic'&&CIC(E.y,E.m).length<2))E.vw='mes';const D=dias(),nf=(tipF()?1:0)+(E.pb?1:0)+(E.pj?1:0)+(E.mi?1:0)+(E.mo||[]).length+(E.on.afa&&!mok('f').length?1:0);
   return `${painel(D).replace('<!--tb-->',`<div class="tb5 ${E.fm?'fm':''}" role="region" aria-label="Período e filtros da página">${nav(D)}<button class="fb5" data-x="fm" aria-expanded="${!!E.fm}">${ic('filtro','s')}Filtros${nf?` · ${nf}`:''}</button>${nf?'<button class="lp5 lm8" data-x="limpa">Limpar filtros</button>':''}${filtros(D)}</div>`)}
   <div class="lay5"><div class="lc5">${cartao('',`<div class="ch8 hd5"><div><h2>Calendário</h2><p class="r">${E.mi&&E.vw!=='ano'?resM(D):tipF()?TIP.filter(t=>t[5]!=='afa'&&E.on[t[0]]).map(NT).join(', '):'Todas as escalas'}</p></div>${E.vw==='mes'||E.vw==='cic'?seg('dn',[['c','Compacto'],['d','Detalhado']],E.dn):''}</div>${E.vw==='sem'?semana(D):E.vw==='ano'?ano():E.vw==='per'?`<div class="ag5 pr">${lista(D)}</div>`:mes()}
    ${E.vw!=='ano'?`<details class="lgd5" ${E.lgo?'open':''}><summary>${ic('info','s')}Legenda</summary>${leg(TIP.filter(t=>E.on[t[0]]).map(t=>[t[2],NT(t)]).concat([['var(--crit)','Falta gente no operacional (texto vermelho)'],['var(--brasa)','Hoje'],['var(--ambar)','Feriado']]))}<p class="lr6"><span class="rg5 sm ok" style="margin:0"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="none" stroke="var(--ok)" stroke-width="4"/></svg></span> Texto âmbar é outro problema ou ajuste pedido. O nome no canto do dia é o oficial de dia. Semana e Detalhado usam o círculo: verde é o que está preenchido e o número diz quantas vagas faltam.</p></details>`:''}`,.06)}</div>
   ${ajustes(D)}</div>`},
- x(k,p){if(k==='ap'){const ks=p.split(',');muda(()=>{E.res=(E.res||[]).concat(ks)},ks.length>1?`Sugestões aplicadas nos ${ks.length} dias. Os militares só são avisados quando esta mensagem sumir.`:'Sugestão aplicada. O militar só é avisado quando esta mensagem sumir.');if(E.gd&&$('#gav').classList.contains('on'))abreGav(gav(E.gd));return}
-  if(k==='mk'){E.hl=E.hl===p?null:p;render();const c=document.querySelector('.d5.hl5');c&&c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return}
+ x(k,p){if(k==='mk'){E.hl=E.hl===p?null:p;render();const c=document.querySelector('.d5.hl5');c&&c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});return}
   if(k==='cnd'){E.cnd=!E.cnd;render();return}
   if(k==='fal'){E.fa={t:[],mo:[],fu:[],q:'',or:E.fa.or||'d'};render();return}
   if(k==='mo'){const a=E.mo||(E.mo=[]),i=a.indexOf(p);i<0?a.push(p):a.splice(i,1);if(p[0]==='f'&&i<0)E.on.afa=1;if(i<0&&'aj'.includes(p[0]))E.ab=p[0]==='a'?'p':'j';if(p[0]==='g'){const G=mok('g');E.mo=E.mo.filter(z=>z[0]!=='u'||!G.length||VAG.some(v=>G.includes(v[0])&&v[1]===z.slice(2)))}guarda();render();return}
@@ -686,7 +644,7 @@ boot({titulo:'Escala geral',nav:1,
   if(k==='nv'){if(E.vw==='sem'){const x=new Date(Date.parse(E.sw+'T00:00Z')+ +p*7*864e5);E.sw=iso(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate());render();return}if(E.vw==='ano')E.y=Math.min(2027,Math.max(2025,E.y+ +p));else{let t=E.y*12+E.m+ +p;t=Math.min(2027*12+11,Math.max(2025*12,t));E.y=Math.floor(t/12);E.m=t%12}render();return}
   if(k==='hoje'){E.y=HY;E.m=HM;E.sw=segDe(HY,HM,HD);E.ci=cicDe(HY,HM,HD)[0];if(E.vw!=='sem'&&E.vw!=='cic')E.vw='mes';render();return}
   if(k==='vm'){E.m=+p;E.vw='mes';render();return}
-  if(k==='ir'){fecha();const t=TIP.find(t=>t[3]===p);if(p.startsWith('46')){try{sessionStorage.setItem('em46',p.slice(3))}catch(e){}return vaiT('46','46-pedidos.html')}vaiT(p,t?t[4]:'05-escala-ciclo.html');return}
+  if(k==='ir'){fecha();const t=TIP.find(t=>t[3]===p);if(p.startsWith('46')){try{sessionStorage.setItem('em46',p.slice(3));sessionStorage.setItem('v50',JSON.stringify(Object.assign(Object.fromEntries(VOL.map(c=>[c,E[c]])),{ys:scrollY})))}catch(e){}return vaiT('46','46-pedidos.html')}vaiT(p,t?t[4]:'05-escala-ciclo.html');return}
   if(k==='dg'){E.dgu=p;E.opo=1;abreGav(gav(E.gd));return}
   if(k==='tudo'){E.tudo=!E.tudo;abreGav(gav(E.gd));return}
   if(k==='dia'){E.dgu='';E.opo=0;E.hl=p;render();E.gd=p;E.dd=null;$('#gav').classList.add('lg5w');abreGav(gav(p))}},
@@ -711,6 +669,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&E.dd){E.dd=null;ren
  if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||$('#gav').classList.contains('on'))return;
  const b=e.key==='ArrowLeft'?'[data-x="nv:-1"]':e.key==='ArrowRight'?'[data-x="nv:1"]':(e.key==='h'||e.key==='H')?'[data-x="hoje"]':null;if(b){const el=document.querySelector(b);if(el){e.preventDefault();el.click()}}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('lgd5'))E.lgo=e.target.open},true);
+if(VOLTOU!==null)setTimeout(()=>scrollTo(0,VOLTOU),60);
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

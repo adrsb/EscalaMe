@@ -354,16 +354,28 @@ Solicitação do militar que o escalante decide: permuta, cessão, impedimento a
 _Avoid_: Requerimento, solicitação
 
 **Caixa de entrada**:
-Área do escalante só com os pedidos dos militares que dependem do sim ou não dele, já checados pelo app. Troca de quarto de horas, vagas da extraordinária, recesso e opção de 180h ficam nas suas próprias telas.
+Tudo que espera uma decisão do escalante, numa lista só: os pedidos dos militares, já checados pelo app, e os problemas da escala, enviados pelo **Sistema de escala**. Troca de quarto de horas, confirmação de inscritos nas vagas, recesso e opção de 180h ficam nas suas próprias telas.
 Uma tela só, com duas listas: **Para decidir** e **Decididos**.
 _Avoid_: Pendências, Histórico (como nome das listas)
+
+**Sistema de escala**:
+O remetente das mensagens que o próprio app envia à Caixa de entrada quando falta gente: furo, sobreaviso incompleto ou vaga aberta. Aviso que não pede ação vai para o sino.
+_Avoid_: Robô, bot, notificação
+
+**Problema**:
+Falta de gente na escala: furo, sobreaviso incompleto ou vaga aberta. Aparece na Escala geral e na Caixa de entrada, e é resolvido escalando alguém.
+_Avoid_: Pendência, pedido
+
+**Resolvido**:
+Situação de um problema que deixou de existir, em qualquer tela; em Decididos fica quem resolveu e como.
+_Avoid_: Aprovado (que é de pedido)
 
 **Disputa**:
 Dois pedidos que não cabem juntos (mesmo dia, mesma função); o critério da unidade diz qual fica.
 _Avoid_: Conflito
 
 **Analisar**:
-Abrir o pedido por extenso para decidir. Nenhum pedido é decidido sem isso, nem em lote.
+Abrir o pedido ou o problema por extenso para decidir. Nada é decidido sem isso, nem em lote.
 _Avoid_: Aprovar na linha, aprovar em lote
 
 **Divergência**:

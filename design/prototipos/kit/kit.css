@@ -447,4 +447,6 @@ button.lr:hover{border-color:var(--linha)}.lr.on{background:var(--brasa-s);borde
 .btn:disabled{opacity:.4;cursor:not-allowed;filter:saturate(.4)}
 /* aviso com Desfazer: largura do conteúdo no computador; no celular ocupa a largura toda (12/12) */
 .toast{width:max-content}
+/* gaveta com botões no pé: a mensagem sobe para não cobrir a decisão */
+.gav.on:has(.rg9)~.toast{bottom:104px}
 @media (max-width:760px){.toast{left:12px;right:12px;width:auto;max-width:none;transform:translateY(30px)}.toast.on{transform:none}.toast #tTx{flex:1;min-width:0}}

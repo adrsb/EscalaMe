@@ -17,7 +17,7 @@ Regras:
 - **Operacional** tem abas na própria página (Calendário, Dia de serviço, Ciclos e cangas): é um terceiro nível, então fica fora da barra, como as seções de Configurações (18/12). Gerar, Prévia e divulgação e Documento deixam de ser abas e viram as etapas Rascunho › Prévia enviada › Divulgada do Calendário; Versões, Alterações, Documento oficial, Exportar e Simular ficam no menu Mais. Essas telas abrem com um botão de voltar para Operacional.
 - **Configurações › Ordinária** é uma página só, com as partes Operacional, Quarto de horas, Sobreaviso e Administrativa no índice da página. Emergência e Afastamentos ganham página de parâmetros.
 - **Afastamentos** e **Impedimentos aprovados** são duas visões da mesma página. O organograma fica em Cadastros › Unidade e subunidades; Alterações fica na Escala ordinária.
-- Uma **busca só** (telas, militares e ações, Ctrl+K). Contador só onde há algo a fazer (Caixa de entrada e furos da Ordinária).
+- Uma **busca só** (telas, militares e ações, Ctrl+K). Contador só onde há algo a fazer: Caixa de entrada (pedidos e problemas da escala, desde 22/12, no lugar do contador da Ordinária) e Extraordinária (inscritos a confirmar).
 - Mesmos nomes e mesma ordem dos tipos de escala na Escala e em Configurações.
 - Celular: barra de baixo Geral, Caixa, Ordinária (Operacional), Quarto e Mais (desde 21/12); o Mais mostra os grupos Escala, Gestão, Ajustes e Você.
 - Militar: Início, Caixa de entrada e Minha escala; o perfil fica no avatar.
@@ -25,7 +25,7 @@ Regras:
 ## Consequências
 - Links antigos (#escala/…, #quarto, #relatorios/men…) levam ao lugar novo.
 - Tela nova 50 (Escala geral), 51 (Relatório por militar) e 52 (Horas e banco).
-- Na Caixa de entrada (Adrian, 22/12): o mesmo card de período e filtros da Escala geral e, abaixo, o resumo no desenho do Dias completos (três blocos por onde começar (Primeiro prazo, Com divergência e Maior espera); o que ficou fora do período é um link no pé da lista), com uma linha de filtros (Tipo, Situação, Função e busca de militar) e ordem pelo cabeçalho da tabela; em Decididos, Resultado no lugar de Situação. Só entra o que um militar pediu e que depende do sim ou não do escalante: permuta ou cessão, impedimento e folga do banco; o número de vagas a confirmar aparece em Extraordinária. Sem visões salvas.
+- Na Caixa de entrada (Adrian, 22/12): o mesmo card de período e filtros da Escala geral e, abaixo, o resumo no desenho do Dias completos (quatro blocos por onde começar: Primeiro prazo, Falta gente, Com divergência e Maior espera; o que ficou fora do período é um link no pé da lista), com uma linha de filtros (De, Tipo, Situação, Função e busca de militar) e ordem pelo cabeçalho da tabela; em Decididos, Resultado no lugar de Situação. Entra o que um militar pediu e que depende do sim ou não do escalante (permuta ou cessão, impedimento e folga do banco) e, desde 22/12 (ADR 0023), os problemas da escala como mensagens do Sistema de escala; o número de vagas a confirmar aparece em Extraordinária. Sem visões salvas.
 
 ## Dia de serviço e filtros da Escala geral (18/12)
 Adrian aprovou ("recomendado") a revisão da aba **Operacional › Dia de serviço** (tela 20, que substitui a antiga Passagem):

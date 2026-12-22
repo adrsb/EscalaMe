@@ -1,0 +1,81 @@
+/* A escala do exemplo (dezembro de 2026 e o rascunho de janeiro) e os problemas que ela tem: furo, sobreaviso incompleto e vaga aberta.
+   Uma fonte só para a Escala geral (50) e a Caixa de entrada (46): resolver na Caixa tira o problema das duas. Carregar depois do kit.js.
+   O que foi decidido fica em sessionStorage 's46' e vale enquanto a aba estiver aberta. */
+const HY=2026,HM=11,HD=1,T0=Date.UTC(2026,11,1),MK0=HY*12+HM;
+const nd=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
+const ix=(y,m,d)=>Math.round((Date.UTC(y,m,d)-T0)/864e5);
+const fase=(y,m)=>{const k=y*12+m-MK0;return k<0?'fech':k===0?'atual':k===1?'rasc':'nao'};
+const hs=n=>{let x=Math.imul((n+7)^0x5bd1e995,2654435761)>>>0;x^=x>>>15;return (x%1000)/1000};
+const p2=n=>String(n).padStart(2,'0'),dm=(m,d)=>`${p2(d)}/${p2(m+1)}`,iso=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`;
+const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
+const EQ=[['1º Sgt BM Lima','Cb BM Moura','3º Sgt BM Rangel','Sd BM Barros','Cb BM Xavier','Sd BM Melo','Sd BM Pires','Sd BM Gomes','Sd BM Teles'],
+ ['2º Sgt BM Teixeira','Cb BM Cunha','3º Sgt BM Sales','Sd BM Viana','Cb BM Rocha','Sd BM Almeida','Sd BM Bento','Sd BM Dias','Sd BM Honorato'],
+ ['1º Sgt BM Otero','Cb BM Paiva','3º Sgt BM Queiroz','Sd BM Nunes','Cb BM Silveira','Sd BM Lopes','Sd BM Campos','Sd BM Neves','Sd BM Leal'],
+ ['2º Sgt BM Duarte','Cb BM Tavares','3º Sgt BM Prado','Sd BM Abreu','Cb BM Uchoa','Sd BM Brito','Sd BM Ramos','Sd BM Zanin','Sd BM Ivo'],
+ ['1º Sgt BM Esteves','2º Ten BM Vale','3º Sgt BM Farias','Sd BM Reis','3º Sgt BM Souza','Sd BM Freitas','Sd BM Costa','Sd BM Jesus','Sd BM Alves']];
+/* dia: [o que falta (quem, por quê), guarnição, função, posição na equipe] */
+const FURO={15:['auxiliar da 1ª linha (Reis, licença)','ABT-005','Auxiliar da 1ª linha',3],18:['socorrista (Lopes, férias)','USB-021','Socorrista',5],23:['socorrista (Lopes, férias)','USB-021','Socorrista',5],28:['socorrista (Lopes, férias)','USB-021','Socorrista',5]};
+const FJ={8:['condutor de ABT (Tavares, curso)','ABT-005','Condutor de ABT',1],22:['socorrista (Campos, curso)','USB-021','Socorrista',6]};
+/* extraordinárias: [nome, remunerada ou não, inscritos, vagas] */
+const EXT={10:['Apoio à Defesa Civil','nrem',2,2],13:['Prevenção no Círio','nrem',3,4],19:['Operação Verão','rem',3,3],31:['Réveillon','rem',5,6]};
+const XJ={16:['Operação Verão','rem',3,3],30:['Prevenção no Carnaval','nrem',2,4]};
+/* sus: o escalante decidiu suspender o ciclo normal nesses dias (tela 42) */
+const EMG={d:[8,9],mot:'Cheia do rio (decreto de emergência)',esc:'prontidão · 12 de 12',sus:true};
+let OK=0; /* simular: escala sem problemas */
+const eqDe=(y,m,d)=>((ix(y,m,d)%5)+5)%5;
+const furo=(y,m,d)=>{const f=fase(y,m);return f==='atual'?OK?null:FURO[d]||null:f==='rasc'?FJ[d]||null:null};
+const sob1=(y,m,d)=>fase(y,m)==='atual'&&d===20&&!OK; /* falta 1 de sobreaviso */
+function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],!OK&&EXT[d][2]<EXT[d][3]]:null;if(f==='rasc')return XJ[d]?[...XJ[d],XJ[d][2]<XJ[d][3]]:null;
+ if(f==='fech'&&(d===12+(m%5)*2))return ['Prevenção em evento',m%2?'rem':'nrem',3,3,false];return null}
+const inscr=(y,m,d)=>{const x=extra(y,m,d),e=eqDe(y,m,d);return x?EQ[(e+1)%5].slice(0,x[2]).concat(EQ[(e+3)%5].slice(0,Math.max(0,x[2]-9))):[]};
+const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d),sus=(y,m,d)=>emg(y,m,d)&&EMG.sus;
+function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('3º Sgt BM Prado · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
+ if(fase(y,m)==='rasc'){const L=[];if(d>=5&&d<=9)L.push('Cb BM Tavares · curso');if(d===1)L.push('Sd BM Lopes · férias');if(d>=18&&d<=26)L.push('Sd BM Campos · curso');L.push('Sd BM Vieira · férias');return L}
+ const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
+/* ---------- decisões guardadas ---------- */
+let SOL={},TRO={},DHO={}; /* SOL: problema resolvido -> quem foi escalado; TRO: dia -> {sai: entra}, dos pedidos aprovados; DHO: horas que mudaram por pedido */
+const S46=()=>{try{return JSON.parse(sessionStorage.getItem('s46'))}catch(e){return null}};
+const guarda46=v=>{try{v?sessionStorage.setItem('s46',JSON.stringify(v)):sessionStorage.removeItem('s46')}catch(e){}};
+/* aplica o que a Caixa decidiu: v = {P:[{a,b,t,d,mes,st,cmd,mu}],sol} */
+function aplica46(v){SOL=(v&&v.sol)||{};TRO={};DHO={};((v&&v.P)||[]).forEach(p=>{if(p.st!=='ok'||p.mes!=='dez')return;const t=(d,a,b)=>{const k=iso(HY,HM,d);(TRO[k]=TRO[k]||{})[a]=b};
+  if(p.t==='pe'){t(p.d[0],p.a,p.b);t(p.d[1],p.b,p.a)}else if(p.t==='pv')t(p.d[0],p.a,p.b);(p.mu||[]).forEach(m=>DHO[m[0]]=(DHO[m[0]]||0)+m[3]-m[2])})}
+/* a página voltou pelo botão do navegador: lê de novo o que mudou */
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+/* ---------- horas do mês (fictícias) ---------- */
+const H12={Melo:132,Souza:132,Reis:132,Viana:134,Pires:136,Freitas:136,Otero:144,Zanin:148,Alves:148,Tavares:148,Barros:156,Rocha:156,Gomes:156,Nunes:156,Lima:156,Teles:156,Cunha:156,Xavier:156,Queiroz:162,Duarte:164};
+const H01={Cunha:135,Melo:132,Pires:134,Freitas:136,Honorato:140,Jesus:141,Esteves:162,Queiroz:161};
+const plOp=(y,m,n)=>Object.entries(SOL).filter(([k,N])=>k.endsWith('|op')&&k.startsWith(iso(y,m,1).slice(0,7))&&N.includes(n)).length;
+function HRM(y,m,n){const f=fase(y,m);if(f==='nao'||!EQ.some(q=>q.includes(n))&&!OFD.includes(n))return null;const c=[...n].reduce((a,c)=>a+c.charCodeAt(0),0),h=144+Math.round(Math.abs(hs(c+m))*16);
+ if(f==='fech')return n===EQ[0][3]?164:h;return ((f==='atual'?H12:H01)[sob(n)]??h)+24*plOp(y,m,n)+(f==='atual'?DHO[n]||0:0)}
+/* [abaixo de 144h, na faixa, acima de 160h] */
+const MHR=(y,m)=>{if(fase(y,m)==='nao')return undefined;const H=EQ.flat().map(n=>HRM(y,m,n)),a=H.filter(h=>h<144).length,c=H.filter(h=>h>160).length;return [a,H.length-a-c,c]};
+/* oficial de dia de cada plantão: um oficial próprio ou alguém da guarnição que acumula (acúmulo de funções; horas contam uma vez). O dia se identifica pelo oficial de dia; o número da equipe só aparece com equipes fixas (Configurações do mês) */
+const OFD=['1º Ten BM Nogueira','2º Ten BM Aguiar','1º Ten BM Peixoto','2º Ten BM Aragão','2º Ten BM Vale'];
+/* quem ocupa cada vaga no dia: vazia (null), quem foi escalado para o furo, quem entrou por um pedido aprovado ou o titular */
+const ocup=(y,m,d)=>{const fu=furo(y,m,d),k=iso(y,m,d),s=SOL[k+'|op'],t=TRO[k]||{};return EQ[eqDe(y,m,d)].map((n,i)=>fu&&fu[3]===i?(s?s[0]:null):t[n]||n)};
+/* os dois do sobreaviso; quem saiu para cobrir o furo do dia dá lugar ao próximo da lista */
+const sobre=(y,m,d)=>{const q=EQ[(eqDe(y,m,d)+2)%5],k=iso(y,m,d),op=SOL[k+'|op']||[],s=SOL[k+'|sob'];return [q[5],q[6]].map((n,i)=>i&&sob1(y,m,d)?(s?s[0]:null):op.includes(n)?q[7]:n)};
+/* ---------- problemas ---------- */
+const NP={op:'Furo',sob:'Sobreaviso incompleto',rem:'Vaga aberta',nrem:'Vaga aberta'};
+/* todo problema de hoje em diante, resolvido ou não: {k, x:[a,m,d], e, n (quantos faltam)} */
+function probs(){const R=[];for(let i=0;i<nd(HY,HM)-HD+1+31;i++){const D=new Date(T0+i*864e5),x=[D.getUTCFullYear(),D.getUTCMonth(),D.getUTCDate()],s=iso(...x),fu=furo(...x),ex=extra(...x);if(sus(...x))continue;
+  if(fu)R.push({k:s+'|op',x,e:'op',n:1,fu});if(sob1(...x))R.push({k:s+'|sob',x,e:'sob',n:1});if(ex&&ex[4])R.push({k:s+'|'+ex[1],x,e:ex[1],n:ex[3]-ex[2],ex})}return R}
+const viz=(x,n)=>{const D=new Date(Date.UTC(...x)+n*864e5);return [D.getUTCFullYear(),D.getUTCMonth(),D.getUTCDate()]};
+const mai1=t=>t.charAt(0).toUpperCase()+t.slice(1);
+/* quem pode cobrir, do mais ao menos indicado. ck: [checagem, estado, explicação]; ja: dias de outros problemas para os quais o app já indica este militar */
+function cobre(p,ja={}){const {x,e}=p,q=eqDe(...x),fora=afa(...x).map(z=>z.split(' · ')[0]),so=sobre(...x),hj=ocup(...x),an=ocup(...viz(x,-1)),pr=ocup(...viz(x,1)),op=e==='op',f=op&&p.fu[2],ins=inscr(...x),L=[];
+ EQ.forEach((Q,j)=>Q.forEach((n,i)=>{if(op&&VAG[i][1]!==f||fora.includes(n)||hj.includes(n)||ins.includes(n)||e==='sob'&&(so.includes(n)||j!==(q+2)%5&&j!==(q+3)%5))return;
+  const ha=HRM(x[0],x[1],n),hd=op?ha+24:ha,ck=[],D=ja[n]||[],dv=viz(x,-1),dp=viz(x,1);
+  ck.push(['Função',1,op?`ocupa a mesma função, ${f.toLowerCase()}`:VAG[i][1].toLowerCase()]);
+  ck.push(so.includes(n)&&!(SOL[p.k]||[]).includes(n)?['Disponibilidade',2,`está de sobreaviso no dia; o sobreaviso passa para ${sob(EQ[(q+2)%5][7])}`]:['Disponibilidade',1,'está de folga no dia']);
+  ck.push(an.includes(n)?['Descanso',0,`sai do plantão do dia ${dm(dv[1],dv[2])} às 08:00, sem 24h de folga`]:pr.includes(n)?['Descanso',0,`entra de plantão em ${dm(dp[1],dp[2])}, sem 24h de folga`]:['Descanso',1,'pelo menos 24h antes e depois']);
+  if(op)ck.push(['Horas',hd>160?2:1,hd>160?`chega a ${hd}h, ${hd-160}h acima do máximo`:hd<144?`fica com ${hd}h, ainda abaixo de 144h`:`fica com ${hd}h, na faixa de 144 a 160h`]);
+  else ck.push(['Horas',ha>160?2:1,`está com ${ha}h no mês${ha>160?', acima do máximo':''}`]);
+  const s=ck.some(c=>c[1]===0)?0:ck.some(c=>c[1]===2)?2:1,s2=s===1&&op&&hd+24*D.length>160?2:s;
+  L.push({n,i,ck,s,ha,hd,ja:D,o:[1,2,0].indexOf(s2)*1e4+(op?(hd+24*D.length)*10:D.length*100+Math.abs(j-(q+3)%5)*20+(i===(e==='sob'?7:2)?0:i+1))})}));
+ return L.sort((a,b)=>a.o-b.o)}
+/* indicação do app para cada problema aberto, por data, sem pôr o mesmo militar em tudo */
+let PLm='',PL={};
+function plano(){const m=JSON.stringify([SOL,TRO,OK]);if(m===PLm)return PL;const ja={};PL={};probs().filter(p=>!SOL[p.k]).forEach(p=>{const C=cobre(p,ja),N=C.slice(0,p.n);PL[p.k]={p,N:N.map(c=>c.n),C};N.forEach(c=>(ja[c.n]=ja[c.n]||[]).push(dm(p.x[1],p.x[2])))});PLm=m;return PL}
+/* [militar, por quê], para mostrar ao lado do problema */
+function SUG(x,l){const r=plano()[iso(...x)+'|'+l[0]];if(!r||!r.N.length)return null;const c=r.C[0];return [c.n,c.s!==1?mai1(c.ck.find(k=>k[1]!==1)[2]).replace(/^./,z=>z.toLowerCase()).split(';')[0]:l[0]==='op'?`de folga, fica com ${c.hd}h`:'de folga no dia']}
