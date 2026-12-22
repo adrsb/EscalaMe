@@ -12,14 +12,16 @@ function dif(a,b){const D=[];['man','at','sol'].forEach(o=>new Set([...Object.ke
 const muda0=muda;
 muda=(fn,msg,undo)=>muda0(()=>{const a=JSON.parse(foto()),n=E.s.h.length;fn();const N=E.s.h.slice(n).filter(h=>!h[3]);if(!N.length)return;const D=dif(a,JSON.parse(foto())),g='g'+n;N.forEach(h=>h[3]={g,D})},msg,undo);
 const vale=([o,k,i])=>o==='sol'?SOL[k]:(E.s[o][k]||{})[i],poeM=([o,k,i],v)=>{if(o==='sol'){if(v)SOL[k]=v;else delete SOL[k];return}const M=E.s[o][k]=E.s[o][k]||{};if(v)M[i]=v;else delete M[i];if(!Object.keys(M).length)delete E.s[o][k]};
-/* até quando dá: troca, até o primeiro plantão dela começar (08:00); correção, enquanto o mês está aberto */
-const ABRE=k=>fase(...px9(k).slice(0,2))!=='fech',prazoH=(t,K)=>{const k=K.slice().sort()[0],x=px9(k);return t==='co'?{ok:ABRE(k),tx:`${dm9(iso9(x[0],x[1],fim9(x[0],x[1])))}`,lg:'o mês fechar'}:{ok:k>HOJE9,tx:`${dm9(k)}, 08:00`,lg:'o plantão começar'}};
+/* até quando dá: troca, até tantas horas antes do primeiro plantão dela (Configurações, 12h de padrão); correção do dia, enquanto o mês está aberto */
+const AGO=Date.UTC(2026,11,1,9),ABRE=k=>fase(...px9(k).slice(0,2))!=='fech';
+function prazoH(t,K){const k=K.slice().sort()[0],x=px9(k);if(t==='co')return {ok:ABRE(k),tx:dm9(iso9(x[0],x[1],fim9(x[0],x[1]))),lg:'enquanto o mês está aberto'};
+ const h=hDesf(k),L=Date.UTC(...x,8)-h*36e5,d=new Date(L),r=L-AGO,n=Math.floor(r/864e5),q=Math.floor(r/36e5);return {ok:r>0,ini:k>HOJE9,h,tx:`${dm(d.getUTCMonth(),d.getUTCDate())}, ${p2(d.getUTCHours())}:00`,lg:`${h?h+'h antes do plantão':'quando o plantão começar'}; ${n>1?`faltam ${n} dias`:q===1?'falta 1 hora':`faltam ${q} horas`}`}}
 /* o que mudaram na mesma vaga depois: precisa ser desfeito antes */
 const depoisH=D=>D.some(d=>!ig(vale(d),d[4]))||D.some(d=>d[0]==='man'&&d[4]&&!d[4][0]&&SOL[d[1]+'|op']);
 const pedDe=(k,n)=>((S46()||{}).P||[]).find(p=>p.st==='ok'&&p.mes==='dez'&&(p.t==='pe'||p.t==='pv')&&p.d.some((d,j)=>iso(HY,HM,d)===k&&(j&&p.t==='pe'?p.a:p.b)===n));
 const diasP=p=>p.d.slice(0,p.t==='pe'?2:1).map(d=>iso(HY,HM,d));
 /* situação da linha: [texto, dá para desfazer, por que não] */
-function sitH(z){if(z.dz)return ['Desfeita',0,`Já foi desfeita em ${z.dz.replace(' ',', às ')}.`];const p=prazoH(z.t,z.K);if(!p.ok)return ['Prazo encerrado',0,z.t==='co'?'O mês já fechou, com as horas lançadas.':'O plantão já começou. O que acontece no dia se registra em Corrigir.'];
+function sitH(z){if(z.dz)return ['Desfeita',0,`Já foi desfeita em ${z.dz.replace(' ',', às ')}.`];const p=prazoH(z.t,z.K);if(!p.ok)return ['Prazo encerrado',0,z.t==='co'?'O mês já fechou, com as horas lançadas.':p.ini?`O prazo terminou em ${p.tx.replace(', ',', às ')}, ${p.h}h antes do plantão. Ainda dá para trocar na própria escala.`:'O plantão já começou. O que acontece no dia se registra em Corrigir.'];
  if(!z.cx&&!z.D)return ['Prazo encerrado',0,'Esta mudança não pode mais ser desfeita.'];
  if(z.cx?z.K.some(k=>Object.values(MAN[k]||{}).some(m=>z.N.includes(m[1]))):depoisH(z.D))return ['Mudou depois',0,'A mesma vaga mudou de novo depois. Desfaça primeiro a mudança mais recente.'];return ['Até '+p.tx,1,'']}
 /* o que mudou em um plantão: {q: quando, t: tipo, a e b: primeiro e último dia a que se refere, n: militar, i: vaga, tx, mo: motivo, por} */
@@ -53,10 +55,10 @@ function compara(z){const K=z.K.slice().sort(),oc=()=>K.map(k=>ocup(...px9(k))),
  if(!C.some(q=>/^Descanso/.test(q[0])))C.push(['Descanso',1,'pelo menos 24h antes e depois']);
  C.push(fx.length?['Horas',2,fx.map(h=>`${sob(h[0])} fica com ${h[2]}h, fora da faixa`).join('; ')]:['Horas',1,H.length?'ninguém se afasta da faixa de 144 a 160h':'ninguém ganha nem perde horas']);return {R,H,C,no}}
 const ATx=a=>a?`${a[0]==='at'?'Chegou':'Saiu'} às ${a[1]}`:'Como na escala';
-function analisa(){const z=acha(UI.ha);if(!z){UI.ha='';return html()}const s=sitH(z),c=s[1]?compara(z):null,no=s[2]||c.no,p=prazoH(z.t,z.K),K=z.K.slice().sort(),fa=Math.round((Date.parse(K[0])-Date.parse(HOJE9))/864e5),nomeN=n=>n?`<b>${sob(n)}</b> <span class="nt9">${psN9(n)}</span>`:'<span class="si9 cr"><i></i>Vaga aberta</span>';
+function analisa(){const z=acha(UI.ha);if(!z){UI.ha='';return html()}const s=sitH(z),c=s[1]?compara(z):null,no=s[2]||c.no,p=prazoH(z.t,z.K),K=z.K.slice().sort(),nomeN=n=>n?`<b>${sob(n)}</b> <span class="nt9">${psN9(n)}</span>`:'<span class="si9 cr"><i></i>Vaga aberta</span>';
  return `${cab(`${TP[z.t]}, ${K.map(dm9).join(' e ')}`,z.n?`${sob(z.n)} ${min1(z.tx)}`:z.tx)}
  ${no?`<div class="av8d">${ic('alerta')}<span><b>Não dá para desfazer.</b> ${no}</span></div>`:''}
- <div class="${c?'cl8d':''}"><div><dl class="dl8d"><dt>Feito por</dt><dd>${z.por.replace(' BM','')}<small>${qdT(z.q)}, às ${z.q.slice(11)}</small></dd><dt>Motivo</dt><dd>${z.mo||'Não informado'}</dd>${z.i<0?'':`<dt>Função</dt><dd>${VAG[z.i][1]}<small>${VAG[z.i][0].replace('-','‑')}</small></dd>`}<dt>${K.length>1?'Plantões':'Plantão'}</dt><dd>${K.map(k=>cp(DL9[wd9(px9(k))])+', '+dm9(k)).join('<br>')}</dd><dt>Desfazer</dt><dd>${s[1]?`Até ${p.tx}<small>${z.t==='co'?'enquanto o mês está aberto':`quando ${p.lg}; ${fa===1?'falta 1 dia':`faltam ${fa} dias`}`}</small>`:s[0]}</dd></dl></div>
+ <div class="${c?'cl8d':''}"><div><dl class="dl8d"><dt>Feito por</dt><dd>${z.por.replace(' BM','')}<small>${qdT(z.q)}, às ${z.q.slice(11)}</small></dd><dt>Motivo</dt><dd>${z.mo||'Não informado'}</dd>${z.i<0?'':`<dt>Função</dt><dd>${VAG[z.i][1]}<small>${VAG[z.i][0].replace('-','‑')}</small></dd>`}<dt>${K.length>1?'Plantões':'Plantão'}</dt><dd>${K.map(k=>cp(DL9[wd9(px9(k))])+', '+dm9(k)).join('<br>')}</dd><dt>Desfazer</dt><dd>${s[1]?`Até ${p.tx}<small>${p.lg}</small>`:s[0]}</dd></dl></div>
  ${c?`<div><h3>O que o app conferiu</h3>${chk8d(c.C)}</div>`:''}</div>
  ${c?`<h3>O que volta na escala</h3><table class="tb9t tg9 ha9"><thead><tr><th>Plantão</th><th>Função</th><th>Agora</th><th>Depois de desfazer</th></tr></thead><tbody>${c.R.map(q=>`<tr><td data-l="Plantão"><b>${dm9(q[0])}</b> <span class="nt9">${DL9[wd9(px9(q[0]))]}</span></td><td data-l="Função">${q[1]<0?'–':VAG[q[1]][1]}</td><td data-l="Agora">${q[4]?`<b>${sob(q[4])}</b> <span class="nt9">${ATx(q[2])}</span>`:nomeN(q[2])}</td><td data-l="Depois">${q[4]?`<b>${sob(q[4])}</b> <span class="nt9">${ATx(q[3])}</span>`:nomeN(q[3])}</td></tr>`).join('')}</tbody></table>
  ${c.H.length?`<h3>Horas em ${MES9[px9(K[0])[1]].toLowerCase()}</h3><table class="tb9t tg9 ha9"><thead><tr><th>Militar</th><th>Agora</th><th>Depois de desfazer</th></tr></thead><tbody>${c.H.map(h=>`<tr><td data-l="Militar">${nomeN(h[0])}</td><td data-l="Agora">${h[1]}h</td><td data-l="Depois"><span class="si9 ${h[2]<144||h[2]>160?'am':'ok'}"><i></i>${h[2]}h</span></td></tr>`).join('')}</tbody></table>`:''}`:''}
@@ -67,7 +69,7 @@ const VT=[[/^no lugar de (.+)$/,(n,m)=>`${m[1]} voltou no lugar de ${n}`],[/^sai
 function desfaz(id,conf){const i=$('#hm9');if(i)UI.hm=i.value.trim();const z=acha(id),s=sitH(z),c=s[1]&&compara(z);if(!c||c.no)return render();const D=c.C.filter(q=>q[1]!==1);
  if(D.length&&!conf)return aviso8d(`${TP[z.t]}, ${z.K.map(dm9).join(' e ')}`,D,id,{tit:'Desfazer com divergência?',txt:'Se confirmar, a alteração é desfeita mesmo assim e a divergência fica no Histórico.',x:'hc',rot:'Desfazer mesmo assim',volta:'ha'});
  const Q='01/12 09:00',mo=[UI.hm,D.length?'com divergência em '+D.map(q=>min1(q[0])).join(', '):''].filter(Boolean).join('; '),N=[],nova=(k,t,v)=>N.push([k,Q,t+(mo?`. Motivo: ${mo}`:''),{rv:1,i:v}]);
- if(z.cx){const v=S46();c.R.forEach(([k,j,sai,ent])=>nova(k,ent?`${sob(ent)} voltou no lugar de ${sob(sai)}`:`${sob(sai)} saiu do plantão, cobertura desfeita`,j));
+ if(z.cx){const v=S46()||{P:[],sol:SOL,dec:[],n:0,np:0};c.R.forEach(([k,j,sai,ent])=>nova(k,ent?`${sob(ent)} voltou no lugar de ${sob(sai)}`:`${sob(sai)} saiu do plantão, cobertura desfeita`,j));
   if(z.cx==='ped'){const p=v.P.find(q=>q.id===z.p.id);p.st='esp';v.n++;const j=v.dec.findIndex(q=>q[0].id===p.id);if(j>=0)v.dec.splice(j,1)}
   else{delete v.sol[z.a+'|op'];const j=v.dec.findIndex(q=>q[0].sis&&q[0].t==='fu'&&iso(q[0].mes==='jan'?HY+1:HY,q[0].mes==='jan'?0:HM,q[0].d[0])===z.a);if(j>=0)v.dec.splice(j,1)}
   guarda46(v);aplica46(v);E.sol=SOL}

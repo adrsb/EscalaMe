@@ -57,13 +57,17 @@ const guarda46=v=>{try{v?sessionStorage.setItem('s46',JSON.stringify(v)):['s46',
 /* s05: {man, et (etapa do ciclo: 'ano-mês-ciclo' -> 0 rascunho, 1 prévia, 2 divulgada), at (atraso ou saída antes), ac (sobreaviso acionado), ms (mensagem enviada), h (histórico)} */
 /* novembro já traz duas correções e uma troca, e dezembro uma troca que ainda dá para desfazer, para o Histórico e o Dia mostrarem o mesmo */
 const S05_0=()=>{const q=(d,i)=>EQ[eqDe(2026,10,d)][i],A=q(12,4),B=q(21,6),C=q(26,8),D=EQ[(eqDe(2026,10,26)+2)%5][8],J='2026-12-12',L='2026-12-13',U=EQ[eqDe(2026,11,12)][7],V=EQ[eqDe(2026,11,13)][7],tu=[V,U,'troca do escalante'],tv=[U,V,'troca do escalante'],u={g:'s0',D:[['man',J,'7',null,tu],['man',L,'7',null,tv]]};
- return {man:{'2026-11-26':{8:[D,C,'troca do escalante']},[J]:{7:tu},[L]:{7:tv}},et:{},at:{'2026-11-12':{[A]:['at','08:35','Pane no carro']},'2026-11-21':{[B]:['sa','17:40','Mal-estar']}},ac:{},ms:{},ex:[],
+ return {ver:VER05,man:{'2026-11-26':{8:[D,C,'troca do escalante']},[J]:{7:tu},[L]:{7:tv}},et:{},at:{'2026-11-12':{[A]:['at','08:35','Pane no carro']},'2026-11-21':{[B]:['sa','17:40','Mal-estar']}},ac:{},ms:{},ex:[],
   h:[['2026-11-12','12/11 08:40',`${sob(A)} chegou às 08:35. Motivo: Pane no carro`],['2026-11-21','21/11 17:50',`${sob(B)} saiu às 17:40. Motivo: Mal-estar`],['2026-11-26','24/11 15:10',`${sob(D)} no lugar de ${sob(C)}. Motivo: Consulta médica`],[J,'28/11 16:20',`${sob(V)} no lugar de ${sob(U)}. Motivo: Batizado do filho`,{...u}],[L,'28/11 16:20',`${sob(U)} no lugar de ${sob(V)}. Motivo: Batizado do filho`,{...u}]]}};
-const S05=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('s05'))}catch(e){}return v?Object.assign(S05_0(),v):S05_0()};
+/* o exemplo mudou: sobe o número e o que ficou guardado na aba do navegador recomeça, em vez de esconder o que é novo */
+const VER05=2;
+const S05=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('s05'))}catch(e){}return v&&v.ver===VER05?Object.assign(S05_0(),v):S05_0()};
 const guarda05=v=>{try{v?sessionStorage.setItem('s05',JSON.stringify(v)):sessionStorage.removeItem('s05')}catch(e){}};
 let ETS={};{const v=S05();MAN=v.man;ETS=v.et}
 /* etapa do ciclo: -1 não gerado, 0 rascunho, 1 prévia enviada, 2 divulgada, 3 fechada */
 const etapa=(y,m,c)=>{const f=fase(y,m);return f==='fech'?3:f==='nao'?-1:ETS[`${y}-${m}-${c}`]??(f==='atual'&&c<1?2:0)};
+/* quantas horas antes do plantão ainda dá para desfazer uma alteração (Configurações › Pedidos e prazos). Vale por mês: c47 = {'2027-01': 24}; sem ajuste, 12h */
+function hDesf(k){let C={};try{C=JSON.parse(sessionStorage.getItem('c47'))||{}}catch(e){}const m=Object.keys(C).filter(z=>z<=k.slice(0,7)).sort().pop();return m?C[m]:12}
 /* número do menu da Caixa: o que ela contou por último, com os problemas de agora */
 const abertos=()=>probs().filter(p=>!SOL[p.k]).length;
 function conta46(n){try{if(n==null){const v=S46();n=(v&&v.np!=null?v.n-v.np:11)+abertos()}sessionStorage.setItem('n46',n)}catch(e){}window.CONTA={46:n};const c=document.querySelector('.lx-it[data-lx="46"] .lx-c');if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')}
