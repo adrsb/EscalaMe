@@ -60,6 +60,8 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 **Quem está de serviço** (`lista9`, `kit/plantao.js`). Oficial de dia, adjunto do oficial e depois as guarnições, sempre nessa ordem. Quem acumula aparece nas duas linhas com "Também". A linha tem um botão neutro só; vaga aberta tem contorno tracejado e Analisar.
 
+No período Dia (`kit/dia.js`), o oficial de dia e o adjunto ficam no card de resumo e a lista vira um quadro por guarnição (`.gu20`), com quantos de quantos. A linha inteira é o botão: Corrigir hoje e antes, Trocar em dia futuro. O quarto de horas aparece em duas barras, com quem está agora em destaque; em tela estreita vira tabela.
+
 **Uma navegação por vez** (ADR 0024). Tela sem abas próprias: o que muda é o período e a visão. Nada de botão Mais: ação tem nome e fica junto do que ela muda. `UI.comDia=1` liga o período Dia em `nav9`.
 
 **Grade por vaga** (tela 05). Uma linha por vaga, uma coluna por dia. Nome em fundo neutro, sem cor por equipe; ponto laranja onde alguém mudou; vaga aberta tracejada em vermelho.

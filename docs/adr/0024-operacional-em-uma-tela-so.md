@@ -3,7 +3,7 @@
 Pedido de Adrian em 22/12/2026 ("está meio confuso a organização... não está intuitivo") e aprovado no mesmo dia ("aplique"). O Operacional tinha três abas (Calendário, Dia de serviço, Ciclos e cangas) e um botão Mais com seis itens sem relação entre si.
 
 - **Sem abas e sem Mais.** A tela tem três partes: escolher o período, ver a situação e mexer na escala.
-- **Dia é um período**, ao lado de Semana, Ciclo, Mês e Ano. Mostra o antigo Dia de serviço, inteiro, com os afastados. Tocar num dia do calendário leva para lá, no lugar da gaveta. Hoje e dias passados têm Corrigir; dias futuros, Trocar. No celular a tela abre em Dia.
+- **Dia é um período**, ao lado de Semana, Ciclo, Mês e Ano. Mostra o antigo Dia de serviço, inteiro, com os afastados. Tocar num dia do calendário leva para lá, no lugar da gaveta. Hoje e dias passados têm Corrigir; dias futuros, Trocar. No celular a tela abre em Dia. Os cards seguem o padrão da Geral desde 22/12: resumo com oficial de dia, adjunto e quarto de horas; um quadro por guarnição, em que se toca no nome; quarto de horas em barras; e, no pé, sobreaviso, afastados, mensagem de amanhã e histórico.
 - **As visões** da escala são Por vaga, Por militar e Calendário ("Por dia" saiu, para não confundir com o período Dia).
 - **Histórico** junta Alterações e Versões. **Exportar** junta o Documento oficial e os outros formatos. São os dois únicos botões do topo, além do Modo TV no dia de hoje, só no computador.
 - **Gerar fica no bloco do ciclo**: Gerar quando não foi gerado e a geração já abriu (30 dias antes do mês), Gerar de novo no rascunho, nada depois da prévia. O botão laranja é sempre o próximo passo: Enviar prévia ou Divulgar.
