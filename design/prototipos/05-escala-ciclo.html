@@ -5,7 +5,6 @@
 /* tela 05, Ordinária › Operacional (escalante): uma tela só, sem abas. Período Dia = o plantão do dia (kit/dia.js); Semana, Ciclo, Mês e Ano = onde se mexe na escala. Segue docs/design.md.
    Dados de kit/problemas.js, os mesmos da Escala geral (50) e da Caixa de entrada (46). Vaga aberta se resolve na Caixa: Analisar leva para lá e volta.
    Abre em Por vaga (arrastar troca dois plantões); Por militar mostra os dias e as horas de cada um; Calendário leva ao dia. No celular abre no período Dia. */
-.bl9:has(.ge5) .bn9{justify-content:flex-start}.ge5{align-self:flex-start;margin-top:2px;padding:0;min-height:24px;border:0;background:none;color:#ff9a5c;font:600 var(--f1) var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ci5{all:unset;display:flex;flex-direction:column;gap:2px;cursor:pointer}.ci5:focus-visible{outline:2px solid var(--brasa);outline-offset:3px;border-radius:4px}
 /* por vaga */
 .gv5{overflow-x:auto;padding-bottom:var(--e1)}.tv5{display:grid;grid-template-columns:172px repeat(var(--n),minmax(78px,1fr));gap:3px;min-width:max-content}
 .tv5 .l5{position:sticky;left:0;z-index:3;display:flex;align-items:center;padding-right:var(--e2);background:var(--cartao);box-shadow:3px 0 0 var(--cartao);font:500 var(--f2)/1.25 var(--t)}
@@ -46,7 +45,6 @@ const cicX=x=>{const C=cic9(x[0],x[1]);return [C,C.map((c,i)=>i).filter(i=>x[2]>
 const mesH=()=>{const x=px9(per9()[0]);return [x[0],x[1]]},horasM=n=>HRM(...mesH(),n),foraF=h=>h!=null&&(h<144||h>160);
 const FER9=x=>FER(...x),hojeX=x=>iso(...x)===HOJE9;
 const vaz=(b,t,bt='')=>`<div class="vt5"><b>${b}</b>${t}${bt}</div>`;
-const ETN={'-1':'Não gerado',0:'Rascunho',1:'Prévia enviada',2:'Divulgada',3:'Fechada'};
 /* ciclos que o período toca: [ano, mês, ciclo, dias] */
 const ciclos=D=>{const R=[];D.forEach(x=>{const [C,k]=cicX(x);k.forEach(c=>{if(UI.pr9.vw==='cic'&&c!==UI.pr9.ci)return;if(!R.some(r=>r[0]===x[0]&&r[1]===x[1]&&r[2]===c))R.push([x[0],x[1],c,C[c],C.length])})});return R};
 const nmC=([y,m,c,,t])=>t>1?`ciclo ${c+1}`:'ciclo único';
@@ -54,19 +52,25 @@ const diasC=([y,m,c,[a,b]])=>Array.from({length:b-a+1},(_,i)=>[y,m,a+i]),furosC=
 /* ---------- resumo ---------- */
 /* a geração abre 30 dias antes do mês */
 const abre=(y,m)=>soma9(iso9(y,m,1),-30);
-/* bloco do ciclo: etapa, dias e Gerar enquanto não foi enviado */
-function blocoC(c,i,C){const [y,m,n,[a,b],t]=c,g=fase(y,m)==='nao',e=g?-1:etapa(y,m,n),id=`${y}-${m}-${n}`,on=UI.pr9.vw==='cic',ab=abre(y,m),
-  corpo=`<b>${cap(nmC(c))}${C.some(z=>z[1]!==c[1])?', '+MES9[m].toLowerCase():''}</b><span class="n9">${ETN[e]}</span><span class="p9">${p2(a)} a ${p2(b)}/${p2(m+1)}${e===1?' · 18 de 45 confirmaram':''}${g&&ab>HOJE9?` · gera a partir de ${dm9(ab)}`:''}</span><span class="s9">${[0,1,2].map(i=>`<i class="${e>i||e===2?'v1':e===i?'v2':''}"></i>`).join('')}</span>`;
- return `<div class="bk9 bn9 ${on&&t>1?'on':''}" style="cursor:default">${t>1?`<button class="ci5" data-x="cic:${id}" aria-pressed="${on}" title="${on?'Voltar para o mês':'Ver só este ciclo'}">${corpo}</button>`:corpo}${g&&ab<=HOJE9?`<button class="ge5" data-x="ger:${id}">Gerar</button>`:e===0?`<button class="ge5" data-x="ger:${id}">Gerar de novo</button>`:''}</div>`}
-function resumo(D){const G=D.filter(gera9),ab=G.filter(x=>furo(...x)&&!SOL[iso(...x)+'|op']),su=D.filter(x=>fase(x[0],x[1])!=='nao'&&sus(...x)),t=G.length*9,ok=t-ab.length,[pr,nm]=nomePer9();
- const C=UI.pr9.vw==='ano'?[]:ciclos(D);
- if(!G.length)return resumo9(anel(0,1,'','–','',72),'Escala não gerada',`${pr} ${nm}`,'A geração abre 30 dias antes do mês','',C.slice(0,2).map(blocoC).join(''));
- const prox=C.find(c=>{const e=etapa(...c);return e===0||e===1}),mh=UI.pr9.vw==='ano'?null:MHR(...mesH()),pc=Math.floor(ok/t*100);
- const bk=(t,x,on,n,ap,cr,dica,ex='')=>`<button class="bk9 bn9 ${on?'on':''}" ${x?`data-x="${x}"`:'disabled'} ${on===null?'':`aria-pressed="${on}"`} title="${dica}"><b>${t}</b><span class="n9 ${cr?'cr':''}">${n}</span><span class="p9">${ap}</span>${ex}</button>`;
- const bl=bk('Vagas abertas',ab.length?`an:${iso(...ab[0])}`:'',null,ab.length||'Nenhuma',ab.length?`${lst(ab.slice(0,4).map((x,i,L)=>x[1]===(L[i+1]||[])[1]?p2(x[2]):dm5(x)))}${ab.length>4?` e mais ${ab.length-4}`:''}`:'escala completa',ab.length,ab.length?'Analisar a primeira na Caixa de entrada':'')
-  +(mh?bk('Fora da faixa','ff:',E.vw==='mil'&&!!E.pb,mh[0]+mh[2]||'Nenhum',mh[0]+mh[2]?`${mh[0]} abaixo · ${mh[2]} acima`:'todos de 144h a 160h',0,'Ver quem está fora de 144h a 160h'):'')
-  +C.slice(0,2).map(blocoC).join('');
- return resumo9(anel(ok,t,ab.length?pc>=90?'':'cr':'ok',`${pc}%`,'',72),'Vagas cobertas',`${pr} ${nm}`,`${ok} de ${t}${su.length?` · ${pl(su.length,'dia suspenso','dias suspensos')}`:''}`,prox?`<button class="btn" data-x="et:${prox.slice(0,3).join('-')}">${etapa(...prox)?'Divulgar':'Enviar prévia do'}${etapa(...prox)?' o':''} ${nmC(prox)}</button>`:'',bl)}
+/* bloco do ciclo, o mesmo da Escala geral: dias, etapa, o que falta e as ações dele (Enviar prévia ou Divulgar só no próximo da fila) */
+const ET5={'-1':['não gerado',''],0:['rascunho','ra'],1:['prévia enviada','pv'],2:['divulgada','dv'],3:['fechada','']};
+const susp=L=>{const u=L.filter(x=>fase(x[0],x[1])!=='nao'&&sus(...x));return u.length?`<span class="su9">${ic('pausa','s')}${u.length>1?'suspensos':'suspenso'} · ${lst(u.map(x=>p2(x[2])))}/${p2(u[0][1]+1)}</span>`:''};
+const falta=n=>n?`<span class="fa9 cr">${pl(n,'vaga aberta','vagas abertas')}</span>`:'<span class="fa9 ok">completo</span>';
+function blocoC(c,i,C,prox){const [y,m,n,[a,b],t]=c,g=fase(y,m)==='nao',e=g?-1:etapa(y,m,n),id=`${y}-${m}-${n}`,on=UI.pr9.vw==='cic',ab=abre(y,m),i0=iso9(y,m,a),i1=iso9(y,m,b),hj=e===2&&HOJE9>=i0&&HOJE9<=i1,pv=soma9(i0,-7),fd=Math.round((Date.parse(pv)-Date.parse(HOJE9))/864e5),
+  tx=g?ab>HOJE9?`gera a partir de ${dm9(ab)}`:'pronto para gerar':e===0?`prévia até ${dm9(pv)}, faltam ${pl(fd,'dia')}`:e===1?'18 de 45 confirmaram':e===2?hj?`em execução até ${dm9(i1)}`:`começa em ${dm9(i0)}`:'cumprimento lançado',
+  cab=`<b>${cap(nmC(c))}${C.some(z=>z[1]!==m)?', '+MES9[m].toLowerCase():''}</b><small>${dm9(i0)} a ${dm9(i1)}</small><span class="e9 ${hj?'an':ET5[e][1]}">${hj?'em andamento':ET5[e][0]}</span>`,
+  ac=(c===prox?`<button class="btn" data-x="et:${id}">${e?'Divulgar':'Enviar prévia'}</button>`:'')+(g&&ab<=HOJE9?`<button class="btn" data-x="ger:${id}">Gerar</button>`:e===0?`<button class="ge9" data-x="ger:${id}">Gerar de novo</button>`:'');
+ return `<div class="cy9 ${on&&t>1?'on':''} ${g?'ng':''}" style="flex-grow:${b-a+1}">${t>1?`<button class="h9" data-x="cic:${id}" aria-pressed="${on}" title="${on?'Voltar para o mês':'Ver só este ciclo'}">${cab}</button>`:`<span class="h9">${cab}</span>`}<span class="s9">${[0,1,2].map(i=>`<i class="${e>i||e===2?'v1':e===i?'v2':''}"></i>`).join('')}</span>${g?'':falta(furosC(c).length)}<span class="d9">${tx}</span>${susp(diasC(c))}${ac?`<span class="a9">${ac}</span>`:''}</div>`}
+/* no ano, um bloco por mês já gerado de hoje em diante */
+const blocoM=m=>{const y=UI.pr9.y,L=Array.from({length:fim9(y,m)},(_,i)=>[y,m,i+1]),r=fase(y,m)==='rasc';return `<div class="cy9"><button class="h9" data-x="mes:${y}-${m}" title="Abrir ${MES9[m].toLowerCase()}"><b>${MES9[m]}</b><small>${dm9(iso9(y,m,1))} a ${dm9(iso9(y,m,L.length))}</small><span class="e9 ${r?'ra':'an'}">${r?'rascunho':'em andamento'}</span></button>${falta(L.filter(x=>gera9(x)&&furo(...x)&&!SOL[iso(...x)+'|op']).length)}${susp(L)}</div>`};
+function resumo(D){const G=D.filter(gera9),ab=G.filter(x=>furo(...x)&&!SOL[iso(...x)+'|op']),su=D.filter(x=>fase(x[0],x[1])!=='nao'&&sus(...x)),t=G.length*9,ok=t-ab.length,[pr,nm]=nomePer9(),an=UI.pr9.vw==='ano',C=an?[]:ciclos(D),prox=C.find(c=>{const e=etapa(...c);return e===0||e===1}),
+  bl=an?MES9.map((_,m)=>m).filter(m=>['atual','rasc'].includes(fase(UI.pr9.y,m))).map(blocoM).join(''):C.map((c,i)=>blocoC(c,i,C,prox)).join('');
+ if(!G.length)return resumo9(anel(0,1,'','–','',72),'Escala não gerada',`${pr} ${nm}`,'A geração abre 30 dias antes do mês','',bl);
+ const pc=Math.floor(ok/t*100),mH=an?px9(HOJE9):mesH(),mh=MHR(mH[0],mH[1]),fe=fase(mH[0],mH[1])==='fech',nf=mh?mh[0]+mh[2]:0,on=E.vw==='mil'&&!!E.pb&&!an,MX=4;
+ return resumo9(anel(ok,t,ab.length?pc>=90?'':'cr':'ok',`${pc}%`,'',72),'Vagas cobertas',`${pr} ${nm}`,`${ok} de ${t}${su.length?` · ${pl(su.length,'dia suspenso','dias suspensos')}`:''}`,'',bl)+`
+ <div class="kp9" role="group" aria-label="Horas e vagas">
+ ${mh?`<button class="kc9 ${on?'on':''}" data-x="ff:" aria-pressed="${on}" title="${on?'Voltar para todos':'Ver quem está fora da faixa'}"><span class="kr9">Horas dos militares${an?' em '+MES9[mH[1]].toLowerCase():''}${on?`<em>${ic('check','s')}filtrando</em>`:ic('seta','s')}</span><span class="kv9">${nf||'Ninguém'}<small>${nf===1?fe?'fechou':'vai fechar':fe?'fecharam':nf?'vão fechar':'vai fechar'} fora da faixa</small></span><span class="hb9">${[[mh[0],'ab','abaixo de 144h'],[mh[1],'fx','na faixa'],[mh[2],'ac','acima de 160h']].filter(z=>z[0]).map(([n,c,t])=>`<i class="${c}" style="flex-grow:${n}" title="${n} ${t}">${n}</i>`).join('')}</span><span class="ks9">${mh[0]} abaixo · ${mh[2]} acima${fe?'':` · projeção até ${dm9(iso9(mH[0],mH[1],fim9(mH[0],mH[1])))}`}</span></button>`:''}
+ <div class="kc9"><span class="kr9">Vagas abertas</span><span class="kv9">${ab.length||'Nenhuma'}<small>${ab.length?`${ab.length>1?'vagas':'vaga'} sem ninguém escalado`:'todas as vagas têm alguém'}</small></span>${ab.length?`<span class="vg9">${ab.slice(0,ab.length>MX?MX-1:MX).map(x=>`<button data-x="an:${iso(...x)}" title="Analisar na Caixa de entrada" aria-label="Analisar vaga aberta de ${min1(furo(...x)[2])} em ${dm5(x)}"><b>${dm5(x)}</b>${furo(...x)[2]}</button>`).join('')}${ab.length>MX?`<em>e mais ${ab.length-MX+1}</em>`:''}</span>`:''}</div></div>`}
 /* ---------- visões ---------- */
 const cabD=x=>{const f=FER9(x),w=wd9(x);return `class="h5 ${w%6?'':'we'} ${f&&f[1]==='f'?'fe':''} ${hojeX(x)?'hj':''}" style="${cyc(x)}" ${f?`title="${f[0]}"`:''}`};
 function porVaga(D0){const D=E.pb?D0.filter(aberto):D0;if(!D.length)return vaz('Nenhuma vaga aberta','Todas as vagas deste período têm alguém.');
@@ -143,7 +147,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
  x(k,v){if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
   if(k==='pb'){E.pb=!E.pb;render()}
   if(k==='vw'){E.vw=v;UI.rol=0;render()}
-  if(k==='ff'){const on=E.vw==='mil'&&E.pb;E.pb=!on;if(!on)E.vw='mil';render()}
+  if(k==='ff'){const an=UI.pr9.vw==='ano',on=E.vw==='mil'&&E.pb&&!an;E.pb=!on;if(!on)E.vw='mil';if(an)trocaPer9(hoje9('mes'));else render()}
   if(k==='cic'){const [y,m,c]=v.split('-').map(Number);trocaPer9(UI.pr9.vw==='cic'?{vw:'mes'}:{vw:'cic',y,m,ci:c})}
   if(k==='mes'){const [y,m]=v.split('-').map(Number);trocaPer9({vw:'mes',y,m,ci:0})}
   if(UI.pr9.vw==='dia'&&DIA.x(k,v))return;
