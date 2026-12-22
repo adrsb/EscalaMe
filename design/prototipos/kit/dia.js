@@ -37,7 +37,7 @@ window.DIA={
  corpo(barra){const k=K(),x=px9(k),p=pas9(x),h=hoje(x),fu=furoA(x),ger=gera9(x);
   if(E.tv&&h)return tv(x);
   const nav=barra;
-  if(!ger)return nav+(fase(x[0],x[1])==='nao'?vazio('Escala não gerada',`${fala(x)} ainda não tem escala.`):vazio('Plantão suspenso',`${EMG.mot}. Os plantões ficam guardados e voltam quando a emergência acabar.`,'<button class="btn" data-x="ir:42">Abrir Emergência</button>'));
+  if(!ger)return nav+vazio('Escala não gerada',`${fala(x)} ainda não tem escala.`);
   const O=ocup(...x),n=O.filter(Boolean).length,Q=quarto(x),t=min(AG),at=h?Q.findIndex(q=>t>=q[1]&&t<q[2]):-1,pr=Q[at+1],M=mud(x),nc=nCor(x),fx=Object.entries(MAN[k]||{}).filter(([i])=>falt(x,i)),dn=Math.round((Date.parse(k)-Date.parse(HOJE9))/864e5);
   const bk=(t,n,ap,cr)=>`<div class="bk9 bn9" style="cursor:default"><b>${t}</b><span class="n9 ${cr?'cr':''}">${n}</span><span class="p9">${ap}</span></div>`;
   const res=resumo9(anel(n,9,fu?'':'ok',`${n}/9`,'',72),fu?'Falta 1 militar':p?'Plantão cumprido':'Plantão completo',h?'hoje':`em ${dt(x)}`,h?'Turno diurno, até 00:00':p?'Encerrado, horas lançadas':dn===1?'Começa amanhã, às 08:00':`Começa em ${dn} dias, às 08:00`,fu&&!p?`<button class="btn" data-x="anv">Analisar vaga aberta</button>`:'',

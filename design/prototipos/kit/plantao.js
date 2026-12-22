@@ -1,9 +1,9 @@
 /* Quem está de serviço em um dia, igual no Dia e no Calendário do Operacional (05). Depois de kit/problemas.js.
    Primeiro o oficial de dia, depois o adjunto do oficial, depois as guarnições; quem acumula aparece nas duas linhas */
 const px9=k=>{const [y,m,d]=k.split('-').map(Number);return [y,m-1,d]},kx9=x=>iso(...x);
-const psN9=n=>n.split(' BM ')[0],gera9=x=>fase(x[0],x[1])!=='nao'&&!sus(...x);
+const psN9=n=>n.split(' BM ')[0],gera9=x=>fase(x[0],x[1])!=='nao';
 /* [oficial de dia, vaga que ele acumula ou -1, adjunto, vaga do adjunto] */
-const ofi9=x=>{const o=OFD[eqDe(...x)],O=ocup(...x),io=O.indexOf(o),ia=O.findIndex((n,i)=>n&&i!==io);return [o,io,O[ia],ia]};
+const ofi9=x=>{const o=OFD[eqDe(...x)],O=ocup(...x),io=O.indexOf(o),ia=adjD(O,io);return [o,io,O[ia],ia]};
 const lin9=(n,sub,dir='')=>`<div class="pr9">${av(n)}<span><b>${sob(n)} <small>${psN9(n)}</small></b><small>${sub}</small></span>${dir||'<span></span>'}</div>`;
 /* f: {vis(i, nome)} filtra vagas; topo: mostra oficial e adjunto; bt(i, nome) = botão da linha; vaz(i) = botão da vaga aberta; nota(i, nome) = texto extra */
 function lista9(x,{vis=()=>true,topo=true,bt=()=>'',vaz=()=>'',nota=()=>''}={}){const [o,io,a,ia]=ofi9(x),O=ocup(...x),fu=furo(...x);let h='',g='';

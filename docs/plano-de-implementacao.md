@@ -40,6 +40,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 
 ## Fase 2 · Escala manual
 - Ciclos do mês, plantões e atribuições; grade militar × dia e quadro de guarnição por setor; escala de expediente.
+- Função por qualificação ou antiguidade (ADR 0025; histórias 452 a 456): quem não tem a qualificação não entra na função; as outras funções são distribuídas por antiguidade e nível de responsabilidade, refeitas nos dias de cada troca; troca entre guarnições avisa o escalante.
 - Motor de regras: horas (totais, noturnas, que contam), faixa e meta de horas do operacional (144h, 156h, 160h), condutor com adicional (até 180h, ciclos e cangas próprios), composição mínima, descanso, regras de fadiga (dobra, seguidos, descanso após noturno), qualificação vencida, afastamentos, cota operacional, folga pós-plantão. Cada regra alerta ou bloqueia conforme a unidade; liberação com motivo.
 - Rascunho salvo, ajustes manuais marcados, desfazer e refazer, versões do rascunho, cangas e troca de ciclo.
 - Simulação "e se" antes de aplicar uma mudança.
@@ -80,7 +81,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 ## Fase 6 · Sobreaviso, quarto de horas e escala extraordinária
 - Sobreaviso por ciclo (mesmo, anterior ou seguinte), fração de horas, acionamentos com tempo de resposta.
 - Quarto de horas diurno e noturno, melhores horários definidos pela unidade e prioridade configurável (dobra ou triplica, antiguidade, pior quarto no plantão anterior, alternar entre viaturas, menos quartos no ciclo; ordem e liga/desliga), adjunto do oficial no revezamento, trocas feitas por qualquer militar do dia de serviço até o prazo de ajuste, sem autorização.
-- Baixa do ciclo em emergência (ADR 0007, aprovada em 10/12/2026; tela 42, parte Emergência da Escala extraordinária desde 20/12): acionamento rápido, escala de emergência por modelo, convocação com "ciente" e "me apresentei", regras como alerta, retomada do ciclo com folga compensatória, relatório da emergência; suspender o ciclo normal é escolha do escalante no acionamento (padrão: manter a escala normal, correndo junto; Adrian, 21/12).
+- Escala de emergência (ADR 0007, reescrita em 22/12/2026; tela 42, parte Emergência da Escala extraordinária): soma às outras escalas e não cancela nenhuma; acionamento rápido, modelo pronto, convocação de quem não está de plantão com "ciente" e "me apresentei", regras como alerta, folga mínima ao encerrar e relatório da emergência.
 - Escala extraordinária remunerada e não remunerada: vagas, candidaturas, rodízio, limite mensal, relatório de horas para pagamento.
 - Militar de apoio registrado na escala pelo escalante que recebe (busca por matrícula, só posto, nome e matrícula), com aviso à unidade de origem; apoio externo como "Reforço operacional".
 

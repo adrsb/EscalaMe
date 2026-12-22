@@ -41,7 +41,7 @@ Adrian aprovou ("recomendado") a revisão da aba **Operacional › Dia de servi�
 
 Filtros da **Escala › Geral** (tela 50), com Adrian (18/12):
 - Botões por categoria, iguais ao menu, que são legenda e filtro juntos, com a contagem de dias do mês: Ordinária (Operacional, Quarto de horas, Sobreaviso, Administrativa), Extraordinária (Remunerada, Não remunerada), Emergência, Afastamentos. Tocar na categoria liga ou desliga todas as partes.
-- **Emergência é um tipo como os outros e pode ser escondida** (Adrian respondeu "não" a deixá-la sempre visível). Os dias com emergência ganham a cor dela e a ordinária aparece como suspensa.
+- **Emergência é um tipo como os outros e pode ser escondida** (Adrian respondeu "não" a deixá-la sempre visível). Os dias com emergência ganham a cor dela; a ordinária continua valendo (ADR 0007, 22/12).
 - **Afastamentos** é uma camada (quem está fora em cada dia), desligada por padrão.
 - Guarnição, função e "Destacar militar" (marca os dias de plantão, sobreaviso e extraordinária dele); "Só problemas"; o app lembra a última combinação e "Limpar" volta a tudo.
 

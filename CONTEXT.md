@@ -35,12 +35,16 @@ Onde o serviço é cumprido, em três categorias: **guarnição móvel** (viatur
 _Avoid_: Posto, viatura (como termo geral)
 
 **Função**:
-Papel num plantão (ex.: Comandante, Condutor, Socorrista), com qualificações exigidas e posto mínimo.
+Papel num plantão (ex.: Comandante, Condutor, Socorrista), com qualificações exigidas e posto mínimo. A que não exige qualificação é ocupada por antiguidade.
 _Avoid_: Posto, cargo, vaga
 
 **Função principal**:
 Função de referência do militar, definida na lotação; se for de condutor, ele pode optar pelo adicional.
 _Avoid_: Perfil de serviço, categoria
+
+**Nível de responsabilidade**:
+Ordem das funções sem qualificação numa guarnição, do comandante para baixo; o militar mais antigo ocupa a mais alta.
+_Avoid_: Hierarquia da vaga, ordem do documento
 
 **Guarnição**:
 Lista ordenada de funções de um setor de serviço e os militares que as ocupam num plantão.
@@ -55,11 +59,11 @@ Um militar em duas funções acumuláveis no mesmo plantão; as horas contam uma
 _Avoid_: Dupla função, desvio de função
 
 **Qualificação**:
-Capacidade que permite exercer uma função (ex.: Condutor), podendo ter validade.
+O que uma função exige de quem a ocupa (ex.: carteira D e curso de condutor de veículos de emergência), podendo ter validade.
 _Avoid_: Habilitação, especialidade
 
 **Curso**:
-Formação lançada avulsa no perfil do militar; não concede qualificação.
+Formação lançada avulsa no perfil do militar; não concede qualificação. O curso de condutor de veículos de emergência é qualificação, não curso avulso.
 _Avoid_: Capacitação, treinamento
 
 **Militar de apoio**:
@@ -231,7 +235,7 @@ Critérios ordenáveis, que ligam e desligam, que decidem quem fica com os melho
 _Avoid_: Ordem de antiguidade
 
 **Oficial de dia**:
-Oficial que chefia o plantão do dia; vem antes das guarnições na escala. Pode acumular outra função do plantão (ex.: condutor de ABT). Não é perfil de acesso.
+Militar mais antigo do dia, que chefia o plantão; vem antes das guarnições na escala. Pode acumular outra função do plantão (ex.: condutor de ABT). Não é perfil de acesso.
 _Avoid_: Chefe de socorro, chefe do dia
 
 **Adjunto do oficial**:
@@ -264,7 +268,7 @@ Reúne quatro partes: **Operacional** (as guarnições do dia a dia), **Quarto d
 _Avoid_: Escala normal
 
 **Escala extraordinária**:
-Serviço além da ordinária, de três tipos: **remunerada** e **não remunerada** (com vagas e candidaturas) e **emergência** (convocação durante a baixa do ciclo).
+Serviço além da ordinária, de três tipos: **remunerada** e **não remunerada** (com vagas e candidaturas) e **emergência** (convocação, sem cancelar as outras escalas).
 _Avoid_: Escala extra, Hora extra (como nome da escala)
 
 **Conta para a carga**:
@@ -405,13 +409,9 @@ _Avoid_: Boletim, resumo
 
 ## Emergência (ADR 0007)
 
-**Baixa do ciclo**:
-Suspensão dos plantões ordinários por emergência na localidade, sem apagá-los. Só acontece se o escalante escolher "Suspender o ciclo" ao acionar a emergência; o padrão é manter a escala normal (Adrian, 21/12).
-_Avoid_: Cancelamento da escala
-
 **Escala de emergência**:
-Tipo de escala extraordinária (ao lado da remunerada e da não remunerada), gerada de um modelo pronto (Adrian, 20/12). Corre junto da escala normal, a menos que o escalante suspenda o ciclo; aí vale no lugar dela durante a baixa do ciclo (Adrian, 21/12).
-_Avoid_: Plano de chamada
+Tipo de escala extraordinária (ao lado da remunerada e da não remunerada), gerada de um modelo pronto (Adrian, 20/12). Soma às outras escalas e não cancela nenhuma; quem está de plantão não é convocado.
+_Avoid_: Plano de chamada, baixa do ciclo, suspensão do ciclo
 
 **Convocação**:
 Chamada urgente dos militares para a escala de emergência, com "ciente" e "me apresentei".
