@@ -355,11 +355,8 @@ _Avoid_: Requerimento, solicitação
 
 **Caixa de entrada**:
 Área do escalante com tudo que espera uma decisão dele (pedidos, vagas da extraordinária, respostas da prévia, opções fora do prazo), já checado pelo app.
-Tem duas abas: **Pendências** e **Histórico** (o que já foi decidido).
-_Avoid_: Decididos
-
-**Visão salva**:
-Filtro da Caixa de entrada guardado com nome pelo escalante (por exemplo, "Permutas desta semana").
+Uma tela só, com duas listas: **Para decidir** e **Decididos**.
+_Avoid_: Pendências, Histórico (como nome das listas)
 
 **Disputa**:
 Dois pedidos que não cabem juntos (mesmo dia, mesma função); o critério da unidade diz qual fica.

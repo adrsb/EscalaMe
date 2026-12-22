@@ -8,7 +8,7 @@ O submenu de Escala misturava tipos de escala (Extraordinária, Administrativa, 
 ## Decisão
 Menu do escalante, no máximo 2 níveis na barra lateral:
 
-- ~~Início~~ (removido por Adrian em 21/12: a Escala geral virou a tela inicial do escalante) e **Caixa de entrada** › Pendências · Histórico, que fica logo depois de Geral, dentro do grupo Escala.
+- ~~Início~~ (removido por Adrian em 21/12: a Escala geral virou a tela inicial do escalante) e **Caixa de entrada** (tela única desde 22/12, com Para decidir e Decididos no card da lista), que fica logo depois de Geral, dentro do grupo Escala.
 - Grupo **Escala**: Geral (todas as escalas e o quarto de horas num calendário) · Ordinária › Operacional · Quarto de horas · Sobreaviso · Administrativa · Extraordinária › Remunerada · Não remunerada · Emergência (desde 20/12) · Afastamentos.
 - Grupo **Gestão**: Cadastros › Militares · Unidade e subunidades · Guarnições · Viaturas · Funções · Postos e quadros · Qualificações · Tipos e motivos de afastamento · Feriados e datas · Perfis de acesso; Relatórios › Geral · Periódico · Por militar · Horas e banco.
 - Rodapé: **Configurações** › Pedidos e prazos · Escala (Geral, Ordinária, Extraordinária com a parte Emergência, Afastamentos, Montagem automática) · Avisos e documento · Segurança e privacidade; e o **avatar** com Meu perfil, Tema e Sair.
@@ -25,7 +25,7 @@ Regras:
 ## Consequências
 - Links antigos (#escala/…, #quarto, #relatorios/men…) levam ao lugar novo.
 - Tela nova 50 (Escala geral), 51 (Relatório por militar) e 52 (Horas e banco).
-- Na Caixa de entrada (Adrian, 22/12): filtros Tipo, Situação, Prazo e busca de militar, e ordem pelo cabeçalho da tabela; no Histórico, Tipo, Resultado, Quem decidiu e busca de militar. Sem visões salvas.
+- Na Caixa de entrada (Adrian, 22/12): filtros Tipo, Situação, Prazo e busca de militar, e ordem pelo cabeçalho da tabela; em Decididos, Tipo, Resultado, Quem decidiu e busca de militar. Sem visões salvas.
 
 ## Dia de serviço e filtros da Escala geral (18/12)
 Adrian aprovou ("recomendado") a revisão da aba **Operacional › Dia de serviço** (tela 20, que substitui a antiga Passagem):
