@@ -72,7 +72,7 @@ Cada fase entrega algo utilizável de ponta a ponta (fatias verticais) e termina
 - Mensagem do plantão (gaveta da tela 20 Dia de serviço desde 18/12, histórias 235 e 371–376) e Avisos e aplicativo do militar (tela 32, história 236).
 - Quem pode cobrir (gaveta do furo no Calendário e no Dia de serviço; a tela 19 saiu em 18/12), afastamentos e atestados (inclusive retroativos) com anexo e substituto; acesso restrito ao arquivo, sem guardar CID.
 - Substituições, pedidos de impedimento, plantões passados travados.
-- Permuta e cessão de plantão: pedido do militar, aceite do colega, aprovação do escalante com checagem das regras.
+- Permuta e cessão de plantão: pedido do militar, aceite do colega, aprovação do escalante com checagem das regras, no padrão de decisão do ADR 0022 (analisar por extenso; divergência avisa, não impede).
 - Passagem de serviço e cumprimento gerados pelo app a partir da escala e monitorados, sem assinatura; o escalante corrige atrasos e faltas a qualquer momento (viaturas e equipamentos não entram); depois do prazo de ajuste (padrão 10:00 do dia do serviço) cada correção exige justificativa, vira retificação no histórico e devolve o relatório mensal para novo visto quando ele já tinha visto.
 - Banco de horas com extrato para o militar; histórico pessoal do militar.
 

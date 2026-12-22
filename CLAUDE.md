@@ -26,4 +26,5 @@ Cores, texto, espaços, componentes e conferência de cada tela em `docs/design.
 - Nada desnecessário ou redundante; cada área mostra só o que é dela.
 - Regra fixa de lugar (ADR 0018): valor, chave liga/desliga, prazo, ordem de critérios ou trava → Configurações; lista de itens com criar/editar/desativar → Cadastros (inclusive militares); o que acontece no dia a dia (escalas, quarto de horas, afastamentos) → grupo Escala (ADR 0021); números e acompanhamento → Escala geral e Relatórios (o escalante não tem mais tela Início; Adrian, 21/12); regra fixa do sistema não vira ajuste.
 - Sempre que ajudar, gráficos ou diagramas apropriados, sem prejudicar a intuição e a facilidade de uso.
+- Decidir um pedido (ADR 0022, Adrian, 22/12): na lista só Analisar; o pedido abre por extenso e termina com Aprovar, Negar e Devolver; nada em lote; divergência avisa, não impede.
 - Sem regra de storytelling (Adrian, 21/12): títulos e textos de apoio só quando ajudam; em cada tela vale o que for melhor para o uso.

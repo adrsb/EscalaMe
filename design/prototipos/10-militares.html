@@ -1,6 +1,6 @@
 <title>EscalaMe Militares</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/decisao.css">
 <style>
 /* VOICE work: tela 10, Cadastros › Militares (CRUD do efetivo) e, em #ciclos, Escala › Ciclos e cangas
    IDEA cadastro = quem existe e em que situação está; ciclos = uma balança entre ciclos e os pares de canga
@@ -32,7 +32,7 @@
  .cg{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:6px}.cg .bt2{grid-column:1/-1;justify-self:stretch}.cg .lad small{display:none}}
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/decisao.js"></script>
 <script>
 {
 const FUNS=['Comandante da guarnição','Condutor de ABT','Auxiliar da 1ª linha','Socorrista','Sentinela'];
@@ -60,11 +60,18 @@ function cadastro(){const L=E.M.filter(m=>m.at),n=k=>L.filter(m=>sit(m)===k).len
    <div class="lst">${vis.slice(0,E.mx).map(m=>{const k=sit(m),S=SIT.find(x=>x[0]===k);return `<button class="mlr" data-x="ficha:${esc(m.n)}" aria-label="Abrir a ficha de ${m.n}">${av(m.n)}<span><b>${m.n}</b><span class="mt">Mat. ${m.mt}</span></span><span class="fn">${m.f}</span><span class="ci">${m.ap?'—':'Ciclo '+m.c}</span>${chip(k==='af'?'Afastado · '+m.af.split(' até ')[1]:k==='ap'?'Apoio · '+m.ap:S[1],'',S[2])}${ic('seta','s')}</button>`}).join('')||`<div class="vazio">${ic('busca')}Ninguém com esse filtro.</div>`}</div>
    ${vis.length>E.mx?`<div class="rowx"><button class="btn" data-x="mais">Mostrar mais ${Math.min(14,vis.length-E.mx)}</button></div>`:''}
    ${dep(n('cv')?'<b>Depois:</b> o app reenvia sozinho o convite de quem não entrar em 48h. Toque no nome para ver a ficha.':'<b>Depois:</b> toque no nome para ver a ficha: dados, horas do mês, banco de horas e qualificações.')}`,.06)}`}
+/* pedido fora do prazo, no mesmo padrão da Caixa de entrada (kit/decisao.js) */
+const CK180=[['Prazo',2,'pediu 1 dia depois do prazo das preferências (30/11)'],['Ciclos dos condutores',1,'cabe no ciclo 2 dos condutores'],['Horas',1,'até 180h, com o adicional pago'],['Qualificação',1,'condutor habilitado para a ABT-005']];
+const ver180=()=>abre8d(`${cab('Opção de 180h, janeiro','Cb Cunha')}
+  <div class="cl8d"><div><dl class="dl8d"><dt>Militar</dt><dd>Cb Cunha<small>Condutor de ABT, ABT-005</small></dd><dt>Pedido</dt><dd>Quer até 180h em janeiro</dd><dt>Pedido feito</dt><dd>01/12, há 9h</dd><dt>Prazo</dt><dd>30/11<small>passou há 1 dia</small></dd></dl>
+   <h3>O que muda na escala</h3><div class="mu8d"><div><b>Cb Cunha</b><span class="h">160h → 180h</span><small class="w">Máximo do mês em janeiro</small></div></div></div>
+  <div><h3>O que o app conferiu</h3>${chk8d(CK180)}</div></div>
+  ${pe8d(180)}`,1);
 function ciclos(){const L=E.M.filter(m=>m.at),B=bal(L),des=B.filter(b=>Math.abs(b[1]-b[2])>1),ok=B.length-des.length,c1=L.filter(m=>m.c===1&&!m.ap).length,c2=L.filter(m=>m.c===2&&!m.ap).length,CG=cangas(L).filter(([f])=>E.cf==='todas'||f===E.cf);
  return `${hero(`Dezembro · 2 ciclos · ${c1+c2} militares no operacional`,`Os ciclos ${des.length?`<em class="cr">estão desequilibrados em ${lc(des[0][0])}</em>`:'<em class="ok">estão equilibrados</em>'}`,
    chip(`Ciclo 1: ${c1}`,'','br')+chip(`Ciclo 2: ${c2}`,'','sa')+chip(`${cangas(L).reduce((t,[,p])=>t+p.length,0)} cangas`,'troca',''),
    anel(ok,B.length,des.length?'br':'ok',`${ok}/${B.length}`,'equilibradas',110))}
-  ${E.op?'':cartao('Opção de 180h fora do prazo',`<div class="cg" style="grid-template-columns:minmax(0,1fr) auto"><span class="lad">${av('Cb BM Cunha')}<span><b>Cb BM Cunha quer até 180h em janeiro</b><small>pediu 1 dia depois do prazo (30/11); cabe no ciclo 2 dos condutores</small></span></span><span class="rowx" style="margin:0"><button class="btn pq" data-x="op:ok">Aceitar</button><button class="btn pq" data-x="op:no">Recusar</button></span></div>`,.04)}
+  ${E.op?'':cartao('Opção de 180h fora do prazo',`<div class="cg" style="grid-template-columns:minmax(0,1fr) auto"><span class="lad">${av('Cb BM Cunha')}<span><b>Cb BM Cunha quer até 180h em janeiro</b><small>pediu 1 dia depois do prazo (30/11); cabe no ciclo 2 dos condutores</small></span></span><button class="btn pq" data-x="ver:180">Analisar</button></div>`,.04)}
   <div class="g2 dr">
   ${cartao('Ciclo 1 ⚖ Ciclo 2 por função',`<div class="bal">${B.map(([f,a,b],k)=>`<span class="f">${f}</span><span class="e">${Array.from({length:a},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span><span class="m ${Math.abs(a-b)>1?'x':''}">${a}·${b}</span><span class="d">${Array.from({length:b},(_,i)=>`<i style="--i:${k*6+i}"></i>`).join('')}</span>`).join('')}</div>
    ${leg([['var(--brasa)','ciclo 1'],['var(--noite-t)','ciclo 2']])}
@@ -100,7 +107,14 @@ boot({titulo:'Militares',nav:2,tab:2,
    ${kv([['Horas do mês','contam na unidade de origem'],['Ciclo','o escalante escolhe ao escalar']])}
    ${dep('<b>Depois:</b> ele aparece no cadastro como De apoio e pode ser escalado só dentro do período.')}
    <div class="rowx"><button class="btn br" data-x="cad">${ic('mais','s')}Cadastrar apoio</button></div>`}`)
-  if(k==='op')muda(()=>{E.op=p},p==='ok'?'Aceito. Cunha entra no ciclo 2 dos condutores em janeiro, até 180h.':'Recusado. Cunha fica com o máximo de 160h em janeiro.');
+  if(decisaoX(k,p))return;
+  if(k==='ver')ver180();
+  if(k==='apr')aviso8d('Opção de 180h, janeiro',CK180.filter(x=>x[1]!==1),180);
+  if(k==='capr'){fecha();muda(()=>{E.op='ok'},'Aprovado. Cunha entra no ciclo 2 dos condutores em janeiro, até 180h.')}
+  if(k==='rec'){UI.mt='Fora do prazo';negar8d('Opção de 180h, janeiro','Negar pedido de Cunha',180,180)}
+  if(k==='crec'){fecha();muda(()=>{E.op='no'},'Negado. Cunha recebe o motivo e fica com o máximo de 160h em janeiro.')}
+  if(k==='aj2'){fecha();muda(()=>{E.op='aj'},'Devolvido. Cunha pode pedir de novo para fevereiro.')}
+  if(k==='enc'){fecha();muda(()=>{E.op='enc'},'Enviado ao comandante.')}
   if(k==='cad'){const v=(($('#nnm')||{}).value||'').trim()||'Novo',mt=(($('#nmat')||{}).value||'').trim()||'000.000-0';fecha();muda(()=>{E.M.unshift({n:'Sd BM '+v,mt,c:1,f:'Auxiliar da 1ª linha',ap:E.tp==='apo'?UNIS[0]:'',af:'',cv:E.tp!=='apo',at:true});E.f='todos'},E.tp==='apo'?'Militar de apoio cadastrado.':'Militar cadastrado; convite enviado.')}
   if(k==='planilha')abreGav(`${cab('Importar planilha','Vários militares de uma vez')}
    <div class="pss"><div><i>1</i><span><b>Baixe o modelo</b><small>Matrícula, nome de guerra, posto, função principal, ciclo e e-mail.</small></span></div><div><i>2</i><span><b>Preencha e envie</b><small>Excel ou CSV.</small></span></div><div><i>3</i><span><b>Confira antes de gravar</b><small>O app aponta matrícula repetida, função que não existe e e-mail inválido.</small></span></div></div>

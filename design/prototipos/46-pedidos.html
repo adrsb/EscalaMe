@@ -1,6 +1,6 @@
 <title>EscalaMe Caixa de entrada</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css">
 <style>
 /* tela 46, Caixa de entrada (escalante): só o que um militar pediu e que depende do sim ou não dele, já checado pelo app. Segue docs/design.md.
    Nada é aprovado pela lista: a linha só tem Analisar, e o pedido abre por extenso com Aprovar, Negar e Devolver (Adrian, 22/12). Divergência não bloqueia: gera um aviso antes de confirmar.
@@ -18,12 +18,7 @@
 .tb9t .s46 .ef46{color:var(--suave);font:500 var(--f2)/1.45 var(--t)}
 .cm46{display:flex;flex-direction:column;gap:var(--e1);padding:var(--e3) 0 0;margin-top:var(--e3);border-top:1px solid var(--linha);font:500 var(--f2) var(--t);color:var(--suave)}.fp46{min-height:24px;padding:0;border:0;background:none;color:var(--tinta);font:600 var(--f2) var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bn46{gap:2px;min-width:160px;padding:var(--e3)}.bn46:disabled{cursor:default}.bk9.bn46 b{color:#c9b8be}.n46{font:600 var(--f4)/1.3 var(--ft);color:#f7f3f4}.n46.cr{color:#ff9c93}
-/* pedido aberto por extenso */
-#gav.lg46{width:min(980px,calc(100vw - 24px))}.cl46{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e4) var(--e6);align-items:start}.cl46>div{display:flex;flex-direction:column;gap:var(--e3);min-width:0}.cl46 h3{margin:var(--e1) 0 0}
-.dl46{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--e2) var(--e4);margin:0;font:500 var(--f2)/1.45 var(--t)}.dl46 dt{color:var(--suave)}.dl46 dd{margin:0;font-weight:600}.dl46 dd small{display:block;font:500 var(--f1)/1.4 var(--t);color:var(--suave)}
-.ch46{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--e2)}.ch46 li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:var(--e2);font:500 var(--f2)/1.45 var(--t)}.ch46 li.x{padding:var(--e3);border-radius:var(--r2);background:var(--ambar-s)}.ch46 li.x.cr{background:var(--crit-s)}.ch46 svg{width:16px;height:16px;margin-top:2px;color:var(--ok-t,var(--ok))}.ch46 .x svg{color:var(--ambar-t)}.ch46 .x.cr svg{color:var(--crit-t,var(--crit))}.ch46 b{font-weight:600}.ch46 li:not(.x) span{color:var(--suave)}.ch46 li:not(.x) b{color:var(--tinta)}
-.eq46{padding:var(--e3);border-radius:var(--r2);background:var(--cartao2);font:500 var(--f2)/1.5 var(--t)}.eq46>b{display:block;font-weight:600;margin-bottom:var(--e1)}.eq46 p{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:var(--e2)}.eq46 p>span:first-child{color:var(--suave)}.eq46 mark{background:none;color:var(--ok-t,var(--ok));font-weight:600}.eq46 s{color:var(--suave)}.eq46 em{font-style:normal;color:var(--crit-t,var(--crit));font-weight:600}
-.mb46{display:none!important}@media(max-width:860px){.cl46{grid-template-columns:minmax(0,1fr)}.mb46{display:block!important}}@media(max-width:760px){.rg9 .btn{padding:0 var(--e2)}.bl9.bl9{flex-wrap:nowrap}.bk9.bn46{flex:1 1 0;min-width:0;padding:var(--e2)}.bn46 .p9{display:none}.n46{font-size:var(--f3)}.bk9.bn46 b{font-size:var(--f1);white-space:normal}}
+@media(max-width:760px){.bl9.bl9{flex-wrap:nowrap}.bk9.bn46{flex:1 1 0;min-width:0;padding:var(--e2)}.bn46 .p9{display:none}.n46{font-size:var(--f3)}.bk9.bn46 b{font-size:var(--f1);white-space:normal}}
 .ma46{display:inline-flex;gap:4px;margin-left:6px;vertical-align:-2px;color:var(--suave)}.ma46 svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cm46 b{color:var(--tinta);font-weight:600}
 /* calendário: o mesmo desenho da Escala geral, começando na segunda */
@@ -32,22 +27,14 @@
 .g46 button{display:flex;flex-direction:column;align-items:stretch;gap:var(--e1);min-height:92px;padding:10px 8px 8px;border-radius:var(--r2);border:2px solid transparent;background:var(--cartao2);color:var(--tinta);text-align:left;font:600 var(--f3) var(--t);cursor:pointer}.g46 button:disabled{cursor:default;color:var(--suave)}.g46 button:not(:disabled):hover{border-color:var(--linha)}.g46 button.hj{border-color:var(--brasa)}
 .g46 em{display:flex;align-items:center;gap:6px;min-width:0;font:500 var(--f1)/1.35 var(--t);font-style:normal}.g46 em i{flex:none;width:7px;height:7px;border-radius:50%}.g46 em span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g46 small{font:500 var(--f1) var(--t);color:var(--suave)}
 /* gaveta: primeiro o que muda e o que não confere */
-.gav h3{margin:var(--e2) 0 0;font:600 var(--f2) var(--t);color:var(--suave)}:root .gav h2{font:600 var(--f4)/1.3 var(--ft)}:root .gav .gh .r{font:500 var(--f2) var(--t);letter-spacing:0;text-transform:none;color:var(--suave)}:root .gav .gh{padding-bottom:var(--e1)}
-.mu46{display:flex;flex-direction:column}.mu46>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--e3);padding:var(--e3) 0;border-top:1px solid var(--linha);font:500 var(--f2)/1.4 var(--t)}.mu46>div:first-child{border:0;padding-top:0}.mu46 b{font-weight:600}.mu46 small{font:500 var(--f1)/1.4 var(--t);color:var(--suave)}.mu46 .h{font-weight:600;text-align:right;white-space:nowrap}.mu46 .h.am{color:var(--ambar-t)}.mu46 .h.no{color:var(--suave);font-weight:500}.mu46 small.w{grid-column:1/-1}
-.av46{display:flex;gap:var(--e2);padding:var(--e3);border-radius:var(--r2);background:var(--ambar-s);font:500 var(--f2)/1.45 var(--t);color:var(--tinta)}.av46.cr{background:var(--crit-s)}.av46 svg{flex:none;width:16px;height:16px;margin-top:1px;color:var(--ambar-t)}.av46.cr svg{color:var(--crit-t,var(--crit))}.av46 b{font-weight:600}
-.sx46{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--e3);align-items:center;padding:var(--e3);border-radius:var(--r2);background:var(--cartao2);font:500 var(--f2)/1.4 var(--t)}.sx46 b{display:block;font-weight:600}.sx46 small{font:500 var(--f1)/1.4 var(--t);color:var(--suave)}
-.ms46{margin:0;padding-left:var(--e3);border-left:2px solid var(--linha);font:500 var(--f2)/1.5 var(--t)}.ax46{display:flex;gap:var(--e2);align-items:flex-start;font:500 var(--f2)/1.4 var(--t)}.ax46 small{display:block;font:500 var(--f1)/1.4 var(--t);color:var(--suave)}.ax46 svg{flex:none;color:var(--suave)}
 .dp46{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px var(--e3);width:100%;padding:var(--e3);border-radius:var(--r2);border:1.5px solid var(--linha);background:var(--cartao2);color:var(--tinta);text-align:left;font:500 var(--f2)/1.45 var(--t);cursor:pointer}.dp46[aria-checked=true]{border-color:var(--brasa)}.dp46 i{grid-row:1/5;width:16px;height:16px;box-sizing:border-box;margin-top:2px;border-radius:50%;border:1.5px solid var(--suave)}.dp46[aria-checked=true] i{border:5px solid var(--brasa)}.dp46 b{font:600 var(--f3) var(--t)}.dp46 small{font:500 var(--f1)/1.45 var(--t);color:var(--suave)}
-.tx46{width:100%;box-sizing:border-box;min-height:84px;padding:var(--e3);border-radius:var(--r2);border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);font:500 var(--f2)/1.5 var(--t);resize:vertical}.tx46::placeholder{color:var(--suave)}
-.mt46{display:flex;flex-wrap:wrap;gap:var(--e2)}.mt46 .chp{min-height:var(--h1);font-size:var(--f2)}.rg9 .lk2{flex-basis:100%;display:flex;gap:var(--e4)}.rg9 .lk2 button{min-height:24px;padding:0;border:0;background:none;color:var(--suave);font:600 var(--f1) var(--t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.nd46{margin:0;font:500 var(--f2) var(--t);color:var(--suave)}
 .vt46{display:flex;flex-direction:column;align-items:center;gap:var(--e2);padding:var(--e6);text-align:center;color:var(--suave);font:500 var(--f2)/1.5 var(--t)}.vt46 b{font:600 var(--f4) var(--ft);color:var(--tinta)}.vt46 svg{width:24px;height:24px;color:var(--ok-t,var(--ok))}
 @media(max-width:1000px){.tw9{display:none}.ct46{display:flex;flex-direction:column;gap:var(--e2)}.or46{display:flex}}
 @media(max-width:760px){.ac46{width:100%;justify-content:space-between;gap:var(--e2)}.ac46 .seg2 button{padding:0 9px}.or46 span{display:none}.g46 button{min-height:52px;padding:6px 2px;align-items:center;gap:3px;font-size:var(--f2)}.g46 em span,.g46 small{display:none}.g46 .ee{display:flex;gap:3px}}
 @media(min-width:761px){.g46 .ee{display:contents}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/filtro.js"></script>
+<script src="kit/kit.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script>
 <script>
 {
 /* "agora" do protótipo: terça, 01/12, 9:00. vz = [dia de dezembro, hora] do prazo; ha = horas desde o pedido.
@@ -85,7 +72,6 @@ const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT']
 const EQ=['Lima Moura Rangel Barros Xavier Melo Pires Gomes Teles','Teixeira Cunha Sales Viana Rocha Almeida Bento Dias Honorato','Otero Paiva Queiroz Nunes Silveira Lopes Campos Neves Leal','Duarte Tavares Prado Abreu Uchoa Brito Ramos Zanin Ivo','Esteves Vale Farias Reis Souza Freitas Costa Jesus Alves'].map(q=>q.split(' '));
 const vagaDe=n=>VAG[EQ.map(q=>q.indexOf(sob(n))).find(i=>i>=0)]||['',''],FUN=[...new Set(VAG.map(v=>v[1]))],fun=n=>vagaDe(n)[1];
 const RES={ok:['Aprovado','ok'],no:['Negado','cr'],aj:['Devolvido','am']},RF=Object.entries(RES).map(([k,v])=>[k,v[0]]);
-const MOT=['Cobertura da guarnição','Descanso','Horas','Fora do prazo','Limite do mês','Outro'];
 const LIM=6,EU='Cap BM Ferreira',CMD='Maj BM Tavares',MES={dez:12,jan:1};
 UI.ab='p';UI.vw='lista';UI.dia='';UI.mudouPer=()=>{UI.dia='';delete E.F.p};UI.or=['pz',1];UI.oh=['w',-1];UI.dd9='';UI.fm9=false;UI.mt='';UI.fica=0;
 const doHash=()=>location.hash==='#historico'||location.hash==='#decididos'?'d':'p',dec=()=>UI.ab==='d';
@@ -169,61 +155,54 @@ function decididos(){const g=d=>[d[0].a,d[0].t==='pe'?d[0].b:''].filter(Boolean)
 /* ---------- gavetas ---------- */
 const mudou=p=>(p.mu||[]).map(m=>`<div><b>${nome(m[0])}</b>${horas(m[2],m[3])}<small class="w">${cap(m[1])}</small></div>`).join('')||`<div><b>${nome(p.a)}</b><span></span><small class="w">Sem plantão em ${diasT(p)}</small></div>`;
 function gavDec([p,r,q,w,m]){const par=p.t==='pe';
- abreG(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,nome(p.a)+(par?' com '+nome(p.b):''))}
+ abre8d(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,nome(p.a)+(par?' com '+nome(p.b):''))}
   <div><span class="si9 ${RES[r][1]}"><i></i>${RES[r][0]}</span></div>
-  <h3>Decisão</h3><div class="mu46"><div><b>${nome(q)}</b><span class="h no">${w.replace(' ',', ')}</span>${m?`<small class="w">${m}</small>`:''}</div></div>
-  <h3>${r==='ok'?'O que mudou na escala':'O que o pedido mudaria (não foi aplicado)'}</h3><div class="mu46">${mudou(p)}</div>
-  ${p.msg?`<h3>Mensagem de ${sob(p.a)}</h3><p class="ms46">${p.msg}</p>`:''}
+  <h3>Decisão</h3><div class="mu8d"><div><b>${nome(q)}</b><span class="h no">${w.replace(' ',', ')}</span>${m?`<small class="w">${m}</small>`:''}</div></div>
+  <h3>${r==='ok'?'O que mudou na escala':'O que o pedido mudaria (não foi aplicado)'}</h3><div class="mu8d">${mudou(p)}</div>
+  ${p.msg?`<h3>Mensagem de ${sob(p.a)}</h3><p class="ms8d">${p.msg}</p>`:''}
   <small style="font:500 var(--f1) var(--t);color:var(--suave)">${p.set}.</small>`)}
 const horas=(a,b)=>a===b?`<span class="h no">${a}h, sem mudança</span>`:`<span class="h ${b>160?'am':''}">${a}h → ${b}h</span>`;
-const abreG=(h,lg)=>{abreGav(h);const g=$('#gav');g.classList.toggle('lg46',!!lg);g.scrollTop=0};
-const falha=x=>`<div class="av46 ${x[1]===0?'cr':''}">${ic('alerta')}<span><b>${x[0]}.</b> ${cap(x[2])}.</span></div>`;
 const diaS=d=>['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date(d).getUTCDay()]+', '+dm9(d);
 /* quem está de serviço em cada dia do pedido, já com a mudança. Dezembro segue o rodízio da Escala geral; VAGO: férias sem substituto */
 const VAGO={23:'Lopes'};
 function servico(p){if(p.mes!=='dez')return '';const T=p.t==='pe'?[[p.d[0],p.a,p.b],[p.d[1],p.b,p.a]]:p.t==='pv'?[[p.d[0],p.a,p.b]]:[[p.d[0],p.a,p.mu[1][0]]];
  return T.map(([d,sai,entra])=>{const q=EQ[(d-1)%5],n=x=>x===sob(sai)?p.t==='bh'?`${x} e <mark>${sob(entra)}</mark>`:`<s>${x}</s> <mark>${sob(entra)}</mark>`:VAGO[d]===x?`<em>falta 1 ${VAG[q.indexOf(x)][1].toLowerCase()}</em>`:x;
-  return `<div class="eq46"><b>${diaS(`2026-12-${dd(d)}`)}</b>${[...new Set(VAG.map(v=>v[0]))].map(g=>`<p><span>${g}</span><span>${q.filter((x,i)=>VAG[i][0]===g).map(n).join(', ')}</span></p>`).join('')}</div>`}).join('')}
+  return `<div class="eq8d"><b>${diaS(`2026-12-${dd(d)}`)}</b>${[...new Set(VAG.map(v=>v[0]))].map(g=>`<p><span>${g}</span><span>${q.filter((x,i)=>VAG[i][0]===g).map(n).join(', ')}</span></p>`).join('')}</div>`}).join('')}
 /* outros pedidos em aberto nos mesmos dias, para decidir vendo o conjunto */
 const mesmoDia=ps=>esp().filter(q=>!ps.includes(q)&&datas(q).some(d=>ps.some(p=>datas(p).includes(d))));
-const outros=ps=>{const L=mesmoDia(ps);return `<h3>Outros pedidos nos mesmos dias</h3>${L.length?`<div class="mu46">${L.map(q=>`<div><b>${nome(q.a)}${q.t==='pe'?' com '+nome(q.b):''}</b><span class="h no">${dias(q)}</span><small class="w">${TIPO[q.t]}: ${q.set.split(', ')[0]}, ${fun(q.a)}</small></div>`).join('')}</div>`:'<p class="nd46">Nenhum.</p>'}`};
-const antes=n=>{const L=E.dec.filter(d=>d[0].a===n||d[0].b===n);return `<h3>Decisões anteriores de ${sob(n)}</h3>${L.length?`<div class="mu46">${L.map(d=>`<div><b>${TIPO[d[0].t]}, ${dias(d[0])}</b><span class="si9 ${RES[d[1]][1]}"><i></i>${RES[d[1]][0]}</span>${d[4]?`<small class="w">${d[4]}</small>`:''}</div>`).join('')}</div>`:'<p class="nd46">Nenhuma nos últimos 30 dias.</p>'}`};
+const outros=ps=>{const L=mesmoDia(ps);return `<h3>Outros pedidos nos mesmos dias</h3>${L.length?`<div class="mu8d">${L.map(q=>`<div><b>${nome(q.a)}${q.t==='pe'?' com '+nome(q.b):''}</b><span class="h no">${dias(q)}</span><small class="w">${TIPO[q.t]}: ${q.set.split(', ')[0]}, ${fun(q.a)}</small></div>`).join('')}</div>`:'<p class="nd8d">Nenhum.</p>'}`};
+const antes=n=>{const L=E.dec.filter(d=>d[0].a===n||d[0].b===n);return `<h3>Decisões anteriores de ${sob(n)}</h3>${L.length?`<div class="mu8d">${L.map(d=>`<div><b>${TIPO[d[0].t]}, ${dias(d[0])}</b><span class="si9 ${RES[d[1]][1]}"><i></i>${RES[d[1]][0]}</span>${d[4]?`<small class="w">${d[4]}</small>`:''}</div>`).join('')}</div>`:'<p class="nd8d">Nenhuma nos últimos 30 dias.</p>'}`};
 const quemE=n=>{const [g,f]=vagaDe(n);return `<dd>${nome(n)}<small>${f}, ${g}</small></dd>`};
-const recado=p=>`${p.msg?`<h3>Mensagem de ${sob(p.a)}</h3><p class="ms46">${p.msg}</p>`:''}${p.anx?`<div class="ax46">${ic('doc','s')}<span>${p.anx}<small>Só escalante e comandante veem o anexo.</small></span><button class="btn pq" data-a="soon:anexo" style="margin-left:auto">Abrir</button></div>`:''}`;
-/* as mesmas três decisões em todo pedido */
-const pe3=(apr,ids,k)=>`<div class="rg9">${apr}<button class="btn" data-x="rec:${ids}">Negar</button><button class="btn" data-x="aj2:${ids}">Devolver</button><span class="lk2"><button data-x="enc:${ids}">Enviar ao comandante</button></span></div>`;
+const recado=p=>`${p.msg?`<h3>Mensagem de ${sob(p.a)}</h3><p class="ms8d">${p.msg}</p>`:''}${p.anx?`<div class="ax8d">${ic('doc','s')}<span>${p.anx}<small>Só escalante e comandante veem o anexo.</small></span><button class="btn pq" data-a="soon:anexo" style="margin-left:auto">Abrir</button></div>`:''}`;
 function gav(p){const c=cks(p),s=est(p),par=p.t==='pe',sv=servico(p);
  const mu=p.mu?mudou(p):`<div><b>${nome(p.a)}</b><span></span><small class="w">Fica sem plantão em ${diasT(p)} quando a escala de janeiro for gerada</small></div>`;
- abreG(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,nome(p.a)+(par?' com '+nome(p.b):''))}
-  <div class="cl46"><div>
-   <dl class="dl46"><dt>Situação</dt><dd>${sitH({p,s})}${s===1?'':`<small class="mb46">${dvg(p).map(x=>x[0]+': '+x[2]).join('. ')}.</small>`}</dd><dt>Militar</dt>${quemE(p.a)}${p.b?`<dt>${par?'Troca com':'Substituto'}</dt>${quemE(p.b)}`:''}<dt>${p.d.length>1?'Dias':'Dia'}</dt><dd>${datas(p).map(diaS).join('<br>')}</dd>${par?'':`<dt>${p.t==='bh'?'Pedido':'Motivo'}</dt><dd>${p.set}</dd>`}<dt>Pedido feito</dt><dd>${espera(p.ha)}</dd><dt>Prazo</dt><dd>${pzH(p)}<small>${prazo(p)[2].replace('Prazo: ','')}</small></dd></dl>
+ abre8d(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,nome(p.a)+(par?' com '+nome(p.b):''))}
+  <div class="cl8d"><div>
+   <dl class="dl8d"><dt>Situação</dt><dd>${sitH({p,s})}${s===1?'':`<small class="mb8d">${dvg(p).map(x=>x[0]+': '+x[2]).join('. ')}.</small>`}</dd><dt>Militar</dt>${quemE(p.a)}${p.b?`<dt>${par?'Troca com':'Substituto'}</dt>${quemE(p.b)}`:''}<dt>${p.d.length>1?'Dias':'Dia'}</dt><dd>${datas(p).map(diaS).join('<br>')}</dd>${par?'':`<dt>${p.t==='bh'?'Pedido':'Motivo'}</dt><dd>${p.set}</dd>`}<dt>Pedido feito</dt><dd>${espera(p.ha)}</dd><dt>Prazo</dt><dd>${pzH(p)}<small>${prazo(p)[2].replace('Prazo: ','')}</small></dd></dl>
    ${recado(p)}
-   <h3>O que muda na escala</h3><div class="mu46">${mu}</div>
+   <h3>O que muda na escala</h3><div class="mu8d">${mu}</div>
    ${antes(p.a)}
   </div><div>
-   <h3>O que o app conferiu</h3><ul class="ch46">${c.slice().sort((a,b)=>(a[1]===1)-(b[1]===1)).map(x=>`<li class="${x[1]===1?'':'x'} ${x[1]===0?'cr':''}">${ic(x[1]===1?'check':'alerta')}<span><b>${x[0]}.</b> ${cap(x[2])}.</span></li>`).join('')}</ul>
-   ${p.sx?`<h3>Alternativas que resolvem</h3>${p.sx.map((x,i)=>`<div class="sx46"><span><b>${x[0]}</b><small>${cap(x[1])}</small></span><button class="btn pq" data-x="prop:${p.id}:${i}">Propor</button></div>`).join('')}`:''}
+   <h3>O que o app conferiu</h3>${chk8d(c)}
+   ${p.sx?`<h3>Alternativas que resolvem</h3>${p.sx.map((x,i)=>`<div class="sx8d"><span><b>${x[0]}</b><small>${cap(x[1])}</small></span><button class="btn pq" data-x="prop:${p.id}:${i}">Propor</button></div>`).join('')}`:''}
    ${sv?`<h3>Quem fica de serviço, se aprovar</h3>${sv}`:''}
    ${outros([p])}
   </div></div>
-  ${pe3(`<button class="btn br" data-x="apr:${p.id}">Aprovar</button>`,p.id)}`,1)}
+  ${pe8d(p.id)}`,1)}
 /* divergência não impede: avisa antes de confirmar e fica registrada em Decididos */
 const dvg=p=>cks(p).filter(x=>x[1]!==1);
-function aviso(p){abreG(`${cab(`${TIPO[p.t]}, ${diasT(p)}`,'Aprovar com divergência?')}
-  ${dvg(p).map(falha).join('')}
-  <small style="font:500 var(--f1)/1.5 var(--t);color:var(--suave)">Se confirmar, o pedido é aprovado mesmo assim e a divergência fica registrada em Decididos.</small>
-  <div class="rg9"><button class="btn br" data-x="capr:${p.id}">Aprovar mesmo assim</button><button class="btn" data-x="ver:${p.id}">Voltar</button></div>`)}
+const aviso=p=>aviso8d(`${TIPO[p.t]}, ${diasT(p)}`,dvg(p),p.id);
 function gavDisp(k,id){const u=unidades().find(x=>x.k===k),D=u.D,[w,l]=u.ps;UI.fica=id||w.id;const inv=UI.fica!==w.id,f=u.ps.find(p=>p.id===UI.fica),tx=($('#msgI')||{}).value||'',ids=u.ps.map(p=>p.id).join(',');
- abreG(`${cab(`${TIPO[w.t]}, disputa`,D.tx)}
-  <div class="cl46"><div>
+ abre8d(`${cab(`${TIPO[w.t]}, disputa`,D.tx)}
+  <div class="cl8d"><div>
   <h3 id="dh46">Quem fica com a folga</h3><div role="radiogroup" aria-labelledby="dh46" style="display:flex;flex-direction:column;gap:var(--e2)">${u.ps.map(p=>`<button class="dp46" role="radio" aria-checked="${p.id===UI.fica}" data-x="esc:${k}:${p.id}"><i></i><b>${nome(p.a)}</b><span>${p.set.split(', ')[0]}, ${diasT(p)}. Pedido ${espera(p.ha)}</span>${p===w?`<small>Indicado pelo critério de ${D.cr}: ${D.why(w,l)}.</small>`:''}${p.msg?`<small>“${p.msg}”</small>`:''}${p.id!==UI.fica?`<small>${p.alt}</small>`:''}</button>`).join('')}</div>
-  ${inv?`<div class="av46">${ic('alerta')}<span><b>Fora do critério.</b> Pela ${D.cr}, a folga seria de ${sob(w.a)}.</span></div><h3><label for="msgI">Por que trocar o critério? (obrigatório)</label></h3><textarea class="tx46" id="msgI" placeholder="Ex.: ${sob(f.a)} tem prova no dia; ${sob(w.a)} pode folgar em outro">${esc(tx)}</textarea>`:''}
+  ${inv?`<div class="av8d">${ic('alerta')}<span><b>Fora do critério.</b> Pela ${D.cr}, a folga seria de ${sob(w.a)}.</span></div><h3><label for="msgI">Por que trocar o critério? (obrigatório)</label></h3><textarea class="tx8d" id="msgI" placeholder="Ex.: ${sob(f.a)} tem prova no dia; ${sob(w.a)} pode folgar em outro">${esc(tx)}</textarea>`:''}
   <small style="font:500 var(--f1)/1.5 var(--t);color:var(--suave)">Os dois são avisados${inv?', e o motivo fica em Decididos':''}. ${prazo(w)[2]}.</small>
   </div><div>
-   <h3>O que o app conferiu</h3><ul class="ch46"><li class="x">${ic('alerta')}<span><b>Cobertura.</b> ${D.tx}.</span></li>${u.ps.flatMap(p=>cks(p).filter(x=>x[0]!=='Cobertura').map(x=>`<li>${ic('check')}<span><b>${x[0]}, ${sob(p.a)}.</b> ${cap(x[2])}.</span></li>`)).join('')}</ul>
+   <h3>O que o app conferiu</h3><ul class="ch8d"><li class="x">${ic('alerta')}<span><b>Cobertura.</b> ${D.tx}.</span></li>${u.ps.flatMap(p=>cks(p).filter(x=>x[0]!=='Cobertura').map(x=>`<li>${ic('check')}<span><b>${x[0]}, ${sob(p.a)}.</b> ${cap(x[2])}.</span></li>`)).join('')}</ul>
    ${outros(u.ps)}${u.ps.map(p=>antes(p.a)).join('')}
   </div></div>
-  ${pe3(`<button class="btn br" data-x="fica:${k}:${UI.fica}">Aprovar ${sob(f.a)}</button>`,ids)}`,1)}
+  ${pe8d(ids,`<button class="btn br" data-x="fica:${k}:${UI.fica}">Aprovar ${sob(f.a)}</button>`)}`,1)}
 function decideDisp(k,id){const u=unidades().find(x=>x.k===k),w=u.ps.find(p=>p.id===id),l=u.ps.find(p=>p.id!==id),inv=u.ps[0].id!==id;let m=`Critério: ${u.D.cr}`;
  if(inv){const t=(($('#msgI')||{}).value||'').trim();if(!t){toast('Escreva o motivo para trocar o critério.',false);const i=$('#msgI');i&&i.focus();return}m='Critério trocado: '+t}
  fecha();muda(()=>{poe(w,'ok',m);poe(l,'no',m)},`Aprovado para ${sob(w.a)}. ${sob(l.a)} foi avisado.`)}
@@ -235,13 +214,10 @@ function aprova(id,conf){const p=E.P.find(q=>q.id===id);if(!p||p.st!=='esp'||p.c
 const grupo=v=>v.split(',').map(i=>E.P.find(q=>q.id===+i)),vlt=ps=>ps.length>1?ps[0].disp:ps[0].id,nms=ps=>ps.map(p=>sob(p.a)).join(' e ');
 const avs=ps=>{const n=[...new Set(ps.flatMap(p=>p.t==='pe'?[p.a,p.b]:[p.a]))].map(sob);return [n.join(' e '),n.length>1]};
 function recusa(ps){const p=ps[0],c=ps.length>1?['Cobertura']:dvg(p)[0],map={Cobertura:'Cobertura da guarnição',Antecedência:'Fora do prazo'};UI.mt=c?(map[c[0]]||(MOT.includes(c[0])?c[0]:'')):'';
- abreG(`${cab(`${TIPO[p.t]}, ${ps.length>1?'disputa':diasT(p)}`,`Negar ${ps.length>1?'os pedidos':'pedido'} de ${nms(ps)}`)}
-  <h3>Motivo</h3><div class="mt46">${MOT.map(m=>bchip(m,'mot:'+m,UI.mt===m)).join('')}</div>
-  <h3><label for="msgR">Mensagem (opcional)</label></h3><textarea class="tx46" id="msgR" placeholder="Ex.: proponha outro dia, sem plantão no dia anterior"></textarea>
-  <div class="rg9"><button class="btn br" data-x="crec:${ps.map(q=>q.id)}">Negar</button><button class="btn" data-x="ver:${vlt(ps)}">Voltar</button></div>`)}
+ negar8d(`${TIPO[p.t]}, ${ps.length>1?'disputa':diasT(p)}`,`Negar ${ps.length>1?'os pedidos':'pedido'} de ${nms(ps)}`,ps.map(q=>q.id),vlt(ps))}
 function confRec(ps){if(!UI.mt){toast('Escolha um motivo para negar.',false);return}const t=$('#msgR').value.trim(),m=UI.mt+(t?': '+t:'');fecha();muda(()=>ps.forEach(p=>poe(p,'no',m)),`Negado. ${nms(ps)} ${ps.length>1?'recebem':'recebe'} o motivo.`)}
-function encaminha(ps){const p=ps[0];abreG(`${cab(`${TIPO[p.t]}, ${ps.length>1?'disputa':diasT(p)}`,`Enviar ${ps.length>1?'os pedidos':'o pedido'} de ${nms(ps)} ao comandante`)}
-  <h3><label for="msgE">Nota para ${nome(CMD)} (opcional)</label></h3><textarea class="tx46" id="msgE" placeholder="Ex.: tenho dúvida sobre as horas acima do máximo"></textarea>
+function encaminha(ps){const p=ps[0];abre8d(`${cab(`${TIPO[p.t]}, ${ps.length>1?'disputa':diasT(p)}`,`Enviar ${ps.length>1?'os pedidos':'o pedido'} de ${nms(ps)} ao comandante`)}
+  <h3><label for="msgE">Nota para ${nome(CMD)} (opcional)</label></h3><textarea class="tx8d" id="msgE" placeholder="Ex.: tenho dúvida sobre as horas acima do máximo"></textarea>
   <small style="font:500 var(--f1)/1.5 var(--t);color:var(--suave)">Sai da sua conta, e ${nms(ps)} ${ps.length>1?'veem':'vê'} que está em análise.</small>
   <div class="rg9"><button class="btn br" data-x="cenc:${ps.map(q=>q.id)}">Enviar</button><button class="btn" data-x="ver:${vlt(ps)}">Voltar</button></div>`)}
 const abre=k=>{if(/^d\d+$/.test(k))return gavDec(E.dec[+k.slice(1)]);const p=E.P.find(q=>String(q.id)===k);p?gav(p):gavDisp(k)};
@@ -251,7 +227,7 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
  tela(){return dec()?decididos():pendentes()},
  /* o número do menu é o mesmo da página */
  depois(){const n=unidades().length,c=document.querySelector('.lx-it[data-lx="46"] .lx-c');window.CONTA={46:n};if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')},
- x(k,v){if(filtroX(k,v)){if(k==='lp9'&&UI.dia){UI.dia='';render()}return}
+ x(k,v){if(decisaoX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&UI.dia){UI.dia='';render()}return}
   const [a,b]=v.split(':'),p=E.P.find(q=>q.id===+a);
   if(k==='ab'){UI.ab=a;UI.dd9='';UI.dia='';(a==='d'?['s','p']:['r']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
   if(k==='or'||k==='oh'){const o=UI[k];UI[k]=[a,o[0]===a?-o[1]:1];render()}
@@ -266,13 +242,14 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
   if(k==='apr')aprova(+a);
   if(k==='capr')aprova(+a,1);
   if(k==='rec')recusa(grupo(a));
-  if(k==='mot'){UI.mt=a;document.querySelectorAll('.mt46 .chp').forEach(c=>{const on=c.dataset.x==='mot:'+a;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})}
   if(k==='crec')confRec(grupo(a));
   if(k==='aj2'){const ps=grupo(a),[n,v]=avs(ps);fecha();muda(()=>ps.forEach(q=>poe(q,'aj','Devolvido para ajuste')),`Devolvido. ${n} ${v?'podem':'pode'} propor outro dia em até 48h.`)}
   if(k==='prop'){const s=p.sx[+b][0];fecha();muda(()=>poe(p,'aj','Proposta: '+s.charAt(0).toLowerCase()+s.slice(1)),`Proposta enviada a ${sob(p.a)}. Sem resposta em 48h, o pedido encerra.`)}
   if(k==='enc')encaminha(grupo(a));
   if(k==='cenc'){fecha();muda(()=>grupo(a).forEach(q=>q.cmd=1),`Enviado a ${nome(CMD)}.`)}},
  sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>{if(!p.cmd)p.st='ok'});render()}],['decididos',()=>{UI.ab='d';render()}]]});
+/* veio da Escala geral: abre direto o pedido do militar */
+try{const q=sessionStorage.getItem('em46');sessionStorage.removeItem('em46');const p=q&&esp().find(z=>z.a===q);if(p)setTimeout(()=>abre(unidades().find(u=>u.ps.includes(p)).k),300)}catch(e){}
 /* a linha inteira abre o pedido */
 document.addEventListener('click',e=>{const r=e.target.closest('[data-u]');if(r&&!e.target.closest('button'))abre(r.dataset.u)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('tr[data-u]'))abre(e.target.dataset.u)});

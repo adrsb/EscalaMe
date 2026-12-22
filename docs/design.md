@@ -56,7 +56,7 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 ## 5. Componentes
 
-**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; na Caixa de entrada, primeiro prazo, divergência e maior espera. Decisão nunca sai da lista: a linha tem só Analisar, e a gaveta larga (`.lg46`) mostra tudo e termina com Aprovar, Negar e Devolver; divergência vira aviso antes de confirmar.
+**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; na Caixa de entrada, primeiro prazo, divergência e maior espera.
 
 **Card de número.** Nome do indicador, número de destaque com a explicação logo ao lado, e uma barra ou lista curta. O card inteiro é clicável e leva ao detalhe.
 
@@ -75,9 +75,16 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 **Abas dentro do card.** Para separar assuntos da mesma lista, com a quantidade no nome (Problemas · 7).
 
-**Botões.** Principal: laranja cheio (`br`), um por área. Suave: fundo laranja claro (`tn`), para ação que se repete em linhas. Neutro: só contorno, para abrir ou voltar. O nome é o verbo do que acontece (Aplicar, Escalar Melo, Decidir).
+**Botões.** Principal: laranja cheio (`br`), um por área. Suave: fundo laranja claro (`tn`), para ação que se repete em linhas. Neutro: só contorno, para abrir ou voltar. O nome é o verbo do que acontece (Aplicar, Escalar Melo, Analisar).
 
-**Gaveta.** Detalhe sem sair da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Num pedido: primeiro o que muda na escala, depois o que não confere; o que confere vira uma linha que abre. Os botões ficam presos no rodapé (`.rg9`).
+**Gaveta.** Detalhe sem sair da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Os botões ficam presos no rodapé (`.rg9`).
+
+**Decisão** (ADR 0022; referência: tela 46). Onde alguém decide um pedido, a linha da lista tem só **Analisar**, neutro. Ele abre a gaveta larga (`abre8d(html,1)`), em duas colunas:
+- esquerda: situação, militares e função, dias, motivo, prazo, mensagem, anexo, o que muda na escala e nas horas, decisões anteriores;
+- direita: o que o app conferiu, com a divergência primeiro (`chk8d`), alternativas com Propor, quem fica de serviço e outros pedidos nos mesmos dias;
+- rodapé: sempre Aprovar, Negar e Devolver (`pe8d`), com Enviar ao comandante como link. Negar pede motivo (`negar8d`).
+
+Divergência não impede: Aprovar abre o aviso com o problema e "Aprovar mesmo assim" (`aviso8d`). Cor: verde confere, âmbar atenção, vermelho grave. Sem aprovação na lista nem em lote. Arquivos: `kit/decisao.js` e `kit/decisao.css`.
 
 **Vazio.** Diz o estado e o próximo passo ("Tudo completo neste período. O próximo problema é em 13/12").
 

@@ -362,12 +362,24 @@ _Avoid_: Pendências, Histórico (como nome das listas)
 Dois pedidos que não cabem juntos (mesmo dia, mesma função); o critério da unidade diz qual fica.
 _Avoid_: Conflito
 
-**Devolver para ajuste**:
-Resposta a um pedido que não é aprovação nem recusa: volta ao militar para propor outro dia.
+**Analisar**:
+Abrir o pedido por extenso para decidir. Nenhum pedido é decidido sem isso, nem em lote.
+_Avoid_: Aprovar na linha, aprovar em lote
+
+**Divergência**:
+Checagem do pedido que não confere (descanso, horas, cobertura, prazo, limite do mês). Não impede aprovar: gera um aviso antes de confirmar e fica registrada na decisão.
+_Avoid_: Atenção, não fecha
+
+**Negar**:
+Decisão contrária a um pedido, sempre com motivo.
+_Avoid_: Recusar (que é a resposta do militar a uma permuta), reprovar
+
+**Devolver**:
+Resposta a um pedido que não é aprovar nem negar: volta ao militar para propor outro dia.
 _Avoid_: Reprovar
 
 **Saída**:
-Ajuste que o app calcula para um pedido que não fecha (outro dia, outro militar); o escalante escolhe e propõe ao militar.
+Alternativa que o app calcula para um pedido com divergência (outro dia, outro militar); o escalante escolhe e propõe ao militar.
 _Avoid_: Sugestão automática, correção
 _Avoid_: Pedidos (nome antigo da área), pendências (que são problemas da escala)
 

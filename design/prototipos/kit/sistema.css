@@ -1,17 +1,8 @@
 /* Sistema visual do EscalaMe (docs/design.md). A tela que já segue o guia carrega este arquivo depois do kit.css. */
-:root{
- /* texto: seis tamanhos */
- --f1:12px;--f2:13px;--f3:15px;--f4:18px;--f5:24px;--f6:28px;
- /* espaço: múltiplos de 4 */
- --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;
- /* cantos: etiqueta, controle, card */
- --r1:6px;--r2:10px;--r3:20px;
- /* altura de botão e campo; no celular, o dedo */
- --h1:32px;--h2:36px;
- /* só duas fontes: Sora nos títulos, Inter no resto, com números da mesma largura */
- --ft:"Sora",system-ui,sans-serif;--m:var(--t);--serif:var(--ft)} /* --ft em vez de --d: o cartão usa --d para o atraso da animação */
+@import url(tokens.css);
+/* só duas fontes: Sora nos títulos (--ft), Inter no resto, com números da mesma largura */
+:root{--m:var(--t);--serif:var(--ft)} /* --ft em vez de --d: o cartão usa --d para o atraso da animação */
 :root[data-tema=claro]{--ambar-t:#7a5004;--brasa:#c24b0b}
-@media(max-width:760px){:root{--h1:40px;--h2:44px}}
 :root body{font-variant-numeric:tabular-nums}
 :root main{gap:var(--e4)}
 :root h1{font-size:var(--f6)}
@@ -57,7 +48,6 @@
 /* situação e prazo: ponto e texto na cor do significado */
 .si9{display:inline-flex;align-items:center;gap:6px;font:600 var(--f2) var(--t);color:var(--tinta);white-space:nowrap}.si9 i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}.si9.ok{color:var(--ok-t,var(--ok))}.si9.am{color:var(--ambar-t)}.si9.cr{color:var(--crit-t,var(--crit))}
 /* rodapé da gaveta: os botões ficam sempre à vista */
-.rg9{position:sticky;bottom:-20px;z-index:2;margin:auto -22px -20px;padding:var(--e4) 22px;display:flex;flex-wrap:wrap;gap:var(--e2);background:var(--cartao);border-top:1px solid var(--linha)}.rg9 .btn{flex:1}
 
 /* resumo principal da página: o único card em degradê (Dias completos na Escala geral) */
 .rs9{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:var(--e5);border-radius:var(--r3);border:1px solid var(--linha);background:linear-gradient(120deg,#1d1a1e 0%,#241c1f 55%,#3e2112 100%);color:#f7f3f4;box-shadow:var(--sombra-el)}
