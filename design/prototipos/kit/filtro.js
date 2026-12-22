@@ -43,16 +43,16 @@ function filtroX(k,v){
  if(k==='mi9'){E.mi=v;UI.dd9='';render();return 1}
  if(k==='fm9'){UI.fm9=!UI.fm9;render();return 1}
  if(k==='lp9'){E.F={};E.mi='';UI.dd9='';render();return 1}}
-{const lista=i=>{const b=document.getElementById('ml9'),q=semAcento(i.value.trim()),L=q?NOMES9.filter(([n])=>semAcento(n).split(/\s+/).some(w=>w.startsWith(q))||semAcento(n).replace(' bm','').startsWith(q)).slice(0,8):[];
+{const ml=i=>i.closest('.ms9').querySelector('.ml9'),lista=i=>{const b=ml(i),q=semAcento(i.value.trim()),L=q?NOMES9.filter(([n])=>semAcento(n).split(/\s+/).some(w=>w.startsWith(q))||semAcento(n).replace(' bm','').startsWith(q)).slice(0,8):[];
   b.hidden=!q;i.setAttribute('aria-expanded',!!q);b.innerHTML=L.map(([n,s],j)=>`<button class="op9 nm9 ${j?'':'on'}" role="option" aria-selected="${!j}" data-x="mi9:${n}"><b>${sob(n)}</b><small>${n.split(' BM ')[0]} · ${s}</small></button>`).join('')||`<span class="vz9">${UI.vz9||'Nenhum pedido desse militar'}</span>`};
  document.addEventListener('input',e=>{if(e.target.id==='mi9')lista(e.target)});
  document.addEventListener('focusin',e=>{if(e.target.id==='mi9')e.target.select()});
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&UI.dd9){const d=UI.dd9;UI.dd9='';render();document.querySelector(`[data-x="dd9:${d}"]`)?.focus();return}
-  if(e.target.id!=='mi9')return;const b=document.getElementById('ml9'),O=[...b.querySelectorAll('.op9')],j=O.findIndex(o=>o.classList.contains('on'));
+  if(e.target.id!=='mi9')return;const b=ml(e.target),O=[...b.querySelectorAll('.op9')],j=O.findIndex(o=>o.classList.contains('on'));
   if(e.key==='Escape'){b.hidden=true;return}
   if(e.key==='Enter'){if(O[j]&&!b.hidden)O[j].click();else if(!e.target.value.trim()&&E.mi)filtroX('mi9','');return}
   if(!O.length||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;e.preventDefault();const p=(j+(e.key==='ArrowDown'?1:-1)+O.length)%O.length;
   O.forEach((o,i)=>{o.classList.toggle('on',i===p);o.setAttribute('aria-selected',i===p)});O[p].scrollIntoView({block:'nearest'})});
- document.addEventListener('click',e=>{const b=document.getElementById('ml9');if(b&&!b.hidden&&!e.target.closest('.ms9'))b.hidden=true;
+ document.addEventListener('click',e=>{if(!e.target.closest('.ms9'))document.querySelectorAll('.ml9').forEach(b=>b.hidden=true);
   if(UI.dd9&&e.target.isConnected&&!e.target.closest('.dd9')){UI.dd9='';render()}})}

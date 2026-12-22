@@ -100,13 +100,13 @@ function imped(){const I=E.I,ant=I.filter(x=>x.an),dep2=I.filter(x=>!x.an),sem=d
    ${dep('<b>Depois:</b> pedidos novos chegam pela Caixa de entrada; aprovados, aparecem aqui e no dia de cada um.')}`,.1)}`}
 function gav(){const f=E.f,fu=(MIL[f.m]||[]).filter(d=>d>=f.a&&d<=f.b);
  abreGav(`${cab('Novo afastamento','Quem e por quê')}
- <span class="r">Militar</span><div class="chps">${Object.keys(MIL).map(m=>bchip(sob(m),'fm:'+m,f.m===m)).join('')}</div>
+ <div class="gv2"><div><span class="r">Militar</span><div class="chps">${Object.keys(MIL).map(m=>bchip(sob(m),'fm:'+m,f.m===m)).join('')}</div>
  <span class="r">Tipo · catálogo da corporação</span><div class="cat">${Object.entries(TIPOS).map(([t,[c,mo]])=>`<button class="${f.t===t?'on':''}" data-x="ft:${t}">${t}<small>${mo.length} motivos</small></button>`).join('')}</div>
- <span class="r">Motivo</span><div class="chps">${TIPOS[f.t][1].map(m=>bchip(m,'fmo:'+m,f.mo===m)).join('')}</div>
- <span class="r">Período · toque no primeiro e no último dia</span><div class="pfx">${Array.from({length:15},(_,i)=>{const d=i+1;return `<button class="${(MIL[f.m]||[]).includes(d)?'p':''} ${d>=f.a&&d<=f.b?'in':''}" data-x="fd:${d}"><i></i>${dd(d)}</button>`}).join('')}</div>
+ <span class="r">Motivo</span><div class="chps">${TIPOS[f.t][1].map(m=>bchip(m,'fmo:'+m,f.mo===m)).join('')}</div></div>
+ <div><span class="r">Período · toque no primeiro e no último dia</span><div class="pfx">${Array.from({length:15},(_,i)=>{const d=i+1;return `<button class="${(MIL[f.m]||[]).includes(d)?'p':''} ${d>=f.a&&d<=f.b?'in':''}" data-x="fd:${d}"><i></i>${dd(d)}</button>`}).join('')}</div>
  ${leg([['var(--brasa)','plantão'],['var(--crit)','vira furo']])}
  ${f.t==='Atestado médico'?`<div class="dep">${ic('upload','s')}<span><b>Documento:</b> anexe a foto do atestado. Só o escalante, o comandante e o militar veem.</span></div>`:''}
- ${dep(`<b>Depois:</b> ${fu.length?`${pl(fu.length,'plantão vira','plantões viram')} furo (${fu.map(dd).join(', ')}/12) e entram na lista para cobrir; ${sob(f.m)} é avisado.`:`nenhum plantão afetado; ${sob(f.m)} é avisado.`}`)}
+ ${dep(`<b>Depois:</b> ${fu.length?`${pl(fu.length,'plantão vira','plantões viram')} furo (${fu.map(dd).join(', ')}/12) e entram na lista para cobrir; ${sob(f.m)} é avisado.`:`nenhum plantão afetado; ${sob(f.m)} é avisado.`}`)}</div></div>
  <button class="btn br" data-x="salva">${ic('afast','s')}Lançar afastamento de ${sob(f.m)}</button>`)}
 }
 </script>

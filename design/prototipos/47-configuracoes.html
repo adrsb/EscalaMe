@@ -201,10 +201,6 @@ html.em .nvs{display:none}
 .stp2 .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--m);background:var(--cartao2);color:var(--suave);flex:none}
 .stp2 .tx{flex:1;min-width:0;display:flex;flex-direction:column}.stp2 .tx b{font:500 14px var(--t)}.stp2 .tx small{font-size:12px;color:var(--suave)}
 .stp2 li.ok .n{background:var(--brasa);color:#fff}.stp2 li.ok .tx b{color:var(--suave)}.stp2 .ac{display:flex;gap:6px}
-.hl{list-style:none;margin:8px 0;padding:0 20px}.hl li{display:flex;gap:12px;padding:12px 0;position:relative}
-.hl .tx{display:flex;flex-direction:column;gap:1px}.hl .tx>b{font:600 14px var(--t)}.hl .tx>small{font-size:12px;color:var(--suave)}
-.hl li i{width:12px;height:12px;border-radius:50%;background:var(--cartao2);border:2px solid var(--suave);margin-top:4px;flex:none}
-.hl li.pend i{border-color:var(--brasa);background:var(--brasa)}.hl .vv{font:500 13px var(--m);margin-top:4px}.hl s{color:var(--suave)}
 .imp{padding:0 20px}
 .cb{display:flex;flex-direction:column;gap:14px;padding:4px 0 8px}
 .cbl{display:flex;align-items:center;gap:14px}.cbs{font:800 22px var(--d);padding:10px 14px;border-radius:14px;background:var(--brasa);color:#fff;letter-spacing:.5px}
@@ -249,6 +245,9 @@ details.og[open]{background:var(--cartao);border-color:var(--brasa)}details.og u
  .inp.w{width:100%}.bar{bottom:84px;gap:8px;padding:10px 12px;border-radius:16px}
  .bar b{flex:1 1 100%;font-size:13px}#vale{flex:1 1 100%;display:flex}.bar label{flex:1 1 100%;font-size:12px!important}.bar label select{flex:1;min-width:0}.bar .btn{flex:1;justify-content:center}
 }
+.tb9t{width:100%;border-collapse:collapse;font:500 14px/1.4 var(--t)}.tb9t th{text-align:left;padding:0 12px 8px;font:500 12px var(--t);color:var(--suave)}.tb9t td{padding:12px;border-top:1px solid var(--linha)}.tb9t :is(th,td):first-child{padding-left:0}.tb9t b{font-weight:600}
+@media(max-width:860px){.tg9,.tg9 tbody{display:block}.tg9 thead{display:none}.tg9 tr{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-top:1px solid var(--linha)}.tg9 td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:0;border:0}.tg9 td::before{content:attr(data-l);color:var(--suave)}}
+@media(min-width:861px){.gav .cli{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <body>
 <script src="kit/kit.js"></script>
@@ -325,17 +324,19 @@ function erros(){const v=E.v,R={};
  if(mi(v.exi)>=mi(v.exf))R.exf='O fim precisa ser depois do início.';
  return R}
 const grp=()=>SECS.find(x=>x[0]===sec())[3],secs=()=>SECS.filter(x=>x[3]===grp());
+/* histórico em tabela, igual em todas as gavetas: [quem ou ajuste, quando, antes, depois, classe] */
+const tbH=(c1,L)=>{const H=[c1,...(c1==='Ajuste'?['Quem mudou']:[]),'Quando','Antes','Depois'];return `<table class="tb9t tg9"><thead><tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${L.map(([q,w,de,pa])=>{const i=w.indexOf(' · '),C=[`<b>${q}</b>`,...(c1==='Ajuste'?[w.slice(0,i),w.slice(i+3)]:[w]),de||'–',`<b>${pa}</b>`];return `<tr>${C.map((c,j)=>`<td data-l="${H[j]}">${c}</td>`).join('')}</tr>`}).join('')}</tbody></table>`};
 function hist(k){const b=document.querySelector(`#k-${k} .lt b`),lb=b?b.firstChild.textContent:k,f=x=>Array.isArray(x)||typeof x==='object'?'lista':fmt(x),E2=[];
  if(JSON.stringify(E.v[k])!==JSON.stringify(E.s[k]))E2.push(['Você','agora · ainda não salvo',f(E.s[k]),f(E.v[k]),'pend']);
  if(JSON.stringify(E.s[k])!==JSON.stringify(PAD[k]))E2.push(['Cap BM Ferreira','hoje, 19:42 · vale desde 1º/12',f(PAD[k]),f(E.s[k]),'']);
  E2.push(['Administrador geral','01/03/2026 · implantação','',f(PAD[k]),'ini']);
- abreGav(`${cab('Histórico',lb)}<ol class="hl">${E2.map(([q,w,de,pa,c])=>`<li class="${c}"><i></i><span class="tx"><b>${q}</b><small>${w}</small><span class="vv">${de?`<s>${de}</s> → `:''}<b>${pa}</b></span></span></li>`).join('')}</ol><p class="nota" style="padding:0 20px">Tudo fica guardado: quem mudou, quando e de quanto para quanto.</p>`)}
+ abreGav(`${cab('Histórico',lb)}${tbH('Quem mudou',E2)}<p class="nota">Tudo fica guardado: quem mudou, quando e de quanto para quanto.</p>`)}
 function histP(){const ks=[...document.querySelectorAll('.cfg [id^="k-"]')].map(e=>e.id.slice(2)).filter(k=>k in PAD),f=x=>Array.isArray(x)||typeof x==='object'?'lista':fmt(x),nm=k=>{const b=document.querySelector(`#k-${CSS.escape(k)} .lt b`);return MN[k]||(b?b.firstChild.textContent:k)},L=[],MN={};PG[sec()]().forEach(x=>{if(x[3])MN[x[3][0]]=x[3][1]});
  ks.forEach(k=>{if(JSON.stringify(E.v[k])!==JSON.stringify(E.s[k]))L.push([nm(k),'Você · agora, ainda não salvo',f(E.s[k]),f(E.v[k]),'pend'])});
  ks.forEach(k=>{if(JSON.stringify(E.s[k])!==JSON.stringify(PAD[k]))L.push([nm(k),'Cap BM Ferreira · hoje, 19:42 · vale desde 1º/12',f(PAD[k]),f(E.s[k]),''])});
  L.push(['Padrões da corporação','Administrador geral · 01/03/2026 · implantação','','todos os ajustes desta página','ini']);
  const M=SECS.find(x=>x[0]===sec());
- abreGav(`${cab('Histórico',M[1])}<ol class="hl">${L.map(([q,w,de,pa,c])=>`<li class="${c}"><i></i><span class="tx"><b>${q}</b><small>${w}</small><span class="vv">${de?`<s>${de}</s> → `:''}<b>${pa}</b></span></span></li>`).join('')}</ol><p class="nota" style="padding:0 20px">Fica guardado quem mudou, quando e de quanto para quanto. O histórico completo da unidade está em Relatórios.</p>`)}
+ abreGav(`${cab('Histórico',M[1])}${tbH('Ajuste',L)}<p class="nota">Fica guardado quem mudou, quando e de quanto para quanto. O histórico completo da unidade está em Relatórios.</p>`)}
 let IDX=null;
 function indice(){if(IDX)return IDX;IDX=[];const sv=[UI.st,UI.pf];secs().forEach(([s,t])=>{const h=S[s]().join('');const re=/id="k-([^"]+)"[\s\S]*?<b>([^<]+)/g;let m;while(m=re.exec(h))IDX.push([s,t,m[1],m[2].trim()])});[UI.st,UI.pf]=sv;return IDX}
 const nrm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

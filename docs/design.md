@@ -60,7 +60,7 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 
 **Quem está de serviço** (`lista9`, `kit/plantao.js`). Oficial de dia, adjunto do oficial e depois as guarnições, sempre nessa ordem. Quem acumula aparece nas duas linhas com "Também". A linha tem um botão neutro só; vaga aberta tem contorno tracejado e Analisar.
 
-No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto ficam lado a lado (`.cm20`), acima de uma tabela agrupada por guarnição (`.sv20`): militar, função, horas no mês com régua e folga antes do plantão (âmbar abaixo de 24h). Ordenar por horas desfaz os grupos e leva a guarnição para a função. Dado normal não ganha legenda; só o que foge da regra. Em tela estreita cada militar vira um bloco. Quarto de horas e sobreaviso não se repetem aqui; o Histórico abre em gaveta (`kit/historico.js`), com linha do tempo por data e filtro por tipo. Consulta que não pede edição abre em gaveta, não em outra tela.
+No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto ficam lado a lado (`.cm20`), acima de uma tabela agrupada por guarnição (`.sv20`): militar, função, horas no mês com régua e folga antes do plantão (âmbar abaixo de 24h). Ordenar por horas desfaz os grupos e leva a guarnição para a função. Dado normal não ganha legenda; só o que foge da regra. Em tela estreita cada militar vira um bloco. Quarto de horas e sobreaviso não se repetem aqui; o Histórico abre em gaveta (`kit/historico.js`), com o mesmo período e filtros da tela e uma tabela: quando, tipo, plantão, militar, mudança, motivo e feito por. Consulta que não pede edição abre em gaveta, não em outra tela.
 
 **Uma navegação por vez** (ADR 0024). Tela sem abas próprias: o que muda é o período e a visão. Nada de botão Mais: ação tem nome e fica junto do que ela muda. `UI.comDia=1` liga o período Dia em `nav9`.
 
@@ -87,9 +87,9 @@ No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto fic
 
 **Botões.** Principal: laranja cheio (`br`), um por área. Suave: fundo laranja claro (`tn`), para ação que se repete em linhas. Neutro: só contorno, para abrir ou voltar. O nome é o verbo do que acontece (Aplicar, Escalar Melo, Analisar).
 
-**Gaveta.** Detalhe sem sair da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Os botões ficam presos no rodapé (`.rg9`).
+**Gaveta.** Detalhe sem sair da página. Toda gaveta do projeto abre expandida, até 1120px (Adrian, 22/12: ele chama de hover); no celular ocupa a tela. Campos em duas colunas, botões do tamanho do texto. Lista de informações vira tabela (`.tb9t.tg9`), com uma coluna por informação; em tela estreita cada linha é um bloco com o nome da coluna à esquerda. Se a gaveta tem filtro, é o mesmo da tela: período e uma linha de listas (`barra9`), sem mexer nos filtros da página. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Os botões ficam presos no rodapé (`.rg9`).
 
-**Decisão** (ADR 0022; referência: tela 46). Onde alguém decide um pedido, a linha da lista tem só **Analisar**, neutro. Ele abre a gaveta larga (`abre8d(html,1)`), em duas colunas:
+**Decisão** (ADR 0022; referência: tela 46). Onde alguém decide um pedido, a linha da lista tem só **Analisar**, neutro. Ele abre a gaveta (`abre8d(html)`), em duas colunas:
 - esquerda: situação, militares e função, dias, motivo, prazo, mensagem, anexo, o que muda na escala e nas horas, decisões anteriores;
 - direita: o que o app conferiu, com a divergência primeiro (`chk8d`), alternativas com Propor, quem fica de serviço e outros pedidos nos mesmos dias;
 - rodapé: sempre Aprovar, Negar e Devolver (`pe8d`), com Enviar ao comandante como link. Negar pede motivo (`negar8d`).

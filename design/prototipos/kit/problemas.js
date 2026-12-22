@@ -55,7 +55,11 @@ let SOL={},TRO={},DHO={}; /* SOL: problema resolvido -> quem foi escalado; TRO: 
 const S46=()=>{try{return JSON.parse(sessionStorage.getItem('s46'))}catch(e){return null}};
 const guarda46=v=>{try{v?sessionStorage.setItem('s46',JSON.stringify(v)):['s46','n46'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}};
 /* s05: {man, et (etapa do ciclo: 'ano-mês-ciclo' -> 0 rascunho, 1 prévia, 2 divulgada), at (atraso ou saída antes), ac (sobreaviso acionado), ms (mensagem enviada), h (histórico)} */
-const S05=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('s05'))}catch(e){}return Object.assign({man:{},et:{},at:{},ac:{},ms:{},h:[]},v||{})};
+/* novembro já traz duas correções e uma troca, para o Histórico e o Dia mostrarem o mesmo */
+const S05_0=()=>{const q=(d,i)=>EQ[eqDe(2026,10,d)][i],A=q(12,4),B=q(21,6),C=q(26,8),D=EQ[(eqDe(2026,10,26)+2)%5][8];
+ return {man:{'2026-11-26':{8:[D,C,'troca do escalante']}},et:{},at:{'2026-11-12':{[A]:['at','08:35','Pane no carro']},'2026-11-21':{[B]:['sa','17:40','Mal-estar']}},ac:{},ms:{},
+  h:[['2026-11-12','12/11 08:40',`${sob(A)} chegou às 08:35. Motivo: Pane no carro`],['2026-11-21','21/11 17:50',`${sob(B)} saiu às 17:40. Motivo: Mal-estar`],['2026-11-26','24/11 15:10',`${sob(D)} no lugar de ${sob(C)}. Motivo: Consulta médica`]]}};
+const S05=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('s05'))}catch(e){}return v?Object.assign(S05_0(),v):S05_0()};
 const guarda05=v=>{try{v?sessionStorage.setItem('s05',JSON.stringify(v)):sessionStorage.removeItem('s05')}catch(e){}};
 let ETS={};{const v=S05();MAN=v.man;ETS=v.et}
 /* etapa do ciclo: -1 não gerado, 0 rascunho, 1 prévia enviada, 2 divulgada, 3 fechada */

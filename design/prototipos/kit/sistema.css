@@ -109,3 +109,7 @@
 @media(max-width:1000px){.kp9{grid-template-columns:minmax(0,1fr)}}@media(max-width:760px){.cy9{flex:1 1 100%;min-width:0}.kc9{padding:var(--e4)}.vg9 button{min-height:32px}.a9 .btn,.ge9{min-height:40px!important}}
 /* aviso de dia sem oficial, junto do oficial de dia */
 .so9{display:flex;gap:6px;align-items:center;margin:0;padding:var(--e2) 0;font:500 var(--f1) var(--t);color:var(--ambar)}
+
+/* tabela na gaveta: em tela estreita cada linha vira um bloco com o nome da coluna à esquerda */
+.nt9{color:var(--suave);font-weight:500}.tg9 td{vertical-align:middle}.tg9 .si9{display:flex;align-items:baseline;white-space:normal}
+@media(max-width:860px){:is(.hs9,.tg9),:is(.hs9,.tg9) tbody{display:block}:is(.hs9,.tg9) thead{display:none}:is(.hs9,.tg9) tr{display:flex;flex-direction:column;gap:var(--e1);padding:var(--e3) 0;border-top:1px solid var(--linha)}:is(.hs9,.tg9) td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 var(--e2);padding:0!important;border:0!important;text-align:left!important;white-space:normal!important}:is(.hs9,.tg9) td::before{content:attr(data-l);grid-row:1/9;color:var(--suave)}:is(.hs9,.tg9) td:not([data-l]){display:block}:is(.hs9,.tg9) td:has(>.nt9:only-child){display:none}:is(.hs9,.tg9) td>*{grid-column:2;justify-self:start}}

@@ -112,7 +112,7 @@ function gCel(id){const [k,i0]=id.split('|'),i=+i0,x=px9(k),n=ocup(...x)[i],h=HR
  const L=cand(x,i).slice(0,5);
  abre8d(`${cab(tit,n.replace(' BM',''))}
  ${nt?`<p class="nd8d">${cap(nt)}.</p>`:''}<div class="mu8d"><div><b>${h}h em ${MES9[x[1]].toLowerCase()}</b><span class="si9 ${foraF(h)?h>160?'cr':'am':'ok'}"><i></i>${h<144?'Abaixo de 144h':h>160?'Acima de 160h':'Na faixa'}</span></div></div>
- <h3>Trocar por</h3><div style="display:flex;flex-direction:column;gap:var(--e2)">${L.map(c=>{const d=c.ck.filter(z=>z[1]!==1);return `<div class="sx8d"><span><b>${c.n.replace(' BM','')}</b><small>${d.length?d.map(z=>cap(z[2])).join('. ')+'.':`De folga, fica com ${c.hd}h.`}</small></span><button class="btn pq" data-x="tr:${id}|${c.n}">Trocar</button></div>`}).join('')||'<p class="nd8d">Ninguém que possa ocupar a função está de folga.</p>'}</div>
+ <h3>Trocar por</h3>${L.length?`<table class="tb9t tg9"><thead><tr><th>Militar</th><th>Horas no mês</th><th>Conferência</th><th></th></tr></thead><tbody>${L.map(c=>{const d=c.ck.filter(z=>z[1]!==1);return `<tr><td data-l="Militar"><b>${sob(c.n)}</b> <span class="nt9">${psN9(c.n)}</span></td><td data-l="Horas no mês">${c.ha}h, fica com ${c.hd}h</td><td data-l="Conferência">${d.length?d.map(z=>`<span class="si9 ${z[1]?'am':'cr'}"><i></i>${cap(z[2])}</span>`).join(''):'<span class="si9 ok"><i></i>Tudo confere</span>'}</td><td><button class="btn pq" data-x="tr:${id}|${c.n}">Trocar</button></td></tr>`}).join('')}</tbody></table>`:'<p class="nd8d">Ninguém que possa ocupar a função está de folga.</p>'}
  <div class="rg9"><button class="btn" data-x="ti:${id}">Tirar do plantão</button><button class="btn" data-x="mil:">Ver ficha</button></div>`)}
 const foi=(x,t)=>E.s.h.push([iso(...x),'01/12 09:00',t]);
 function troca(id,conf){const [k,i0,n]=id.split('|'),i=+i0,x=px9(k),c=cand(x,i).find(z=>z.n===n),D=c.ck.filter(z=>z[1]!==1),era=ocup(...x)[i];
@@ -154,7 +154,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
    el.addEventListener('dragover',e=>{if(!UI.dg||UI.dg===id)return;e.preventDefault();el.classList.add(chk(UI.dg,id)[0]?'no5':'ok5')});
    el.addEventListener('dragleave',lim);el.addEventListener('dragend',()=>{UI.dg=null});
    el.addEventListener('drop',e=>{e.preventDefault();lim();const de=UI.dg;UI.dg=null;if(de&&de!==id)permuta(de+'>'+id)})})},
- x(k,v){if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
+ x(k,v){if(histX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
   if(k==='pb'){E.pb=!E.pb;render()}
   if(k==='rl'){$('#gv5').scrollBy({left:+v*574,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(k==='vw'){E.vw=v;UI.rol=0;render()}
@@ -164,8 +164,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
   if(UI.pr9.vw==='dia'&&DIA.x(k,v))return;
   if(k==='ger'){try{sessionStorage.setItem('g06',v)}catch(e){}vai5(fase(...v.split('-').map(Number))==='nao'?'10#ciclos':'06')}
   if(k==='ir')vai5(v);
-  if(k==='hist')hist9(1,mesH());
-  if(k==='hse'||k==='hst'){UI.hs[k==='hse'?'e':'t']=v||'';if(k==='hse')UI.hs.t='';hist9(0,mesH())}
+  if(k==='hist')hist9();
   if(k==='mil')tela9('11','11-perfil-militar.html');
   if(k==='an')UI.sai(v+'|op');
   if(k==='dia'){fecha();vaiDia9(v);scrollTo(0,0)}

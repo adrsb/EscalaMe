@@ -58,7 +58,7 @@ h3{margin:0;font:600 15px var(--d)}
 .ck{width:18px;height:18px;accent-color:var(--brasa);flex:none}
 .veu{position:fixed;inset:0;z-index:40;background:rgba(10,8,10,.5);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s}
 .veu.on{opacity:1;pointer-events:auto}
-.gav{position:fixed;z-index:41;top:12px;right:12px;bottom:12px;width:min(480px,calc(100vw - 24px));background:var(--cartao);border:1px solid var(--linha);border-radius:26px;box-shadow:var(--sombra-el);padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.gav{position:fixed;z-index:41;top:12px;right:12px;bottom:12px;width:min(1120px,calc(100vw - 24px));background:var(--cartao);border:1px solid var(--linha);border-radius:26px;box-shadow:var(--sombra-el);padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .gav.on{transform:none}
 .tg{width:36px;height:20px;border-radius:999px;background:var(--fraco);position:relative;flex:none;transition:background .2s}
 .tg:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s}
@@ -450,3 +450,7 @@ button.lr:hover{border-color:var(--linha)}.lr.on{background:var(--brasa-s);borde
 /* gaveta com botões no pé: a mensagem sobe para não cobrir a decisão */
 .gav.on:has(.rg9)~.toast{bottom:104px}
 @media (max-width:760px){.toast{left:12px;right:12px;width:auto;max-width:none;transform:translateY(30px)}.toast.on{transform:none}.toast #tTx{flex:1;min-width:0}}
+
+/* gaveta expandida (Adrian, 22/12: em todo o projeto): no computador, campos em duas colunas e botões do tamanho do texto */
+@media(min-width:861px){.gav:has(>.campo){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-content:start}.gav>*{grid-column:1/-1}.gav>.campo{grid-column:auto}.gav>.btn{align-self:flex-start;justify-self:start}.gav:not(:has(.cl8d)) .rg9{justify-content:flex-end}.gav:not(:has(.cl8d)) .rg9 .btn{flex:0 0 auto;min-width:160px}.gv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;align-items:start}}
+.gv2>div{display:flex;flex-direction:column;gap:12px;min-width:0}

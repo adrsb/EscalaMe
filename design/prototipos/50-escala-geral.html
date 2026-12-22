@@ -163,7 +163,7 @@ button.kc5{cursor:pointer}button.kc5:hover{border-color:var(--brasa)}button.kc5.
 .mm5 .q i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ok) 40%,var(--cartao))}
 .mm5 .q i.v{background:none}.mm5 .q i.f{background:var(--crit)}.mm5 .q i.e{background:#e0457b}.mm5 .q i.n{background:var(--linha)}.mm5 .q i.p{background:color-mix(in srgb,var(--ok) 22%,var(--cartao))}.mm5 .q i.h{outline:2px solid var(--brasa)}
 /* gaveta */
-.gav.lg5w{width:min(880px,calc(100vw - 24px))}
+
 .gt5{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .gx5{display:flex;flex-direction:column;gap:8px}
 .sc5{border-radius:var(--r2);background:var(--cartao2);border-left:4px solid var(--c)}
@@ -643,7 +643,7 @@ boot({titulo:'Escala geral',nav:1,
   if(k==='ir'){fecha();if(p==='dia'){try{sessionStorage.setItem('d05',iso(HY,HM,HD))}catch(e){}return vaiT('05','05-escala-ciclo.html')}const t=TIP.find(t=>t[3]===p);if(p.startsWith('46')){try{sessionStorage.setItem('em46',p.slice(3));sessionStorage.setItem('vt46','50');sessionStorage.setItem('v50',JSON.stringify(Object.assign(Object.fromEntries(VOL.map(c=>[c,E[c]])),{ys:scrollY})))}catch(e){}return vaiT('46','46-pedidos.html')}vaiT(p,t?t[4]:'05-escala-ciclo.html');return}
   if(k==='dg'){E.dgu=p;E.opo=1;abreGav(gav(E.gd));return}
   if(k==='tudo'){E.tudo=!E.tudo;abreGav(gav(E.gd));return}
-  if(k==='dia'){E.dgu='';E.opo=0;E.hl=p;render();E.gd=p;E.dd=null;$('#gav').classList.add('lg5w');abreGav(gav(p))}},
+  if(k==='dia'){E.dgu='';E.opo=0;E.hl=p;render();E.gd=p;E.dd=null;abreGav(gav(p))}},
  desfez(){guarda();if(E.gd&&$('#gav').classList.contains('on'))abreGav(gav(E.gd))},
  sims:[['sem problemas',()=>{OK=1;anima()}],['sem emergência',()=>{EMG.d=[];anima()}],['equipes fixas (novembro, 1 ciclo)',()=>{EQF=1;E.vw='mes';E.y=2026;E.m=10;anima()}],['janeiro (2 ciclos)',()=>{E.vw='mes';E.y=2027;E.m=0;anima()}]]});
 document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;if(id==='fa_sc'){E.fa.sc=v;E.fa.sd=1;render();return}if(/^fa_/.test(id)){E.fa[id.slice(3)]=v||(id==='fa_or'?'d':'');render();return}

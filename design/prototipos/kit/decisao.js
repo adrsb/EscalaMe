@@ -2,8 +2,8 @@
    Divergência não impede: avisa antes de confirmar. A página trata em x(): apr, capr (confirmado), rec, crec, aj2, enc, ver; antes, if(decisaoX(k,v))return */
 const MOT=['Cobertura da guarnição','Descanso','Horas','Fora do prazo','Limite do mês','Outro'];
 const mai8d=t=>t.charAt(0).toUpperCase()+t.slice(1);
-/* largo = o pedido inteiro, em duas colunas; sem ele, a gaveta comum (aviso, motivo) */
-function abre8d(html,largo){abreGav(html);const g=$('#gav');g.classList.toggle('lg8d',!!largo);g.scrollTop=0}
+/* abre a gaveta no começo; a largura é a mesma em todo o projeto (kit.css) */
+function abre8d(html){abreGav(html);$('#gav').scrollTop=0}
 /* C: [checagem, estado, explicação]; estado 1 confere, 2 atenção, 0 grave. O que diverge vem primeiro */
 const chk8d=C=>`<ul class="ch8d">${C.slice().sort((a,b)=>(a[1]===1)-(b[1]===1)).map(x=>`<li class="${x[1]===1?'':'x'} ${x[1]===0?'cr':''}">${ic(x[1]===1?'check':'alerta')}<span><b>${x[0]}.</b> ${mai8d(x[2])}.</span></li>`).join('')}</ul>`;
 const pe8d=(ids,apr)=>`<div class="rg9">${apr||`<button class="btn br" data-x="apr:${ids}">Aprovar</button>`}<button class="btn" data-x="rec:${ids}">Negar</button><button class="btn" data-x="aj2:${ids}">Devolver</button><span class="lk2"><button data-x="enc:${ids}">Enviar ao comandante</button></span></div>`;
