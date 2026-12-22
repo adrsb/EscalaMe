@@ -1,6 +1,5 @@
 /* Histórico do Operacional (05): gaveta com uma tabela de quem mudou o quê, sem sair da tela (Adrian, 22/12). Depois de plantao.js, decisao.js e filtro.js.
-   O topo é o mesmo período e os mesmos filtros da tela. Enquanto a gaveta está aberta, filtro.js trabalha sobre o estado dela;
-   ao fechar, a página volta com o período e os filtros que tinha (UI.hx guarda o que é da página) */
+   O topo é o mesmo período e os mesmos filtros da tela (abreFiltro9, em filtro.js) */
 {
 const TP={tr:'Troca',co:'Correção',di:'Escala'},EU='Cap BM Ferreira',SIS='Sistema',TODOS=[...new Set([...EQ.flat(),...OFD])],cp=t=>t.charAt(0).toUpperCase()+t.slice(1);
 /* '01/12 09:00' do protótipo para data que ordena */
@@ -29,11 +28,8 @@ function html(){const T=linhas(),[c,s]=UI.ho,L=T.filter(z=>cabe(z)).map((z,j)=>[
  const lin=z=>{const x=px9(z.a),u=z.a===z.b;return `<tr><td data-l="Quando"><b>${qdT(z.q)}</b><small>${z.q.slice(11)}</small></td><td data-l="Tipo">${TP[z.t]}</td><td data-l="Plantão">${u?`<button class="lk9h" data-x="dia:${z.a}" title="Abrir este dia">${qdT(z.a)}<small>${DL9[wd9(x)]}</small></button>`:`${dm9(z.a)} a ${dm9(z.b)}`}</td><td data-l="Militar">${z.n?`<b>${sob(z.n)}</b> <span class="nt9">${psN9(z.n)}</span>${z.i<0?'':`<small>${VAG[z.i][1]}, ${VAG[z.i][0].replace('-','‑')}</small>`}`:vz}</td><td data-l="Mudança">${z.tx}</td><td data-l="Motivo">${z.mo||vz}</td><td data-l="Feito por">${z.por.replace(' BM','')}</td></tr>`};
  return `${cab(pl(L.length,'mudança','mudanças')+' '+nomePer9().join(' '),'Histórico')}${barra9(nav9(),[['',fi]])}
  ${L.length?`<table class="tb9t hs9"><thead><tr>${th('q','Quando')}<th>Tipo</th>${th('a','Plantão')}${th('n','Militar')}<th>Mudança</th><th>Motivo</th>${th('por','Feito por')}</tr></thead><tbody>${L.map(lin).join('')}</tbody></table>`:`<p class="nd8d">${T.length?'Nenhuma mudança com esses filtros.':'Nenhuma mudança neste período.'}</p>`}`}
-const pagina=render,fecha0=fecha,desenha=()=>{const g=$('#gav'),y=g.scrollTop;g.innerHTML=html();g.scrollTop=y};
-render=()=>UI.hx?desenha():pagina();
-fecha=()=>{if(UI.hx){const {F,mi,...u}=UI.hx;UI.hx=null;E.F=F;E.mi=mi;Object.assign(UI,u)}fecha0()};
-window.hist9=()=>{UI.hx={F:E.F,mi:E.mi,pr9:UI.pr9,dd9:UI.dd9,fm9:UI.fm9,mudouPer:UI.mudouPer};Object.assign(UI,{pr9:{...UI.pr9},dd9:'',fm9:false,mudouPer:null,ho:['q',-1]});E.F={};E.mi='';abre8d(html())};
-window.histX=(k,v)=>{if(!UI.hx||k!=='ho')return 0;UI.ho=[v,UI.ho[0]===v?-UI.ho[1]:v==='q'||v==='a'?-1:1];desenha();$(`[data-x="ho:${v}"]`).focus();return 1};
-/* Esc fecha primeiro a lista do filtro ou da busca, depois a gaveta */
-addEventListener('keydown',e=>{if(e.key!=='Escape'||!UI.hx)return;const b=$('#gav .ml9');if(UI.dd9){const d=UI.dd9;UI.dd9='';desenha();$(`[data-x="dd9:${d}"]`).focus()}else if(b&&!b.hidden)b.hidden=true;else return;e.stopPropagation()},true);
+window.hist9=()=>{UI.ho=['q',-1];abreFiltro9(html)};
+window.histX=(k,v)=>{if(k!=='ho')return 0;UI.ho=[v,UI.ho[0]===v?-UI.ho[1]:v==='q'||v==='a'?-1:1];render();$(`[data-x="ho:${v}"]`).focus();return 1};
+/* outras gavetas usam as mudanças de um plantão e as linhas do período (exportar.js) */
+window.mudou9=doDia;
 }

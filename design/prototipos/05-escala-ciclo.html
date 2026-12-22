@@ -1,6 +1,6 @@
 <title>EscalaMe Operacional</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/dia.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/dia.css"><link rel="stylesheet" href="kit/exportar.css">
 <style>
 /* tela 05, Ordinária › Operacional (escalante): uma tela só, sem abas. Período Dia = o plantão do dia (kit/dia.js); Semana, Ciclo, Mês e Ano = onde se mexe na escala. Segue docs/design.md.
    Dados de kit/problemas.js, os mesmos da Escala geral (50) e da Caixa de entrada (46). Vaga aberta se resolve na Caixa: Analisar leva para lá e volta.
@@ -33,7 +33,7 @@
  .pm5 .r5{grid-template-columns:minmax(0,1fr) 130px;gap:6px var(--e3);padding:var(--e2) 0}.r5 .q5{grid-column:1/-1;grid-row:2;gap:1px}.r5.hd5{grid-template-columns:1fr}.r5.hd5>:not(.q5){display:none}.r5>button{min-height:32px}.ch8 .seg2{width:100%}.ch8 .seg2 button{flex:1;text-align:center}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/dia.js"></script><script src="kit/historico.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/dia.js"></script><script src="kit/historico.js"></script><script src="kit/exportar.js"></script>
 <script>
 {
 const MOB=()=>innerWidth<=760,GUA=[...new Set(VAG.map(v=>v[0]))],FUN=[...new Set(VAG.map(v=>v[1]))],TOD=EQ.flat().concat(OFD.filter(n=>!EQ.flat().includes(n)));
@@ -134,13 +134,13 @@ function anda(v,conf){const [y,m,c]=v.split('-').map(Number),C=cic9(y,m),K=[y,m,
  fecha();muda(()=>{E.s.et[v]=e+1},e?`Escala do ${nm} divulgada. O documento oficial foi gerado.`:`Prévia do ${nm} enviada. Os militares têm 48h para confirmar.`)}
 /* d05: outra tela pediu o dia de hoje (Geral); senão, volta para onde estava */
 let V0=volta9('05'),d05=null;try{d05=sessionStorage.getItem('d05');sessionStorage.removeItem('d05')}catch(e){}if(d05)V0=null;if(V0){Object.assign(UI.pr9,V0.pr);UI.dia=V0.dia}else if(d05||MOB())Object.assign(UI.pr9,hoje9('dia'));let lido=0;
-const ARQ={'06':'06-gerar.html','09':'09-quarto-de-hora.html','10#ciclos':'10-militares.html#ciclos',12:'12-afastamentos.html',41:'41-documento.html',42:'42-baixa-ciclo.html'};
+const ARQ={'06':'06-gerar.html','09':'09-quarto-de-hora.html','10#ciclos':'10-militares.html#ciclos',12:'12-afastamentos.html',42:'42-baixa-ciclo.html'};
 /* o que restaurar ao voltar para cá */
 const lugar=()=>({pr:UI.pr9,dia:UI.dia,F:E.F,mi:E.mi,pb:E.pb,vw:E.vw});
 UI.sai=k=>caixa9(k,'05',lugar());
 const vai5=n=>{try{sessionStorage.setItem('vt05','1');sessionStorage.setItem('v05',JSON.stringify(lugar()))}catch(e){}tela9(n,ARQ[n])};
 boot({titulo:'Operacional',nav:1,tab:1,
- topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="hist" aria-label="Histórico" title="Quem mudou o quê">${ic('hist','s')}<span class="so20">Histórico</span></button><button class="btn" data-x="ir:41" aria-label="Exportar" title="Documento oficial e outros formatos">${ic('down','s')}<span class="so20">Exportar</span></button>`,
+ topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="hist" aria-label="Histórico" title="Quem mudou o quê">${ic('hist','s')}<span class="so20">Histórico</span></button><button class="btn" data-x="exp" aria-label="Exportar" title="Documento oficial, grade, planilha e CSV">${ic('down','s')}<span class="so20">Exportar</span></button>`,
  novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga'}},
  tela(){MAN=E.s.man;ETS=E.s.et;SOL=E.sol;if(UI.pr9.vw==='dia')return DIA.corpo(`<div class="c tb9 dd5" role="region" aria-label="Período"><div class="nv9">${nav9()}</div>${DIA.semana()}</div>`);const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');
   const N=(f)=>TOD.filter(n=>vagaDe(n)>=0&&f(VAG[vagaDe(n)])).length;
@@ -154,7 +154,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
    el.addEventListener('dragover',e=>{if(!UI.dg||UI.dg===id)return;e.preventDefault();el.classList.add(chk(UI.dg,id)[0]?'no5':'ok5')});
    el.addEventListener('dragleave',lim);el.addEventListener('dragend',()=>{UI.dg=null});
    el.addEventListener('drop',e=>{e.preventDefault();lim();const de=UI.dg;UI.dg=null;if(de&&de!==id)permuta(de+'>'+id)})})},
- x(k,v){if(histX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
+ x(k,v){if(histX(k,v)||expX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
   if(k==='pb'){E.pb=!E.pb;render()}
   if(k==='rl'){$('#gv5').scrollBy({left:+v*574,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(k==='vw'){E.vw=v;UI.rol=0;render()}
@@ -165,6 +165,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
   if(k==='ger'){try{sessionStorage.setItem('g06',v)}catch(e){}vai5(fase(...v.split('-').map(Number))==='nao'?'10#ciclos':'06')}
   if(k==='ir')vai5(v);
   if(k==='hist')hist9();
+  if(k==='exp')exp9();
   if(k==='mil')tela9('11','11-perfil-militar.html');
   if(k==='an')UI.sai(v+'|op');
   if(k==='dia'){fecha();vaiDia9(v);scrollTo(0,0)}
