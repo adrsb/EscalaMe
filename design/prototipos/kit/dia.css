@@ -24,8 +24,9 @@
 @media(max-width:600px){.sv20 td[data-l^=Folga]:not(.am){display:none}.so20{display:none}:has(>.btn>.so20){flex:none;flex-wrap:nowrap;gap:4px}.btn:has(>.so20){width:40px;height:40px;min-height:0;padding:0;justify-content:center;gap:0}}
 .wa9{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:var(--e1);border-radius:var(--r1);color:var(--suave);vertical-align:middle}.sv20 tr:hover .wa9,.wa9:focus-visible{color:var(--ok)}.wa9:hover{background:var(--ok-s)}
 /* histórico em gaveta (kit/historico.js) */
-.hs9 td{vertical-align:top}.hs9 :is(th,td):last-child{text-align:left}.hs9 td:first-child,.hs9 td:nth-child(3){white-space:nowrap}
+.hs9 td{vertical-align:top}.hs9 td:first-child,.hs9 td:nth-child(3){white-space:nowrap}
 .lk9h{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.lk9h:hover{color:var(--brasa-t)}
 /* período e filtros dentro da gaveta: os mesmos da tela, sem o cartão em volta */
 :root .gav .tb9{position:relative;top:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin-bottom:var(--e2)}
 @media(min-width:861px){.wa20>div{max-width:560px}}
+.ha9 :is(th,td):last-child{text-align:left}

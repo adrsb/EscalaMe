@@ -57,10 +57,10 @@ function filtroX(k,v){
  document.addEventListener('click',e=>{if(!e.target.closest('.ms9'))document.querySelectorAll('.ml9').forEach(b=>b.hidden=true);
   if(UI.dd9&&e.target.isConnected&&!e.target.closest('.dd9')){UI.dd9='';render()}})}
 /* gaveta com o mesmo período e filtros da página (Histórico, Exportar): enquanto está aberta, este arquivo trabalha sobre o estado dela;
-   ao fechar, a página volta com o que tinha. html() devolve o conteúdo e é chamada a cada mudança; UI.hx guarda o que é da página */
+   ao fechar, a página volta com o que tinha. html() devolve o conteúdo e é chamada a cada mudança; UI.hx.sujo=1 quando a gaveta mudou a escala e a página precisa ser refeita ao fechar; UI.hx guarda o que é da página */
 {const pagina=render,fecha0=fecha,poe=()=>{const g=$('#gav'),y=g.scrollTop;g.innerHTML=UI.hx.html();g.scrollTop=y};
 render=()=>UI.hx?poe():pagina();
-fecha=()=>{if(UI.hx){const {F,mi,html,...u}=UI.hx;UI.hx=null;E.F=F;E.mi=mi;Object.assign(UI,u)}fecha0()};
+fecha=()=>{if(UI.hx){const {F,mi,html,sujo,...u}=UI.hx;UI.hx=null;E.F=F;E.mi=mi;Object.assign(UI,u);if(sujo)pagina()}fecha0()};
 window.abreFiltro9=html=>{UI.hx={html,F:E.F,mi:E.mi,pr9:UI.pr9,dd9:UI.dd9,fm9:UI.fm9,mudouPer:UI.mudouPer};Object.assign(UI,{pr9:{...UI.pr9},dd9:'',fm9:false,mudouPer:null});E.F={};E.mi='';abreGav(html());$('#gav').scrollTop=0};
 /* Esc fecha primeiro a lista do filtro ou da busca, depois a gaveta */
 addEventListener('keydown',e=>{if(e.key!=='Escape'||!UI.hx)return;const b=$('#gav .ml9');if(UI.dd9){const d=UI.dd9;UI.dd9='';render();$(`#gav [data-x="dd9:${d}"]`).focus()}else if(b&&!b.hidden)b.hidden=true;else return;e.stopPropagation()},true)}
