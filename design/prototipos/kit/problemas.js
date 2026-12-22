@@ -9,10 +9,10 @@ const fase=(y,m)=>{const k=y*12+m-MK0;return k<0?'fech':k===0?'atual':k===1?'ras
 const hs=n=>{let x=Math.imul((n+7)^0x5bd1e995,2654435761)>>>0;x^=x>>>15;return (x%1000)/1000};
 const p2=n=>String(n).padStart(2,'0'),dm=(m,d)=>`${p2(d)}/${p2(m+1)}`,iso=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`;
 const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
-const EQ=[['1º Sgt BM Lima','Cb BM Moura','3º Sgt BM Rangel','Sd BM Barros','Cb BM Xavier','Sd BM Melo','Sd BM Pires','Sd BM Gomes','Sd BM Teles'],
- ['2º Sgt BM Teixeira','Cb BM Cunha','3º Sgt BM Sales','Sd BM Viana','Cb BM Rocha','Sd BM Almeida','Sd BM Bento','Sd BM Dias','Sd BM Honorato'],
- ['1º Sgt BM Otero','Cb BM Paiva','3º Sgt BM Queiroz','Sd BM Nunes','Cb BM Silveira','Sd BM Lopes','Sd BM Campos','Sd BM Neves','Sd BM Leal'],
- ['2º Sgt BM Duarte','Cb BM Tavares','3º Sgt BM Prado','Sd BM Abreu','Cb BM Uchoa','Sd BM Brito','Sd BM Ramos','Sd BM Zanin','Sd BM Ivo'],
+const EQ=[['1º Ten BM Nogueira','Cb BM Moura','1º Sgt BM Lima','Sd BM Barros','Cb BM Xavier','Sd BM Melo','Sd BM Pires','Sd BM Gomes','Sd BM Teles'],
+ ['2º Ten BM Aguiar','Cb BM Cunha','2º Sgt BM Teixeira','Sd BM Viana','Cb BM Rocha','Sd BM Almeida','Sd BM Bento','Sd BM Dias','Sd BM Honorato'],
+ ['1º Ten BM Peixoto','Cb BM Paiva','1º Sgt BM Otero','Sd BM Nunes','Cb BM Silveira','Sd BM Lopes','Sd BM Campos','Sd BM Neves','Sd BM Leal'],
+ ['2º Ten BM Aragão','Cb BM Tavares','2º Sgt BM Duarte','Sd BM Abreu','Cb BM Uchoa','Sd BM Brito','Sd BM Ramos','Sd BM Zanin','Sd BM Ivo'],
  ['1º Sgt BM Esteves','2º Ten BM Vale','3º Sgt BM Farias','Sd BM Reis','3º Sgt BM Souza','Sd BM Freitas','Sd BM Costa','Sd BM Jesus','Sd BM Alves']];
 /* dia: [o que falta (quem, por quê), guarnição, função, posição na equipe] */
 const FURO={15:['auxiliar da 1ª linha (Reis, licença)','ABT-005','Auxiliar da 1ª linha',3],18:['socorrista (Lopes, férias)','USB-021','Socorrista',5],23:['socorrista (Lopes, férias)','USB-021','Socorrista',5],28:['socorrista (Lopes, férias)','USB-021','Socorrista',5]};
@@ -42,7 +42,7 @@ function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],
  if(f==='fech'&&(d===12+(m%5)*2))return ['Prevenção em evento',m%2?'rem':'nrem',3,3,false];return null}
 const inscr=(y,m,d)=>{const x=extra(y,m,d),e=eqDe(y,m,d);return x?EQ[(e+1)%5].slice(0,x[2]).concat(EQ[(e+3)%5].slice(0,Math.max(0,x[2]-9))):[]};
 const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d);
-function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('3º Sgt BM Prado · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
+function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('2º Sgt BM Duarte · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
  if(fase(y,m)==='rasc'){const L=[];if(d>=5&&d<=9)L.push('Cb BM Tavares · curso');if(d===1)L.push('Sd BM Lopes · férias');if(d>=18&&d<=26)L.push('Sd BM Campos · curso');L.push('Sd BM Vieira · férias');return L}
  const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
 /* feriados: 'mês-dia' (mês a partir de 0); f = feriado, meio = ponto facultativo */
@@ -69,23 +69,23 @@ function aplica46(v){SOL=(v&&v.sol)||{};TRO={};DHO={};((v&&v.P)||[]).forEach(p=>
 /* a página voltou pelo botão do navegador: lê de novo o que mudou */
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 /* ---------- horas do mês (fictícias) ---------- */
-const H12={Melo:132,Souza:132,Reis:132,Viana:134,Pires:136,Freitas:136,Otero:144,Zanin:148,Alves:148,Tavares:148,Barros:156,Rocha:156,Gomes:156,Nunes:156,Lima:156,Teles:156,Cunha:156,Xavier:156,Queiroz:162,Duarte:164};
-const H01={Cunha:135,Melo:132,Pires:134,Freitas:136,Honorato:140,Jesus:141,Esteves:162,Queiroz:161};
+const H12={Melo:132,Souza:132,Reis:132,Viana:134,Pires:136,Freitas:136,Otero:144,Zanin:148,Alves:148,Tavares:148,Barros:156,Rocha:156,Gomes:156,Nunes:156,Lima:156,Teles:156,Cunha:156,Xavier:156,Paiva:162,Duarte:164};
+const H01={Cunha:135,Melo:132,Pires:134,Freitas:136,Honorato:140,Jesus:141,Esteves:162,Paiva:161};
 const plOp=(y,m,n)=>Object.entries(SOL).filter(([k,N])=>k.endsWith('|op')&&k.startsWith(iso(y,m,1).slice(0,7))&&N.includes(n)).length;
 const manH=(y,m,n)=>Object.entries(MAN).filter(([k])=>k.startsWith(iso(y,m,1).slice(0,7))).flatMap(z=>Object.values(z[1])).reduce((t,z)=>t+(z[0]===n?24:0)-(z[1]===n?24:0),0);
 function HRM(y,m,n){const f=fase(y,m);if(f==='nao'||!EQ.some(q=>q.includes(n))&&!OFD.includes(n))return null;const c=[...n].reduce((a,c)=>a+c.charCodeAt(0),0),h=144+Math.round(Math.abs(hs(c+m))*16);
  if(f==='fech')return n===EQ[0][3]?164:h;return ((f==='atual'?H12:H01)[sob(n)]??h)+24*plOp(y,m,n)+(f==='atual'?DHO[n]||0:0)+manH(y,m,n)}
 /* [abaixo de 144h, na faixa, acima de 160h] */
 const MHR=(y,m)=>{if(fase(y,m)==='nao')return undefined;const H=EQ.flat().map(n=>HRM(y,m,n)),a=H.filter(h=>h<144).length,c=H.filter(h=>h>160).length;return [a,H.length-a-c,c]};
-/* oficial de dia de cada plantão: um oficial próprio ou alguém da guarnição que acumula (acúmulo de funções; horas contam uma vez). O dia se identifica pelo oficial de dia; o número da equipe só aparece com equipes fixas (Configurações do mês) */
+/* oficial de dia: o oficial do plantão, que sempre ocupa também uma vaga (ADR 0025): condutor, se a escala o pôs assim, ou comandante de uma guarnição, pela antiguidade. As horas contam uma vez. O dia se identifica por ele; o número da equipe só aparece com equipes fixas (Configurações do mês) */
 const OFD=['1º Ten BM Nogueira','2º Ten BM Aguiar','1º Ten BM Peixoto','2º Ten BM Aragão','2º Ten BM Vale'];
 /* quem ocupa cada vaga no dia: vazia (null), quem foi escalado para o furo, quem entrou por um pedido aprovado ou o titular */
 const ocup=(y,m,d)=>{const fu=furo(y,m,d),k=iso(y,m,d),s=SOL[k+'|op'],t=TRO[k]||{},M=MAN[k]||{};const B=EQ[eqDe(y,m,d)].map((n,i)=>fu&&fu[3]===i?(s?s[0]:null):t[n]||n),R=L=>L.map((n,i)=>M[i]?M[i][0]||(fu&&fu[3]===i?n:null):n),O=R(TRO[k]?segue(B):B),N=O.filter(Boolean);return new Set(N).size<N.length?R(B):O};
 /* quem ocupa as vagas sem qualificação de cada guarnição, na ordem da antiguidade; condutor fica só como condutor. Guarnição com vaga aberta não muda */
 function segue(O){const R=[...O];[...new Set(VAG.map(v=>v[0]))].forEach(g=>{const I=VAG.map((v,i)=>i).filter(i=>VAG[i][0]===g&&!EXG[VAG[i][1]]);if(I.some(i=>!O[i]))return;
   I.map(i=>O[i]).sort((a,b)=>antN(a)-antN(b)).forEach((n,j)=>R[I[j]]=n)});return R}
-/* oficial de dia: o oficial do plantão; se ele não está de serviço, o militar mais antigo do dia assume e a tela avisa */
-const ofD=(y,m,d)=>{const o=OFD[eqDe(y,m,d)];if(!EQ.some(q=>q.includes(o)))return o;const O=ocup(y,m,d);return O.includes(o)?o:O.filter(Boolean).sort((a,b)=>antN(a)-antN(b))[0]||o},semOf=(y,m,d)=>!/Ten BM/.test(ofD(y,m,d));
+/* quem é o oficial de dia: o mais antigo de serviço. Se não houver oficial, a tela avisa */
+const ofD=(y,m,d)=>ocup(y,m,d).filter(Boolean).sort((a,b)=>antN(a)-antN(b))[0]||OFD[eqDe(y,m,d)],semOf=(y,m,d)=>!/Ten BM/.test(ofD(y,m,d));
 /* muda quem ocupa a vaga (null = vaga aberta). A vaga que a Caixa preencheu continua sendo dela */
 function poeVaga(y,m,d,i,n,por){const k=iso(y,m,d),fu=furo(y,m,d);if(fu&&fu[3]===i&&SOL[k+'|op']){if(n)SOL[k+'|op']=[n];else delete SOL[k+'|op'];const v=S46();if(v){v.sol=SOL;guarda46(v)}return}
  const M=MAN[k]=MAN[k]||{},sai=M[i]?M[i][1]:ocup(y,m,d)[i];if(n===sai)delete M[i];else M[i]=[n,sai,por];if(!Object.keys(M).length)delete MAN[k]}

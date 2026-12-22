@@ -15,6 +15,7 @@ Há dois tipos de função, e o cadastro da função diz qual é: a que **exige 
   - no plantão: o mais antigo é o oficial de dia, e o segundo mais antigo é o adjunto do oficial;
   - em cada guarnição: o mais antigo é o comandante, depois o chefe da 1ª linha, o chefe da 2ª linha e assim por diante.
   - o condutor fica só como condutor: se for o mais antigo da guarnição, comanda o mais antigo entre os outros;
+  - o oficial de dia sempre ocupa também uma vaga: se a escala o põe como condutor, é oficial de dia e condutor; se não, comanda uma das guarnições, pela antiguidade. As horas contam uma vez;
   - no dia sem oficial, o militar mais antigo é o oficial de dia, com aviso ao escalante.
 - **O militar tem guarnição principal, não função principal**, e nas preferências escolhe guarnições em ordem. A função de cada plantão sai das regras acima.
 - **Uma troca reordena as funções dos dias que ela muda**, pela mesma regra, seja troca do escalante ou permuta aprovada na Caixa de entrada. As horas não mudam por causa disso.
