@@ -226,6 +226,10 @@ _Avoid_: Horário nobre
 Critérios ordenáveis, que ligam e desligam, que decidem quem fica com os melhores horários.
 _Avoid_: Ordem de antiguidade
 
+**Oficial de dia**:
+Oficial que chefia o plantão do dia; vem antes das guarnições na escala. Pode acumular outra função do plantão (ex.: condutor de ABT). Não é perfil de acesso.
+_Avoid_: Chefe de socorro, chefe do dia
+
 **Adjunto do oficial**:
 Militar responsável pelo plantão do dia, ajudando o oficial de dia. Não é perfil de acesso.
 _Avoid_: Xerife, xerife do dia, chefe do dia
