@@ -113,3 +113,4 @@
 /* tabela na gaveta: em tela estreita cada linha vira um bloco com o nome da coluna à esquerda */
 .nt9{color:var(--suave);font-weight:500}.tg9 td{vertical-align:middle}.tg9 .si9{display:flex;align-items:baseline;white-space:normal}
 @media(max-width:860px){:is(.hs9,.tg9),:is(.hs9,.tg9) tbody{display:block}:is(.hs9,.tg9) thead{display:none}:is(.hs9,.tg9) tr{display:flex;flex-direction:column;gap:var(--e1);padding:var(--e3) 0;border-top:1px solid var(--linha)}:is(.hs9,.tg9) td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 var(--e2);padding:0!important;border:0!important;text-align:left!important;white-space:normal!important}:is(.hs9,.tg9) td::before{content:attr(data-l);grid-row:1/9;color:var(--suave)}:is(.hs9,.tg9) td:not([data-l]){display:block}:is(.hs9,.tg9) td:has(>.nt9:only-child){display:none}:is(.hs9,.tg9) td>*{grid-column:2;justify-self:start}}
+@media(min-width:861px){.tg9 td[data-l^=Horas],.tg9 td[data-l=Militar]{white-space:nowrap}}
