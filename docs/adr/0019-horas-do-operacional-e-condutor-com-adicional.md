@@ -13,6 +13,6 @@ Até aqui cada função tinha uma meta de horas no catálogo (ex.: condutor 180h
 - A configuração mostra um gráfico só, no mês escolhido em "Vale a partir de" (dias da semana e feriados marcados), com botões 31, 30, 29 e 28 para simular outros tamanhos; um ciclo por linha: cheio é serviço, riscado é folga (Adrian, 11/12).
 
 ## Consequências
-- O gerador trabalha com dois conjuntos de ciclos quando há condutores optantes, e o equilíbrio de militares por função vale dentro de cada conjunto.
+- O gerador trabalha com dois conjuntos de ciclos quando há condutores optantes, e o equilíbrio de militares por guarnição vale dentro de cada conjunto.
 - 156h não fecham só com plantões de 24h (6 dão 144h, 7 dão 168h): o gerador completa a meta com 6 plantões de 24h e 1 de 12h (Adrian, 11/12, "recomendado"). O app avisa, sem bloquear, quando o regime escolhido passa do máximo ou fica abaixo do mínimo em algum mês.
 - Em aberto com o Adrian: se a opção do condutor vale por mês (recomendado) ou por ano.

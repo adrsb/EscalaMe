@@ -27,9 +27,9 @@
 <script src="kit/kit.js"></script>
 <script>
 {
-const MIL={n:'Sd BM Costa',mat:'123.456-7',ciclo:1,set:'ABT-005',fp:'Auxiliar da 1ª linha',ant:'38º de 42',des:'03/2024',tel:1};
+const MIL={n:'Sd BM Costa',mat:'123.456-7',ciclo:1,set:'ABT-005',ant:'38º de 42',des:'03/2024',tel:1};
 const FX=[144,160],META=156;
-const HAB=[['Auxiliar da 1ª linha','principal',null],['Chefe da 1ª linha','',null],['Socorrista','APH · vence 03/2027',14],['Sentinela','',null],['Condutor de ABT','CNH D · vence 01/2027',2]];
+const HAB=[['Carteira de motorista B','AR · vence 01/2027',2],['Curso de condutor de veículos de emergência','válido até 08/2028',20]];
 const PRX=[['06/12','ABT-005','24h'],['11/12','ABT-005','24h'],['12/12','permuta com Pires','24h']];
 boot({titulo:'Perfil do militar',nav:2,tab:2,
  novo:()=>({h:132,ciclo:1}),
@@ -37,7 +37,7 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
   const tit=h<FX[0]?`A escala de dezembro dá ${h}h a Costa: <em class="am">faltam ${falta}h para a faixa</em>`:h>FX[1]?`Costa passou do máximo: <em class="cr">${h-FX[1]}h de hora extra</em>`:`Costa está <em class="ok">dentro da faixa</em> com ${h}h`;
   const pos=v=>(v-100)/(200-100)*100;
   return `<section class="c hero entra"><div class="id"><span class="av-g" style="background:${corDe(MIL.n)}">${ini(MIL.n)}</span><div><span class="r">Mat. ${MIL.mat} · desde ${MIL.des} · antiguidade ${MIL.ant}</span><h2>${MIL.n}</h2>
-   <div class="chps">${chip('Ciclo '+E.ciclo,'repete','br')}${chip(MIL.set,'setores','')}${chip(MIL.fp,'pessoa','')}${chip('de serviço hoje','escala','ok')}</div></div></div>
+   <div class="chps">${chip('Ciclo '+E.ciclo,'repete','br')}${chip(MIL.set,'setores','')}${chip('de serviço hoje','escala','ok')}</div></div></div>
    <div class="rowx"><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa','s')}WhatsApp</a><button class="btn" data-x="bh">${ic('dinheiro','s')}Banco de horas <b style="color:var(--ok);margin-left:2px">+6h</b></button><button class="btn" data-x="ciclo">${ic('troca','s')}Mudar de ciclo</button><button class="btn" data-x="afast">${ic('afast','s')}Lançar afastamento</button><button class="btn br" data-x="edita">${ic('lapis','s')}Editar</button></div></section>
   ${cartao('Horas escaladas em dezembro',`<h3>${tit}</h3>
    <div class="amp"><svg viewBox="0 0 110 150" aria-hidden="true"><path d="M15 6h80M15 144h80" stroke="var(--suave)" stroke-width="3" stroke-linecap="round"/><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z" fill="var(--cartao2)" stroke="var(--linha)" stroke-width="2"/>
@@ -51,10 +51,10 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
   <div class="g3">
   ${cartao('Próximos plantões',`<div class="prx">${PRX.map(p=>`<div>${p[0]}<small>${p[1]} · ${p[2]}</small></div>`).join('')}</div>
    ${tl([['ok','check','30/11','cumprido'],['ok','troca','28/11','permuta'],['br','escala','01/12','hoje'],['','escala','06/12','próximo']])}`,.1)}
-  ${cartao('Qualificado para',`<div style="display:flex;flex-direction:column;gap:10px">${HAB.map(([f,s,dv])=>`<div class="hbl"><span><b>${f}</b>${s?`<span class="v"> · ${s}</span>`:''}</span>${dv!==null&&dv<=3?chip(`vence em ${dv} meses`,'alerta','am'):chip('ok','check','ok')}</div>`).join('')}</div>
+  ${cartao('Qualificações',`<div style="display:flex;flex-direction:column;gap:10px">${HAB.map(([f,s,dv])=>`<div class="hbl"><span><b>${f}</b>${s?`<span class="v"> · ${s}</span>`:''}</span>${dv!==null&&dv<=3?chip(`vence em ${dv} meses`,'alerta','am'):chip('ok','check','ok')}</div>`).join('')}</div>
    ${dep('<b>Depois:</b> 30 dias antes de vencer a CNH, o app avisa o escalante e o militar.')}`,.14)}
   ${cartao('Preferências de janeiro',`${kv([['Ritmo','24x96'],['Recesso','semana do Natal'],['Impedimentos','08 e 22/01']])}
-   <div class="chps">${['1º Auxiliar da 1ª linha','2º Socorrista','3º Chefe da 1ª linha'].map(f=>chip(f,'','')).join('')}</div>
+   <div class="chps">${['1ª ABT-005','2ª USB-021'].map(f=>chip(f,'','')).join('')}</div>
    ${barRow('Atendidas em dez',75,'3 de 4','ok',null,1)}
    <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>`,.18)}
   </div>`},
@@ -63,7 +63,7 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
   if(k==='afast')vaiT('12','12-afastamentos.html');
   if(k==='edita')abreGav(`${cab('Editar '+MIL.n,'Dados do cadastro')}
    <div class="campo"><label for="ed1">Nome de guerra</label><input class="inp" id="ed1" value="Costa"></div>
-   <div class="campo"><label>Função principal</label><div class="chps">${['Auxiliar da 1ª linha','Socorrista','Condutor de ABT'].map((f,i)=>bchip(f,'x',i===0)).join('')}</div></div>
+   <div class="campo"><label>Guarnição principal</label><div class="chps">${['ABT-005','USB-021','AR-052','Guarita','Rádio'].map((f,i)=>bchip(f,'x',i===0)).join('')}</div></div>
    <div class="campo"><label for="ed2">E-mail</label><input class="inp" id="ed2" type="email" value="costa@exemplo.com"></div>
    <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>
    <div class="rowx"><button class="btn br" data-x="salva">${ic('check','s')}Salvar</button><button class="btn" data-x="transf">${ic('troca','s')}Transferir</button><button class="btn" data-x="desat">${ic('lixo','s')}Desativar</button></div>

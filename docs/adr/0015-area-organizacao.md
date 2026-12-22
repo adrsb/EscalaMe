@@ -6,7 +6,7 @@ Data: 2026-12-11 · Status: substituída pela ADR 0017 (Configurações em 7 pá
 - O menu do escalante ganha a área **Organização** (8 áreas: Início, Escala, Quarto de horas, Caixa de entrada, Efetivo, Organização, Relatórios, Configurações). Ela é só para consultar e acompanhar (tela 48):
   - título com a conclusão (ex.: falta de condutor, viaturas em serviço);
   - indicadores do mês (cobertura, equidade, absenteísmo);
-  - efetivo por função contra o mínimo necessário;
+  - efetivo por guarnição e condutores contra o mínimo necessário;
   - comando e contatos;
   - viaturas;
   - guarnições do dia;

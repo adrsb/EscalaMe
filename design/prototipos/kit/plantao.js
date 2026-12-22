@@ -3,11 +3,11 @@
 const px9=k=>{const [y,m,d]=k.split('-').map(Number);return [y,m-1,d]},kx9=x=>iso(...x);
 const psN9=n=>n.split(' BM ')[0],gera9=x=>fase(x[0],x[1])!=='nao';
 /* [oficial de dia, vaga que ele acumula ou -1, adjunto, vaga do adjunto] */
-const ofi9=x=>{const o=OFD[eqDe(...x)],O=ocup(...x),io=O.indexOf(o),ia=adjD(O,io);return [o,io,O[ia],ia]};
+const ofi9=x=>{const o=ofD(...x),O=ocup(...x),io=O.indexOf(o),ia=adjD(O,io);return [o,io,O[ia],ia]};
 const lin9=(n,sub,dir='')=>`<div class="pr9">${av(n)}<span><b>${sob(n)} <small>${psN9(n)}</small></b><small>${sub}</small></span>${dir||'<span></span>'}</div>`;
 /* f: {vis(i, nome)} filtra vagas; topo: mostra oficial e adjunto; bt(i, nome) = botão da linha; vaz(i) = botão da vaga aberta; nota(i, nome) = texto extra */
 function lista9(x,{vis=()=>true,topo=true,bt=()=>'',vaz=()=>'',nota=()=>''}={}){const [o,io,a,ia]=ofi9(x),O=ocup(...x),fu=furo(...x);let h='',g='';
- if(topo)h+=`<h3>Oficial de dia</h3>${lin9(o,io<0?'08:00 às 08:00':`Também ${min1(VAG[io][1])}`)}${a?`<h3>Adjunto do oficial</h3>${lin9(a,`Também ${min1(VAG[ia][1])}`)}`:''}`;
+ if(topo)h+=`<h3>Oficial de dia</h3>${lin9(o,io<0?'08:00 às 08:00':`Também ${min1(VAG[io][1])}`)}${semOf(...x)?`<p class="so9">${ic('alerta','s')}Dia sem oficial: o militar mais antigo assume.</p>`:''}${a?`<h3>Adjunto do oficial</h3>${lin9(a,`Também ${min1(VAG[ia][1])}`)}`:''}`;
  VAG.forEach((v,i)=>{const n=O[i];if(!vis(i,n))return;if(v[0]!==g){h+=`<h3>${v[0].replace('-','‑')}</h3>`;g=v[0]}
   const q=fu&&fu[3]===i&&fu[0].match(/\((.+), (.+)\)$/);
   h+=n?lin9(n,[v[1],notaVaga(...x,i),nota(i,n)].filter(Boolean).join(' · '),bt(i,n)):`<div class="pr9 fu"><span class="vz">${ic('alerta')}</span><span><b>Vaga aberta</b><small>${v[1]}${q?` · ${q[1]}, ${q[2]}`:''}</small></span>${vaz(i)||'<span></span>'}</div>`});

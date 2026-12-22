@@ -38,9 +38,9 @@ _Avoid_: Posto, viatura (como termo geral)
 Papel num plantão (ex.: Comandante, Condutor, Socorrista), com qualificações exigidas e posto mínimo. A que não exige qualificação é ocupada por antiguidade.
 _Avoid_: Posto, cargo, vaga
 
-**Função principal**:
-Função de referência do militar, definida na lotação; se for de condutor, ele pode optar pelo adicional.
-_Avoid_: Perfil de serviço, categoria
+**Guarnição principal**:
+Guarnição de referência do militar, definida na lotação. A função dele em cada plantão sai da antiguidade ou da qualificação.
+_Avoid_: Função principal, perfil de serviço, categoria
 
 **Nível de responsabilidade**:
 Ordem das funções sem qualificação numa guarnição, do comandante para baixo; o militar mais antigo ocupa a mais alta.
@@ -299,7 +299,7 @@ _Avoid_: Saldo acumulado
 ## Disponibilidade e mudanças
 
 **Preferência**:
-Pedido do militar sobre como gostaria de ser escalado. Sugestão, nunca regra. O dia em que prefere folgar é a **preferência de folga**.
+Pedido do militar sobre como gostaria de ser escalado. Sugestão, nunca regra. Escolhe guarnições em ordem, nunca função. O dia em que prefere folgar é a **preferência de folga**.
 _Avoid_: Restrição, disponibilidade, "prefiro não"
 
 **Impedimento antecipado**:

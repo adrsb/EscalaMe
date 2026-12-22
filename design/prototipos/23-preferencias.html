@@ -32,18 +32,17 @@
 <script>
 {
 const PRAZO=20,HOJE=10,LIM=6;
-const FUN=['Auxiliar da 1ª linha','Chefe da 1ª linha','Socorrista','Resgateiro','Condutor de ABT','Sentinela'];
-const HAB=['Auxiliar da 1ª linha','Chefe da 1ª linha','Socorrista','Sentinela'];
+const GUA=['ABT-005','USB-021','AR-052','Guarita','Rádio'];
 const FER=[1],REC=[1,2,3];/* janeiro/2027: 01 feriado; 01–03 semana do Ano-Novo (recesso) */
 const PRI=4;/* 01/01/2027 é sexta: coluna 4 numa semana que começa na segunda */
 boot({titulo:'Minhas preferências',perfil:'mil',nav:3,tab:3,
- novo:()=>({seq:['s','f','f','f','f'],fun:['Auxiliar da 1ª linha','Socorrista','Chefe da 1ª linha'],rec:'natal',im:{8:'Consulta médica marcada',22:'Formatura do filho'},dia:null,ok:false}),
+ novo:()=>({seq:['s','f','f','f','f'],gua:['ABT-005','USB-021'],rec:'natal',im:{8:'Consulta médica marcada',22:'Formatura do filho'},dia:null,ok:false}),
  tela(){const S=E.seq,ns=S.filter(x=>x==='s').length,nf=S.length-ns,falta=PRAZO-HOJE,ni=Object.keys(E.im).length;
   const rit=`${ns}×${nf}`.replace(/(\d)×(\d)/,(m,a,b)=>`${a*24}x${b*24}`);
   const mes=Array.from({length:31},(_,d)=>S[d%S.length]);
   const tit=E.ok?`Pronto: <em class="ok">suas preferências de janeiro foram enviadas</em>`:`Faltam <em class="${falta<=3?'cr':'am'}">${pl(falta,'dia')}</em> para o prazo; falta só conferir e enviar`;
   return `${hero('Janeiro · prazo dia 20/12',tit,
-   chip(`ritmo ${rit}`,'repete','br')+chip(`${pl(E.fun.length,'função','funções')} em ordem`,'setores','')+chip(`${ni} de ${LIM} impedimentos`,'afast',ni>=LIM?'cr':'')+chip(E.rec==='natal'?'trabalha no Natal':E.rec==='ano'?'trabalha no Ano-Novo':'recesso indiferente','estrela',''),
+   chip(`ritmo ${rit}`,'repete','br')+chip(`${pl(E.gua.length,'guarnição','guarnições')} em ordem`,'setores','')+chip(`${ni} de ${LIM} impedimentos`,'afast',ni>=LIM?'cr':'')+chip(E.rec==='natal'?'trabalha no Natal':E.rec==='ano'?'trabalha no Ano-Novo':'recesso indiferente','estrela',''),
    anel(3,4,'ok','3/4','atendidas'))}
   <div class="g2">
   <div style="display:flex;flex-direction:column;gap:16px">
@@ -51,8 +50,8 @@ boot({titulo:'Minhas preferências',perfil:'mil',nav:3,tab:3,
    <div class="fita">${S.map((x,i)=>`<button class="bl ${x}" data-x="vira:${i}" style="--i:${i}" aria-label="Dia ${i+1}: ${x==='s'?'serviço':'folga'}">${x.toUpperCase()}${S.length>2?`<small data-x="tira:${i}" aria-label="tirar">×</small>`:''}</button>`).join('')}<button class="bt" data-x="poe" aria-label="Mais um dia" ${S.length>=8?'disabled':''}>${ic('mais','s')}</button></div>
    <span class="r">Assim fica janeiro</span><div class="rep" aria-hidden="true">${mes.map(x=>`<i class="${x}"></i>`).join('')}</div>
    ${dep(`<b>Depois:</b> o gerador tenta seguir esse ritmo; a faixa de horas e a composição mínima vêm antes.`)}`,.06)}
-  ${cartao('Funções que topo · em ordem',`<div class="fun">${FUN.map(f=>{const k=E.fun.indexOf(f),h=HAB.includes(f);return h?`<button class="chp ${k>=0?'on':''}" data-x="fun:${FUN.indexOf(f)}">${k>=0?`<b>${k+1}º</b> `:''}${f}</button>`:`<span class="chp" style="opacity:.45" title="Você ainda não é qualificado">${ic('cadeado','s')}${f}</span>`}).join('')}</div>
-   <small style="color:var(--suave);font-size:12px">Cadeado: falta qualificação. O escalante pode te pôr em qualquer função qualificada se faltar gente.</small>`,.1)}
+  ${cartao('Guarnições preferidas · em ordem',`<div class="fun">${GUA.map((g,i)=>{const k=E.gua.indexOf(g);return `<button class="chp ${k>=0?'on':''}" data-x="gua:${i}" aria-pressed="${k>=0}">${k>=0?`<b>${k+1}ª</b> `:''}${g}</button>`}).join('')}</div>
+   <small style="color:var(--suave);font-size:12px">Toque na ordem em que prefere. A função do dia sai da antiguidade ou da qualificação.</small>`,.1)}
   ${cartao('Recesso de fim de ano',`<div class="rc3">${[['natal','Semana do Natal','21–27/12'],['ano','Semana do Ano-Novo','28/12–03/01'],['ind','Tanto faz','o escalante decide']].map(([k,t,s])=>`<button class="${E.rec===k?'on':''}" data-x="rec:${k}">${ic(k==='ind'?'troca':'estrela','s')}${t}<small>${s}</small></button>`).join('')}</div>
    <small style="color:var(--suave);font-size:12px">É a semana que você prefere trabalhar; folga na outra. Não é garantido: se encher, vale antiguidade e o rodízio do ano passado.</small>`,.14)}
   </div>
@@ -68,7 +67,7 @@ boot({titulo:'Minhas preferências',perfil:'mil',nav:3,tab:3,
   if(k==='vira'){E.seq[+p]=E.seq[+p]==='s'?'f':'s';E.ok=false;render()}
   if(k==='tira'){E.seq.splice(+p,1);E.ok=false;render()}
   if(k==='poe'){E.seq.push('f');E.ok=false;render()}
-  if(k==='fun'){const f=FUN[+p],i=E.fun.indexOf(f);i>=0?E.fun.splice(i,1):E.fun.push(f);E.ok=false;render()}
+  if(k==='gua'){const g=GUA[+p],i=E.gua.indexOf(g);i>=0?E.gua.splice(i,1):E.gua.push(g);E.ok=false;render()}
   if(k==='rec'){E.rec=p;E.ok=false;render()}
   if(k==='dia'){const d=+p;if(E.im[d]){muda(()=>{delete E.im[d];E.dia=null;E.ok=false},`Dia ${dd(d)}/01 liberado.`)}else if(Object.keys(E.im).length>=LIM)toast(`Limite de ${LIM} impedimentos por mês. Tire um dia para marcar outro.`,false);else{E.dia=d;render()}}
   if(k==='mot'){muda(()=>{E.im[E.dia]=p;E.dia=null;E.ok=false},'Dia marcado como impedimento.')}

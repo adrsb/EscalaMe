@@ -456,8 +456,8 @@ function novoEstado(){return {
  sob:{d:'09'},perm:null,
  pend:[{id:'perm',prazo:'até 02/12, 08:00',h:9.6,tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
   {id:'rec',prazo:'até 10/12',h:193,tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
-  {id:'pref',prazo:'até 20/12',h:433,tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a função. O gerador tenta atender.',bt:'Preencher preferências'}],
- feito:{},imp:{},prop:{},rec:null,pref:{sv:2,fg:2,semSeq:false,func:'Socorrista',obs:''},prefEnv:false,
+  {id:'pref',prazo:'até 20/12',h:433,tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a guarnição. O gerador tenta atender.',bt:'Preencher preferências'}],
+ feito:{},imp:{},prop:{},rec:null,pref:{sv:2,fg:2,semSeq:false,guar:'USB-021',obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-005'},{d:'05',w:'Seg',set:'ABT-005'},{d:'08',w:'Qui',set:'USB-021'},{d:'11',w:'Dom',set:'ABT-005'},{d:'14',w:'Qua',set:'ABT-005'},{d:'15',w:'Qui',set:'ABT-005'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
 const UI={sit:'sv',lembra:false,venc:false,mes:'dez',ciclo:null,kv:'eu',off:false,vazio:false,fila:false,lido:false,conv:0,prevSim:false};
@@ -506,7 +506,7 @@ const dots7=(a,b,mk)=>`<span class="wk-d">${Array.from({length:7},(_,i)=>`<i cla
 function visPend(p){
  if(p.id==='perm')return `<div class="pv-tr"><span class="dch"><small>você entrega</small><b>Qui 10</b></span><span class="pv-ar">${ic('troca')}</span><span class="dch rc"><small>você recebe</small><b>Sex 11</b></span>${chip('regras conferidas','check','ok')}</div>`;
  if(p.id==='rec')return `<div class="pv-wk">${[['natal','Natal','21–27/12'],['ano','Ano-Novo','28/12–03/01'],['ind','Tanto faz','você completa a vaga']].map(([k,t,d])=>`<button class="wk ${E.rec===k?'on':''}" data-recq="${k}"><b>${t}</b>${k==='ind'?'<span class="wk-d any"><i></i><i></i><i></i></span>':dots7(0,0,()=>true)}<small>${d}</small></button>`).join('')}</div>`;
- if(p.id==='pref'){const P=E.pref;return `<div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}<span class="small">${P.semSeq?'sem preferência':`${P.sv} de serviço · ${P.fg} de folga`}</span>${chip(P.func||'qualquer função','militares')}</div>`}
+ if(p.id==='pref'){const P=E.pref;return `<div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}<span class="small">${P.semSeq?'sem preferência':`${P.sv} de serviço · ${P.fg} de folga`}</span>${chip(P.guar||'qualquer guarnição','militares')}</div>`}
  if(p.id==='prev')return `<div class="pv-dt">${E.prev.map(x=>`<span class="dch ${x.r==='ok'?'rc':''}"><small>${x.w}</small><b>${x.d}</b></span>`).join('')}</div>`;return ''}
 function acoesPend(p){
  if(p.id==='perm')return `<button class="btn" data-a="permR">Recusar</button><button class="btn br" data-a="permA">${ic('check','s')}Aceitar</button><button class="lk" data-pend="perm">detalhes</button>`;
@@ -626,14 +626,14 @@ function rHoras(){const feito=14,esc=E.meus.length*24,sa=8,tot=esc+sa,pos=h=>((h
 </div>`}
 function rSob(){return `<div class="c"><span class="r">Sobreaviso</span><div class="sob-d"><span class="dd">${dn(E.sob.d)}<b>${E.sob.d}</b></span><div><h3>Você fica de sobreaviso na quarta</h3><span class="small">Se for acionado, o app te chama com destaque e você responde com um toque.</span></div></div><button class="btn" data-conv="1">${ic('sino','s')}Ver como chega a convocação</button></div>`}
 const LIM_SV=3,PLANT=6;
-const FUNCS=[['Guarnição móvel',[['Chefe de guarnição','precisa ser 3º Sgt ou acima'],['Condutor','precisa do curso de condutor'],['Combatente',''],['Socorrista','']]],['Guarnição não móvel',[['Sentinela',''],['Rádio-operador','']]],['Administrativo',[['Auxiliar administrativo',''],['Apoio operacional','']]]];
+const GUARNS=[['Guarnição móvel',['ABT-005','USB-021','AR-052']],['Guarnição não móvel',['Guarita','Rádio']]];
 const seqTx=P=>P.semSeq?'sem preferência':`${P.sv} ${P.sv>1?'dias':'dia'} de serviço e ${P.fg} de folga`;
 function seqDias(P){const o=[];let n=0;while(o.length<15){for(let i=0;i<P.sv&&o.length<15;i++){o.push(n<PLANT?'s':'f');n++}for(let i=0;i<P.fg&&o.length<15;i++)o.push('f')}return o}
 function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><span class="r">Preferências · janeiro</span><span class="pzp">${ic('relogio','s')}${E.prefEnv?'enviadas':'até 20/12'}</span></div>
  <h3>Em dezembro, seus 2 pedidos foram atendidos</h3>
  <div class="pf-at">${chip('sequência 2 × 2','check','ok')}${chip('socorrista','check','ok')}</div>
  <span class="r" style="margin-top:2px">Para janeiro</span>
- <div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}${chip(P.func||'qualquer função','militares')}</div>
+ <div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}${chip(P.guar||'qualquer guarnição','militares')}</div>
  <button class="btn" data-pend="pref">${E.prefEnv?'Editar':'Pedir para janeiro'}</button></div>`}
 function telaPainel(){return `${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando a escala salva às ${AGORA}. Suas respostas ficam guardadas no aparelho e são enviadas quando o sinal voltar.</span></div>`:''}
  ${rAgora()}${rPend()}
@@ -660,7 +660,7 @@ function abreImp(d){abreGav(`${cab(`${dnx(d)} · ${d}/12`,'Avisar impedimento')}
 function abrePend(id){
  if(id==='perm')abreGav(`${cab('Permuta proposta · ontem, 19:05','O Sd BM Lopes quer trocar com você')}
   <div class="troca"><div><small>Você entrega</small><b>Qui, 10/12</b><span>ABT-005 · Socorrista</span></div>${ic('troca')}<div><small>Você recebe</small><b>Sex, 11/12</b><span>ABT-005 · Socorrista</span></div></div>
-  <span class="r">O app já conferiu</span>${['Mesma função: socorrista nos dois dias','Descanso mínimo de 24h antes e depois (você tem 13/12 depois)','Suas horas continuam 152h, dentro da faixa','A guarnição dos dois dias continua completa'].map(t=>`<div class="chk">${ic('check','s')}<span>${t}</span></div>`).join('')}
+  <span class="r">O app já conferiu</span>${['A vaga não exige qualificação','Descanso mínimo de 24h antes e depois (você tem 13/12 depois)','Suas horas continuam 152h, dentro da faixa','A guarnição dos dois dias continua completa'].map(t=>`<div class="chk">${ic('check','s')}<span>${t}</span></div>`).join('')}
   <span class="small">Se você aceitar, a permuta vai para o escalante aprovar. Até lá, o seu plantão continua sendo 10/12.</span>
   <div class="lin" style="gap:8px"><button class="btn" data-a="permR">Recusar</button><button class="btn br" data-a="permA">${ic('check','s')}Aceitar permuta</button></div>`);
  if(id==='rec')abreGav(`${cab('Recesso de fim de ano · até 10/12','Em qual semana você prefere trabalhar?')}<span class="small">Você trabalha na semana escolhida e folga na outra. Não é garantido: se uma semana lotar, a unidade decide por antiguidade e depois pelo rodízio do ano anterior. Você vê qual recebeu e por quê.</span>
@@ -673,7 +673,7 @@ function abrePend(id){
   <div><span class="small">Dias de folga depois</span><div class="dias7">${[1,2,3,4,5,6].map(n=>`<button class="${P.fg===n?'on':''}" data-pfg="${n}" aria-pressed="${P.fg===n}">${n}</button>`).join('')}</div></div></div>
   <div class="seqv" role="img" aria-label="Exemplo no ciclo de 15 dias">${seqDias(P).map((x,i)=>`<span class="${x}"><small>${i+1}</small></span>`).join('')}</div>
   <span class="small">Exemplo no ciclo de 15 dias com os seus ${PLANT} plantões: <b style="color:var(--tinta)">${seqTx(P)}</b>${(()=>{const d=seqDias(P),u=d.lastIndexOf('s')+1;return u<15?`, e você fica de folga do dia ${u+1} ao 15.`:'.'})()} O máximo de dias seguidos segue a regra de fadiga da unidade (${LIM_SV}).</span>`}</div>
-  <div class="campo"><label for="pfun">Função preferida</label><select class="sel" id="pfun" data-pf="func"><option value="" ${!P.func?'selected':''}>Sem preferência</option>${FUNCS.map(([g,l])=>`<optgroup label="${g}">${l.map(([f,q])=>`<option value="${f}" ${P.func===f?'selected':''}>${f}${q?` (${q})`:''}</option>`).join('')}</optgroup>`).join('')}</select><span class="small">Funções que pedem qualificação só valem quando você a tiver.</span></div>
+  <div class="campo"><label for="pgua">Guarnição preferida</label><select class="sel" id="pgua" data-pf="guar"><option value="" ${!P.guar?'selected':''}>Sem preferência</option>${GUARNS.map(([g,l])=>`<optgroup label="${g}">${l.map(f=>`<option ${P.guar===f?'selected':''}>${f}</option>`).join('')}</optgroup>`).join('')}</select><span class="small">A função do dia sai da antiguidade ou da qualificação.</span></div>
   <div class="campo"><label for="pobs">Observação</label><textarea class="txa" id="pobs" data-pf="obs" placeholder="Ex.: faço faculdade às quintas à noite">${P.obs}</textarea></div>
   <button class="btn br" data-a="pref">Enviar preferências</button>`)}
  if(id==='prev'){const L=E.prev;abreGav(`${cab('Prévia · janeiro, ciclo 1 · até 28/12, 08:00','Confirme seus 6 plantões')}<span class="small">Confirme cada dia ou aponte o impedimento agora. Quem não responder até o prazo aparece para o escalante como sem resposta.</span>

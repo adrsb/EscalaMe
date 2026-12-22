@@ -47,9 +47,9 @@ O administrador geral só cria a unidade (nome, sigla, nível, unidade superior 
 
 Cada setor tem uma **guarnição** formada por **funções individuais e ordenadas**, uma vaga por militar. Exemplo, ABT-005: 1. Comandante, 2. Auxiliar do comandante, 3. Condutor, 4. Chefe da 1ª linha, 5. Auxiliar da 1ª linha, 6. Chefe da 2ª linha, 7. Auxiliar da 2ª linha.
 
-**Função (catálogo da corporação, ADR 0013; a unidade acrescenta)**: nome*, sigla, qualificações exigidas (todas/qualquer), posto ou graduação mínimo (e máximo, opcional), nível de responsabilidade (só para função sem qualificação: define quem a ocupa por antiguidade), função de condutor (sim/não: quem a tem como função principal pode optar pelo adicional; ADR 0019), faixa própria opcional (se não usar a faixa da unidade), participação padrão em sobreaviso e quarto de horas, cota operacional (se for do expediente), entra no quarto de horas, aceita militar de apoio, aceita apoio externo. Catálogo padrão (08/12/2026): condutor de ABT, condutor de AR, condutor de USB, condutor de lancha, condutor de moto aquática, condutor de motocicleta, comandante da guarnição, socorrista, resgateiro, chefe da 1ª linha, auxiliar da 1ª linha, chefe da 2ª linha e auxiliar da 2ª linha; o escalante cria função nova digitando o nome ao montar a guarnição (sem nomes duplicados). Prefixo do setor no padrão tipo + 3 dígitos (ex.: ABT-005, USB-021, AR-052).
+**Função (catálogo da corporação, ADR 0013; a unidade acrescenta)**: nome*, sigla, qualificações exigidas (todas/qualquer), posto ou graduação mínimo (e máximo, opcional), nível de responsabilidade (só para função sem qualificação: define quem a ocupa por antiguidade), função de condutor (sim/não: quem tem a qualificação dela pode optar pelo adicional; ADR 0019), faixa própria opcional (se não usar a faixa da unidade), participação padrão em sobreaviso e quarto de horas, cota operacional (se for do expediente), entra no quarto de horas, aceita militar de apoio, aceita apoio externo. Catálogo padrão (08/12/2026): condutor de ABT, condutor de AR, condutor de USB, condutor de lancha, condutor de moto aquática, condutor de motocicleta, comandante da guarnição, socorrista, resgateiro, chefe da 1ª linha, auxiliar da 1ª linha, chefe da 2ª linha e auxiliar da 2ª linha; o escalante cria função nova digitando o nome ao montar a guarnição (sem nomes duplicados). Prefixo do setor no padrão tipo + 3 dígitos (ex.: ABT-005, USB-021, AR-052).
 
-**Exigências (22/12/2026, ADR 0025)**: condutor de AR, carteira B e curso de condutor de veículos de emergência; condutor de USB, carteira C e o mesmo curso; condutor de ABT, carteira D e o mesmo curso. Funções sem qualificação seguem a antiguidade e trocam entre si, com aviso ao escalante.
+**Exigências (22/12/2026, ADR 0025)**: condutor de AR, carteira B e curso de condutor de veículos de emergência; condutor de USB, carteira C e o mesmo curso; condutor de ABT, carteira D e o mesmo curso. Carteira D vale para C e B; C vale para B. Na escala de emergência o curso é dispensado e a carteira continua obrigatória. Condutor de lancha, moto aquática e motocicleta: qualificação de mesmo nome. Socorrista, resgateiro e as demais não exigem qualificação: seguem a antiguidade e trocam entre si, com aviso ao escalante.
 
 **Vaga na guarnição**: setor*, função*, ordem*, obrigatória (sim/não).
 
@@ -61,11 +61,11 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Dados pessoais (só escalantes da unidade e administrador geral)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
 
-**Lotação (com vigência)**: unidade*, ciclo, canga, função principal* (com exceção individual de faixa), perfis de acesso* (o militar sempre; os demais se somam), permissões avulsas (com prazo opcional), situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
+**Lotação (com vigência)**: unidade*, ciclo, canga, guarnição principal* (com exceção individual de faixa; a função sai da antiguidade ou da qualificação), perfis de acesso* (o militar sempre; os demais se somam), permissões avulsas (com prazo opcional), situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
-**Preferências (por mês)**: sequência de serviço e folga (dias seguidos de serviço de 1 até o limite da regra de fadiga, padrão 3; dias de folga de 1 a 6; ou sem preferência), função preferida (qualquer função da unidade; as que pedem qualificação só valem com ela), observação; sem escolha de dias da semana; registro de atendida ou não.
+**Preferências (por mês)**: sequência de serviço e folga (dias seguidos de serviço de 1 até o limite da regra de fadiga, padrão 3; dias de folga de 1 a 6; ou sem preferência), guarnições preferidas em ordem (o militar escolhe guarnição, não função), observação; sem escolha de dias da semana; registro de atendida ou não.
 
 **Histórico calculado**: horas por mês e ciclo, plantões noturnos, fins de semana e feriados, dobras, substituições feitas e recebidas, afastamentos, preferências atendidas.
 
@@ -98,7 +98,7 @@ Nacionais (incluindo móveis: Carnaval, Sexta-feira Santa, Corpus Christi), esta
 
 ## Por unidade (fechado em 2026-12-01)
 
-- **Horas**: mínimo, meta e máximo são os mesmos para todo militar do operacional (ver Parâmetros da escala); se a função principal for de condutor, o militar pode optar, a cada mês, pelo adicional (até 180h, em ciclos próprios; ADR 0019).
+- **Horas**: mínimo, meta e máximo são os mesmos para todo militar do operacional (ver Parâmetros da escala); se o militar tiver a qualificação de condutor, pode optar, a cada mês, pelo adicional (até 180h, em ciclos próprios; ADR 0019).
 - **Tipos de plantão**: nome, sigla, início, duração, faixa considerada noturna, cor.
 - **Regimes**: nome, sequência livre de blocos trabalho/folga em horas que se repete (ex.: 24x24, 24x72, 12x36, 12x12x12x72), horário de início do primeiro bloco, data de início. Nenhum regime vem fixo no app; os comuns vêm só como modelo editável. Padrão sugerido para unidade com 1 ciclo no mês: 24x96 (04/12/2026).
 - **Operações**: nome, período, unidades, observação.

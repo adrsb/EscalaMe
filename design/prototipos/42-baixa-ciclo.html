@@ -67,7 +67,7 @@ boot({titulo:'Emergência',nav:1,tab:1,eyebrow:'Quinta, 10 de dezembro · 1º GB
    ${[f0,f1,f2,f3][f]()}
    ${cartao('Ciclo 1 · dezembro',`<div class="fx">${Array.from({length:15},(_,i)=>{const d=i+1,s=f>=1&&(f<3?d>=10:d===10),h=d===10;return `<div class="${s?'s':'p'} ${h?'h':''}" title="${s?'plantão normal e emergência':'plantão normal'}">${dd(d)}</div>`}).join('')}</div>
     ${leg([['var(--ok)','plantão normal'],['#e0457b','plantão normal e emergência'],['var(--brasa)','hoje']])}
-    ${kv([['Operacional e extraordinárias','continuam'],['De plantão nesse dia','continuam, sem convocação'],['Afastados',AF.length+(E.susp?' (suspensos)':' (mantidos)')],['Quem pode acionar','escalante; senão comandante ou admin. geral']])}`,.1)}
+    ${kv([['Operacional e extraordinárias','continuam'],['De plantão nesse dia','continuam, sem convocação'],['Condutor','basta a carteira da viatura; o curso é dispensado'],['Afastados',AF.length+(E.susp?' (suspensos)':' (mantidos)')],['Quem pode acionar','escalante; senão comandante ou admin. geral']])}`,.1)}
   </div>`},
  x(k,v){
   if(k==='mot'){E.mot=v;render()}

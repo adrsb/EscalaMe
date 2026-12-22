@@ -22,10 +22,10 @@ const EXT={10:['Apoio à Defesa Civil','nrem',2,2],13:['Prevenção no Círio','
 const XJ={16:['Operação Verão','rem',3,3],30:['Prevenção no Carnaval','nrem',2,4]};
 /* a emergência soma, nunca suspende: operacional, remunerada e não remunerada seguem valendo (ADR 0007, 22/12) */
 const EMG={d:[8,9],mot:'Cheia do rio (decreto de emergência)',esc:'prontidão · 12 de 12'};
-/* o que cada função exige (ADR 0025). Carteira maior vale para a menor (D dirige C e B). Quem não tem não entra na função, nem por troca */
-const CVE='curso de condutor de veículos de emergência',EXG={'Condutor de ABT':'D','Condutor de USB':'C','Condutor de AR':'B',Socorrista:'soc'};
+/* o que cada função exige (ADR 0025); só condutor exige. Carteira maior vale para a menor (D dirige C e B). Quem não tem não entra na função, nem por troca. Na escala de emergência o curso é dispensado; a carteira não */
+const CVE='curso de condutor de veículos de emergência',EXG={'Condutor de ABT':'D','Condutor de USB':'C','Condutor de AR':'B'};
 const vagN=n=>EQ.map(q=>q.indexOf(n)).find(i=>i>=0)??-1,cnhN=n=>({1:'D',4:'C'})[vagN(n)]||'';
-const exigeT=f=>EXG[f]==='soc'?'qualificação de socorrismo':EXG[f]?`carteira ${EXG[f]} e ${CVE}`:'',apto=(n,f)=>!EXG[f]||(EXG[f]==='soc'?[5,6].includes(vagN(n)):cnhN(n)>=EXG[f]);
+const exigeT=f=>EXG[f]?`carteira ${EXG[f]} e ${CVE}`:'',apto=(n,f)=>!EXG[f]||cnhN(n)>=EXG[f];
 /* antiguidade: posto ou graduação (a promoção e a classificação desempatam no app). Menor = mais antigo */
 const PST=['1º Ten','2º Ten','Subten','1º Sgt','2º Sgt','3º Sgt','Cb','Sd'],antN=n=>PST.indexOf(n.split(' BM ')[0])*100+Math.max(0,vagN(n));
 /* adjunto do oficial: o mais antigo do dia depois do oficial de dia. O = ocup(...), io = vaga do oficial ou -1 */
@@ -80,15 +80,19 @@ const MHR=(y,m)=>{if(fase(y,m)==='nao')return undefined;const H=EQ.flat().map(n=
 /* oficial de dia de cada plantão: um oficial próprio ou alguém da guarnição que acumula (acúmulo de funções; horas contam uma vez). O dia se identifica pelo oficial de dia; o número da equipe só aparece com equipes fixas (Configurações do mês) */
 const OFD=['1º Ten BM Nogueira','2º Ten BM Aguiar','1º Ten BM Peixoto','2º Ten BM Aragão','2º Ten BM Vale'];
 /* quem ocupa cada vaga no dia: vazia (null), quem foi escalado para o furo, quem entrou por um pedido aprovado ou o titular */
-const ocup=(y,m,d)=>{const fu=furo(y,m,d),k=iso(y,m,d),s=SOL[k+'|op'],t=TRO[k]||{},M=MAN[k]||{};return EQ[eqDe(y,m,d)].map((n,i)=>M[i]&&M[i][0]?M[i][0]:fu&&fu[3]===i?(s?s[0]:null):M[i]?null:t[n]||n)};
+const ocup=(y,m,d)=>{const fu=furo(y,m,d),k=iso(y,m,d),s=SOL[k+'|op'],t=TRO[k]||{},M=MAN[k]||{};const B=EQ[eqDe(y,m,d)].map((n,i)=>fu&&fu[3]===i?(s?s[0]:null):t[n]||n),R=L=>L.map((n,i)=>M[i]?M[i][0]||(fu&&fu[3]===i?n:null):n),O=R(TRO[k]?segue(B):B),N=O.filter(Boolean);return new Set(N).size<N.length?R(B):O};
+/* quem ocupa as vagas sem qualificação de cada guarnição, na ordem da antiguidade; condutor fica só como condutor. Guarnição com vaga aberta não muda */
+function segue(O){const R=[...O];[...new Set(VAG.map(v=>v[0]))].forEach(g=>{const I=VAG.map((v,i)=>i).filter(i=>VAG[i][0]===g&&!EXG[VAG[i][1]]);if(I.some(i=>!O[i]))return;
+  I.map(i=>O[i]).sort((a,b)=>antN(a)-antN(b)).forEach((n,j)=>R[I[j]]=n)});return R}
+/* oficial de dia: o oficial do plantão; se ele não está de serviço, o militar mais antigo do dia assume e a tela avisa */
+const ofD=(y,m,d)=>{const o=OFD[eqDe(y,m,d)];if(!EQ.some(q=>q.includes(o)))return o;const O=ocup(y,m,d);return O.includes(o)?o:O.filter(Boolean).sort((a,b)=>antN(a)-antN(b))[0]||o},semOf=(y,m,d)=>!/Ten BM/.test(ofD(y,m,d));
 /* muda quem ocupa a vaga (null = vaga aberta). A vaga que a Caixa preencheu continua sendo dela */
 function poeVaga(y,m,d,i,n,por){const k=iso(y,m,d),fu=furo(y,m,d);if(fu&&fu[3]===i&&SOL[k+'|op']){if(n)SOL[k+'|op']=[n];else delete SOL[k+'|op'];const v=S46();if(v){v.sol=SOL;guarda46(v)}return}
  const M=MAN[k]=MAN[k]||{},sai=M[i]?M[i][1]:ocup(y,m,d)[i];if(n===sai)delete M[i];else M[i]=[n,sai,por];if(!Object.keys(M).length)delete MAN[k]}
 /* funções sem qualificação seguem a antiguidade dentro da guarnição: depois de uma troca, o mais antigo comanda, e assim por diante */
-function ordena(x){const O=ocup(...x);[...new Set(VAG.map(v=>v[0]))].forEach(g=>{const I=VAG.map((v,i)=>i).filter(i=>VAG[i][0]===g&&!EXG[VAG[i][1]]);if(I.length<2||I.some(i=>!O[i]))return;
-  I.map(i=>O[i]).sort((a,b)=>antN(a)-antN(b)).forEach((n,j)=>{if(O[I[j]]!==n)poeVaga(...x,I[j],n,'funções por antiguidade')})})}
+function ordena(x){const O=ocup(...x);segue(O).forEach((n,i)=>{if(n!==O[i])poeVaga(...x,i,n,'funções por antiguidade')})}
 /* por que quem está na vaga não é o titular */
-const notaVaga=(y,m,d,i)=>{const k=iso(y,m,d),M=(MAN[k]||{})[i],fu=furo(y,m,d),q=EQ[eqDe(y,m,d)][i],t=(TRO[k]||{})[q];if(M&&M[0])return `no lugar de ${sob(M[1])}, ${M[2]}`;if(fu&&fu[3]===i&&SOL[k+'|op']){const r=fu[0].match(/\((.+), (.+)\)$/);return `cobre ${r[1]}, ${r[2]}`}return t?`no lugar de ${sob(q)}, pedido aprovado`:''};
+const notaVaga=(y,m,d,i)=>{const k=iso(y,m,d),M=(MAN[k]||{})[i],fu=furo(y,m,d),q=EQ[eqDe(y,m,d)][i];if(M&&M[0])return `no lugar de ${sob(M[1])}, ${M[2]}`;if(fu&&fu[3]===i&&SOL[k+'|op']){const r=fu[0].match(/\((.+), (.+)\)$/);return `cobre ${r[1]}, ${r[2]}`}const n=ocup(y,m,d)[i],T=TRO[k]||{},sai=Object.keys(T).find(z=>T[z]===n);return !n||n===q?'':sai?`no lugar de ${sob(sai)}, pedido aprovado`:'funções por antiguidade'};
 /* os dois do sobreaviso; quem saiu para cobrir o furo do dia dá lugar ao próximo da lista */
 const sobre=(y,m,d)=>{const q=EQ[(eqDe(y,m,d)+2)%5],k=iso(y,m,d),op=SOL[k+'|op']||[],s=SOL[k+'|sob'];return [q[5],q[6]].map((n,i)=>i&&sob1(y,m,d)?(s?s[0]:null):op.includes(n)?q[7]:n)};
 /* ---------- problemas ---------- */
