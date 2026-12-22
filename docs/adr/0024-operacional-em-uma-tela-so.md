@@ -7,7 +7,7 @@ Pedido de Adrian em 22/12/2026 ("está meio confuso a organização... não est�
 - **As visões** da escala são Por vaga, Por militar e Calendário ("Por dia" saiu, para não confundir com o período Dia).
 - **Histórico** junta Alterações e Versões. **Exportar** junta o Documento oficial e os outros formatos. São os dois únicos botões do topo, além do Modo TV no dia de hoje, só no computador.
 - **Gerar fica no bloco do ciclo**: Gerar quando não foi gerado e a geração já abriu (30 dias antes do mês), Gerar de novo no rascunho, nada depois da prévia. O botão laranja é sempre o próximo passo: Enviar prévia ou Divulgar.
-- **Os cards seguem os da Escala geral** (Adrian, 22/12): resumo com um bloco largo por ciclo e, abaixo, Horas dos militares e Vagas abertas.
+- **Os cards seguem os da Escala geral** (Adrian, 22/12): resumo com um bloco largo por ciclo e, abaixo, Horas dos militares e Vagas abertas. No card Escala, as três visões pintam o dia como o calendário da Geral.
 - **Ciclos e cangas é a primeira etapa de Gerar**, e Comparar gerações e Simular mudança ficam lá também. Dividir militares é preparação, não consulta diária.
 
 ## Consequências
