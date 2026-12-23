@@ -1,6 +1,6 @@
 <title>EscalaMe Operacional</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/dia.css"><link rel="stylesheet" href="kit/exportar.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/dia.css"><link rel="stylesheet" href="kit/exportar.css"><link rel="stylesheet" href="kit/ciclos.css"><link rel="stylesheet" href="kit/gerar.css">
 <style>
 /* tela 05, Ordinária › Operacional (escalante): uma tela só, sem abas. Período Dia = o plantão do dia (kit/dia.js); Semana, Ciclo, Mês e Ano = onde se mexe na escala. Segue docs/design.md.
    Dados de kit/problemas.js, os mesmos da Escala geral (50) e da Caixa de entrada (46). Vaga aberta se resolve na Caixa: Analisar leva para lá e volta.
@@ -33,7 +33,7 @@
  .pm5 .r5{grid-template-columns:minmax(0,1fr) 130px;gap:6px var(--e3);padding:var(--e2) 0}.r5 .q5{grid-column:1/-1;grid-row:2;gap:1px}.r5.hd5{grid-template-columns:1fr}.r5.hd5>:not(.q5){display:none}.r5>button{min-height:32px}.ch8 .seg2{width:100%}.ch8 .seg2 button{flex:1;text-align:center}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/dia.js"></script><script src="kit/historico.js"></script><script src="kit/exportar.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/ciclos.js"></script><script src="kit/dia.js"></script><script src="kit/historico.js"></script><script src="kit/exportar.js"></script><script src="kit/gerar.js"></script>
 <script>
 {
 const MOB=()=>innerWidth<=760,GUA=[...new Set(VAG.map(v=>v[0]))],FUN=[...new Set(VAG.map(v=>v[1]))],TOD=EQ.flat().concat(OFD.filter(n=>!EQ.flat().includes(n)));
@@ -62,8 +62,9 @@ const falta=n=>n?`<span class="fa9 cr">${pl(n,'vaga aberta','vagas abertas')}</s
 function blocoC(c,i,C,prox){const [y,m,n,[a,b],t]=c,g=fase(y,m)==='nao',e=g?-1:etapa(y,m,n),id=`${y}-${m}-${n}`,on=UI.pr9.vw==='cic',ab=abre(y,m),i0=iso9(y,m,a),i1=iso9(y,m,b),hj=e===2&&HOJE9>=i0&&HOJE9<=i1,pv=soma9(i0,-7),fd=Math.round((Date.parse(pv)-Date.parse(HOJE9))/864e5),
   tx=g?ab>HOJE9?`gera a partir de ${dm9(ab)}`:'pronto para gerar':e===0?`prévia até ${dm9(pv)}, faltam ${pl(fd,'dia')}`:e===1?'18 de 45 confirmaram':e===2?hj?`em execução até ${dm9(i1)}`:`começa em ${dm9(i0)}`:'cumprimento lançado',
   cab=`<b>${cap(nmC(c))}${C.some(z=>z[1]!==m)?', '+MES9[m].toLowerCase():''}</b><small>${dm9(i0)} a ${dm9(i1)}</small><span class="e9 ${hj?'an':ET5[e][1]}">${hj?'em andamento':ET5[e][0]}</span>`,
-  ac=(c===prox?`<button class="btn" data-x="et:${id}">${e?'Divulgar':'Enviar prévia'}</button>`:'')+(g&&ab<=HOJE9?`<button class="btn" data-x="ger:${id}">Gerar</button>`:e===0?`<button class="ge9" data-x="ger:${id}">Gerar de novo</button>`:'');
- return `<div class="cy9 ${on&&t>1?'on':''} ${g?'ng':''}" style="flex-grow:${b-a+1}">${t>1?`<button class="h9" data-x="cic:${id}" aria-pressed="${on}" title="${on?'Voltar para o mês':'Ver só este ciclo'}">${cab}</button>`:`<span class="h9">${cab}</span>`}<span class="s9">${[0,1,2].map(i=>`<i class="${e>i||e===2?'v1':e===i?'v2':''}"></i>`).join('')}</span>${g?'':falta(furosC(c).length)}<span class="d9">${tx}</span>${ac?`<span class="a9">${ac}</span>`:''}</div>`}
+  rf=e===0&&((CS.rf||{})[id]||[]).length,
+  ac=(c===prox?`<button class="${rf?'ge9':'btn'}" data-x="et:${id}">${e?'Divulgar':'Enviar prévia'}</button>`:'')+(g&&ab<=HOJE9?`<button class="btn" data-x="ger:${id}">Gerar</button>`:e===0?`<button class="${rf?'btn':'ge9'}" data-x="ger:${id}">Gerar de novo</button>`:'');
+ return `<div class="cy9 ${on&&t>1?'on':''} ${g?'ng':''}" style="flex-grow:${b-a+1}">${t>1?`<button class="h9" data-x="cic:${id}" aria-pressed="${on}" title="${on?'Voltar para o mês':'Ver só este ciclo'}">${cab}</button>`:`<span class="h9">${cab}</span>`}<span class="s9">${[0,1,2].map(i=>`<i class="${e>i||e===2?'v1':e===i?'v2':''}"></i>`).join('')}</span>${g?'':falta(furosC(c).length)}${rf?`<span class="fa9 cr">refazer: ${pl(rf,'militar mudou','militares mudaram')} de ciclo</span>`:''}<span class="d9">${tx}</span>${ac?`<span class="a9">${ac}</span>`:''}</div>`}
 /* no ano, um bloco por mês já gerado de hoje em diante */
 const blocoM=m=>{const y=UI.pr9.y,L=Array.from({length:fim9(y,m)},(_,i)=>[y,m,i+1]),r=fase(y,m)==='rasc';return `<div class="cy9"><button class="h9" data-x="mes:${y}-${m}" title="Abrir ${MES9[m].toLowerCase()}"><b>${MES9[m]}</b><small>${dm9(iso9(y,m,1))} a ${dm9(iso9(y,m,L.length))}</small><span class="e9 ${r?'ra':'an'}">${r?'rascunho':'em andamento'}</span></button>${falta(L.filter(x=>gera9(x)&&furo(...x)&&!SOL[iso(...x)+'|op']).length)}</div>`};
 function resumo(D){const G=D.filter(gera9),ab=G.filter(x=>furo(...x)&&!SOL[iso(...x)+'|op']),t=G.length*9,ok=t-ab.length,[pr,nm]=nomePer9(),an=UI.pr9.vw==='ano',C=an?[]:ciclos(D),prox=C.find(c=>{const e=etapa(...c);return e===0||e===1}),
@@ -134,15 +135,15 @@ function anda(v,conf){const [y,m,c]=v.split('-').map(Number),C=cic9(y,m),K=[y,m,
  fecha();muda(()=>{E.s.et[v]=e+1},e?`Escala do ${nm} divulgada. O documento oficial foi gerado.`:`Prévia do ${nm} enviada. Os militares têm 48h para confirmar.`)}
 /* d05: outra tela pediu o dia de hoje (Geral); senão, volta para onde estava */
 let V0=volta9('05'),d05=null;try{d05=sessionStorage.getItem('d05');sessionStorage.removeItem('d05')}catch(e){}if(d05)V0=null;if(V0){Object.assign(UI.pr9,V0.pr);UI.dia=V0.dia}else if(d05||MOB())Object.assign(UI.pr9,hoje9('dia'));let lido=0;
-const ARQ={'06':'06-gerar.html','09':'09-quarto-de-hora.html',12:'12-afastamentos.html',42:'42-baixa-ciclo.html'};
+const ARQ={'09':'09-quarto-de-hora.html',12:'12-afastamentos.html',42:'42-baixa-ciclo.html'};
 /* o que restaurar ao voltar para cá */
 const lugar=()=>({pr:UI.pr9,dia:UI.dia,F:E.F,mi:E.mi,pb:E.pb,vw:E.vw});
 UI.sai=k=>caixa9(k,'05',lugar());
 const vai5=n=>{try{sessionStorage.setItem('vt05','1');sessionStorage.setItem('v05',JSON.stringify(lugar()))}catch(e){}tela9(n,ARQ[n])};
 boot({titulo:'Operacional',nav:1,tab:1,
- topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="hist" aria-label="Histórico" title="Quem mudou o quê">${ic('hist','s')}<span class="so20">Histórico</span></button><button class="btn" data-x="exp" aria-label="Exportar" title="Documento oficial, grade, planilha e CSV">${ic('down','s')}<span class="so20">Exportar</span></button>`,
+ topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="ger" aria-label="Gerar" title="Gerar a escala de um ciclo e comparar gerações">${ic('raio','s')}<span class="so20">Gerar</span></button><button class="btn" data-x="hist" aria-label="Histórico" title="Quem mudou o quê">${ic('hist','s')}<span class="so20">Histórico</span></button><button class="btn" data-x="exp" aria-label="Exportar" title="Documento oficial, grade, planilha e CSV">${ic('down','s')}<span class="so20">Exportar</span></button>`,
  novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga'}},
- tela(){MAN=E.s.man;ETS=E.s.et;SOL=E.sol;if(UI.pr9.vw==='dia')return DIA.corpo(`<div class="c tb9 dd5" role="region" aria-label="Período"><div class="nv9">${nav9()}</div>${DIA.semana()}</div>`);const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');
+ tela(){MAN=E.s.man;ETS=E.s.et;GB=E.s.gb||{};SOL=E.sol;if(UI.pr9.vw==='dia')return DIA.corpo(`<div class="c tb9 dd5" role="region" aria-label="Período"><div class="nv9">${nav9()}</div>${DIA.semana()}</div>`);const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');
   const N=(f)=>TOD.filter(n=>vagaDe(n)>=0&&f(VAG[vagaDe(n)])).length;
   const f=filtro9('g','Guarnição',GUA.map(g=>[g,nb(g),N(v=>v[0]===g)]),'marcadas')+filtro9('u','Função',FUN.map(u=>[u,u,N(v=>v[1]===u)]),'marcadas')+`<button class="dt9 lg9b" data-x="pb" aria-pressed="${!!E.pb}">${ic('alerta','s')}Só problemas</button>`+busca9(TOD.map(n=>[n,vagaDe(n)<0?'Oficial de dia':VAG[vagaDe(n)][1]]));
   return `${barra9(nav9(),[['',f]])}${resumo(D)}
@@ -154,7 +155,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
    el.addEventListener('dragover',e=>{if(!UI.dg||UI.dg===id)return;e.preventDefault();el.classList.add(chk(UI.dg,id)[0]?'no5':'ok5')});
    el.addEventListener('dragleave',lim);el.addEventListener('dragend',()=>{UI.dg=null});
    el.addEventListener('drop',e=>{e.preventDefault();lim();const de=UI.dg;UI.dg=null;if(de&&de!==id)permuta(de+'>'+id)})})},
- x(k,v){if(histX(k,v)||expX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
+ x(k,v){if(gerX(k,v)||histX(k,v)||expX(k,v))return;if(filtroX(k,v)){if(k==='lp9'&&E.pb){E.pb=false;render()}return}
   if(k==='pb'){E.pb=!E.pb;render()}
   if(k==='rl'){$('#gv5').scrollBy({left:+v*574,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
   if(k==='vw'){E.vw=v;UI.rol=0;render()}
@@ -162,7 +163,7 @@ boot({titulo:'Operacional',nav:1,tab:1,
   if(k==='cic'){const [y,m,c]=v.split('-').map(Number);trocaPer9(UI.pr9.vw==='cic'?{vw:'mes'}:{vw:'cic',y,m,ci:c})}
   if(k==='mes'){const [y,m]=v.split('-').map(Number);trocaPer9({vw:'mes',y,m,ci:0})}
   if(UI.pr9.vw==='dia'&&DIA.x(k,v))return;
-  if(k==='ger'){try{sessionStorage.setItem('g06',v)}catch(e){}vai5('06')}
+  if(k==='ger')ger9(v);
   if(k==='ir')vai5(v);
   if(k==='hist')hist9();
   if(k==='exp')exp9();
@@ -175,6 +176,8 @@ boot({titulo:'Operacional',nav:1,tab:1,
   if(k==='cpe')permuta(v,1);if(k==='fec')fecha();
   if(k==='et')anda(v);if(k==='cet')anda(v,1)},
  sims:[['sem vagas abertas',()=>{const P=plano();Object.keys(P).filter(k=>k.endsWith('|op')).forEach(k=>E.sol[k]=P[k].N);render()}],['prévia enviada',()=>{E.s.et['2026-11-1']=1;render()}],['uma falta hoje',()=>{if(!furo(...px9(HOJE9))){poeVaga(...px9(HOJE9),3,null,'falta');E.s.h.push([HOJE9,'01/12 09:00','Barros faltou'])}vaiDia9(HOJE9)}]]});
+/* o menu Novo › Gerar e outras telas abrem a gaveta por #gerar */
+const abreH=()=>{if(location.hash==='#gerar'&&!UI.gr){let v='';try{v=sessionStorage.getItem('g06')||'';sessionStorage.removeItem('g06')}catch(e){}ger9(v)}};abreH();addEventListener('hashchange',abreH);
 let larg=MOB();addEventListener('resize',()=>{if(larg!==MOB()){larg=MOB();render()}});
 }
 </script>

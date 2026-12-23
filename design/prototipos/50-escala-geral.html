@@ -475,9 +475,9 @@ const vis=(y,m,d)=>dia(y,m,d).filter(l=>E.on[l[0]]&&(!E.pb||l[2])&&pMo(y,m,d,l))
 const cyv=(y,m,d)=>{const c=cicDe(y,m,d);return `--cy:${CYC[c[0]%5]};--cy2:${CYC[(c[1]??c[0])%5]}`};
 /* um bloco por ciclo do período, no estilo de Ciclos do mês do Início (Adrian, 21/12) */
 /* etapa de cada ciclo: [passo 0 rascunho · 1 prévia · 2 divulgada · 3 fechada · -1 não gerada, rótulo, detalhe, tela] */
-const ETC=(y,m,c)=>{const f=fase(y,m),e=etapa(y,m,c);if(ETS[`${y}-${m}-${c}`]!=null&&e>0)return e===1?[1,'Prévia','48h para confirmar','05']:[2,'Divulgada','','05'];if(f==='fech')return [3,'Fechada','cumprimento lançado','05'];if(f==='nao')return [-1,'Não gerada','a geração abre 30 dias antes','06'];
- if(y*12+m===MK0)return c<1?[2,'Divulgada','em execução até 16/12','05']:[0,'Rascunho','prévia em 09/12 · faltam 8 dias','06'];
- if(y*12+m===MK0+1)return c<1?[0,'Rascunho','prévia até 25/12 · faltam 24 dias','06']:[0,'Rascunho','prévia até 09/01','06'];return [2,'Divulgada','','05']};
+const ETC=(y,m,c)=>{const f=fase(y,m),e=etapa(y,m,c);if(ETS[`${y}-${m}-${c}`]!=null&&e>0)return e===1?[1,'Prévia','48h para confirmar','05']:[2,'Divulgada','','05'];if(f==='fech')return [3,'Fechada','cumprimento lançado','05'];if(f==='nao')return [-1,'Não gerada','a geração abre 30 dias antes','05'];
+ if(y*12+m===MK0)return c<1?[2,'Divulgada','em execução até 16/12','05']:[0,'Rascunho','prévia em 09/12 · faltam 8 dias','05'];
+ if(y*12+m===MK0+1)return c<1?[0,'Rascunho','prévia até 25/12 · faltam 24 dias','05']:[0,'Rascunho','prévia até 09/01','05'];return [2,'Divulgada','','05']};
 /* um bloco por ciclo do período, no estilo de Ciclos do mês do Início (Adrian, 21/12), com a etapa de cada ciclo */
 function cicCards(D){let Gs=[],k0='';D.forEach(x=>{const c=cicDe(...x)[0],k=`${x[0]}-${x[1]}-${c}`;if(k!==k0){Gs.push({y:x[0],m:x[1],c,d:[]});k0=k}Gs[Gs.length-1].d.push(x)});
  let mais=0;if(Gs.length>4){const M=[];Gs.forEach(g=>{const l=M[M.length-1];if(l&&l.y===g.y&&l.m===g.m)l.d.push(...g.d);else M.push({y:g.y,m:g.m,c:-1,d:[...g.d]})});

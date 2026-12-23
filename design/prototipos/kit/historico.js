@@ -35,7 +35,7 @@ function doDia(x){const k=iso(...x),L=[];if(!gera9(x))return L;const O=ocup(...x
 function doMes(y,m){const C=cic9(y,m),f=fase(y,m),nm=c=>C.length>1?`Ciclo ${c+1} de ${MES9[m].toLowerCase()}`:cp(MES9[m]),L=[],p=(c,q,tx,por=EU)=>L.push({q,t:'di',a:iso(y,m,C[c][0]),b:iso(y,m,C[c][1]),i:-1,tx:`${nm(c)} ${tx}`,mo:'',por});
  if(f==='nao')return L;C.forEach((_,c)=>{const e=E.s.et[`${y}-${m}-${c}`]||0,ant=m?[y,m]:[y-1,12],d=(n,h)=>`${ant[0]}-${p2(ant[1])}-${p2(n)} ${h}`;
   if(f==='fech'||f==='atual'&&!c){p(c,d(12,'09:30'),'gerado, em rascunho');p(c,d(15,'10:12'),'divulgado')}
-  else{p(c,d(f==='atual'?28:30,f==='atual'?'14:05':'18:20'),'gerado, em rascunho')}
+  else{p(c,d(f==='atual'?28:30,f==='atual'?'14:05':'18:20'),'gerado, em rascunho');(window.gerou9?gerou9(y,m,c):[]).filter(g=>g.u&&g.n>1).forEach(g=>p(c,qd(g.u),`passou a usar a geração nº ${g.n}`))}
   if(e>0)p(c,qd('01/12 09:00'),'com prévia enviada');if(e>1)p(c,qd('01/12 09:00'),'divulgado')});return L}
 function linhas(){const [a,b]=per9(),L=[],M=new Set();for(let d=a;d<=b;d=soma9(d,1)){L.push(...doDia(px9(d)));M.add(d.slice(0,7))}
  M.forEach(k=>L.push(...doMes(+k.slice(0,4),+k.slice(5)-1).filter(z=>z.a<=b&&z.b>=a)));return L}

@@ -160,9 +160,9 @@ const LOGO='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" 
 /* áreas: [id, nome, ícone, contador, abas]; aba: [id, nome, tela | [[tela, nome], ...]]; cfg = submenu vertical */
 const ESC=[
  ['geral','Geral','grade',0,[['g','Escala geral','50']],'Todas as escalas e o quarto de horas num calendário só',null,0,'Escala','Escala geral'],
- ['pedidos','Caixa de entrada','caixa',23,[['cx','Caixa de entrada','46']],'Pedidos e problemas que esperam sua decisão',[['Pedido em nome de um militar','cx']],0,'Escala'],
+ ['pedidos','Caixa de entrada','caixa',25,[['cx','Caixa de entrada','46']],'Pedidos e problemas que esperam sua decisão',[['Pedido em nome de um militar','cx']],0,'Escala'],
  ['ordinaria','Ordinária','escala',0,[['op','Operacional','05'],['qh','Quarto de horas','09'],['sob','Sobreaviso','08'],['adm','Administrativa','49'],
-   ['gerar','Gerar',[['06','Gerar'],['07','Comparar gerações'],['26','Simular mudança'],['39','Por que o gerador escolheu',1]],null,'oculto','op'],['div','Prévia e divulgação','36',null,'oculto','op'],['doc','Exportar',[['41','Documento oficial'],['16','Outros formatos']],null,'oculto','op'],['alt','Histórico',[['15','Alterações'],['40','Versões']],null,'oculto','op']],
+   ['gerar','Gerar','05#gerar',null,'oculto','op'],['div','Prévia e divulgação','36',null,'oculto','op'],['doc','Exportar',[['41','Documento oficial'],['16','Outros formatos']],null,'oculto','op'],['alt','Histórico',[['15','Alterações'],['40','Versões']],null,'oculto','op']],
    'O serviço do dia a dia: operacional, quarto de horas, sobreaviso e administrativo',[['Gerar escala do mês','gerar'],['Sobreaviso','sob']],1,'Escala','Escala ordinária'],
  ['extra','Extraordinária','mais2',4,[['rem','Remunerada','28#remunerada'],['nrem','Não remunerada','28#nao-remunerada'],['emg','Emergência','42']],'Remunerada, não remunerada e emergência: vagas, inscritos, convocação e quem foi escolhido',[['Vaga de escala extraordinária','rem'],['Acionar emergência','emg']],1,'Escala','Escala extraordinária'],
  ['afastamentos','Afastamentos','afast',0,[['afa','Afastamentos','12'],['imp','Impedimentos','12#impedimentos',null,'oculto','afa']],'Quem está fora em cada dia e por quê',[['Registrar afastamento','afa']],0,'Escala'],
@@ -211,7 +211,7 @@ function tela(){const {ar,ab,sub}=rota();
  const cfg=ar[7];
  $('#abas').innerHTML=cfg||ar[4].length<2?'':ar[4].map(x=>`<button role="tab" class="${x===ab?'on':''}" aria-selected="${x===ab}" data-ab="${x[0]}">${x[1]}${ar[0]==='pedidos'&&x[0]==='cx'&&perfil!=='mil'?'<span class="n">14</span>':''}</button>`).join('');
  $('#abas').style.display=$('#abas').innerHTML?'':'none';
- const oc=ab[4]==='oculto',pai=oc&&ar[4].find(x=>x[0]===ab[5]),pg=ab[4]==='pg';
+ const oc=ab[4]==='oculto'&&ab[0]!=='gerar',pai=oc&&ar[4].find(x=>x[0]===ab[5]),pg=ab[4]==='pg';
  $('#sub').innerHTML=(oc&&pai?`<button class="vt" data-ab="${pai[0]}">${ic('volta','i s')}${pai[1]}</button>`:'')+(sub?ab[2].filter(x=>!x[2]||x[0]===sub).map(([t,n])=>`<button class="${t===sub?'on':''}" data-sub="${t}"${t===sub?' aria-current="page"':''}>${n}</button>`).join(''):'');$('#sub').style.display=$('#sub').innerHTML?'':'none';document.body.classList.toggle('cf',!!cfg&&!pg&&!oc);
  const alvo=sub||ab[2],s=src(alvo),base=s.split('#')[0],hh=s.split('#')[1]||'';
  const smH=cfg?`<div class="sm" role="tablist">${ar[4].filter(x=>x[4]!=='oculto').map(x=>{const on=ativo(ar,ar,ab,x);return `<button class="${on?'on':''}" data-ab="${x[0]}" role="tab" aria-selected="${on}">${x[1]}</button>`}).join('')}</div>`:'';

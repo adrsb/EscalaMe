@@ -44,6 +44,8 @@
    mu: [militar, o que muda, horas antes, horas depois]; ef: efeito em uma frase, mostrado quando tudo confere; sx: saídas que o app calculou; disp: disputa; cmd: decide o comandante
    Dias de plantão de cada um seguem o rodízio de 5 grupos da Escala geral (EQ). */
 const AG=[1,9];
+/* mês em que entra a mudança de ciclo ou de canga e o prazo dela */
+const MVG=['jan','fev'][VIG.m]||'fev',VZG=[ix(HY,HM+(VIG.y-HY)*12+VIG.m-HM-1,15)+1,23];
 const P0=[
  {id:2,t:'pe',a:'Sd BM Barros',b:'Sd BM Dias',d:[21,22],mes:'dez',ef:'Os dois trocam de dia; as horas não mudam',set:'Auxiliar da 1ª linha com sentinela',vz:[1,18],ha:17,ck:[['Guarnição',2,'Barros vai para a Guarita no dia 22 e Dias para a ABT‑005 no dia 21; as duas funções não exigem qualificação'],['Antecedência',1,'mais de 48h'],['Descanso',1,'pelo menos 24h antes e depois de cada plantão'],['Horas',1,'os dois ficam como estão']],mu:[['Sd BM Barros','sai do dia 21, entra no dia 22',156,156],['Sd BM Dias','sai do dia 22, entra no dia 21',156,156]],msg:'Tenho a formatura do meu irmão no dia 21. Dias topou trocar.'},
  {id:4,t:'pv',a:'Cb BM Rocha',b:'3º Sgt BM Souza',d:[17],mes:'dez',set:'Consulta médica',ef:'Souza assume o dia 17',vz:[2,12],ha:20,ck:[['Cobertura',1,'Souza tem a mesma função e está de folga'],['Descanso',1,'Souza tem 24h de folga antes e 48h depois'],['Horas',1,'Rocha compensa em janeiro']],mu:[['Cb BM Rocha','sai do dia 17',156,132],['3º Sgt BM Souza','entra no dia 17, Condutor de USB',132,156]],msg:'Consulta marcada há dois meses, não consigo remarcar.',anx:'declaracao-consulta.pdf'},
@@ -58,11 +60,14 @@ const P0=[
  {id:16,t:'im',a:'Sd BM Brito',d:[2,3,9,16,23,24,30],mes:'jan',set:'Compromisso familiar',vz:[15,23],ha:80,sx:[['Ficar com 6 dias, sem o dia 30','cabe no limite de 6 dias por mês']]},
  {id:17,t:'im',a:'Sd BM Reis',d:[2],mes:'jan',set:'Outro motivo',vz:[15,23],ha:9},
  {id:18,t:'ad',a:'Cb BM Cunha',d:[1],mes:'jan',set:'Até 180h, com o adicional pago',vz:[15,23],ha:9,ck:[['Prazo',2,'pediu 1 dia depois do prazo das preferências (30/11)'],['Ciclos dos condutores',1,'cabe no ciclo 2 dos condutores'],['Horas',1,'até 180h, com o adicional pago'],['Qualificação',1,'condutor habilitado para a ABT-005']],mu:[['Cb BM Cunha','máximo do mês em janeiro',160,180]]},
- /* troca de ciclo e de canga (ADR 0027): o que muda e o que confere vêm de kit/ciclos.js; vale a partir do próximo mês ainda não gerado */
- {id:19,t:'cc',a:'Sd BM Neves',b:'Sd BM Zanin',d:[1],mes:'fev',set:'Definitiva',vz:[46,23],ha:14,op:{t:'ciclo',x:'Sd BM Neves',y:'Sd BM Zanin',dur:'def'},msg:'Minha faculdade tem aula presencial na primeira quinzena.'},
- {id:20,t:'cg',a:'Sd BM Alves',b:'Sd BM Honorato',d:[1],mes:'fev',set:'Definitiva',vz:[46,23],ha:30,op:{t:'canga',x:'Sd BM Alves',y:'Sd BM Honorato',dur:'def'},msg:'Estou sem canga desde outubro.'}];
+ /* troca de ciclo e de canga (ADR 0027): o que muda e o que confere vêm de kit/ciclos.js; vale a partir do próximo mês ainda aberto (VIG) */
+ {id:19,t:'cc',a:'Sd BM Neves',b:'Sd BM Zanin',d:[1],mes:MVG,set:'Definitiva',vz:VZG,ha:14,op:{t:'ciclo',x:'Sd BM Neves',y:'Sd BM Zanin',dur:'def'},msg:'Minha faculdade tem aula presencial na primeira quinzena.'},
+ {id:20,t:'cg',a:'Sd BM Alves',b:'Sd BM Honorato',d:[1],mes:MVG,set:'Definitiva',vz:VZG,ha:30,op:{t:'canga',x:'Sd BM Alves',y:'Sd BM Honorato',dur:'def'},msg:'Estou sem canga desde outubro.'},
+ /* dois pedidos ligados: os antigos pares também pedem para ser cangas */
+ {id:21,t:'cg',a:'Sd BM Freitas',b:'Sd BM Campos',d:[1],mes:MVG,set:'Definitiva',vz:VZG,ha:21,op:{t:'canga',x:'Sd BM Freitas',y:'Sd BM Campos',dur:'def'},msg:'Moramos na mesma cidade e viajamos juntos.'},
+ {id:22,t:'cg',a:'Sd BM Pires',b:'Sd BM Bento',d:[1],mes:MVG,set:'Definitiva',vz:VZG,ha:5,op:{t:'canga',x:'Sd BM Pires',y:'Sd BM Bento',dur:'def'},msg:'Aceitamos a sugestão do app.'}];
 /* pedidos feitos no Início do militar (04), depois que o colega aceitou */
-const PM=()=>CS.pd.filter(q=>q.st!=='col'&&q.st!=='nao').map(q=>({id:q.id,t:q.op.t==='canga'?'cg':'cc',a:q.op.x,b:q.op.y,d:[1],mes:'fev',set:q.op.dur==='mes'?'Só em fevereiro':'Definitiva',vz:[46,23],ha:0,op:q.op,msg:q.mo||''}));
+const PM=()=>CS.pd.filter(q=>q.st!=='col'&&q.st!=='nao').map(q=>({id:q.id,t:q.op.t==='canga'?'cg':'cc',a:q.op.x,b:q.op.y,d:[1],mes:MVG,set:q.op.dur==='mes'?'Só em '+VIG.mes:'Definitiva',vz:VZG,ha:0,op:q.op,msg:q.mo||''}));
 const mesT=t=>t==='ad'||t==='cc'||t==='cg',MN={dez:11,jan:0,fev:1};
 const DISP={usb5:{tx:'Só cabe 1 condutor de USB de folga no dia 05',cr:'antiguidade',why:(w,l)=>`é mais antigo que ${sob(l.a)}`}};
 /* decisões anteriores: [pedido, resultado, quem, quando, motivo] */
@@ -214,6 +219,9 @@ function servico(p){if(p.mes!=='dez')return '';const T=p.t==='pe'?[[p.d[0],p.a,p
 /* outros pedidos em aberto nos mesmos dias, para decidir vendo o conjunto */
 const mesmoDia=ps=>esp().filter(q=>(mesT(q.t)||mesT(ps[0].t)?q.op&&ps[0].op:1)&&!ps.some(p=>p.id===q.id)&&datas(q).some(d=>ps.some(p=>datas(p).includes(d))));
 const outros=ps=>{const L=mesmoDia(ps);return `<h3>${ps[0].op?'Outras trocas de ciclo e de canga':'Também nos mesmos dias'}</h3>${L.length?`<div class="mu8d">${L.map(q=>`<div><b>${q.sis?TIPO[q.t]:nome(q.a)}${q.t==='pe'?' com '+nome(q.b):''}</b><span class="h no">${dias(q)}</span><small class="w">${q.sis?`${q.falta}, ${q.set.charAt(0).toLowerCase()+q.set.slice(1)}`:`${TIPO[q.t]}: ${q.set.split(', ')[0]}, ${fun(q.a)}`}</small></div>`).join('')}</div>`:'<p class="nd8d">Nenhum.</p>'}`};
+/* pedidos ligados: um deixa dois militares sem canga e o outro é o pedido desses dois. A ordem importa */
+const mesmos=(L,p)=>L.some(z=>z.includes(p.a)&&z.includes(p.b)),ligados=p=>p.op?esp().filter(q=>q.op&&q.id!==p.id&&(mesmos(sugeC(p.op),q)||mesmos(sugeC(q.op),p))).map(q=>q.ha<=p.ha?[q,`${sob(q.a)} e ${sob(q.b)} ficam sem par se este for aprovado e pedem para ser cangas.`]:[q,`${sob(p.a)} e ${sob(p.b)} só ficam sem par se este for aprovado. Decida esse primeiro.`]):[];
+const ligado=p=>ligados(p).map(([q,t])=>`<h3>Pedido ligado</h3><div class="sx8d"><span><b>${nome(q.a)} com ${nome(q.b)}</b><small>${t}</small></span><button class="btn pq" data-x="ver:${q.id}">Analisar</button></div>`).join('');
 const antes=n=>{const L=E.dec.filter(d=>d[0].a===n||d[0].b===n);return `<h3>Decisões anteriores de ${sob(n)}</h3>${L.length?`<div class="mu8d">${L.map(d=>`<div><b>${TIPO[d[0].t]}, ${dias(d[0])}</b><span class="si9 ${RES[d[1]][1]}"><i></i>${RES[d[1]][0]}</span>${d[4]?`<small class="w">${d[4]}</small>`:''}</div>`).join('')}</div>`:'<p class="nd8d">Nenhuma nos últimos 30 dias.</p>'}`};
 const quemE=n=>{const [g,f]=vagaDe(n);return `<dd>${nome(n)}<small>${f}, ${g}</small></dd>`};
 const recado=p=>`${p.msg?`<h3>Mensagem de ${sob(p.a)}</h3><p class="ms8d">${p.msg}</p>`:''}${p.anx?`<div class="ax8d">${ic('doc','s')}<span>${p.anx}<small>Só escalante e comandante veem o anexo.</small></span><button class="btn pq" data-a="soon:anexo" style="margin-left:auto">Abrir</button></div>`:''}`;
@@ -226,7 +234,7 @@ function gav(p){const c=cks(p),s=est(p),par=p.t==='pe'||!!p.op,sv=servico(p);
    <h3>${p.op?'O que muda no cadastro':'O que muda na escala'}</h3><div class="mu8d">${mu}</div>
    ${antes(p.a)}
   </div><div>
-   <h3>O que o app conferiu</h3>${chk8d(c)}
+   ${ligado(p)}<h3>O que o app conferiu</h3>${chk8d(c)}
    ${p.sx?`<h3>Alternativas que resolvem</h3>${p.sx.map((x,i)=>`<div class="sx8d"><span><b>${x[0]}</b><small>${cap(x[1])}</small></span><button class="btn pq" data-x="prop:${p.id}:${i}">Propor</button></div>`).join('')}`:''}
    ${sv?`<h3>Quem fica de serviço, se aprovar</h3>${sv}`:''}
    ${p.op?`<h3>Ciclos, se aprovar</h3>${tabC(todosC({...CS.a,...efeitoC(p.op)}))}`:''}${mesT(p.t)&&!p.op?'':outros([p])}

@@ -460,7 +460,7 @@ function novoEstado(){return {
  pend:[{id:'perm',prazo:'até 02/12, 08:00',h:9.6,tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
   {id:'rec',prazo:'até 10/12',h:193,tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
   {id:'pref',prazo:'até 20/12',h:433,tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a guarnição. O gerador tenta atender.',bt:'Preencher preferências'},
-  {id:'cic',prazo:'até 15/01',h:1090,tit:'O Sd BM Melo quer ser sua canga',exp:'A partir de fevereiro. Se você aceitar, o escalante decide.',bt:'Ver o pedido'}],
+  {id:'cic',prazo:'até '+VIG.pz,h:VIG.m?1090:346,tit:'O Sd BM Melo quer ser sua canga',exp:`A partir de ${VIG.mes}. Se você aceitar, o escalante decide.`,bt:'Ver o pedido'}],
  feito:{},imp:{},prop:{},rec:null,pref:{sv:2,fg:2,semSeq:false,guar:'USB-021',obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-005'},{d:'05',w:'Seg',set:'ABT-005'},{d:'08',w:'Qui',set:'USB-021'},{d:'11',w:'Dom',set:'ABT-005'},{d:'14',w:'Qua',set:'ABT-005'},{d:'15',w:'Qui',set:'ABT-005'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
@@ -642,11 +642,11 @@ function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><spa
 /* ciclo e canga (ADR 0027): o pedido passa pelo colega e depois pelo escalante (46) */
 const OPM={t:'canga',x:'Sd BM Melo',y:EU,dur:'def'},NOVOP=(op,st,mo)=>{CS.pd=CS.pd.filter(q=>q.op.x!==op.x);CS.pd.push({id:101+CS.pd.reduce((a,q)=>Math.max(a,q.id-100),0),op,st,mo:mo||''});gravaC()};
 const SPD={col:q=>['am',`Esperando ${sob(q.op.y)} aceitar`],esp:()=>['am','Com o escalante'],ok:()=>['ok',`Aprovado, vale a partir de ${VIG.dia.slice(0,5)}`],no:q=>['cr','Negado'+(q.re?'. '+q.re:'')],aj:()=>['am','Devolvido: escolha outra troca']};
-function rCic(){const m=hojeC(EU),f=futC(EU),q=CS.pd.find(z=>z.op.x===EU),s=q&&SPD[q.st](q),ab=q&&(q.st==='col'||q.st==='esp');
+function rCic(){const m=hojeC(EU),f=futC(EU),q=CS.pd.find(z=>z.op.x===EU),s=q&&SPD[q.st](q),ab=q&&(q.st==='col'||q.st==='esp'),sg=!ab&&!f.cg?sugDe(EU):'';
  return `<div class="c"><span class="r">Ciclo e canga</span><h3>${cicT9(m)}, ${m.cg?'canga '+m.cg:'sem canga'}</h3>
  ${f.c!==m.c||f.cg!==m.cg||f.sem!==m.sem?`<span class="small">Em ${VIG.mes}: ${cicT9(f).toLowerCase()}, ${f.cg?'canga '+f.cg:'sem canga'}.</span>`:''}
- ${q?`<span class="small">${frase(q.op).replace(sob(EU),'Você')}</span><span class="si9 ${s[0]}" style="white-space:normal"><i></i>${s[1]}</span>`:`<span class="small">Pedidos para ${VIG.mes} até ${VIG.pz}.</span>`}
- <button class="btn" data-a="${ab?'cicC':'cicP'}">${ab?'Cancelar pedido':'Pedir troca'}</button></div>`}
+ ${q&&!(sg&&q.st==='ok')?`<span class="small">${frase(q.op).replace(sob(EU),'Você')}</span><span class="si9 ${s[0]}" style="white-space:normal"><i></i>${s[1]}</span>`:`${sg?`<span class="small">Sugestão: ${sg} também está sem canga, no outro ciclo.</span>`:''}<span class="small">Pedidos para ${VIG.mes} até ${VIG.pz}.</span>`}
+ ${sg?`<button class="btn br" data-a="cicG">Pedir esta canga</button>`:''}<button class="btn" data-a="${ab?'cicC':'cicP'}">${ab?'Cancelar pedido':'Pedir troca'}</button></div>`}
 function telaPainel(){return `${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando a escala salva às ${AGORA}. Suas respostas ficam guardadas no aparelho e são enviadas quando o sinal voltar.</span></div>`:''}
  ${rAgora()}${rPend()}
  <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rPref()}${rCic()}</div></div>`}
@@ -704,6 +704,7 @@ function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
  if(k==='pend'){abrePend(p);return}
  if(k==='cicP'){gavC(EU,1);return}
+ if(k==='cicG'){gavC(EU,1,{y:sugDe(EU)});return}
  if(k==='cicC'){CS.pd=CS.pd.filter(q=>q.op.x!==EU);gravaC();render();toast('Pedido cancelado.',false);return}
  if(k==='cicS'){CS.pd.find(q=>q.op.x===EU).st='esp';gravaC();render();toast('O colega aceitou. O pedido foi para o escalante.',false);return}
  if(k==='cicA'||k==='cicR'){E.feito.cic=1;if(k==='cicA')NOVOP(OPM,'esp');fecha();render();toast(k==='cicA'?'Troca aceita. Agora o escalante decide, e você é avisado.':'Troca recusada. O Sd BM Melo foi avisado.',false);return}
