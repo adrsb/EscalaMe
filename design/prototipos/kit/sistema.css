@@ -150,3 +150,5 @@
 .tb9:not(:has(.fr9)) .nv9{border:0;padding-bottom:0;margin-bottom:0}.tb9:not(:has(.fr9)) .fb9{display:none}
 .d2g>div:not(.c){display:grid;gap:var(--e4);align-content:start}.d2g>div>.c{margin:0}
 @media(max-width:860px){.tg9.dl9 td.pt9d:nth-child(2)::before{content:none}.tg9.dl9 .pt9d .si9{display:inline-flex}}
+:is(.tb9t,.hs9,.tb6) th button{min-height:24px;min-width:24px}button.ex6{min-width:24px;min-height:24px}
+:root[data-tema=claro] :is(.sv20,.tb9t) td.am small{color:var(--tinta);opacity:1}

@@ -2,7 +2,7 @@
 
 Como as telas devem parecer e se comportar. Criado em 22/12/2026 a pedido de Adrian, a partir da Escala geral (tela 50), que é a tela de referência. Os valores ficam em `design/prototipos/kit/sistema.css` (medidas e componentes) e `design/prototipos/kit/kit.css` (cores). Este guia diz quando usar cada um.
 
-Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: telas 50, 46, 05 (com `kit/dia.js` e `kit/gerar.js`), 10 e 09. Elas também carregam `kit/padrao.js`, por último, que cuida do que é igual em todas: lembrar os filtros, estados da tela e cabeçalho fixo das tabelas.
+Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Desde 23/12/2026 todas as telas do menu seguem o guia; a 01 (entrada) mantém a identidade própria e a 18 (busca) segue as mesmas cores e tamanhos. Elas também carregam `kit/padrao.js`, por último, que cuida do que é igual em todas: lembrar os filtros, estados da tela e cabeçalho fixo das tabelas.
 
 O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de experiência, na ADR 0010.
 
@@ -106,6 +106,14 @@ Divergência não impede: Aprovar abre o aviso com o problema e "Aprovar mesmo a
 **Configurações** (tela 47). Um assunto por vez: busca e índice à esquerda, com o valor em uso embaixo do nome e um ponto no que mudou sem salvar; no celular, uma lista de escolha. O erro na barra de salvar leva ao campo.
 
 **Quarto de horas** (tela 09). Relógio de 24 horas e tabela dos mesmos horários. A conta é uma só, em `kit/quarto.js`, usada também no Modo TV e no Exportar.
+
+**Relatórios** (telas 24, 33, 51 e 52). Contas numa fonte só, `kit/relat.js`: horas, banco, cobertura e ficha de cada militar (`mes9`, `saldo9`, `cob9`, `ficha9`). Assim o mesmo número aparece igual em todas as telas.
+
+**Montagem de uma tela** (`kit/filtro.js`). `card9` (card com título e ações), `nb9` (bloco do resumo), `si9` (situação), `pb9` (progresso), `rg9` (régua de horas), `ord9` (ordenação) e `cfg9` (leva ao ajuste em Configurações). Tela nova usa esses, sem desenho próprio.
+
+**Cadastros** (tela 47). Uma tabela por lista, com Editar na linha e o botão de criar embaixo. Catálogo da corporação fica em etiquetas, com Pedir inclusão.
+
+**Militar** (telas 04, 23, 30, 32, 35 e 48). Início responde três perguntas: quando trabalho, o que preciso responder e como estão as minhas horas. O calendário só tem cor nos dias dele.
 
 **Vazio.** Diz o estado e o próximo passo ("Tudo completo neste período. O próximo problema é em 13/12").
 
