@@ -7,12 +7,13 @@
    IDEA cadastro = quem existe, em que guarnição, ciclo e canga, e em que situação está
    PICTURE filtros e tabela do guia (docs/design.md); tocar na linha abre a ficha (11), onde ciclo e canga mudam. Dados em kit/ciclos.js
    LAYOUT computador: tabela; celular: um bloco por militar. Horas ficam na ficha e em Relatórios; o equilíbrio dos ciclos, em Relatórios e em Gerar */
-.t10 tbody tr{cursor:pointer}.nm10{padding:0;border:0;background:none;color:inherit;font:600 var(--f2) var(--t);text-align:left;cursor:pointer}.nm10:hover{text-decoration:underline;text-underline-offset:3px}
+.t10 tbody tr{cursor:pointer}.nm10{padding:0;border:0;background:none;color:inherit;font:600 var(--fx) var(--t);text-align:left;cursor:pointer}.nm10:hover{text-decoration:underline;text-underline-offset:3px}
 @media(min-width:861px){.t10 td{padding-top:var(--e2);padding-bottom:var(--e2)}}
+.cg10{display:none}@media(max-width:860px){.cg10{display:inline}}
 .pss{display:flex;flex-direction:column;gap:10px}.pss>div{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}.pss i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brasa-s);color:var(--brasa-t);font:700 12px var(--m);font-style:normal}.pss b{font:600 13px var(--t);display:block}.pss small{font:500 12px var(--t);color:var(--suave)}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/ciclos.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/ciclos.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
 const GUAS=[...new Set(VAG.map(v=>v[0]))],UNIS=['2º GBM','3º GBM','COBOM'],MX=20;
@@ -25,19 +26,22 @@ const tem=(id,k)=>!(E.F[id]||[]).length||E.F[id].includes(k),passa=(m,sem)=>(!E.
 /* o que vale hoje e, embaixo, o que já está marcado para mudar */
 const vai=(a,b)=>a===b?'':`<small>${b} em ${VIG.mes}</small>`;
 function linha(m){const f=futC(m.n),s=SIT.find(z=>z[0]===sit(m)),cg=x=>x.cg?sob(x.cg):'Sem canga';
- return `<tr data-x="ficha:${esc(m.n)}"><td data-l="Militar"><button class="nm10" data-x="ficha:${esc(m.n)}">${m.n.replace(' BM','')}</button><small>${m.mt}</small></td><td data-l="Guarnição">${m.g.replace('-','‑')}${EXG[m.f]?'<small>Condutor</small>':''}</td><td data-l="Ciclo">${m.ap?'<span class="nt9">Escolhido ao escalar</span>':cicT9(m)+vai(cicT9(m),cicT9(f))}</td><td data-l="Canga">${m.ap?'<span class="nt9">–</span>':(m.cg?sob(m.cg):'<span class="nt9">Sem canga</span>')+vai(cg(m),cg(f))}</td><td data-l="Situação">${s[2]||s[0]==='cv'?`<span class="si9 ${s[2]}"><i></i>${s[1]}</span>`:`<span class="nt9">${s[1]}</span>`}${m.af||m.ap?`<small>${m.af?m.af.charAt(0).toUpperCase()+m.af.slice(1):'Do '+m.ap}</small>`:''}</td></tr>`}
-function cadastro(){const L=MILC.filter(m=>passa(m)),V=L.slice(0,E.mx);
+ return `<tr data-x="ficha:${esc(m.n)}"><td data-l="Militar"><button class="nm10" data-x="ficha:${esc(m.n)}">${m.n.replace(' BM','')}</button><small>${m.mt}</small></td><td data-l="Guarnição">${m.g.replace('-','‑')}${EXG[m.f]?'<small class="so9d">Condutor</small>':''}</td><td data-l="Ciclo" class="pt9d">${m.ap?'<span class="nt9">Escolhido ao escalar</span>':cicT9(m)+vai(cicT9(m),cicT9(f))}</td><td data-l="Canga" class="pt9d">${m.ap||!m.cg?"":'<span class="cg10">Canga </span>'}${m.ap?'<span class="nt9">–</span>':(m.cg?sob(m.cg):'<span class="nt9">Sem canga</span>')+vai(cg(m),cg(f))}</td><td data-l="Situação" class="pr9d ${m.af||m.ap||m.cv?"":"so9d"}">${s[2]||s[0]==='cv'?`<span class="si9 ${s[2]}"><i></i>${s[1]}</span>`:`<span class="nt9">${s[1]}</span>`}${m.af||m.ap?`<small>${m.af?m.af.charAt(0).toUpperCase()+m.af.slice(1):'Do '+m.ap}</small>`:''}</td></tr>`}
+/* sem coluna escolhida, vale a ordem do cadastro; em empate também */
+const CO={mil:m=>sob(m.n),gua:m=>m.g,cic:m=>cicT9(m),cg:m=>m.cg?sob(m.cg):'~',sit:m=>sit(m)==='disp'?'~':sit(m)},ordC=L=>{const [k,d]=E.or||[];return k?L.map((m,i)=>[m,i]).sort((a,b)=>CO[k](a[0]).localeCompare(CO[k](b[0]))*d||a[1]-b[1]).map(z=>z[0]):L};
+function cadastro(){const L=ordC(MILC.filter(m=>passa(m))),V=L.slice(0,E.mx);
  return `${barra9('',[['',FI.map(([id,t,ops,f])=>filtro9(id,t,ops.map(o=>[o[0],o[1],MILC.filter(m=>passa(m,id)&&f(m)===o[0]).length]),id==='s'||id==='u'||id==='g'?'marcadas':'marcados')).join('')+busca9(MILC.map(m=>[m.n,m.f]))]]).replace('<div class="nv9"></div>','')}
  ${cartao('',`<div class="ch8"><h2>${nFiltros9()?`${L.length} de ${MILC.length} militares`:pl(MILC.length,'militar','militares')}</h2>${limpar9()}</div>
-  ${V.length?`<table class="tb9t tg9 le9 t10"><thead><tr><th>Militar</th><th>Guarnição principal</th><th>Ciclo</th><th>Canga</th><th>Situação</th></tr></thead><tbody>${V.map(linha).join('')}</tbody></table>`:'<p class="nd8d">Ninguém com esses filtros.</p>'}
+  ${V.length?`<table class="tb9t tg9 dl9 le9 t10"><thead><tr>${[['mil','Militar'],['gua','Guarnição principal'],['cic','Ciclo'],['cg','Canga'],['sit','Situação']].map(([k,t])=>th9(k,t,E.or||['',1],'or')).join('')}</tr></thead><tbody>${V.map(linha).join('')}</tbody></table>`:'<p class="nd8d">Ninguém com esses filtros.</p>'}
   ${L.length>V.length?`<button class="btn" data-x="mais" style="margin-top:var(--e4)">Mostrar mais ${Math.min(MX,L.length-V.length)}</button>`:''}`,.05)}`}
 /* Gerar (06) abre esta lista já filtrada */
 const F0=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('f10'));sessionStorage.removeItem('f10')}catch(e){}return v||{}};
-boot({titulo:'Militares',nav:2,tab:2,
+boot({titulo:'Militares',lembra:1,nav:2,tab:2,
  topo:()=>`<button class="btn" data-x="planilha">${ic('upload','s')}Importar planilha</button><button class="btn br" data-x="novo">${ic('mais','s')}Cadastrar militar</button>`,
  novo:()=>({F:F0(),mi:'',mx:MX,tp:'uni'}),
  tela:cadastro,
  x(k,p){if(filtroX(k,p))return;
+  if(k==='or'){const o=E.or||[];E.or=o[0]!==p?[p,1]:o[1]>0?[p,-1]:null;render()}
   if(k==='mais'){E.mx+=MX;render()}
   if(k==='ficha'){poeFicha(p);vaiT('11','11-perfil-militar.html')}
   if(k==='tp'){E.tp=p;T.x('novo')}

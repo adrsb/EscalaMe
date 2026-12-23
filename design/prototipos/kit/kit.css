@@ -389,7 +389,7 @@ textarea.txa{min-height:70px;resize:vertical}
  .toast{bottom:96px}
  .btn,.lk,.seg2 button,.dias7 button{min-height:44px}.lk{display:inline-flex;align-items:center}
  .tabbar{display:flex;position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:64px;background:var(--carvao);border-radius:24px;justify-content:space-around;align-items:center;border:1px solid var(--linha)}
- .tabbar .ic{width:46px;height:46px;position:relative}
+ .tabbar .ic{width:auto;min-width:56px;height:52px;padding:0 6px;border-radius:14px;position:relative;place-content:center;gap:2px;opacity:.75}.tabbar .ic span{font:600 12px var(--t)}.tabbar .ic.on{background:none;color:#ff8f52;box-shadow:none}
 }
 .tabbar .dot.n{top:2px;right:0}
 /* ---------- kit comum das telas (08/12) ---------- */
@@ -432,7 +432,7 @@ button.lr:hover{border-color:var(--linha)}.lr.on{background:var(--brasa-s);borde
 .an .spk i{animation:cresceK .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.03s + .1s)}@keyframes cresceK{from{transform:scaleY(0)}}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .num{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:16px;background:var(--cartao2)}.num b{font:600 22px var(--d)}.num small{font-size:11.5px;color:var(--suave)}.num.br b{color:var(--brasa-t)}.num.ok b{color:var(--ok)}.num.cr b{color:var(--crit)}.num.am b{color:var(--ambar-t)}
-.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--suave)}.leg i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-right:5px;vertical-align:0}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--suave)}.leg i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-right:5px;vertical-align:0}
 .segk{display:flex;gap:6px;flex-wrap:wrap}
 .fil{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .inp{padding:10px 12px;border-radius:12px;background:var(--cartao2);border:1px solid var(--linha);color:var(--tinta);font:500 14px var(--t);min-width:0}.inp:focus{border-color:var(--brasa);outline:0}
@@ -454,3 +454,7 @@ button.lr:hover{border-color:var(--linha)}.lr.on{background:var(--brasa-s);borde
 /* gaveta expandida (Adrian, 22/12: em todo o projeto): no computador, campos em duas colunas e botões do tamanho do texto */
 @media(min-width:861px){.gav:has(>.campo){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;align-content:start}.gav>*{grid-column:1/-1}.gav>.campo{grid-column:auto}.gav>.btn{align-self:flex-start;justify-self:start}.gav:not(:has(.cl8d)) .rg9{justify-content:flex-end}.gav:not(:has(.cl8d)) .rg9 .btn{flex:0 0 auto;min-width:160px}.gv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;align-items:start}}
 .gv2>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* aviso de texto não salvo, sobre os botões da gaveta */
+.sj8{position:sticky;bottom:-20px;z-index:5;margin:0 -22px -20px;padding:16px 22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--ambar-s);color:var(--ambar-t);border-top:1px solid color-mix(in srgb,var(--ambar) 40%,transparent);font:500 14px var(--t)}.sj8 b{flex:1 1 240px;font-weight:600}
+body:has(.gav.on) .toast{bottom:96px}

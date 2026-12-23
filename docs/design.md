@@ -2,7 +2,7 @@
 
 Como as telas devem parecer e se comportar. Criado em 22/12/2026 a pedido de Adrian, a partir da Escala geral (tela 50), que é a tela de referência. Os valores ficam em `design/prototipos/kit/sistema.css` (medidas e componentes) e `design/prototipos/kit/kit.css` (cores). Este guia diz quando usar cada um.
 
-Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: telas 50, 46, 05 (com `kit/dia.js` e `kit/gerar.js`) e 10.
+Uma tela passa a seguir o guia quando carrega `kit/sistema.css` depois do `kit.css`. Isso acontece na revisão de cada tela, na ordem do menu. Hoje: telas 50, 46, 05 (com `kit/dia.js` e `kit/gerar.js`), 10 e 09. Elas também carregam `kit/padrao.js`, por último, que cuida do que é igual em todas: lembrar os filtros, estados da tela e cabeçalho fixo das tabelas.
 
 O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de experiência, na ADR 0010.
 
@@ -13,12 +13,13 @@ O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de exper
 3. **Cada cor tem um significado.** Nenhuma cor é enfeite, e nenhuma informação depende só da cor: há sempre texto ou ícone junto.
 4. **Uma ação principal por área.** Ação que se repete em lista usa o botão suave.
 5. **Mesma função, mesmo desenho** em todas as telas.
+6. **O app sugere e avisa; o escalante decide.** Dá para desfazer dentro do prazo, e fica no histórico.
 
 ## 2. Cor
 
 | Uso | Variável | Quando |
 |---|---|---|
-| Laranja | `--brasa`, `--brasa-t` (texto), `--brasa-s` (fundo suave) | ação, item selecionado, hoje |
+| Laranja | `--brasa`, `--brasa-t` (texto), `--brasa-s` (fundo suave) | ação, item selecionado, hoje e o degradê do resumo; nunca em gráfico, tipo de escala ou avatar |
 | Vermelho | `--crit` | falta gente no operacional, hora acima do máximo, prazo que vence hoje ou amanhã |
 | Âmbar | `--ambar`, `--ambar-t` | outro problema, ajuste que espera decisão, abaixo do mínimo, rascunho, feriado |
 | Verde | `--ok` | completo, na faixa, em andamento |
@@ -28,7 +29,8 @@ O lugar de cada coisa no app está nas ADRs 0018 e 0021; os princípios de exper
 
 - Cada tipo de escala tem a sua cor, usada só no quadradinho antes do nome (operacional, quarto de horas, sobreaviso, administrativa, remunerada, não remunerada).
 - O ciclo aparece como fio de 3px no topo do dia, com "C1", "C2" no primeiro dia.
-- O tema escuro é o principal; toda tela também funciona no claro.
+- Avatar com iniciais é neutro.
+- O tema escuro é o principal. Cada pessoa escolhe Escuro, Claro ou Automático (segue o aparelho) no próprio menu; toda tela funciona nos dois.
 - Contraste mínimo do texto: 4,5 para 1. Sem imagens de fogo.
 
 ## 3. Texto
@@ -41,7 +43,8 @@ Duas fontes: **Sora** em títulos e números de destaque, **Inter** no resto, co
 | 24 | `--f5` | número ou nome de destaque do card |
 | 18 | `--f4` | título do card |
 | 15 | `--f3` | número do dia, subtítulo |
-| 13 | `--f2` | texto, botão, filtro, tabela |
+| 14 | `--fx` | texto das tabelas |
+| 13 | `--f2` | texto, botão, filtro |
 | 12 | `--f1` | apoio e etiqueta; nada menor que isso |
 
 - Pesos: 400, 500 e 600.
@@ -64,9 +67,9 @@ No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto fic
 
 **Uma navegação por vez** (ADR 0024). Tela sem abas próprias: o que muda é o período e a visão. Nada de botão Mais: ação tem nome e fica junto do que ela muda. `UI.comDia=1` liga o período Dia em `nav9`.
 
-**Grade por vaga** (tela 05). Uma linha por vaga, uma coluna por dia. Nome em fundo neutro, sem cor por equipe; ponto laranja onde alguém mudou; vaga aberta tracejada em vermelho.
+**Grade por vaga** (tela 05). Uma linha por vaga, uma coluna por dia. Nome em fundo neutro, sem cor por equipe; ponto claro onde alguém mudou; vaga aberta tracejada em vermelho.
 
-**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel, número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; na Caixa de entrada, primeiro prazo, falta gente, divergência e maior espera; no Operacional, o mesmo bloco de ciclo da Geral (`.cy9`), com as ações do ciclo dentro dele. Os indicadores vêm logo abaixo, em dois cards lado a lado (`.kp9`/`.kc9`): rótulo, número grande com apoio, figura e uma nota. **Dias.** Um dia tem a mesma pintura em qualquer visão (calendário, grade por vaga, linha por militar): faixa do ciclo no topo, contorno laranja hoje, lilás no fim de semana, âmbar no feriado, etiqueta rosa Emergência (só na Geral), etiqueta vermelha com ponto na vaga aberta. A legenda fica recolhida no pé do card.
+**Card.** Título à esquerda, uma linha de apoio embaixo e ações à direita (`.ch8`). Só um card por página pode ter o fundo em degradê: o do resumo principal, logo depois dos filtros (`resumo9`, `.rs9`): anel (só com percentual, parte de um total ou tempo que resta), número com o período em laranja, apoio e blocos à direita com o que importa naquela tela: na Escala geral, um por ciclo; na Caixa de entrada, primeiro prazo, falta gente, divergência e maior espera; no Operacional, o mesmo bloco de ciclo da Geral (`.cy9`), com as ações do ciclo dentro dele. Os indicadores vêm logo abaixo, em dois cards lado a lado (`.kp9`/`.kc9`): rótulo, número grande com apoio, figura e uma nota. **Dias.** Um dia tem a mesma pintura em qualquer visão (calendário, grade por vaga, linha por militar): faixa do ciclo no topo, contorno laranja hoje, lilás no fim de semana, âmbar no feriado, etiqueta rosa Emergência (só na Geral), etiqueta vermelha com ponto na vaga aberta. A legenda fica recolhida no pé do card.
 
 **Card de número.** Nome do indicador, número de destaque com a explicação logo ao lado, e uma barra ou lista curta. O card inteiro é clicável e leva ao detalhe.
 
@@ -76,18 +79,20 @@ No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto fic
 - Botão: nome à esquerda; opção marcada e seta à direita. Uma opção marcada mostra o nome; várias, a quantidade.
 - Nada marcado significa todos. Cada opção mostra quantos dias ou militares ela traz.
 - Filtro não muda o percentual do mês.
+- O app lembra os últimos filtros de cada tela (`boot({lembra:1})`); o período sempre volta para hoje.
+- Só os filtros que servem àquela tela. `UI.soDia=1` deixa o período só por dia (Quarto de horas).
 - Busca de militar sugere nomes ao digitar, sem depender de acento.
 - Telas novas usam `kit/filtro.js` (`barra9`, `nav9` para o período, `filtro9`, `busca9`) e as classes `9` do `sistema.css`; a Escala geral mantém os seus, com o mesmo desenho.
 
 **Calendário.** Número do dia, oficial de dia à direita e, embaixo, a etiqueta do que falta. Hoje tem contorno laranja. Clicar abre a gaveta do dia.
 
-**Tabela.** Para lista que se compara ou ordena. Linhas separadas por fio, cabeçalho em 12 que ordena ao clicar, coluna de ação por último à direita. No celular vira lista de cartões. O motivo aparece inteiro na linha; a cor fica no ponto e no nome da situação (`.tb9t`, `.si9`).
+**Tabela.** Para lista que se compara ou ordena. Linhas separadas por fio, cabeçalho em 12 que ordena ao clicar (`th9`) e fica preso ao rolar no computador, coluna de ação por último à direita. No celular cada militar ocupa duas linhas (`.tg9.dl9`): nome e ação na primeira, o resto na segunda. O motivo aparece inteiro na linha; a cor fica no ponto e no nome da situação (`.tb9t`, `.si9`).
 
 **Abas dentro do card.** Para separar assuntos da mesma lista, com a quantidade no nome (Problemas · 7).
 
 **Botões.** Principal: laranja cheio (`br`), um por área. Suave: fundo laranja claro (`tn`), para ação que se repete em linhas. Neutro: só contorno, para abrir ou voltar. O nome é o verbo do que acontece (Aplicar, Escalar Melo, Analisar).
 
-**Gaveta.** Detalhe sem sair da página. Toda gaveta do projeto abre expandida, até 1120px (Adrian, 22/12: ele chama de hover); no celular ocupa a tela. Campos em duas colunas, botões do tamanho do texto. Lista de informações vira tabela (`.tb9t.tg9`), com uma coluna por informação; em tela estreita cada linha é um bloco com o nome da coluna à esquerda. Se a gaveta tem filtro, é o mesmo da tela: período e uma linha de listas (`barra9`), sem mexer nos filtros da página: `abreFiltro9(html)`, em `kit/filtro.js`, já faz isso (exemplos: Histórico e Exportar). Um item aberto dentro dela troca o conteúdo da mesma gaveta e tem Voltar no rodapé. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Os botões ficam presos no rodapé (`.rg9`).
+**Gaveta.** Detalhe sem sair da página. Toda gaveta do projeto abre expandida, até 1120px (Adrian, 22/12: ele chama de hover); no celular ocupa a tela. Campos em duas colunas, botões do tamanho do texto. Lista de informações vira tabela (`.tb9t.tg9`), com uma coluna por informação; em tela estreita cada linha é um bloco com o nome da coluna à esquerda. Se a gaveta tem filtro, é o mesmo da tela: período e uma linha de listas (`barra9`), sem mexer nos filtros da página: `abreFiltro9(html)`, em `kit/filtro.js`, já faz isso (exemplos: Histórico e Exportar). Um item aberto dentro dela troca o conteúdo da mesma gaveta e tem Voltar no rodapé: uma gaveta nunca abre sobre outra. Quem analisa uma fila tem Anterior e Próximo no topo (`fila8d`, também nas setas do teclado), e decidir leva ao próximo. Fechar ou seguir com texto escrito avisa antes de perder. O que tem problema já vem aberto. Quem falta aparece com contorno tracejado, a sugestão e o motivo dela. Os botões ficam presos no rodapé (`.rg9`).
 
 **Decisão** (ADR 0022; referência: tela 46). Onde alguém decide um pedido, a linha da lista tem só **Analisar**, neutro. Ele abre a gaveta (`abre8d(html)`), em duas colunas:
 - esquerda: situação, militares e função, dias, motivo, prazo, mensagem, anexo, o que muda na escala e nas horas, decisões anteriores;
@@ -95,6 +100,12 @@ No período Dia (`kit/dia.js`), o oficial de dia (leve destaque) e o adjunto fic
 - rodapé: sempre Aprovar, Negar e Devolver (`pe8d`), com Enviar ao comandante como link. Negar pede motivo (`negar8d`).
 
 Divergência não impede: Aprovar abre o aviso com o problema e "Aprovar mesmo assim" (`aviso8d`). Cor: verde confere, âmbar atenção, vermelho grave. Sem aprovação na lista nem em lote. Arquivos: `kit/decisao.js` e `kit/decisao.css`.
+
+**Estados.** Toda tela tem carregando (contorno dos cards), vazio, erro com Tentar de novo, sem internet (faixa no topo; o que já abriu continua visível) e salvo (aviso com Desfazer).
+
+**Configurações** (tela 47). Um assunto por vez: busca e índice à esquerda, com o valor em uso embaixo do nome e um ponto no que mudou sem salvar; no celular, uma lista de escolha. O erro na barra de salvar leva ao campo.
+
+**Quarto de horas** (tela 09). Relógio de 24 horas e tabela dos mesmos horários. A conta é uma só, em `kit/quarto.js`, usada também no Modo TV e no Exportar.
 
 **Vazio.** Diz o estado e o próximo passo ("Tudo completo neste período. O próximo problema é em 13/12").
 
@@ -104,11 +115,13 @@ Divergência não impede: Aprovar abre o aviso com o problema e "Aprovar mesmo a
 
 - Aplicar acontece na hora e deixa Desfazer. Confirmação só para o que não volta atrás.
 - Toda sugestão diz o porquê.
-- Foco do teclado visível; Esc fecha lista e gaveta.
+- Foco do teclado visível; Esc fecha lista e gaveta. Com a gaveta aberta o Tab fica dentro dela, e ao fechar o foco volta para o botão que a abriu.
+- Alvo de toque: pelo menos 24px no computador e 44px nas ações principais do celular.
 - Animação curta e só para mostrar mudança; some quando o aparelho pede menos movimento.
 
 ## 7. Celular
 
+- Para o militar, o celular vem primeiro; o menu de baixo tem ícone e nome.
 - Abre na visão Semana. O que precisa de decisão vem antes do calendário.
 - Filtros recolhidos no botão "Filtros", que mostra quantos estão ativos; abertos, em duas colunas.
 - Dia completo ocupa uma linha; só o que foge do normal é detalhado.
@@ -122,3 +135,4 @@ Divergência não impede: Aprovar abre o aviso com o problema e "Aprovar mesmo a
 4. Funciona em 1366, 1440 e 390px, no escuro e no claro?
 5. Contraste de 4,5 para 1 em todo texto?
 6. Dá para usar só com o teclado?
+7. Carregando, vazio, erro e sem internet foram vistos?

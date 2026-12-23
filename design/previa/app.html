@@ -25,7 +25,7 @@ body{overflow:hidden}
 .ar.on{opacity:1;background:var(--brasa);color:var(--sobre);box-shadow:var(--brilho)}
 .ar .nm{display:none;font:500 14px var(--t);white-space:nowrap;flex:1;text-align:left}
 .sb.ab .ar .nm{display:block}
-.ar .bd{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--brasa);color:var(--sobre);font:700 10px/16px var(--t);text-align:center}
+.ar .bd{position:absolute;top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brasa);color:var(--sobre);font:700 12px/18px var(--t);text-align:center}
 .ar.on .bd{background:var(--sobre);color:var(--brasa)}
 .sb.ab .ar .bd{position:static;min-width:20px;height:20px;line-height:20px}
 .sb:not(.ab) .ar:hover::after{content:attr(data-n);position:fixed;left:92px;padding:6px 10px;border-radius:10px;background:var(--tinta);color:var(--fundo);font:600 12px var(--t);white-space:nowrap;z-index:50;pointer-events:none}
@@ -34,16 +34,18 @@ body{overflow:hidden}
 .gt{display:block;width:28px;height:1px;background:var(--linha);margin:8px auto;flex:none}
 .gt span{display:none}
 .sb.ab .gt{width:auto;height:auto;background:none;margin:12px 0 2px;padding:0 14px}
-.sb.ab .gt span{display:block;font:600 10.5px var(--t);letter-spacing:.6px;text-transform:uppercase;color:#8d8288}
+.sb.ab .gt span{display:block;font:600 12px var(--t);color:#a59aa0}
 .sb:not(.ab) .pe .grp:hover .sbs{top:auto;bottom:16px;margin:0}
-.ms .mgt{font:600 11px var(--t);letter-spacing:.6px;text-transform:uppercase;color:var(--fraco);padding:10px 14px 2px}
+.ms .mgt{font:600 12px var(--t);color:var(--suave);padding:10px 14px 2px}
 .pe{display:flex;flex-direction:column;gap:6px;align-items:center;width:100%}
 .sb.ab .pe{align-items:stretch}
 .eu{display:flex;gap:10px;align-items:center;padding:8px;border-radius:18px;background:rgba(255,255,255,.06);color:#f7f3f4;text-align:left}
 .eu .a{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brasa);color:var(--sobre);font:700 12px var(--t);flex:none}
-.eu .t{display:none;flex-direction:column;flex:1}.eu .t b{font:600 13px var(--t)}.eu .t small{font:500 11px var(--t);opacity:.7}
+.eu .t{display:none;flex-direction:column;flex:1}.eu .t b{font:600 13px var(--t)}.eu .t small{font:500 12px var(--t);opacity:.75}
 .sb.ab .eu .t{display:flex}
 .sb:not(.ab) .eu{padding:4px;background:none}
+/* escolha do tema, no menu da pessoa e no Mais */
+.tm3{display:flex;gap:2px;margin:4px 6px;padding:3px;border-radius:12px;background:var(--cartao2);border:1px solid var(--linha)}.eum .tm3 button,.ms .fo .tm3 button{flex:1;justify-content:center;height:32px;min-height:32px;padding:0 10px;border-radius:9px;font:600 12px var(--t);color:var(--suave)}.eum .tm3 button.on,.ms .fo .tm3 button.on{background:var(--tinta);color:var(--fundo)}@media(max-width:760px){.ms .fo .tm3 button{height:44px;font-size:14px}}
 /* conteúdo */
 .ct{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
 .hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -52,13 +54,13 @@ body{overflow:hidden}
 .hd h1{margin:2px 0 0;font:600 26px/1.15 var(--d)}
 .hd .ac{display:flex;gap:8px;align-items:center}
 .bk{display:inline-flex;gap:10px;align-items:center;padding:9px 14px;border-radius:999px;background:var(--cartao);border:1px solid var(--linha);color:var(--suave);font:500 13px var(--t);min-width:220px}
-.bk kbd{margin-left:auto;font:600 11px var(--m);padding:2px 6px;border-radius:6px;border:1px solid var(--linha)}
+.bk kbd{margin-left:auto;font:600 12px var(--t);padding:2px 6px;border-radius:6px;border:1px solid var(--linha)}
 .ab2{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .ab2::-webkit-scrollbar{display:none}
 .ab2 button{flex:none;display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border-radius:999px;font:600 13px var(--t);color:var(--suave);background:var(--cartao);border:1px solid var(--linha);white-space:nowrap}
 .ab2 button:hover{color:var(--tinta)}
 .ab2 button.on{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
-.ab2 .n{font:700 10.5px var(--m);padding:1px 6px;border-radius:999px;background:var(--brasa);color:var(--sobre)}
+.ab2 .n{font:700 12px var(--t);padding:1px 6px;border-radius:999px;background:var(--brasa);color:var(--sobre)}
 .sub{display:flex;gap:6px;flex-wrap:wrap}
 .sub button{flex:none;padding:6px 12px;border-radius:999px;font:600 12px var(--t);color:var(--suave);border:1px solid var(--linha)}
 .sub button.on{color:var(--brasa-t);background:var(--brasa-s);border-color:var(--brasa)}
@@ -72,7 +74,7 @@ body{overflow:hidden}
 .sbs button{display:flex;align-items:center;height:34px;padding:0 12px;border-radius:12px;font:500 13px var(--t);color:var(--suave);text-align:left;white-space:nowrap;transition:background .2s,color .2s}
 .sbs button:hover{background:rgba(255,255,255,.06);color:#f4eff1}
 .sbs button.on{background:var(--brasa-s);color:var(--brasa-t);font-weight:600}
-.sbs .sgl{font:600 10.5px var(--t);letter-spacing:.5px;text-transform:uppercase;color:var(--fraco);padding:8px 12px 2px}.sbs .sgl:first-of-type{padding-top:2px}
+.sbs .sgl{font:600 12px var(--t);color:var(--suave);padding:8px 12px 2px}.sbs .sgl:first-of-type{padding-top:2px}
 .sg3{display:flex;flex-direction:column;gap:2px}.sbs .sgb{justify-content:space-between;color:#f4eff1;font-weight:600}.sg3.cur .sgb{color:var(--brasa-t)}.sgb .sgc{display:grid;place-items:center;transition:transform .3s}.sg3.op .sgb .sgc{transform:rotate(90deg)}.sgk{display:none;flex-direction:column;gap:2px;margin-left:12px;padding-left:10px;border-left:1px solid var(--linha)}.sg3.op .sgk{display:flex}@media(prefers-reduced-motion:reduce){.sgb .sgc{transition:none}}
 .sbs .ft{display:none;font:600 12px var(--t);color:#f4eff1;padding:4px 12px 6px}
 .sb:not(.ab) .grp:hover .sbs{display:flex;position:fixed;left:70px;margin:-44px 0 0;padding:8px;border:1px solid var(--linha);border-radius:16px;background:var(--carvao);box-shadow:var(--sombra-el);z-index:60}
@@ -113,7 +115,7 @@ body{overflow:hidden}
  .sb,.bk span,.bk kbd,.so-pc{display:none!important}
  .bk{min-width:0;padding:0;width:40px;height:40px;justify-content:center}
  .ct{gap:8px}
- .hd{padding:0 14px}.hd h1{font-size:22px}.hd .ey{font-size:11.5px}
+ .hd{padding:0 14px}.hd h1{font-size:22px}.hd .ey{font-size:12px}
  .ab2{padding:2px 14px}.sub{padding:0 14px;flex-wrap:nowrap;overflow-x:auto}
  .cp{flex-direction:column;gap:8px}
  #sub{margin-top:-2px}
@@ -121,9 +123,9 @@ body{overflow:hidden}
  .sm button{flex:none;white-space:nowrap;border:1px solid var(--linha);border-radius:999px;padding:7px 12px;font-size:12.5px}
  .fr{border-radius:0;padding-bottom:84px}
  .tb{display:flex;position:fixed;z-index:45;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:64px;background:var(--carvao);border-radius:24px;justify-content:space-around;align-items:center;border:1px solid var(--linha)}
- .tb button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;color:#f7f3f4;opacity:.62;font:600 10px var(--t);padding:6px 8px;border-radius:14px}
+ .tb button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;color:#f7f3f4;opacity:.78;font:600 12px var(--t);padding:6px 6px;border-radius:14px}
  .tb button.on{opacity:1;color:var(--brasa)}
- .tb .bd{position:absolute;top:0;right:4px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--brasa);color:var(--sobre);font:700 10px/16px var(--t)}
+ .tb .bd{position:absolute;top:0;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brasa);color:var(--sobre);font:700 12px/18px var(--t)}
  .nv .mn{position:fixed;right:12px;left:12px;top:auto;bottom:90px}
 }
 @media (prefers-reduced-motion:reduce){.sb,.ar,.tg2 svg{transition:none}}
@@ -168,7 +170,7 @@ const ESC=[
  ['afastamentos','Afastamentos','afast',0,[['afa','Afastamentos','12'],['imp','Impedimentos','12#impedimentos',null,'oculto','afa']],'Quem está fora em cada dia e por quê',[['Registrar afastamento','afa']],0,'Escala'],
  ['cadastros','Cadastros','arvore',0,[['mil','Militares','10'],['est','Unidade e subunidades','47#estrutura'],['gua','Guarnições','47#guarnicoes'],['vtr','Viaturas','47#viaturas'],['fun','Funções','47#funcoes'],['pos','Postos e quadros','47#postos'],['qlf','Qualificações','47#qualificacoes'],['afa','Tipos e motivos de afastamento','47#afastamentos'],['cal','Feriados e datas','47#calendario'],['per','Perfis de acesso','47#perfis'],['org','Organograma','48',null,'oculto','est']],'Quem e o que existe na unidade: crie, edite e desative; vale na hora',[['Cadastrar militar','mil'],['Setor de serviço','est'],['Feriado ou data','cal'],['Perfil de acesso','per']],1,'Gestão'],
  ['relatorios','Relatórios','grafico',0,[['ger','Geral','33'],['per','Periódico','24'],['mil','Por militar','51'],['hb','Horas e banco','52']],'Como a unidade está, o fechamento de cada período, cada militar e o banco de horas',null,1,'Gestão'],
- ['config','Configurações','config',0,[['ped','Pedidos e prazos','47#pedidos'],['eg','Geral','47#geral','Escala'],['eo','Ordinária','47#ordinaria','Escala'],['ex','Extraordinária','47#extraord','Escala'],['ea','Afastamentos','47#afastamento','Escala'],['ger','Montagem automática','47#gerador','Escala'],['avi','Avisos e documento','47#avisos'],['seg','Segurança e privacidade','47#acesso']],'Só parâmetros: valores, prazos e regras; cada mudança vale a partir do dia 1º de um mês',null,1,'rodape'],
+ ['config','Configurações','config',0,[['ped','Pedidos e prazos','47#pedidos'],['eg','Geral','47#geral','Escala'],['eo','Ordinária','47#ordinaria','Escala'],['ex','Extraordinária','47#extraord','Escala'],['ea','Afastamentos','47#afastamento','Escala'],['ger','Montagem automática','47#gerador','Escala'],['avi','Avisos e documento','47#avisos'],['seg','Segurança e privacidade','47#acesso']],'cada mudança vale a partir do dia 1º de um mês',null,1,'rodape'],
  ['perfil','Meu perfil','pessoa',0,[['avi','Avisos e aplicativo','32']],'Seus avisos, dados e aparelho',null,0,'oculto']];
 const MIL=[
  ['inicio','Início','painel',0,[['hoje','Hoje','04']],'Seu próximo plantão e o que falta fazer'],
@@ -177,8 +179,10 @@ const MIL=[
  ['perfil','Meu perfil','pessoa',2,[['avi','Avisos e aplicativo','32'],['uni','Minha unidade','48#militar']],'Seus avisos, dados, aparelho e a sua unidade',null,0,'oculto']];
 const CEL=/[?&]cel=1/.test(location.search);
 const $=s=>document.querySelector(s);
-let forca=false,perfil='esc',tema='escuro',aberta=innerWidth>=1280;
-try{perfil=localStorage.getItem('em-perfil')||'esc';tema=localStorage.getItem('em-tema')||'escuro';const s=localStorage.getItem('em-lat');if(s)aberta=s==='1'}catch(e){}
+/* tema: ETEMA é a escolha (escuro, claro ou auto, que segue o aparelho) e fica em em-tema-e; tema é o que vale agora, em em-tema, que as telas leem */
+const LUZ=matchMedia('(prefers-color-scheme: light)'),vale=t=>t==='auto'?LUZ.matches?'claro':'escuro':t;
+let ETEMA='escuro',forca=false,perfil='esc',tema='escuro',aberta=innerWidth>=1280;
+try{perfil=localStorage.getItem('em-perfil')||'esc';ETEMA=localStorage.getItem('em-tema-e')||localStorage.getItem('em-tema')||'escuro';tema=vale(ETEMA);localStorage.setItem('em-tema',tema);const s=localStorage.getItem('em-lat');if(s)aberta=s==='1'}catch(e){}
 let OFF={},CA=null;
 const A=()=>{const k=perfil+JSON.stringify(OFF);if(CA&&CA.k===k)return CA.v;const sem=t=>false;
  const v=(perfil==='mil'?MIL:ESC).map(a=>a[0]==='config'?[...a.slice(0,4),a[4].filter(t=>!sem(t[0])),...a.slice(5)]:a[0]==='ordinaria'&&(OFF.exp===false||OFF.quarto===false)?[...a.slice(0,4),a[4].filter(t=>!(t[0]==='adm'&&OFF.exp===false)&&!(t[0]==='qh'&&OFF.quarto===false)),...a.slice(5)]:a);const w=v.map(a=>{const b=[...a];while(b.length<10)b.push(undefined);b[7]=b[4].filter(t=>t[4]!=='oculto').length>1?1:0;return b});CA={k,v:w};return w};
@@ -202,7 +206,7 @@ function menu(){const {ar,ab,sub}=rota();const sb=$('#sb');sb.classList.toggle('
  ${A().filter(a=>a[8]==='rodape').map(a=>item(a,ar,ab,sub)).join('')}
  ${CEL?'':`<button class="ar" data-cel="1" data-n="Ver no celular" aria-label="Ver no celular">${ic('fone')}<span class="nm">Ver no celular</span></button>`}
  <button class="ar" data-lista="1" data-n="Lista de telas" aria-label="Lista de telas">${ic('lista')}<span class="nm">Lista de telas</span></button>
- <div class="euw"><div class="eum" id="eum" role="menu"><button role="menuitem" data-eu="perfil">${ic('pessoa','i s')}Meu perfil</button><button role="menuitem" data-tm="1">${ic(tema==='escuro'?'sol':'lua','i s')}Tema ${tema==='escuro'?'claro':'escuro'}</button><button role="menuitem" data-perfil="1">${ic('troca','i s')}Ver como ${perfil==='mil'?'escalante':'militar'}</button><button role="menuitem" data-eu="sair">${ic('sair','i s')}Sair</button></div><button class="eu" data-eu="abre" title="Meu perfil, tema e sair" aria-label="Meu perfil, tema e sair" aria-haspopup="menu"><span class="a">${perfil==='mil'?'CO':'FE'}</span><span class="t"><b>${perfil==='mil'?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${perfil==='mil'?'militar · 1º GBM':'escalante · 1º GBM'}</small></span></button></div></div>`;
+ <div class="euw"><div class="eum" id="eum" role="menu"><button role="menuitem" data-eu="perfil">${ic('pessoa','i s')}Meu perfil</button>${segTema()}<button role="menuitem" data-perfil="1">${ic('troca','i s')}Ver como ${perfil==='mil'?'escalante':'militar'}</button><button role="menuitem" data-eu="sair">${ic('sair','i s')}Sair</button></div><button class="eu" data-eu="abre" title="Meu perfil, tema e sair" aria-label="Meu perfil, tema e sair" aria-haspopup="menu"><span class="a">${perfil==='mil'?'CO':'FE'}</span><span class="t"><b>${perfil==='mil'?'Sd BM Costa':'Cap BM Ferreira'}</b><small>${perfil==='mil'?'militar · 1º GBM':'escalante · 1º GBM'}</small></span></button></div></div>`;
  const TB=perfil==='mil'?A().filter(a=>a[8]!=='oculto').map(a=>[a[0],null,a[1].replace('Minha escala','Escala').replace('Caixa de entrada','Caixa'),a[2],a[3]]):[['geral',null,'Geral','grade',0],['pedidos',null,'Caixa','caixa',ESC.find(x=>x[0]==='pedidos')[3]],['ordinaria','op','Ordinária','escala',0],['ordinaria','qh','Quarto','relogio',0]],tbOn=t=>t[0]===ar[0]&&(!t[1]||(t[1]==='qh')===(ab[0]==='qh'));
  $('#tb').innerHTML=TB.map(t=>`<button class="${tbOn(t)?'on':''}" data-ar="${t[0]}"${t[1]?` data-tab="${t[1]}"`:''}>${ic(t[3])}${t[2]}${t[4]?`<span class="bd">${t[4]}</span>`:''}</button>`).join('')+(perfil==='mil'?`<button class="${ar[0]==='perfil'?'on':''}" data-ar="perfil">${ic('pessoa')}Perfil</button>`:`<button class="${!TB.some(tbOn)?'on':''}" data-mais="1">${ic('menu')}Mais</button>`);
  requestAnimationFrame(()=>sb.classList.remove('sa'))}
@@ -229,8 +233,10 @@ function alterna(){aberta=!aberta;try{localStorage.setItem('em-lat',aberta?'1':'
 function busca(){$('#mof').src='telas/18.html?em=1';$('#mof').title='Busca rápida';$('#mox').setAttribute('aria-label','Fechar busca');$('#mo').classList.add('on')}
 /* ficha do militar (11) e extrato do banco (30) abrem por cima de qualquer área, ao tocar no nome */
 function ficha(n){$('#mof').src=src(n);$('#mof').title=n.startsWith('30')?'Banco de horas':'Ficha do militar';$('#mox').setAttribute('aria-label','Fechar');$('#mo').classList.add('on')}
-function mais(){const {ar}=rota();$('#mso').innerHTML=A().filter(a=>a[8]&&a[8]!=='oculto').map((a,i,L)=>(a[8]&&a[8]!==(L[i-1]||[])[8]?`<span class="mgt">${a[8]==='rodape'?'Ajustes':a[8]}</span>`:'')+`<button class="${a===ar?'on':''}" data-ar="${a[0]}">${ic(a[2])}${a[0]==='ordinaria'?'Ordinária':a[1]}</button>`).join('')+`<span class="mgt">Você</span><button data-ar="perfil">${ic('pessoa')}Meu perfil</button><button data-perfil="1">${ic('troca')}Ver como ${perfil==='mil'?'escalante':'militar'}</button><button data-tm="1">${ic(tema==='escuro'?'sol':'lua')}Tema ${tema==='escuro'?'claro':'escuro'}</button><button data-lista="1">${ic('lista')}Lista de telas</button>`;$('#ms').classList.add('on')}
-function trocaTema(){forca=true;tema=tema==='escuro'?'claro':'escuro';try{localStorage.setItem('em-tema',tema)}catch(e){}tela()}
+function mais(){const {ar}=rota();$('#mso').innerHTML=A().filter(a=>a[8]&&a[8]!=='oculto').map((a,i,L)=>(a[8]&&a[8]!==(L[i-1]||[])[8]?`<span class="mgt">${a[8]==='rodape'?'Ajustes':a[8]}</span>`:'')+`<button class="${a===ar?'on':''}" data-ar="${a[0]}">${ic(a[2])}${a[0]==='ordinaria'?'Ordinária':a[1]}</button>`).join('')+`<span class="mgt">Você</span><button data-ar="perfil">${ic('pessoa')}Meu perfil</button><button data-perfil="1">${ic('troca')}Ver como ${perfil==='mil'?'escalante':'militar'}</button>${segTema()}<button data-lista="1">${ic('lista')}Lista de telas</button>`;$('#ms').classList.add('on')}
+function trocaTema(t){ETEMA=t;tema=vale(t);forca=true;try{localStorage.setItem('em-tema-e',t);localStorage.setItem('em-tema',tema)}catch(e){}mostra()}
+LUZ.addEventListener('change',()=>ETEMA==='auto'&&trocaTema('auto'));
+const segTema=()=>`<div class="tm3" role="group" aria-label="Tema">${[['escuro','Escuro'],['claro','Claro'],['auto','Automático']].map(([k,t])=>`<button data-tm="${k}" aria-pressed="${ETEMA===k}" class="${ETEMA===k?'on':''}"${k==='auto'?' title="Segue o tema do aparelho"':''}>${t}</button>`).join('')}</div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(e.target.id==='ms'){$('#ms').classList.remove('on');return}
  if(e.target.id==='mo'){$('#mo').classList.remove('on');return}
@@ -238,7 +244,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(!b){$('#nv').classList.remove('on');return}
  const D=b.dataset,{ar,ab}=rota();
  if(b.id==='tg')return alterna();
- if(b.id==='tema'||D.tm)return trocaTema();
+ if(b.id==='tema')return trocaTema(tema==='escuro'?'claro':'escuro');
+ if(D.tm)return trocaTema(D.tm);
  if(b.id==='bk')return busca();
  if(b.id==='mox')return $('#mo').classList.remove('on');
  if(b.id==='nvb')return $('#nv').classList.toggle('on');

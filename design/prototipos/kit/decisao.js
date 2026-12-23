@@ -17,3 +17,9 @@ function negar8d(sobre,tit,ids,voltar,mot=MOT){abre8d(`${cab(sobre,tit)}
   <h3><label for="msgR">Mensagem (opcional)</label></h3><textarea class="tx8d" id="msgR" placeholder="Ex.: proponha outro dia, sem plantão no dia anterior"></textarea>
   <div class="rg9"><button class="btn br" data-x="crec:${ids}">Negar</button><button class="btn" data-x="ver:${voltar}">Voltar</button></div>`)}
 function decisaoX(k,v){if(k!=='mot')return 0;UI.mt=v;document.querySelectorAll('.mt8d .chp').forEach(c=>{const on=c.dataset.x==='mot:'+v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});return 1}
+
+/* Anterior e Próximo no alto da gaveta, na ordem em que a lista está na tela: L = chaves, k = a que está aberta, x = ação que abre. As setas do teclado também andam */
+function fila8d(L,k,x='ver'){const g=$('#gav'),h=g.querySelector('.gh'),i=L.indexOf(k);if(i<0||L.length<2||!h||h.querySelector('.fl8d'))return;
+ const b=(j,ico,t)=>`<button class="bt" data-x="${x}:${L[j]??''}" ${L[j]==null?'disabled':''} aria-label="${t}" title="${t}">${ic(ico,'s')}</button>`;
+ h.lastElementChild.insertAdjacentHTML('beforebegin',`<div class="fl8d" role="group" aria-label="Andar pela lista">${b(i-1,'esq','Anterior')}<span>${i+1} de ${L.length}</span>${b(i+1,'seta','Próximo')}</div>`)}
+document.addEventListener('keydown',e=>{if(!/^Arrow(Left|Right)$/.test(e.key)||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!$('#gav').classList.contains('on'))return;const b=$('#gav').querySelectorAll('.fl8d button')[e.key==='ArrowLeft'?0:1];if(b&&!b.disabled){e.preventDefault();b.click()}});

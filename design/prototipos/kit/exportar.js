@@ -17,7 +17,7 @@ const mudC=z=>{const L=[];for(let d=z.a;d<=z.b;d++)L.push(...mudou9([z.x[0],z.x[
 function linD(x){const O=ocup(...x),L=[],mi=n=>!E.mi||n===E.mi,semV=!F('xg').length&&!F('xu').length;
  if(tem('op'))VAG.forEach((v,i)=>{if(cabeV(v)&&mi(O[i]))L.push(['op',v[0],v[1],O[i],O[i]&&notaVaga(...x,i)])});
  if(tem('sob')&&semV)sobre(...x).forEach(n=>{if(mi(n))L.push(['sob','Sobreaviso','Em casa',n,''])});
- if(tem('qh')){const Q=O.filter(Boolean),q=960/Q.length,r=480/Q.length,ok=n=>mi(n)&&cabeV(VAG[O.indexOf(n)]);Q.forEach((n,i)=>{if(ok(n))L.push(['qh','Diurno',`${hm(480+i*q)} às ${hm(480+(i+1)*q)}`,n,''])});Q.slice().reverse().forEach((n,i)=>{if(ok(n))L.push(['qh','Noturno',`${hm(i*r)} às ${hm((i+1)*r)}`,n,''])})}
+ if(tem('qh')){const ok=n=>mi(n)&&cabeV(VAG[O.indexOf(n)]),Q=qh9(x);[['Diurno',Q.d],['Noturno',Q.n]].forEach(([t,L0])=>L0.forEach(z=>{if(ok(z.n))L.push(['qh',t,`${hm(z.a)} às ${hm(z.b)}`,z.n,''])}))}
  return L}
 const filtrado=()=>['xc','xg','xu'].some(k=>F(k).length)||!!E.mi;
 function dados(){const [a,b]=per9(),D=[];for(let d=a;d<=b;d=soma9(d,1)){const x=px9(d);if(gera9(x))D.push(x)}

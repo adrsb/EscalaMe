@@ -1,7 +1,7 @@
 /* Medidas do guia (docs/design.md, seções 3 e 4). Só variáveis: não muda a aparência de quem ainda não segue o guia. */
 :root{
- /* texto: seis tamanhos */
- --f1:12px;--f2:13px;--f3:15px;--f4:18px;--f5:24px;--f6:28px;
+ /* texto: seis tamanhos; --fx é o texto de tabela, um ponto maior para ler bem no escuro */
+ --f1:12px;--f2:13px;--fx:14px;--f3:15px;--f4:18px;--f5:24px;--f6:28px;
  /* espaço: múltiplos de 4 */
  --e1:4px;--e2:8px;--e3:12px;--e4:16px;--e5:20px;--e6:24px;
  /* cantos: etiqueta, controle, card */

@@ -35,7 +35,7 @@
 .dp46:not([role=radio]){grid-template-columns:minmax(0,1fr)}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/ciclos.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/ciclos.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
 /* "agora" do protótipo: terça, 01/12, 9:00. vz = [dia de dezembro, hora] do prazo; ha = horas desde o pedido.
@@ -184,17 +184,18 @@ function foraPer(U){const O={};U.filter(u=>!noPer(u.ps)).forEach(u=>{const k=dat
  return K.length?`<div class="cm46"><span>Fora deste período: ${K.map(k=>{const y=+k.slice(0,4),m=+k.slice(5)-1;return `<button class="fp46" data-x="irm:${y}-${m}">${pl(O[k],'decisão','decisões')} em ${MES9[m].toLowerCase()}${y===UI.pr9.y?'':' de '+y}</button>`}).join(' e ')}</span></div>`:''}
 function nomesDe(L){const c={};L.forEach(n=>c[n]=(c[n]||0)+1);return Object.keys(c).sort((a,b)=>sob(a).localeCompare(sob(b))).map(n=>[n,pl(c[n],'pedido')])}
 const comandante=()=>{const C=comCmd();return C.length?`<div class="cm46">${C.map(p=>`<span>Com o comandante: <b>pedido de ${nome(p.a)}</b>, ${TIPO[p.t].toLowerCase()}, ${p.set.charAt(0).toLowerCase()+p.set.slice(1)} em ${dias(p)}</span>`).join('')}</div>`:''};
-function pendentes(){const U=unidades();
+function pendentes(){const U=unidades();UI.fl=[];
  if(!U.length)return cartao('',`<div class="ch8">${abas()}</div>`+vazio('Tudo em dia','Quando alguém pedir uma mudança ou faltar gente na escala, aparece aqui. O próximo prazo é o dos impedimentos de fevereiro, até 15/01.')+comandante(),.04);
  const NP=U.filter(u=>noPer(u.ps)).length,L=U.filter(u=>passa(u)),ct=(id,k,f)=>U.filter(u=>passa(u,id)&&f(u)===k).length,cn=(id,f)=>U.filter(u=>passa(u,id)&&f(u.ps,gente(u))).length;
  const f=filtro9('e','De',DE.map(([k,t])=>[k,t,ct('e',k,u=>de(u.p))]))+filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,u=>tf(u.p))]))+filtro9('s','Situação',SF.map(([k,t])=>[k,t,ct('s',k,sk)]),'marcadas')+fFun(cn)+busca9(nomesDe(U.flatMap(gente)));
+ UI.fl=(UI.vw==='cal'?ORD(L,CH.pz,1):ORD(L,CH[UI.or[0]],UI.or[1])).map(u=>u.k);
  return `${barra9(nav9(),[['',f]])}
  ${faixa46(U)}
  ${cartao('',`<div class="ch8"><div>${abas()}${L.length<NP?`<p>${L.length} de ${NP}</p>`:''}</div><div class="ac46">${UI.vw==='cal'?'':`<label class="or46"><span>Ordenar</span><select id="or46" aria-label="Ordenar por">${[['pz','Prazo'],['mil','De'],['ped','Assunto'],['dia','Dias'],['sit','Situação']].map(([k,t])=>`<option value="${k}" ${UI.or[0]===k?'selected':''}>${t}</option>`).join('')}</select></label>`}${seg('vw',[['lista','Lista'],['cal','Calendário']],UI.vw)}</div></div>
   ${UI.vw==='cal'?cal(L):lista(L)}${foraPer(U)}${comandante()}`,.06)}`}
 const quando=w=>{const [d,h]=w.split(' ');return d==='hoje'?1e4+ +h.replace(':',''):+d.slice(3)*31+ +d.slice(0,2)+ +h.replace(':','')/1e4};
 const CD={w:d=>quando(d[3]),mil:d=>sob(d[0].a),ped:d=>TIPO[d[0].t],dia:d=>MES[d[0].mes]%12*100+(d[0].d[0]||0),res:d=>RES[d[1]][0],q:d=>sob(d[2])};
-function decididos(){const g=d=>d[0].sis?(d[0].mu||[]).map(m=>m[0]):[d[0].a,d[0].t==='pe'||d[0].op?d[0].b:''].filter(Boolean),ok=(d,s)=>(s==='e'||tem('e',de(d[0])))&&(s==='t'||tem('t',tf(d[0])))&&(s==='r'||tem('r',d[1]))&&noPer([d[0]])&&noMil(g(d),s),ct=(id,k,f)=>E.dec.filter(d=>ok(d,id)&&f(d)===k).length,cn=(id,f)=>E.dec.filter(d=>ok(d,id)&&f([d[0]],g(d))).length,L=ORD(E.dec.filter(d=>ok(d)),CD[UI.oh[0]],UI.oh[1]),ND=E.dec.filter(d=>noPer([d[0]])).length,u=d=>`data-u="d${E.dec.indexOf(d)}"`;
+function decididos(){const g=d=>d[0].sis?(d[0].mu||[]).map(m=>m[0]):[d[0].a,d[0].t==='pe'||d[0].op?d[0].b:''].filter(Boolean),ok=(d,s)=>(s==='e'||tem('e',de(d[0])))&&(s==='t'||tem('t',tf(d[0])))&&(s==='r'||tem('r',d[1]))&&noPer([d[0]])&&noMil(g(d),s),ct=(id,k,f)=>E.dec.filter(d=>ok(d,id)&&f(d)===k).length,cn=(id,f)=>E.dec.filter(d=>ok(d,id)&&f([d[0]],g(d))).length,L=ORD(E.dec.filter(d=>ok(d)),CD[UI.oh[0]],UI.oh[1]),ND=E.dec.filter(d=>noPer([d[0]])).length,u=d=>`data-u="d${E.dec.indexOf(d)}"`;UI.fl=L.map(d=>'d'+E.dec.indexOf(d));
  const f=filtro9('e','De',DE.map(([k,t])=>[k,t,ct('e',k,d=>de(d[0]))]))+filtro9('t','Tipo',TF.map(([k,t])=>[k,t,ct('t',k,d=>tf(d[0]))]))+filtro9('r','Resultado',RF.map(([k,t])=>[k,t,ct('r',k,d=>d[1])]))+fFun(cn)+busca9(nomesDe(E.dec.flatMap(g)));
  const q=d=>nome(d[0].a)+(d[0].b&&g(d).length>1?' com '+nome(d[0].b):''),r=d=>`<span class="si9 ${RES[d[1]][1]}"><i></i>${RES[d[1]][0]}</span>`;
  return `${barra9(nav9(),[['',f]])}${cartao('',`<div class="ch8"><div>${abas()}${L.length<ND?`<p>${L.length} de ${ND}</p>`:''}</div></div>
@@ -303,19 +304,14 @@ function encaminha(ps){const p=ps[0];abre8d(`${cab(`${TIPO[p.t]}, ${ps.length>1?
   <h3><label for="msgE">Nota para ${nome(CMD)} (opcional)</label></h3><textarea class="tx8d" id="msgE" placeholder="Ex.: tenho dúvida sobre as horas acima do máximo"></textarea>
   <small style="font:500 var(--f1)/1.5 var(--t);color:var(--suave)">Sai da sua conta, e ${nms(ps)} ${ps.length>1?'veem':'vê'} que está em análise.</small>
   <div class="rg9"><button class="btn br" data-x="cenc:${ps.map(q=>q.id)}">Enviar</button><button class="btn" data-x="ver:${vlt(ps)}">Voltar</button></div>`)}
-const abre=k=>{if(/^d\d+$/.test(k))return gavDec(E.dec[+k.slice(1)]);if(k.includes('|'))return gavS(k);const p=E.P.find(q=>String(q.id)===k);p?gav(p):gavDisp(k)};
+const abre0=k=>{if(/^d\d+$/.test(k))return gavDec(E.dec[+k.slice(1)]);if(k.includes('|'))return gavS(k);const p=E.P.find(q=>String(q.id)===k);p?gav(p):gavDisp(k)};
+/* UI.fl: o que está na lista, na ordem da tela; UI.fk: o que está aberto */
+const abre=k=>{UI.fk=k;abre0(k);fila8d(UI.fl||[],k)};
 UI.ab=doHash();
 /* o que já foi decidido nesta aba continua decidido; "recomeçar" volta ao início */
 let lido46=0,cheg='',de46='50';try{cheg=sessionStorage.getItem('em46')||'';de46=sessionStorage.getItem('vt46')||'50';['em46','vt46'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}
 const VT={50:['a Geral','50-escala-geral.html'],'05':['o Operacional','05-escala-ciclo.html']}[de46];
-boot({titulo:'Caixa de entrada',nav:0,tab:0,
- topo:()=>cheg?`<button class="btn" data-x="vt46">${ic('esq','s')} Voltar para ${VT[0]}</button>`:'',
- novo:()=>{const v=lido46?null:S46();if(lido46){guarda05(null);MAN={};ETS={}}lido46=1;const st=p=>{const q=v&&(v.P||[]).find(z=>z.id===p.id);return q?{st:q.st,cmd:q.cmd||0}:{st:'esp'}};return {P:[...P0,...PM()].map(p=>({...p,...st(p)})),F:{},mi:'',venc:false,min:v?v.min:0,sol:v?v.sol:{},dec:v?v.dec:D0.map(d=>d.slice())}},
- /* as horas e as equipes seguem o que já foi aprovado e resolvido */
- tela(){aplica46(E);return dec()?decididos():pendentes()},
- /* o número do menu é o mesmo da página */
- depois(){const n=unidades().length;guarda46({n,np:PR().length,P:E.P.map(({id,a,b,t,d,mes,st,cmd,mu})=>({id,a,b,t,d,mes,st,cmd,mu})),sol:E.sol,dec:E.dec,min:E.min});conta46(n)},
- x(k,v){if(decisaoX(k,v))return;if(filtroX(k,v))return;
+function acao46(k,v){if(decisaoX(k,v)||filtroX(k,v))return;
   const [a,b]=v.split(':'),p=E.P.find(q=>q.id===+a);
   if(k==='ab'){UI.ab=a;UI.dd9='';(a==='d'?['s','p']:['r']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}
   if(k==='or'||k==='oh'){const o=UI[k];UI[k]=[a,o[0]===a?-o[1]:1];render()}
@@ -341,7 +337,20 @@ boot({titulo:'Caixa de entrada',nav:0,tab:0,
   if(k==='aj2'){const ps=grupo(a),[n,v]=avs(ps);fecha();muda(()=>ps.forEach(q=>poe(q,'aj','Devolvido para ajuste')),`Devolvido. ${n} ${v?'podem':'pode'} propor outr${ps[0].op?'a troca':'o dia'} em até 48h.`)}
   if(k==='prop'){const s=p.sx[+b][0];fecha();muda(()=>poe(p,'aj','Proposta: '+s.charAt(0).toLowerCase()+s.slice(1)),`Proposta enviada a ${sob(p.a)}. Sem resposta em 48h, o pedido encerra.`)}
   if(k==='enc')encaminha(grupo(a));
-  if(k==='cenc'){fecha();muda(()=>grupo(a).forEach(q=>q.cmd=1),`Enviado a ${nome(CMD)}.`)}},
+  if(k==='cenc'){fecha();muda(()=>grupo(a).forEach(q=>q.cmd=1),`Enviado a ${nome(CMD)}.`)}}
+boot({titulo:'Caixa de entrada',lembra:1,nav:0,tab:0,
+ topo:()=>cheg?`<button class="btn" data-x="vt46">${ic('esq','s')} Voltar para ${VT[0]}</button>`:'',
+ novo:()=>{const v=lido46?null:S46();if(lido46){guarda05(null);MAN={};ETS={}}lido46=1;const st=p=>{const q=v&&(v.P||[]).find(z=>z.id===p.id);return q?{st:q.st,cmd:q.cmd||0}:{st:'esp'}};return {P:[...P0,...PM()].map(p=>({...p,...st(p)})),F:{},mi:'',venc:false,min:v?v.min:0,sol:v?v.sol:{},dec:v?v.dec:D0.map(d=>d.slice())}},
+ /* as horas e as equipes seguem o que já foi aprovado e resolvido */
+ tela(){aplica46(E);return dec()?decididos():pendentes()},
+ /* o número do menu é o mesmo da página */
+ depois(){const n=unidades().length;guarda46({n,np:PR().length,P:E.P.map(({id,a,b,t,d,mes,st,cmd,mu})=>({id,a,b,t,d,mes,st,cmd,mu})),sol:E.sol,dec:E.dec,min:E.min});conta46(n)},
+ /* decidiu e a gaveta fechou: abre o próximo da lista, para decidir em sequência. Quem veio da Geral ou do Operacional por um item volta para lá */
+ x(k,v){const era=(UI.fl||[]).slice(),i=era.indexOf(UI.fk);acao46(k,v);
+  if(['cb46','vs46','esc'].includes(k)&&$('#gav').classList.contains('on'))fila8d(UI.fl,UI.fk);
+  if(!cheg&&i>=0&&/^(apr|capr|crec|aj2|prop|cenc|sol|csol|fica)$/.test(k)&&!$('#gav').classList.contains('on')&&!UI.fl.includes(UI.fk)){UI.ul=UI.fk;const n=[...era.slice(i+1),...era.slice(0,i)].find(z=>UI.fl.includes(z));if(n)abre(n)}},
+ /* Desfazer com a gaveta já no próximo: volta ao pedido desfeito */
+ desfez(){if($('#gav').classList.contains('on')&&UI.fl.includes(UI.ul))abre(UI.ul)},
  sims:[['prazo vencido',()=>{E.venc=true;render()}],['caixa vazia',()=>{E.P.forEach(p=>{if(!p.cmd)p.st='ok'});PR().forEach(p=>E.sol[p.id]=p.N);render()}],['decididos',()=>{UI.ab='d';render()}]]});
 /* veio da Escala geral: abre direto o item, no mês dele. A chave é o nome do militar (pedido) ou dia|escala (problema) */
 if(cheg){const p=esp().find(z=>z.sis?z.id===cheg:z.a===cheg);if(p){if(p.mes!=='dez')trocaPer9({vw:'mes',y:2027,m:MN[p.mes],ci:0});setTimeout(()=>abre(unidades().find(u=>u.ps.some(z=>z.id===p.id)).k),300)}}

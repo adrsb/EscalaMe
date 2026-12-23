@@ -30,8 +30,20 @@ document.documentElement.dataset.tema=TEMA;
 const btn=(t,a,c='',x='')=>`<button class="btn ${c}" data-a="${a}" ${x}>${t}</button>`;
 let tTimer;
 function toast(msg,undo=true){const t=$('#toast');$('#tTx').textContent=msg;const b=$('#tDes');b.hidden=!undo;b.innerHTML=ic('volta','s')+' Desfazer';t.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('on'),7000)}
-function abreGav(html){$('#gav').innerHTML=html;$('#gav').classList.add('on');$('#veu').classList.add('on');setTimeout(()=>{const f=$('#gav').querySelector('button,select,input');f&&f.focus({preventScroll:true})},60)}
-function fecha(){$('#gav').classList.remove('on');$('#veu').classList.remove('on')}
+/* de onde a gaveta foi aberta, para o foco voltar ao fechar */
+let deG=null;
+function abreGav(html){if(!$('#gav').classList.contains('on')){const a=document.activeElement,b=a&&a.closest&&a.closest('[data-x],[data-u]');deG=b?(b.dataset.x?`[data-x="${CSS.escape(b.dataset.x)}"]`:`[data-u="${CSS.escape(b.dataset.u)}"]`):null}$('#gav').innerHTML=html;$('#gav').classList.add('on');$('#veu').classList.add('on');setTimeout(()=>{const f=$('#gav').querySelector('button,select,input');f&&f.focus({preventScroll:true})},60)}
+function fecha(){const on=$('#gav').classList.contains('on');$('#gav').classList.remove('on');$('#veu').classList.remove('on');if(on&&deG)setTimeout(()=>{const b=!$('#gav').classList.contains('on')&&deG&&document.querySelector(deG);b&&b.focus({preventScroll:true});if(b)deG=null},0)}
+/* texto escrito e ainda não salvo na gaveta. Campo ligado direto ao ajuste (data-p), busca e filtro não contam */
+const escrito=()=>[...$('#gav').querySelectorAll('textarea,input')].some(f=>!f.dataset.p&&!/^(checkbox|radio|search|button)$/.test(f.type)&&f.id!=='mi9'&&f.value!==f.defaultValue);
+/* toda saída que a pessoa pede (fechar, Esc, tocar fora, Voltar) passa por aqui */
+function sai(faz=fecha){if(!$('#gav').classList.contains('on')||!escrito())return faz();if($('#sj8'))return;
+ $('#gav').insertAdjacentHTML('beforeend','<div class="sj8" id="sj8" role="alertdialog" aria-label="Texto não salvo"><b>O que você escreveu ainda não foi salvo.</b><button class="btn" type="button">Descartar</button><button class="btn br" type="button">Continuar</button></div>');
+ const [d,c]=$('#sj8').querySelectorAll('button');d.onclick=e=>{e.stopPropagation();$('#sj8').remove();faz()};c.onclick=e=>{e.stopPropagation();$('#sj8').remove();const t=$('#gav').querySelector('textarea,input');t&&t.focus()};c.focus()}
+/* Voltar, Cancelar, Anterior e Próximo trocam o conteúdo da gaveta: também avisam */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#gav :is(.rg9,.fl8d) [data-x]');if(!b||!/^(ver|vs46|ha|fec)(:|$)/.test(b.dataset.x)||!escrito())return;e.stopPropagation();e.preventDefault();sai(()=>{$('#gav').querySelectorAll('textarea,input').forEach(f=>f.value=f.defaultValue);b.click()})},true);
+/* Tab não sai da gaveta aberta */
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!$('#gav')||!$('#gav').classList.contains('on'))return;const L=[...$('#gav').querySelectorAll('button,a[href],input,select,textarea,summary,[tabindex="0"]')].filter(x=>!x.disabled&&x.offsetParent);if(!L.length)return;const a=document.activeElement,i=L.indexOf(a);if(i<0||(e.shiftKey?i===0:i===L.length-1)){e.preventDefault();L[e.shiftKey?L.length-1:0].focus()}});
 const cab=(ey,tit)=>`<div class="gh"><div><span class="r">${ey}</span><h2>${tit}</h2></div><button class="bt" data-fecha="1" aria-label="Fechar">${ic('x','s')}</button></div>`;
 Object.assign(I,{info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',repete:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',envia:'<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',pessoa:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',lixo:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',chave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
  maleta:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',grafico:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',lua2:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
@@ -70,7 +82,7 @@ function shell(b){const mil=T.perfil==='mil',N=mil?NAVM:NAVE;
  <main><div class="top"><div><div class="eyebrow">${T.eyebrow||(mil?'Sd BM Costa · militar':'Terça, 1 de dezembro · 1º GBM · escalante')}</div><h1>${T.titulo}</h1></div><div class="acoes-top">${T.topo?T.topo():''}<button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><span class="av so-pc"></span></div></div>
  ${b}
  <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe${(T.sims||[]).length?' · simular: ':' · '}${(T.sims||[]).map((s,i)=>`<button class="lk" data-sim="${i}">${typeof s[0]==='function'?s[0]():s[0]}</button>`).join(' · ')}${(T.sims||[]).length?' · ':''}<button class="lk" data-sim="reset">recomeçar</button> · <button class="lk" data-sim="anim">rever animação</button></div></main></div>
- <div class="tabbar">${(mil?[['painel','Início'],['escala','Minha escala'],['sino','Avisos'],['militares','Meu perfil']]:[['painel','Geral'],['escala','Escala'],['sino','Avisos'],['menu','Mais']]).map(([k,t],i)=>`<button class="ic ${i===(T.tab??3)?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}</button>`).join('')}</div>`}
+ <div class="tabbar">${(mil?[['painel','Início'],['escala','Minha escala'],['sino','Avisos'],['militares','Meu perfil']]:[['painel','Geral'],['escala','Escala'],['sino','Avisos'],['menu','Mais']]).map(([k,t],i)=>`<button class="ic ${i===(T.tab??3)?'on':''}" aria-label="${t}" data-a="soon:${t}">${ic(k)}<span>${t}</span></button>`).join('')}</div>`}
 function render(){const y=scrollY;$('#app').innerHTML=shell(T.tela());document.querySelector('.app').classList.toggle('an',UI.an);scrollTo(0,y);T.depois&&T.depois()}
 function anima(){UI.an=true;render();setTimeout(()=>{UI.an=false},1500)}
 const guarda=()=>{snap=JSON.stringify(E)};
@@ -82,7 +94,7 @@ function boot(t){T=t;E=T.novo();document.body.insertAdjacentHTML('afterbegin','<
   if(D.x){const i=D.x.indexOf(':'),k=i<0?D.x:D.x.slice(0,i),p=i<0?'':D.x.slice(i+1);T.x&&T.x(k,p,t,e);return}
   if(D.sim){if(D.sim==='anim'){anima();return}if(D.sim==='reset'){E=T.novo();fecha();anima();return}T.sims[+D.sim][1]();return}
   if(D.tema){TEMA=TEMA==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=TEMA;try{localStorage.setItem('em-tema',TEMA)}catch(x){}render();return}
-  if(D.fecha){fecha();return}});
+  if(D.fecha){sai();return}});
  $('#tDes').addEventListener('click',()=>{if(snap){E=JSON.parse(snap);snap=null;render();T.desfez&&T.desfez();$('#toast').classList.remove('on')}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});$('#veu').addEventListener('click',fecha);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')sai()});$('#veu').addEventListener('click',()=>sai());
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){UI.an=false;render()}else anima()}

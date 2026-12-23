@@ -14,7 +14,7 @@
 .tv5 .h5{position:relative;box-sizing:border-box;min-height:52px;display:flex;flex-direction:column;align-items:center;padding:var(--e2) 0 6px;border-radius:var(--r1);overflow:hidden;font:500 var(--f1)/1.3 var(--t);color:var(--suave)}.tv5 .h5::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cy) 50%,var(--cy2) 50%)}.tv5 .h5 b{font:600 var(--f3) var(--t);color:var(--tinta)}
 .h5.we{background:color-mix(in srgb,var(--noite-t) 9%,var(--cartao2))}.h5.fe{background:color-mix(in srgb,var(--ambar) 14%,var(--cartao2))}.tv5 .h5.hj{border:2px solid var(--brasa);padding-top:6px}.h5 small{font:600 var(--f1) var(--t)}
 .ce5{position:relative;display:flex;align-items:center;justify-content:center;height:34px;min-width:0;padding:0 6px;box-sizing:border-box;border:1px solid transparent;border-radius:var(--r1);background:var(--cartao2);color:var(--tinta);font:500 var(--f1) var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ce5.we:not(.of5){background:color-mix(in srgb,var(--noite-t) 9%,var(--cartao2))}.ce5.fe:not(.of5){background:color-mix(in srgb,var(--ambar) 12%,var(--cartao2))}button.ce5{cursor:pointer}button.ce5:hover{border-color:var(--brasa)}.ce5.of5{background:none;color:var(--suave)}.ce5.mu5::after{content:'';position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--brasa)}
+.ce5.we:not(.of5){background:color-mix(in srgb,var(--noite-t) 9%,var(--cartao2))}.ce5.fe:not(.of5){background:color-mix(in srgb,var(--ambar) 12%,var(--cartao2))}button.ce5{cursor:pointer}button.ce5:hover{border-color:var(--brasa)}.ce5.of5{background:none;color:var(--suave)}.ce5.mu5::after{content:'';position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--tinta)}
 .ce5.fu5,.ce5.fu5:is(.we,.fe){gap:5px;background:color-mix(in srgb,var(--crit) 20%,var(--cartao));color:var(--crit-t,var(--crit));font-weight:600}.fu5 i,.ct9 i{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}.cd9 .ct9.s0{display:flex;align-items:center;gap:5px;font-weight:600}.ce5.su5{background:none;color:var(--suave)}.ce5.ap5{opacity:.3}.ce5.mi5{border-color:var(--brasa);background:var(--brasa-s);color:var(--brasa-t);font-weight:600}
 .ce5.ok5{outline:2px solid var(--ok)}.ce5.no5{outline:2px solid var(--crit)}.ce5[draggable=true]:active{cursor:grabbing}
 /* por militar */
@@ -33,7 +33,7 @@
  .pm5 .r5{grid-template-columns:minmax(0,1fr) 130px;gap:6px var(--e3);padding:var(--e2) 0}.r5 .q5{grid-column:1/-1;grid-row:2;gap:1px}.r5.hd5{grid-template-columns:1fr}.r5.hd5>:not(.q5){display:none}.r5>button{min-height:32px}.ch8 .seg2{width:100%}.ch8 .seg2 button{flex:1;text-align:center}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/ciclos.js"></script><script src="kit/dia.js"></script><script src="kit/historico.js"></script><script src="kit/exportar.js"></script><script src="kit/gerar.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/quarto.js"></script><script src="kit/ciclos.js"></script><script src="kit/dia.js"></script><script src="kit/historico.js"></script><script src="kit/exportar.js"></script><script src="kit/gerar.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
 const MOB=()=>innerWidth<=760,GUA=[...new Set(VAG.map(v=>v[0]))],FUN=[...new Set(VAG.map(v=>v[1]))],TOD=EQ.flat().concat(OFD.filter(n=>!EQ.flat().includes(n)));
@@ -140,7 +140,7 @@ const ARQ={'09':'09-quarto-de-hora.html',12:'12-afastamentos.html',42:'42-baixa-
 const lugar=()=>({pr:UI.pr9,dia:UI.dia,F:E.F,mi:E.mi,pb:E.pb,vw:E.vw});
 UI.sai=k=>caixa9(k,'05',lugar());
 const vai5=n=>{try{sessionStorage.setItem('vt05','1');sessionStorage.setItem('v05',JSON.stringify(lugar()))}catch(e){}tela9(n,ARQ[n])};
-boot({titulo:'Operacional',nav:1,tab:1,
+boot({titulo:'Operacional',lembra:1,nav:1,tab:1,
  topo:()=>`${UI.pr9.vw==='dia'?DIA.topo():''}<button class="btn" data-x="ger" aria-label="Gerar" title="Gerar a escala de um ciclo e comparar gerações">${ic('raio','s')}<span class="so20">Gerar</span></button><button class="btn" data-x="hist" aria-label="Histórico" title="Quem mudou o quê">${ic('hist','s')}<span class="so20">Histórico</span></button><button class="btn" data-x="exp" aria-label="Exportar" title="Documento oficial, grade, planilha e CSV">${ic('down','s')}<span class="so20">Exportar</span></button>`,
  novo:()=>{if(lido){guarda05(null);TRO={};SOL={};aplica46(S46())}else aplica46(S46());const v=lido?null:V0;lido=1;return {s:S05(),sol:SOL,F:v?v.F:{},mi:v?v.mi:'',pb:v?v.pb:false,vw:v?v.vw:MOB()?'dia':'vaga'}},
  tela(){MAN=E.s.man;ETS=E.s.et;GB=E.s.gb||{};SOL=E.sol;if(UI.pr9.vw==='dia')return DIA.corpo(`<div class="c tb9 dd5" role="region" aria-label="Período"><div class="nv9">${nav9()}</div>${DIA.semana()}</div>`);const D=dias(),a=UI.pr9.vw==='ano',v=MOB()&&E.vw==='vaga'?'dia':E.vw,ge=D.some(x=>fase(x[0],x[1])!=='nao');

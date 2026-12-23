@@ -55,7 +55,7 @@ button.mk50{background:none;border:0;padding:0;text-align:left;cursor:pointer;di
 .aj5l>i{width:8px;height:30px;border-radius:4px;background:var(--c)}.aj5l b{display:block;font:600 var(--f2) var(--t)}.aj5l small{font:500 var(--f1) var(--t);color:var(--crit-t,var(--crit))}
 .aj5g{font:600 var(--f1) var(--t);letter-spacing:.07em;text-transform:uppercase;color:var(--suave);margin:6px 0 0}
 .kc5 .kb5{display:inline;color:var(--tinta);font:600 var(--f3) var(--t)}
-.st5{display:flex;gap:4px}.st5 i{flex:1;height:6px;border-radius:3px;background:var(--linha)}.st5 i.ok{background:var(--ok)}.st5 i.at{background:var(--brasa)}
+.st5{display:flex;gap:4px}.st5 i{flex:1;height:6px;border-radius:3px;background:var(--linha)}.st5 i.ok{background:var(--ok)}.st5 i.at{background:var(--ambar)}
 .em5t{display:flex;align-items:center;gap:6px}.em5t i{width:8px;height:8px;border-radius:2px;background:#e0457b}
 .pl5{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0}.pl5 i{width:16px;height:6px;border-radius:3px;background:var(--c)}.pl5 i.pb{background:var(--c);outline:2px solid var(--crit);outline-offset:1.5px}.pl5 i.su{opacity:.35}
 .af5{font:600 var(--f1) var(--t);color:#c9a227}
@@ -312,14 +312,14 @@ button.kc5{cursor:pointer}button.kc5:hover{border-color:var(--brasa)}button.kc5.
 @media(max-width:760px){.g50 .d5,.g50 .d5.cp{padding:8px 2px 4px}.g50 .d5 .t1{font-size:var(--f2)}.tb5,.kp5 .kc5,.kc5.k1{padding:var(--e4)}.fb5{height:var(--h2);margin-bottom:0}.tb5.fm .fb5{margin-bottom:var(--e3)}.ag5 .dl{padding:var(--e2) var(--e4)}}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/plantao.js"></script><script src="kit/tv.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/plantao.js"></script><script src="kit/quarto.js"></script><script src="kit/tv.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DS=['dom','seg','ter','qua','qui','sex','sáb'];
 const wdy=(y,m,d)=>new Date(Date.UTC(y,m,d)).getUTCDay();
 const segDe=(y,m,d)=>{const t=Date.UTC(y,m,d)-((new Date(Date.UTC(y,m,d)).getUTCDay()+6)%7)*864e5,x=new Date(t);return `${x.getUTCFullYear()}-${String(x.getUTCMonth()+1).padStart(2,'0')}-${String(x.getUTCDate()).padStart(2,'0')}`};
-const TIP=[['op','Operacional','#f0782f','05','05-escala-ciclo.html','ord'],['qh','Quarto de horas','#4f86e8','09','09-quarto-de-hora.html','ord'],['sob','Sobreaviso','#9a6fd6','08','08-sobreaviso.html','ord'],['adm','Administrativa','#8a8f9c','49','49-escala-administrativa.html','ord'],
+const TIP=[['op','Operacional','#45b5c4','05','05-escala-ciclo.html','ord'],['qh','Quarto de horas','#4f86e8','09','09-quarto-de-hora.html','ord'],['sob','Sobreaviso','#9a6fd6','08','08-sobreaviso.html','ord'],['adm','Administrativa','#8a8f9c','49','49-escala-administrativa.html','ord'],
  ['rem','Remunerada','#2c9f86','28','28-escala-extra.html','ext'],['nrem','Não remunerada','#78c2a4','28','28-escala-extra.html','ext'],['emg','Emergência','#e0457b','42','42-baixa-ciclo.html','ext'],['afa','Afastamentos','#c9a227','12','12-afastamentos.html','afa']];
 const T5=k=>TIP.find(t=>t[0]===k);
 const NT=t=>t[0]==='rem'||t[0]==='nrem'?'Extraordinária '+t[1].toLowerCase():t[1];
