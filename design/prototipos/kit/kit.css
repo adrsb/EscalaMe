@@ -60,8 +60,8 @@ h3{margin:0;font:600 15px var(--d)}
 .veu.on{opacity:1;pointer-events:auto}
 .gav{position:fixed;z-index:41;top:12px;right:12px;bottom:12px;width:min(1120px,calc(100vw - 24px));background:var(--cartao);border:1px solid var(--linha);border-radius:26px;box-shadow:var(--sombra-el);padding:20px 22px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;transform:translateX(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .gav.on{transform:none}
-.tg{width:36px;height:20px;border-radius:999px;background:var(--fraco);position:relative;flex:none;transition:background .2s}
-.tg:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .25s}
+.tg{width:40px;height:24px;border-radius:999px;background:var(--fraco);position:relative;flex:none;transition:background .2s}
+.tg:after{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s}
 .tg.on{background:var(--brasa)}.tg.on:after{transform:translateX(16px)}
 .seg{display:inline-flex;border:1px solid var(--linha);border-radius:999px;overflow:hidden}
 .seg button{padding:4px 9px;font:600 11px var(--t);color:var(--suave)}

@@ -1,78 +1,38 @@
 <title>EscalaMe Minhas preferências</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css">
 <style>
-/* VOICE work: tela 23, preferências e disponibilidade (militar)
-   IDEA montar o próprio ritmo com blocos de serviço e folga, e marcar os dias impossíveis no calendário
-   PICTURE fita de blocos S/F que se repete no mês, chips de funções, calendário de janeiro com impedimentos
-   LAYOUT computador: ritmo e funções à esquerda, calendário à direita; celular: uma coluna */
-.fita{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.fita .bl{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;font:700 13px var(--d);border:0;position:relative}
-.fita .bl.s{background:var(--brasa);color:#fff}.fita .bl.f{background:var(--cartao2);color:var(--suave)}
-.fita .bl small{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--cartao);color:var(--suave);display:grid;place-items:center;font:600 11px var(--t);opacity:0}
-.fita .bl:hover small{opacity:1}
-.an .fita .bl{animation:pingaK .4s cubic-bezier(.2,.8,.2,1.3) both;animation-delay:calc(var(--i)*.05s + .1s)}
-@keyframes pingaK{from{transform:scale(0)}}
-.rep{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}.rep i{height:18px;border-radius:3px;background:var(--cartao2)}.rep i.s{background:var(--brasa)}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.cal small{font:600 10.5px var(--t);color:var(--suave);text-align:center;text-transform:uppercase}
-.cal button{aspect-ratio:1.5;border-radius:12px;background:var(--cartao2);font:600 13px var(--m);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid transparent;padding:0}
-.cal button.fds{color:var(--suave)}.cal button.fer{border-color:var(--ambar)}.cal button.rec{background:var(--noite-s);color:var(--noite-t)}
-.cal button.im{background:var(--crit-s);border-color:var(--crit);color:var(--crit)}.cal button.im::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--crit)}
-.cal .v{visibility:hidden}
-.fun{display:flex;flex-wrap:wrap;gap:6px}
-.rc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.rc3 button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--cartao2);border:1.5px solid transparent;text-align:left;font:600 13px var(--t);color:var(--tinta)}
-.rc3 button small{font:500 11px var(--m);color:var(--suave)}.rc3 button.on{border-color:var(--brasa);background:var(--brasa-s)}
-.rc3 .i{color:var(--brasa)}
-@media (max-width:760px){.fita .bl{width:38px;height:38px}.rc3{grid-template-columns:1fr}.cal{gap:3px}.cal button{border-radius:9px;font-size:12px}}
+/* Tela 23, preferências e impedimentos do militar. Segue docs/design.md; feita primeiro para o celular.
+   IDEA quatro escolhas para o mês que vem, enviadas até o dia 20
+   PICTURE calendário de janeiro para marcar os dias impossíveis; escolhas grandes e poucas */
+.r23{display:flex;flex-wrap:wrap;gap:var(--e2)}.r23 button{text-align:center;width:48px;height:48px;border-radius:var(--r2);border:1px solid var(--linha);background:var(--cartao2);color:var(--suave);font:600 var(--f2) var(--t)}.r23 button.s{background:var(--tinta);color:var(--cartao);border-color:transparent}
+.f23{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px;margin-top:var(--e3)}.f23 i{height:14px;border-radius:3px;background:var(--cartao2)}.f23 i.s{background:var(--suave)}
+.o23{display:grid;gap:var(--e2)}.o23 button{display:flex;justify-content:space-between;gap:var(--e3);align-items:center;min-height:48px;padding:var(--e2) var(--e4);border:1px solid var(--linha);border-radius:var(--r2);background:var(--cartao2);color:var(--tinta);font:600 var(--f2)/1.4 var(--t);text-align:left}.o23 button small{font:500 var(--f1) var(--t);color:var(--suave)}.o23 button.on{border-color:var(--brasa);background:var(--brasa-s)}
+.c23{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:620px}.c23 span{font:500 var(--f1) var(--t);color:var(--suave);text-align:center;padding-bottom:var(--e1)}.c23 button{height:46px;text-align:center;border:1px solid transparent;border-radius:var(--r2);background:var(--cartao2);color:var(--tinta);font:600 var(--f2) var(--t);padding:0}.c23 button.we{background:color-mix(in srgb,var(--noite-t) 16%,var(--cartao2))}.c23 button.fe{background:color-mix(in srgb,var(--ambar) 18%,var(--cartao2))}.c23 button.on{border-color:var(--brasa);background:var(--brasa-s)}
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
-const PRAZO=20,HOJE=10,LIM=6;
-const GUA=['ABT-005','USB-021','AR-052','Guarita','Rádio'];
-const FER=[1],REC=[1,2,3];/* janeiro/2027: 01 feriado; 01–03 semana do Ano-Novo (recesso) */
-const PRI=4;/* 01/01/2027 é sexta: coluna 4 numa semana que começa na segunda */
+const LIM=6,FAL=19,GUA=['ABT-005','USB-021','AR-052','Guarita','Rádio'],MOT=['Consulta médica marcada','Compromisso familiar','Curso ou prova','Outro'],REC=[['natal','Semana do Natal','21 a 27/12'],['ano','Semana do Ano-Novo','28/12 a 03/01'],['ind','Tanto faz','o escalante decide']];
+const muda0=fn=>{fn();E.ok=false;render()};
 boot({titulo:'Minhas preferências',perfil:'mil',nav:3,tab:3,
- novo:()=>({seq:['s','f','f','f','f'],gua:['ABT-005','USB-021'],rec:'natal',im:{8:'Consulta médica marcada',22:'Formatura do filho'},dia:null,ok:false}),
- tela(){const S=E.seq,ns=S.filter(x=>x==='s').length,nf=S.length-ns,falta=PRAZO-HOJE,ni=Object.keys(E.im).length;
-  const rit=`${ns}×${nf}`.replace(/(\d)×(\d)/,(m,a,b)=>`${a*24}x${b*24}`);
-  const mes=Array.from({length:31},(_,d)=>S[d%S.length]);
-  const tit=E.ok?`Pronto: <em class="ok">suas preferências de janeiro foram enviadas</em>`:`Faltam <em class="${falta<=3?'cr':'am'}">${pl(falta,'dia')}</em> para o prazo; falta só conferir e enviar`;
-  return `${hero('Janeiro · prazo dia 20/12',tit,
-   chip(`ritmo ${rit}`,'repete','br')+chip(`${pl(E.gua.length,'guarnição','guarnições')} em ordem`,'setores','')+chip(`${ni} de ${LIM} impedimentos`,'afast',ni>=LIM?'cr':'')+chip(E.rec==='natal'?'trabalha no Natal':E.rec==='ano'?'trabalha no Ano-Novo':'recesso indiferente','estrela',''),
-   anel(3,4,'ok','3/4','atendidas'))}
-  <div class="g2">
-  <div style="display:flex;flex-direction:column;gap:16px">
-  ${cartao('Meu ritmo · toque para trocar',`<h3>${ns===1&&nf===4?'Igual ao regime da unidade (24x96)':`Você prefere ${pl(ns,'dia','dias')} de serviço e ${pl(nf,'dia','dias')} de folga`}</h3>
-   <div class="fita">${S.map((x,i)=>`<button class="bl ${x}" data-x="vira:${i}" style="--i:${i}" aria-label="Dia ${i+1}: ${x==='s'?'serviço':'folga'}">${x.toUpperCase()}${S.length>2?`<small data-x="tira:${i}" aria-label="tirar">×</small>`:''}</button>`).join('')}<button class="bt" data-x="poe" aria-label="Mais um dia" ${S.length>=8?'disabled':''}>${ic('mais','s')}</button></div>
-   <span class="r">Assim fica janeiro</span><div class="rep" aria-hidden="true">${mes.map(x=>`<i class="${x}"></i>`).join('')}</div>
-   ${dep(`<b>Depois:</b> o gerador tenta seguir esse ritmo; a faixa de horas e a composição mínima vêm antes.`)}`,.06)}
-  ${cartao('Guarnições preferidas · em ordem',`<div class="fun">${GUA.map((g,i)=>{const k=E.gua.indexOf(g);return `<button class="chp ${k>=0?'on':''}" data-x="gua:${i}" aria-pressed="${k>=0}">${k>=0?`<b>${k+1}ª</b> `:''}${g}</button>`}).join('')}</div>
-   <small style="color:var(--suave);font-size:12px">Toque na ordem em que prefere. A função do dia sai da antiguidade ou da qualificação.</small>`,.1)}
-  ${cartao('Recesso de fim de ano',`<div class="rc3">${[['natal','Semana do Natal','21–27/12'],['ano','Semana do Ano-Novo','28/12–03/01'],['ind','Tanto faz','o escalante decide']].map(([k,t,s])=>`<button class="${E.rec===k?'on':''}" data-x="rec:${k}">${ic(k==='ind'?'troca':'estrela','s')}${t}<small>${s}</small></button>`).join('')}</div>
-   <small style="color:var(--suave);font-size:12px">É a semana que você prefere trabalhar; folga na outra. Não é garantido: se encher, vale antiguidade e o rodízio do ano passado.</small>`,.14)}
-  </div>
-  ${cartao(`Impedimentos de janeiro · ${ni} de ${LIM}`,`<h3>${ni?`Nesses ${pl(ni,'dia')} <em class="cr">você não entra</em> na escala`:'Nenhum dia bloqueado: você pode entrar em qualquer dia'}</h3>
-   <div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<small>${d}</small>`).join('')}${Array.from({length:PRI},()=>'<button class="v" tabindex="-1"></button>').join('')}${Array.from({length:31},(_,i)=>{const d=i+1,w=(PRI+i)%7;return `<button class="${w>4?'fds':''} ${FER.includes(d)?'fer':''} ${REC.includes(d)?'rec':''} ${E.im[d]?'im':''}" data-x="dia:${d}" aria-label="${d} de janeiro${E.im[d]?', impedido: '+E.im[d]:''}" title="${E.im[d]||''}">${d}</button>`}).join('')}</div>
-   ${leg([['var(--crit)','impedido'],['var(--ambar)','feriado'],['var(--noite-t)','recesso']])}
-   <div class="lst">${Object.entries(E.im).map(([d,m])=>lr(ibx('afast','cr'),`${dd(d)}/01`,m,`<button class="bt" data-x="dia:${d}" aria-label="Tirar">${ic('x','s')}</button>`)).join('')}</div>
-   ${E.dia?`<div class="campo"><label>Motivo do dia ${dd(E.dia)}/01 (só o escalante vê)</label><div class="chps">${['Consulta médica marcada','Compromisso familiar','Curso ou prova','Outro'].map(m=>bchip(m,'mot:'+m)).join('')}</div></div>`:''}
-   ${dep(`<b>Depois:</b> no dia ${PRAZO}/12 o escalante aprova; aprovado vira regra rígida do gerador. Depois do prazo, só pedido de impedimento.`)}
-   <div class="rowx"><button class="btn br" data-x="envia" ${E.ok?'disabled':''}>${ic('envia','s')}${E.ok?'Enviado':'Enviar preferências'}</button></div>`,.12)}
-  </div>`},
- x(k,p){
-  if(k==='vira'){E.seq[+p]=E.seq[+p]==='s'?'f':'s';E.ok=false;render()}
-  if(k==='tira'){E.seq.splice(+p,1);E.ok=false;render()}
-  if(k==='poe'){E.seq.push('f');E.ok=false;render()}
-  if(k==='gua'){const g=GUA[+p],i=E.gua.indexOf(g);i>=0?E.gua.splice(i,1):E.gua.push(g);E.ok=false;render()}
-  if(k==='rec'){E.rec=p;E.ok=false;render()}
-  if(k==='dia'){const d=+p;if(E.im[d]){muda(()=>{delete E.im[d];E.dia=null;E.ok=false},`Dia ${dd(d)}/01 liberado.`)}else if(Object.keys(E.im).length>=LIM)toast(`Limite de ${LIM} impedimentos por mês. Tire um dia para marcar outro.`,false);else{E.dia=d;render()}}
-  if(k==='mot'){muda(()=>{E.im[E.dia]=p;E.dia=null;E.ok=false},'Dia marcado como impedimento.')}
-  if(k==='envia')muda(()=>{E.ok=true},'Preferências de janeiro enviadas ao escalante.')},
- sims:[['prazo amanhã',()=>{toast('Lembrete: suas preferências de janeiro fecham amanhã, dia 20.',false)}]]});
+ topo:()=>`<button class="btn br" data-x="envia" ${E.ok?'disabled':''}>${E.ok?'Enviadas':'Enviar'}</button>`,
+ novo:()=>({F:{},mi:'',seq:['s','f','f','f','f'],gua:['ABT-005','USB-021'],rec:'natal',im:{8:'Consulta médica marcada',22:'Compromisso familiar'},ok:false}),
+ tela(){const S=E.seq,ns=S.filter(x=>x==='s').length,nf=S.length-ns,I=Object.entries(E.im);
+  return resumo9(anel(3,4,'ok','3/4','',72),'Preferências atendidas em','dezembro','As de janeiro você envia aqui','',nb9('Prazo','20/12',E.ok?'enviadas, ainda dá para mudar':`faltam ${FAL} dias`)+nb9('Impedimentos',`${I.length} de ${LIM}`,I.map(i=>p2(i[0])+'/01').join(', ')||'nenhum dia marcado')+nb9('Janeiro',E.ok?'Enviadas':'Não enviadas',E.ok?'o escalante já vê':'confira e envie'))
+  +card9('Dias em que não posso',`Toque no dia para marcar ou tirar. Até ${LIM} por mês`,'',`<div class="c23">${['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<span>${d}</span>`).join('')}<span style="grid-column:span 4"></span>${Array.from({length:31},(_,i)=>{const d=i+1,w=(4+i)%7;return `<button class="${d===1?'fe':w>4?'we':''} ${E.im[d]?'on':''}" data-x="dia:${d}" aria-pressed="${!!E.im[d]}" aria-label="${d} de janeiro${E.im[d]?', '+E.im[d]:''}">${d}</button>`}).join('')}</div>
+   ${I.length?`<table class="tb9t tg9" style="margin-top:var(--e4)"><thead><tr><th>Dia</th><th>Motivo</th><th></th></tr></thead><tbody>${I.map(([d,m])=>`<tr><td data-l="Dia"><b>${p2(d)}/01</b></td><td data-l="Motivo">${m}</td><td><button class="btn pq" data-x="tira:${d}" aria-label="Tirar o dia ${p2(d)}/01">Tirar</button></td></tr>`).join('')}</tbody></table>`:''}<p class="pe9">Só o escalante vê o motivo. Depois do prazo, vira pedido.</p>`,.05)
+  +`<div class="d2g"><div>${card9('Meu ritmo',`${ns*24}h de serviço e ${nf*24}h de folga${ns===1&&nf===4?', igual ao da unidade':''}`,'',`<div class="r23">${S.map((x,i)=>`<button class="${x}" data-x="vira:${i}" aria-label="Dia ${i+1}: ${x==='s'?'serviço':'folga'}, tocar para trocar">${x==='s'?'S':'F'}</button>`).join('')}<button data-x="poe" aria-label="Mais um dia" ${S.length>7?'disabled':''}>+</button><button data-x="sai" aria-label="Menos um dia" ${S.length<3?'disabled':''}>−</button></div><div class="f23" aria-hidden="true">${Array.from({length:31},(_,d)=>`<i class="${S[d%S.length]}"></i>`).join('')}</div><p class="pe9">S é serviço, F é folga. A faixa mostra como fica janeiro.</p>`,.08)}
+  ${card9('Recesso','A semana em que prefere trabalhar','',`<div class="o23">${REC.map(([k,t,s])=>`<button class="${E.rec===k?'on':''}" data-x="rec:${k}" aria-pressed="${E.rec===k}">${t}<small>${s}</small></button>`).join('')}</div><p class="pe9">Se encher, valem a antiguidade e o rodízio do ano passado.</p>`,.12)}</div>
+  ${card9('Guarnições','Toque na ordem em que prefere','',`<div class="o23">${GUA.map((g,i)=>{const k=E.gua.indexOf(g);return `<button class="${k>=0?'on':''}" data-x="gua:${i}" aria-pressed="${k>=0}">${g.replace('-','‑')}<small>${k>=0?`${k+1}ª escolha`:''}</small></button>`}).join('')}</div>`,.1)}</div>`},
+ desfez(){fecha()},
+ x(k,p){if(k==='vira')muda0(()=>{E.seq[+p]=E.seq[+p]==='s'?'f':'s'});if(k==='sai')muda0(()=>E.seq.pop());if(k==='poe')muda0(()=>E.seq.push('f'));if(k==='rec')muda0(()=>{E.rec=p});
+  if(k==='gua')muda0(()=>{const g=GUA[+p],i=E.gua.indexOf(g);i>=0?E.gua.splice(i,1):E.gua.push(g)});
+  if(k==='tira'||k==='dia'&&E.im[p])muda(()=>{delete E.im[p];E.ok=false},`Dia ${p2(p)}/01 liberado.`);
+  else if(k==='dia'){if(Object.keys(E.im).length>=LIM){toast(`Limite de ${LIM} dias por mês. Tire um para marcar outro.`,false);return}UI.d3=p;abre8d(`${cab('Dia em que não posso',`${p2(p)} de janeiro`)}<h3>Motivo</h3><div class="o23">${MOT.map(m=>`<button data-x="mot3:${m}">${m}</button>`).join('')}</div><div class="rg9"><button class="btn" data-x="fec">Cancelar</button></div>`)}
+  if(k==='mot3'){fecha();muda(()=>{E.im[UI.d3]=p;E.ok=false},`Dia ${p2(UI.d3)}/01 marcado.`)}if(k==='fec')fecha();
+  if(k==='envia')muda(()=>{E.ok=true},'Preferências de janeiro enviadas ao escalante.')},sims:[]});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

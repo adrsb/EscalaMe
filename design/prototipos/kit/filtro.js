@@ -23,7 +23,7 @@ const hoje9=vw=>({vw,y:+HOJE9.slice(0,4),m:+HOJE9.slice(5,7)-1,ci:0,sw:seg9(HOJE
 function per9(){const {vw,y,m,ci,sw,d}=UI.pr9;if(vw==='dia')return [d,d];if(vw==='sem')return [sw,soma9(sw,6)];if(vw==='ano')return [y+'-01-01',y+'-12-31'];const c=vw==='cic'?cic9(y,m)[ci]:[1,fim9(y,m)];return [iso9(y,m,c[0]),iso9(y,m,c[1])]}
 const nomePer9=()=>{const {vw,y,m,ci,d}=UI.pr9;return vw==='dia'?['em',dm9(d)]:vw==='sem'?['na','semana']:vw==='ano'?['em',String(y)]:vw==='cic'?['no',cic9(y,m).length>1?'ciclo '+(ci+1):'ciclo único']:['em',MES9[m].toLowerCase()]};
 function nav9(){const p=UI.pr9,[a,b]=per9(),C=cic9(p.y,p.m),r={dia:['Dia anterior','Próximo dia'],sem:['Semana anterior','Próxima semana'],cic:['Ciclo anterior','Próximo ciclo'],mes:['Mês anterior','Próximo mês'],ano:['Ano anterior','Próximo ano']}[p.vw],op=(id,l,L,s)=>`<select id="${id}" aria-label="${l}">${L.map(([v,t])=>`<option value="${v}" ${String(v)===String(s)?'selected':''}>${t}</option>`).join('')}</select>`;
- return `<button class="bt" data-x="nv9:-1" aria-label="${r[0]}">${ic('esq','s')}</button>${p.vw==='dia'?`<b class="wk9">${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date(p.d).getUTCDay()]}, ${dm9(p.d)}/${p.d.slice(0,4)}</b>`:p.vw==='sem'?`<b class="wk9">${dm9(a)} a ${dm9(b)}/${b.slice(0,4)}</b>`:(p.vw==='ano'?'':op('ms9','Mês',MES9.map((t,i)=>[i,t]),p.m))+op('an9','Ano',[2025,2026,2027].map(x=>[x,x]),p.y)+(p.vw==='cic'?op('ci9','Ciclo',C.map((c,i)=>[i,`${C.length>1?'Ciclo '+(i+1):'Ciclo único'} · ${dd(c[0])} a ${dd(c[1])}/${dd(p.m+1)}`]),p.ci):'')}<button class="bt" data-x="nv9:1" aria-label="${r[1]}">${ic('seta','s')}</button><button class="hj9" data-x="hj9">Hoje</button>${limpar9()}<span class="es"></span>${UI.soDia?'':seg('pv9',[...(UI.comDia?[['dia','Dia']]:[]),['sem','Semana'],...(C.length>1||p.vw==='cic'?[['cic','Ciclo']]:[]),['mes','Mês'],['ano','Ano']],p.vw)}`}
+ return `<button class="bt" data-x="nv9:-1" aria-label="${r[0]}">${ic('esq','s')}</button>${p.vw==='dia'?`<b class="wk9">${['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][new Date(p.d).getUTCDay()]}, ${dm9(p.d)}/${p.d.slice(0,4)}</b>`:p.vw==='sem'?`<b class="wk9">${dm9(a)} a ${dm9(b)}/${b.slice(0,4)}</b>`:(p.vw==='ano'?'':op('ms9','Mês',MES9.map((t,i)=>[i,t]),p.m))+op('an9','Ano',[2025,2026,2027].map(x=>[x,x]),p.y)+(p.vw==='cic'?op('ci9','Ciclo',C.map((c,i)=>[i,`${C.length>1?'Ciclo '+(i+1):'Ciclo único'} · ${dd(c[0])} a ${dd(c[1])}/${dd(p.m+1)}`]),p.ci):'')}<button class="bt" data-x="nv9:1" aria-label="${r[1]}">${ic('seta','s')}</button><button class="hj9" data-x="hj9">Hoje</button>${limpar9()}<span class="es"></span>${UI.soDia?'':seg('pv9',[...(UI.comDia?[['dia','Dia']]:[]),...(UI.semSem?[]:[['sem','Semana']]),...(C.length>1||p.vw==='cic'?[['cic','Ciclo']]:[]),['mes','Mês'],...(UI.semAno?[]:[['ano','Ano']])],p.vw)}`}
 /* a página pode limpar o que depende do período em UI.mudouPer */
 const trocaPer9=o=>{Object.assign(UI.pr9,o);const p=UI.pr9;p.ci=Math.min(p.ci,cic9(p.y,p.m).length-1);UI.dd9='';UI.mudouPer&&UI.mudouPer();render()};
 /* o mês, o ciclo e a semana acompanham o dia, para sair do Dia sem perder o lugar */
@@ -36,6 +36,24 @@ document.addEventListener('change',e=>{const v=+e.target.value;if(e.target.id===
 const th9=(k,t,o,x)=>`<th ${o[0]===k?`aria-sort="${o[1]>0?'ascending':'descending'}"`:''}><button data-x="${x}:${k}" title="Ordenar por ${t.toLowerCase()}">${t}${o[0]===k?(o[1]>0?' ↑':' ↓'):''}</button></th>`;
 /* card de resumo principal, o mesmo desenho do Dias completos: anel, título com destaque, apoio e blocos à direita */
 const resumo9=(anelH,tit,dest,apoio,acao,blocos)=>`<section class="rs9 entra" aria-label="Resumo"><div class="an9">${anelH}</div><div class="ti9"><h2>${tit} <span>${dest}</span></h2><p>${apoio}</p>${acao}</div><div class="bl9">${blocos}</div></section>`;
+/* bloco do resumo: rótulo, número e apoio; com x vira botão (on = ligado). cor: 'cr' no que falta */
+const nb9=(t,v,a,x='',on=false,cor='')=>`<${x?`button data-x="${x}" aria-pressed="${on}"`:'div'} class="bk9 bn9 ${on?'on':''} ${x?'':'pa9'}"><b>${t}</b><span class="n9 ${cor}">${v}</span><span class="p9">${a}</span></${x?'button':'div'}>`;
+/* card com título, uma linha de apoio e ações à direita */
+const card9=(tit,ap,ac,corpo,d=.05,cls='')=>cartao('',`<div class="ch8"><div><h2>${tit}</h2>${ap?`<p>${ap}</p>`:''}</div>${ac||''}</div>${corpo}`,d,cls);
+/* situação: ponto e texto na cor do significado (ok, am, cr) */
+const si9=(t,c='')=>`<span class="si9 ${c}"><i></i>${t}</span>`;
+/* barra de quanto já tem, com o valor escrito ao lado */
+const pb9=(v,t,c='',txt)=>`<span class="pb9"><i><s class="${c}" style="width:${t?Math.min(100,v/t*100):0}%"></s></i>${txt??`${v} de ${t}`}</span>`;
+/* régua de horas do mês: faixa 144 a 160, meta 156, ponto do militar */
+const rg9=h=>{const X=v=>Math.max(0,Math.min(100,(v-120)/80*100)),c=h>160?'cr':h<144?'am':'ok';return `<span class="hr9"><i title="${h}h; faixa de 144 a 160h, meta 156h"><u style="left:${X(144)}%;width:${X(160)-X(144)}%"></u><q style="left:${X(156)}%"></q><s class="${c}" style="left:${X(h)}%"></s></i><b class="${c}">${h}h</b></span>`};
+/* ordena por coluna: o = [coluna, sentido], C = {coluna: militar => valor} */
+const ord9=(L,o,C)=>L.map((m,i)=>[m,i]).sort((a,b)=>{const x=C[o[0]](a[0]),y=C[o[0]](b[0]);return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*o[1]||a[1]-b[1]}).map(z=>z[0]);
+const vira9=(o,k,ini=1)=>o[0]===k?[k,-o[1]]:[k,ini];
+/* leva ao assunto das Configurações onde a regra se muda */
+const cfg9=(id,pag)=>{try{sessionStorage.setItem('a47',id)}catch(e){}if(window.parent!==window)parent.postMessage({emCfg:pag},'*');else location.href=(/\/\d\d\.html$/.test(location.pathname)?'47.html':'47-configuracoes.html')+'#'+pag};
+/* todos os dias do período, de aaaa-mm-dd a aaaa-mm-dd */
+const dias9=()=>{const [a,b]=per9(),L=[];for(let k=a;k<=b;k=soma9(k,1))L.push(k);return L};
+const wa9=(n,t)=>`<a class="bt" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener" aria-label="Mensagem para ${sob(n)} no WhatsApp">${ic('wa','s')}</a>`;
 function filtroX(k,v){
  if(k==='nv9'){anda9(+v);return 1}
  if(k==='hj9'){const vw=UI.pr9.vw;trocaPer9(hoje9(vw==='ano'?'mes':vw));return 1}

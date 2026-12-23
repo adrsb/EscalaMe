@@ -1,71 +1,33 @@
-<title>EscalaMe Análises</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/tokens.css"><link rel="stylesheet" href="kit/ciclos.css">
+<title>EscalaMe Relatório geral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/ciclos.css">
 <style>
-/* VOICE work: tela 33, análises da unidade (escalante, comandante)
-   IDEA o histórico vira previsão: o que melhorou, onde a equidade abre e onde janeiro vai faltar gente
-   PICTURE linha da cobertura por mês com anotação, faixas mín–máx de equidade, barras de falta prevista por dia
-   LAYOUT computador: 2 colunas; celular: uma coluna */
-.ln2 svg{width:100%;height:auto;display:block}
-.an .ln2 path.l{stroke-dasharray:600;animation:tracoK 1s ease-out both .2s}@keyframes tracoK{from{stroke-dashoffset:600}}
-.eqx{display:grid;grid-template-columns:140px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:12.5px}
-.eqx .tk{position:relative;height:20px}.eqx .tk s{position:absolute;top:9px;height:3px;border-radius:3px;background:var(--linha)}
-.eqx .tk i{position:absolute;top:4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--suave)}.eqx .tk i.mx{background:var(--brasa)}.eqx .tk i.mx.cr{background:var(--crit)}
-.eqx span:last-child{font:500 11.5px var(--m);text-align:right}
-.df2{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px;align-items:end;height:90px}
-.df2 i{border-radius:3px 3px 1px 1px;background:var(--cartao2)}.df2 i.f{background:var(--crit)}.df2 i.a{background:var(--ambar)}
-.df2w small{font:500 10px var(--m);color:var(--suave)}
-.fz6{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--linha)}.fz6>i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--ambar)}.fz6>i.cr{background:var(--crit)}.fz6 b{display:block;font:600 13.5px var(--t)}.fz6 small{display:block;color:var(--suave);font-size:12.5px;margin-top:2px}.fz6 em{display:block;font-style:normal;font-size:12.5px;color:var(--ok-t,var(--ok));margin-top:4px}.fz6 .rowx{margin-top:8px}
+/* Tela 33, Relatórios › Geral. Segue docs/design.md.
+   IDEA como a unidade está: vagas preenchidas, divisão justa entre militares e onde pode faltar
+   PICTURE linha dos últimos meses, tabela por guarnição, do menor ao maior em cada critério */
+.sc33{display:grid;gap:var(--e4)}
 </style>
 <body>
-<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/ciclos.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/ciclos.js"></script><script src="kit/relat.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
-const MES=[['jul',97.8],['ago',98.2],['set',98.6],['out',98.8],['nov',99.1]];
-const EQA=[['Quartos noturnos',14,19,24],['Fins de semana',18,23,28],['Feriados',2,5,6],['Dobras',0,6,8]];
-const FUR=Array.from({length:31},(_,d)=>d+1>=5&&d+1<=20?(d%3===0?2:1):0);
-/* risco de fadiga (veio do antigo Início; Adrian 21/12: só em Relatórios por enquanto) */
-const FAD=[['Sd BM Nunes','cr','3 plantões de 24h seguidos','03, 04 e 05/12, depois da permuta com o Sd BM Gomes.','o Sd BM Lopes cobre o 05/12, e o Nunes fica com 2 seguidos'],
- ['Cb BM Melo','am','8h de descanso antes do plantão','Sobreaviso acionado até 00:00 de 02/12 e plantão às 08:00.','trocar o sobreaviso de 01/12 com o Sd BM Moraes'],
- ['2º Sgt BM Prado','am','Triplica com 186h projetadas','12, 13 e 14/12, acima do máximo do condutor com adicional (180h).','tirar o 14/12 e passar para o 3º Sgt BM Leal']];
-/* equilíbrio dos ciclos (ADR 0027): só consulta; quem muda é a ficha do militar */
-function cicR(){const L=MILC.filter(m=>!m.ap),d=desC(balC(L)),f=desC(balC()),sc=L.filter(m=>!m.cg).length,mud=JSON.stringify(balC(L))!==JSON.stringify(balC());
- return cartao('Equilíbrio dos ciclos · dezembro',`<h3>${d.length?`${d.map(b=>b[0].replace('-','‑')).join(' e ')} com <em class="am">${d[0][1]} no ciclo 1 e ${d[0][2]} no ciclo 2</em>`:'Todas as guarnições <em class="ok">equilibradas</em>'}</h3>
-  ${tabC(L)}<small style="color:var(--suave);font-size:12.5px">Militares por ciclo em cada guarnição principal, com os condutores à parte. A diferença máxima é 1. ${pl(sc,'militar está','militares estão')} sem canga.${mud?` A partir de ${VIG.mes}, ${f.length?`${f.map(b=>lcC(b[0])).join(' e ')} ainda fica com ${f[0][1]} e ${f[0][2]}`:'todas ficam equilibradas'}.`:''}</small>
-  <div class="rowx"><button class="btn" data-x="milC">Ver militares</button></div>`,.08)}
-boot({titulo:'Relatório geral',nav:0,tab:0,
- topo:()=>`<button class="btn" data-a="soon:csv">${ic('down','s')}CSV / Parquet</button>`,
- novo:()=>({per:5}),
- tela(){const L=MES,mn=97.5,mx=99.5,X=i=>30+i*(400/(L.length-1)),Y=v=>150-(v-mn)/(mx-mn)*120;
-  const fur=FUR.filter(Boolean).length;
-  return `${hero('1º GBM · julho a novembro · dados do histórico',`A cobertura <em class="ok">subiu 5 meses seguidos</em>; janeiro vai faltar condutor de USB em ${fur} dias`,
-   chip('99,1% de cobertura','check','ok')+chip('96% de pontualidade','relogio','')+chip('0,2% de faltas','x','')+chip('dados de pessoas pseudonimizados na exportação','cadeado',''),
-   anel(991,1000,'ok','99,1%','cobertura'))}
-  <div class="g2">
-  ${cartao('Cobertura da composição por mês',`<h3>De ${n1(L[0][1])}% para <em class="ok">${n1(L[L.length-1][1])}%</em>: a escala extraordinária fechou os furos de afastamento</h3>
-   <div class="ln2"><svg viewBox="0 0 460 180" role="img" aria-label="Cobertura por mês">
-    ${[98,99].map(v=>`<line x1="30" x2="430" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--linha)" stroke-dasharray="3 4"/><text x="0" y="${Y(v)+4}" font-family="JetBrains Mono" font-size="10" fill="var(--suave)">${v}%</text>`).join('')}
-    <path class="l" d="${L.map(([,v],i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ')}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    ${L.map(([m,v],i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===L.length-1?6:4}" fill="${i===L.length-1?'var(--ok)':'var(--cartao)'}" stroke="var(--ok)" stroke-width="2"/><text x="${X(i)}" y="172" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--suave)">${m}</text>`).join('')}
-    <text x="${X(L.length-1)-8}" y="${Y(L[L.length-1][1])-14}" text-anchor="end" font-family="Inter" font-weight="600" font-size="11" fill="var(--ok)">maior do ano</text></svg></div>`,.06)}
-  ${cartao('Equidade no ano · do militar com menos ao com mais',`<h3>Dobras abriram a maior diferença: <em class="cr">Lima com 6</em>, vários com 0</h3>
-   ${EQA.map(([n,a,b,t])=>`<div class="eqx"><b>${n}</b><span class="tk"><s style="left:${a/t*100}%;width:${(b-a)/t*100}%"></s><i style="left:${a/t*100}%"></i><i class="mx ${b-a>4&&n==='Dobras'?'cr':''}" style="left:${b/t*100}%"></i></span><span>${a} a ${b}</span></div>`).join('')}
-   ${leg([['var(--suave)','quem tem menos'],['var(--brasa)','quem tem mais']])}
-   ${dep('<b>Depois:</b> ligando "menos dobras no ciclo" nas prioridades, o gerador passa a distribuir as dobras.')}`,.1)}
-  ${cicR()}
-  ${cartao('Previsão de janeiro · furos por dia',`<h3>Entre 05 e 20/01 <em class="cr">falta condutor de USB todo dia</em>: 6 férias, 2 cursos e 1 licença já lançados</h3>
-   <div class="df2w"><div class="df2" role="img" aria-label="Furos previstos por dia em janeiro">${FUR.map((f,i)=>`<i class="${f>1?'f':f?'a':''}" style="height:${f?f*40:6}%" title="${dd(i+1)}/01: ${f} furo(s)"></i>`).join('')}</div>
-   <div style="display:flex;justify-content:space-between"><small>01</small><small>15</small><small>31</small></div></div>
-   ${dep('<b>Depois:</b> abra uma vaga de escala extraordinária para condutor de USB ou peça à unidade vizinha um militar de apoio.')}
-   <div class="rowx"><button class="btn br" data-a="soon:vaga">${ic('mais','s')}Abrir vaga extra</button></div>`,.14)}
-  ${cartao('Por setor · novembro',`${[['ABT-005',99.6],['USB-021',97.9],['AR-052',100],['Sala de rádio',100],['Guarita',98.8]].map(([s,v],i)=>barRow(s,(v-95)/5*100,n1(v)+'%',v<98.5?'am':'ok',null,i)).join('')}
-   ${dep('<b>Depois:</b> o USB-021 é o setor mais frágil; ele aparece primeiro nas pendências do painel.')}`,.18)}
-  ${cartao('Risco de fadiga · próximos 7 dias',`<h3>${FAD[0][0].replace(/^.*BM /,'')} pode entrar <em class="cr">cansado no plantão</em>; mais ${pl(FAD.length-1,'militar','militares')} em atenção</h3>
-   <small style="color:var(--suave);font-size:12.5px">Regras da unidade: no máximo 3 plantões de 24h seguidos, 24h de folga depois e 12h de descanso mínimo entre serviços.</small>
-   ${FAD.map(([n,g,t,s,sg])=>`<div class="fz6"><i class="${g}"></i><span><b>${n} · ${t}</b><small>${s}</small><em>Sugestão: ${sg}</em><span class="rowx"><button class="btn pq" data-x="ir:05">${ic('escala','s')}Ver na escala</button></span></span></div>`).join('')}`,.22)}
-  </div>`},
- x(k,p){if(k==='milC'){const d=desC(balC(MILC.filter(m=>!m.ap)));try{d.length&&sessionStorage.setItem('f10',JSON.stringify({u:d.map(b=>b[0])}))}catch(e){}if(window.parent!==window)parent.postMessage({emTela:'10'},'*');else location.href=/\/\d\d\.html$/.test(location.pathname)?'10.html':'10-militares.html'}
-  if(k==='ir'){if(window.parent!==window)parent.postMessage({emTela:p},'*');else location.href='05-escala-ciclo.html'}},sims:[]});
+const FAD=[{n:'Sd BM Nunes',s:'cr',t:'3 plantões de 24h seguidos',q:'03, 04 e 05/12, depois de uma permuta',g:'Sd Lopes cobre o dia 05/12',d:'2026-12-05'},{n:'Cb BM Paiva',s:'am',t:'8h de descanso antes do plantão',q:'Sobreaviso até 00:00 e plantão às 08:00 em 02/12',g:'Trocar o sobreaviso de 01/12',d:'2026-12-02'},{n:'2º Sgt BM Duarte',s:'am',t:'Chega a 164h no mês',q:'Passa do máximo de 160h em 28/12',g:'Tirar o plantão de 28/12',d:'2026-12-28'}];
+const EQA=[['Quartos de horas noturnos',4,6,5],['Fins de semana',3,5,4],['Feriados no ano',2,5,3],['Dobras no ano',0,6,2]];
+function gF(i){const f=FAD[+i];abre8d(`${cab('Risco de cansaço',mi9(f.n))}<dl class="dl8d"><dt>Situação</dt><dd>${si9(f.t,f.s)}<small>${f.q}</small></dd><dt>Sugestão</dt><dd>${f.g}</dd><dt>Regra</dt><dd>Até 3 plantões seguidos, 24h de folga depois<small>descanso mínimo de 12h entre serviços</small></dd></dl><div class="rg9"><button class="btn br" data-x="op">Abrir a escala</button><button class="btn" data-x="fic:${f.n}">Ver ficha</button><button class="btn" data-x="fec">Fechar</button></div>`);fila8d(FAD.map((_,j)=>String(j)),String(i),'fad')}
+UI.soDia=1;UI.pr9={vw:'mes',y:2026,m:10,ci:0};
+boot({titulo:'Relatório geral',nav:5,lembra:1,
+ topo:()=>`<button class="btn" data-x="pl">${ic('down','s')}Planilha</button>`,
+ novo:()=>{aplica46(S46());return {F:{},mi:''}},
+ tela(){const {y,m}=UI.pr9,bar=barra9(nav9(),[]),[a,b]=nomePer9();if(fase(y,m)==='nao')return bar+cartao('','<div class="es9"><b>Escala não gerada</b>O relatório aparece quando a escala do mês existir.</div>');
+  const [ok,t,fu]=cob9(y,m),S=[5,4,3,2,1,0].map(i=>{const D=new Date(Date.UTC(y,m-i,1)),q=[D.getUTCFullYear(),D.getUTCMonth()],c=cob9(...q);return [MES9[q[1]].slice(0,3).toLowerCase(),+(c[0]/c[1]*100).toFixed(1)]}),mn=Math.min(...S.map(s=>s[1])),T=TODOS().map(n=>mes9(n,y,m)),fx=T.filter(z=>faixa9(z)==='ok').length;
+  const G=[...new Set(VAG.map(v=>v[0]))],W=G.map(g=>VAG.filter(v=>v[0]===g).length*nd(y,m)),mf=W.indexOf(Math.max(...W)),FU=G.map((g,i)=>{if(fase(y,m)!=='fech'){let n=0;for(let d=1;d<=nd(y,m);d++){const q=furo(y,m,d);if(q&&q[1]===g&&!SOL[iso(y,m,d)+'|op'])n++}return n}return i===mf?fu-Math.floor(fu/3):G[i]==='USB-021'?Math.floor(fu/3):0});
+  const L=MILC.filter(z=>!z.ap),d=desC(balC(L));
+  return bar+resumo9(anel(ok,t,fu?'':'ok',Math.floor(ok/t*100)+'%','',72),`Vagas preenchidas ${a}`,b,`${ok} de ${t} vagas de plantão`,'',nb9('Sem ninguém',fu||'Nenhuma',fu?pl(fu,'vaga ficou','vagas ficaram')+' aberta'+(fu>1?'s':''):'todas preenchidas','',false,fu?'cr':'')+nb9('Na faixa de horas',`${fx} de ${T.length}`,'de 144 a 160h','mil')+nb9('Cansaço',FAD.length,'militares em risco nos próximos dias'))
+  +`<div class="d2g">${card9('Vagas preenchidas por mês','','',graf9(S,mn-.4,100.2,'%','Vagas preenchidas por mês'))}${card9('Por guarnição','','',`<table class="tb9t tg9 ul9"><thead><tr><th>Guarnição</th><th>Sem ninguém</th><th>Preenchidas</th></tr></thead><tbody>${G.map((g,i)=>`<tr><td><b>${g.replace('-','‑')}</b></td><td>${FU[i]?si9(String(FU[i]),'cr'):'<span class="nt9">Nenhuma</span>'}</td><td>${pb9(W[i]-FU[i],W[i],FU[i]?'am':'ok',pct9(W[i]-FU[i],W[i]))}</td></tr>`).join('')}</tbody></table>`,.08)}</div>`
+  +`<div class="d2g">${card9('Divisão entre os militares','','',`<table class="tb9t tg9 ul9"><thead><tr><th>Critério</th><th>Do menor ao maior</th><th>Diferença</th></tr></thead><tbody>${EQA.map(([n,p,q,md])=>`<tr><td><b>${n}</b><small>média ${md}</small></td><td><span class="ra9" title="de ${p} a ${q}"><s style="left:${p/7*100}%;width:${(q-p)/7*100}%"></s><u style="left:${md/7*100}%"></u></span><small>de ${p} a ${q}</small></td><td>${q-p>4?si9(String(q-p),'am'):q-p}</td></tr>`).join('')}</tbody></table>`,.1)}${card9('Ciclos por guarnição',d.length?`${d.map(z=>z[0].replace('-','‑')).join(' e ')} com diferença maior que 1`:'Diferença máxima de 1 militar','<button class="btn" data-x="milC">Ver militares</button>',tabC(L),.12)}</div>`
+  +card9('Risco de cansaço','','',`<table class="tb9t tg9 dl9"><thead><tr><th>Militar</th><th>O que acontece</th><th>Sugestão</th><th></th></tr></thead><tbody>${FAD.map((f,i)=>`<tr><td data-l="Militar"><b>${mi9(f.n)}</b></td><td data-l="O que acontece" class="pt9d">${si9(f.t,f.s)}</td><td data-l="Sugestão" class="so9d">${f.g}</td><td class="pr9d"><button class="btn pq" data-x="fad:${i}" aria-label="Analisar risco de ${sob(f.n)}">Analisar</button></td></tr>`).join('')}</tbody></table>`,.14)},
+ x(k,v){if(filtroX(k,v))return;if(k==='fad')gF(v);if(k==='fec')fecha();if(k==='fic'){fecha();ficha9(v)}if(k==='op'){fecha();tela9('05','05-escala-ciclo.html')}if(k==='mil')tela9('51','51-relatorio-por-militar.html');if(k==='pl')toast('Planilha baixada, com os nomes trocados por códigos.',false);
+  if(k==='milC'){const d=desC(balC(MILC.filter(z=>!z.ap)));try{d.length&&sessionStorage.setItem('f10',JSON.stringify({u:d.map(b=>b[0])}))}catch(e){}tela9('10','10-militares.html')}},sims:[]});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

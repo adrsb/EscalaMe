@@ -1,67 +1,52 @@
 <title>EscalaMe Escala administrativa</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css">
 <style>
-/* VOICE work: tela 49, Escala › Administrativa (escalante)
-   IDEA o expediente é o fundo do mês; o que precisa de atenção é a cota operacional de cada um
-   PICTURE grade militar x dia: expediente, plantão da cota, folga depois do plantão, dia sem expediente
-   LAYOUT computador: grade no topo, cota e dias sem expediente lado a lado; celular: grade rola na horizontal */
-.gxw{overflow-x:auto;padding-bottom:4px}
-.gx{display:grid;grid-template-columns:132px repeat(31,minmax(20px,1fr));gap:3px;align-items:center;min-width:780px}
-.gx .hd2{font:500 9.5px var(--m);color:var(--suave);text-align:center;line-height:1.2}.gx .hd2 b{display:block;font:600 10.5px var(--m);color:var(--tinta)}
-.gx .hd2.we b,.gx .hd2.we{color:var(--fraco)}
-.gx .nm{display:flex;gap:8px;align-items:center;font:600 12.5px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gx .nm .av-m{width:26px;height:26px;font-size:10px;flex:none}
-.gx .dx{height:26px;border-radius:6px;background:transparent;border:0;padding:0;position:relative}
-.gx .dx.ex{background:color-mix(in srgb,var(--noite-t) 28%,transparent)}
-.gx .dx.mei{background:linear-gradient(90deg,color-mix(in srgb,var(--noite-t) 28%,transparent) 50%,transparent 50%)}
-.gx .dx.pl{background:var(--brasa)}
-.gx .dx.fp{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ok) 45%,transparent) 0 4px,transparent 4px 8px)}
-.gx .dx.af{background:color-mix(in srgb,var(--ambar) 45%,transparent)}
-.gx .dx.fe{outline:1px dashed var(--linha);outline-offset:-1px}
-.an .gx .dx.pl{animation:pingaK .4s cubic-bezier(.2,.8,.2,1.3) both}
-@keyframes pingaK{from{transform:scale(0)}}
-.ct2{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--cartao2)}
-.ct2 .av-m{width:30px;height:30px;font-size:10.5px}.ct2 b{font:600 13px var(--t);display:block}.ct2 small{font:500 12px var(--t);color:var(--suave)}
-.pts{display:flex;gap:5px}.pts i{width:14px;height:14px;border-radius:50%;border:2px solid var(--brasa)}.pts i.on{background:var(--brasa)}
-.sx{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:var(--cartao2)}.sx .dt{font:600 13px var(--m);min-width:46px}.sx>span:nth-child(2){flex:1;min-width:0}.sx b{font:600 13px var(--t);display:block}.sx small{font:500 12px var(--t);color:var(--suave)}
-@media (max-width:760px){.ct2{grid-template-columns:30px minmax(0,1fr) auto}.ct2 .bt3{grid-column:1/-1;justify-self:stretch}}
+/* Tela 49, Administrativa (Escala › Ordinária). Segue docs/design.md.
+   IDEA o expediente é o fundo do mês; o que pede atenção é quem ainda não tem os plantões da cota operacional
+   PICTURE tabela da cota por militar e, embaixo, a grade do mês: expediente, plantão, folga e afastamento
+   A cota e o horário se mudam em Configurações › Ordinária › Administrativa */
+.gx49{overflow-x:auto}.gx49>div{display:grid;grid-template-columns:104px repeat(var(--n),minmax(24px,1fr));gap:3px;align-items:center;min-width:860px}
+.gx49 .h{font:500 var(--f1)/1.3 var(--t);color:var(--suave);text-align:center}.gx49 .h b{display:block;font-weight:600;color:var(--tinta)}.gx49 .h.we b{color:var(--suave)}.gx49 .h.hj b{color:var(--brasa-t)}
+.gx49 .n{position:sticky;left:0;z-index:1;align-self:stretch;display:flex;align-items:center;background:var(--cartao);font:600 var(--f2) var(--t)}
+.gx49 i{height:26px;border-radius:var(--r1)}.gx49 .ex,.i-ex{background:color-mix(in srgb,var(--noite-t) 26%,transparent)}.gx49 .mei{background:linear-gradient(90deg,color-mix(in srgb,var(--noite-t) 26%,transparent) 50%,var(--cartao2) 50%)}.gx49 .pl{background:var(--tinta)}.gx49 .fp{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ok) 55%,transparent) 0 3px,transparent 3px 7px)}.gx49 .af{background:color-mix(in srgb,var(--ambar) 50%,transparent)}.gx49 .vz{background:var(--cartao2);opacity:.5}
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
-const WD=d=>(d+1)%7; /* 1/12/2026 é terça; 0 = domingo */
-const DS=['dom','seg','ter','qua','qui','sex','sáb'];
-const SEM={24:['meio','Ponto facultativo','Véspera de Natal: expediente até 11:00'],25:['sem','Natal','Feriado nacional'],31:['meio','Ponto facultativo','Véspera de Ano-Novo: expediente até 11:00']};
-const COTA=2;
-const M0=()=>[{n:'1º Sgt BM Moraes',f:'Chefe da seção',c:1,p:[5,19]},{n:'Cb BM Pinto',f:'Auxiliar administrativo',c:2,p:[9,23]},{n:'Sd BM Araújo',f:'Auxiliar administrativo',c:1,p:[12]},{n:'Sd BM Castro',f:'Auxiliar administrativo',c:2,p:[3,17]},{n:'Sd BM Fontes',f:'Motorista administrativo',c:1,p:[],af:[14,18]},{n:'Cb BM Siqueira',f:'Auxiliar administrativo',c:2,p:[14,28]}];
-const SUG={'Sd BM Araújo':[26],'Sd BM Fontes':[7,21]};
-const util=d=>WD(d)>0&&WD(d)<6&&!(SEM[d]&&SEM[d][0]==='sem');
-const folga=m=>m.p.map(d=>{let x=d+1;while(x<=31&&!util(x))x++;return x<=31?x:0}).filter(Boolean);
-const vaiC=(c,arq)=>{if(window.parent!==window){try{parent.postMessage({emCfg:c},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?'47.html#'+c:arq};
-function cel(m,d){const fp=folga(m);if(m.af&&d>=m.af[0]&&d<=m.af[1])return ['af','afastado'];if(m.p.includes(d))return ['pl','plantão da cota (24h)'];if(fp.includes(d))return ['fp','folga depois do plantão'];if(!util(d))return [SEM[d]?'fe':'','sem expediente'];if(SEM[d]&&SEM[d][0]==='meio')return ['mei','expediente até 11:00'];return ['ex','expediente 08:00–14:00']}
-boot({titulo:'Escala administrativa',nav:1,
- topo:()=>`<button class="btn" data-x="cfg">${ic('config','s')}Regras do expediente</button>`,
- novo:()=>({M:M0()}),
- tela(){const M=E.M,ok=M.filter(m=>m.p.length>=COTA),falta=M.filter(m=>m.p.length<COTA),dU=Array.from({length:31},(_,i)=>i+1).filter(util).length,fps=M.reduce((t,m)=>t+folga(m).filter(util).length,0);
-  return `${hero(`Dezembro · seção administrativa · ${M.length} militares`,falta.length?`A cota fecha para ${ok.length} de ${M.length}; <em class="am">${falta.length===1?sob(falta[0].n)+' ainda está':pl(falta.length,'militar ainda está','militares ainda estão')} sem os ${COTA} plantões</em>`:`<em class="ok">A cota de todos está fechada</em>: ${COTA} plantões de 24h para cada um`,
-    chip(`${dU} dias de expediente`,'escala','sa')+chip(`${Object.keys(SEM).length} dias sem expediente ou com meio dia`,'relogio','')+chip(`${fps} folgas depois do plantão`,'check','ok'),
-    anel(ok.length,M.length,falta.length?'am':'ok',`${ok.length}/${M.length}`,'fechadas',110))}
-  ${cartao('Dezembro no expediente',`<div class="gxw"><div class="gx" role="img" aria-label="Expediente, plantões da cota e folgas de cada militar em dezembro"><span></span>${Array.from({length:31},(_,i)=>{const d=i+1;return `<span class="hd2 ${WD(d)%6===0?'we':''}">${DS[WD(d)].slice(0,1).toUpperCase()}<b>${dd(d)}</b></span>`}).join('')}
-    ${M.map(m=>`<span class="nm">${av(m.n)}${sob(m.n)}</span>${Array.from({length:31},(_,i)=>{const d=i+1,[k,t]=cel(m,d);return `<span class="dx ${k}" title="${dd(d)}/12 · ${t}"></span>`}).join('')}`).join('')}</div></div>
-   ${leg([['color-mix(in srgb,var(--noite-t) 45%,transparent)','expediente'],['var(--brasa)','plantão da cota'],['color-mix(in srgb,var(--ok) 55%,transparent)','folga depois do plantão'],['color-mix(in srgb,var(--ambar) 60%,transparent)','afastado']])}
-   ${dep('<b>Depois:</b> as horas do expediente não entram na faixa do operacional; só os plantões da cota contam.')}`,.06)}
-  <div class="g2">
-  ${cartao('Cota operacional',`<div class="lst">${M.map(m=>{const s=SUG[m.n]||[],fx=m.p.length>=COTA;return `<div class="ct2">${av(m.n)}<span><b>${m.n}</b><small>${m.f} · ciclo ${m.c}${m.p.length?' · '+m.p.map(dd).join(' e ')+'/12':''}</small></span><span class="pts" aria-label="${m.p.length} de ${COTA} plantões">${Array.from({length:COTA},(_,i)=>`<i class="${i<m.p.length?'on':''}"></i>`).join('')}</span>${fx?chip('fechada','check','ok'):`<button class="btn pq br bt3" data-x="cota:${esc(m.n)}">${ic('escala','s')}Escalar ${s.slice(0,COTA-m.p.length).map(dd).join(' e ')}/12</button>`}</div>`}).join('')}</div>
-   <div class="sx" style="margin-top:8px">${av('1º Sgt BM Moraes')}<span><b>Moraes pediu trocar o dia da cota de Castro</b><small>Chefe da seção · de 17 para 18/12, por causa do fechamento do mês</small></span><button class="btn pq" data-x="caixa">${ic('seta','s')}Ver na Caixa</button></div>
-   ${dep(`<b>Depois:</b> ${falta.length?'o plantão entra no ciclo do militar, onde falta gente; o próximo dia de expediente vira folga e ele é avisado.':'nada a fazer; a cota de janeiro entra na próxima geração.'}`)}`,.1)}
-  ${cartao('Dias sem expediente ou com meio dia',`<div class="lst">${Object.entries(SEM).map(([d,[k,t,s]])=>`<div class="sx"><span class="dt">${dd(+d)}/12</span><span><b>${t}</b><small>${s}</small></span>${chip(k==='sem'?'sem expediente':'até 11:00','',k==='sem'?'':'sa')}</div>`).join('')}</div>
-   ${dep('<b>Depois:</b> o operacional segue 24 horas nesses dias; só o expediente muda.')}`,.14)}
-  </div>`},
- x(k,p){if(k==='caixa'){if(window.parent!==window){try{parent.postMessage({emTela:'46'},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?'46.html':'46-pedidos.html';return}
-  if(k==='cfg')vaiC('administrativa','47-configuracoes.html#administrativa');
-  if(k==='cota'){const m=E.M.find(x=>x.n===p),s=(SUG[p]||[]).slice(0,COTA-m.p.length);if(!s.length)return;muda(()=>{m.p=[...m.p,...s].sort((a,b)=>a-b)},`${sob(p)} escalado em ${s.map(dd).join(' e ')}/12, no ciclo ${m.c}. Cota fechada.`)}},
- sims:[['cota toda fechada',()=>{E.M.forEach(m=>{const s=SUG[m.n]||[];m.p=[...m.p,...s.slice(0,COTA-m.p.length)]});anima()}]]});
+const COTA=2,NM=['1º Sgt BM Moraes','Cb BM Pinto','Sd BM Araújo','Sd BM Castro','Sd BM Fontes','Cb BM Siqueira'],FU=['Chefe da seção','Auxiliar administrativo','Auxiliar administrativo','Auxiliar administrativo','Motorista administrativo','Auxiliar administrativo'];
+const DEZ=[[5,19],[9,23],[12],[3,17],[],[14,28]],AF={'2026-11':{4:[14,18,'férias']}};
+const mk=()=>UI.pr9.y+'-'+UI.pr9.m,mm=()=>p2(UI.pr9.m+1),ult=()=>fim9(UI.pr9.y,UI.pr9.m),wd=d=>wd9([UI.pr9.y,UI.pr9.m,d]),fer=d=>FER(UI.pr9.y,UI.pr9.m,d);
+const util=d=>wd(d)%6!==0&&!(fer(d)&&fer(d)[1]==='f'),D=()=>Array.from({length:ult()},(_,i)=>i+1);
+/* dezembro é o exemplo; meses fechados têm a cota cumprida e o rascunho de janeiro ainda tem um em aberto */
+const base=(i,y,m)=>y===2026&&m===11?DEZ[i]:fase(y,m)==='rasc'&&i===2?[]:[3+i*2,17+i*2];
+const M=()=>NM.map((n,i)=>({i,n,f:FU[i],c:i%2+1,p:[...base(i,UI.pr9.y,UI.pr9.m),...((E.p[mk()]||{})[i]||[])].sort((a,b)=>a-b),af:(AF[mk()]||{})[i]}));
+const folga=m=>m.p.map(d=>{let x=d+1;while(x<=ult()&&!util(x))x++;return x<=ult()?x:0}).filter(Boolean);
+const cel=(m,d)=>m.af&&d>=m.af[0]&&d<=m.af[1]?['af',m.af[2]]:m.p.includes(d)?['pl','plantão de 24h da cota']:folga(m).includes(d)?['fp','folga depois do plantão']:!util(d)?['vz','sem expediente']:fer(d)?['mei','expediente até 11:00']:['ex','expediente das 08:00 às 14:00'];
+const mi=n=>n.replace(' BM',''),dt=d=>`${p2(d)}/${mm()}`,passa=m=>(!(E.F.s||[]).length||E.F.s.includes(m.p.length<COTA?'falta':'ok'))&&(!E.mi||E.mi===m.n);
+/* dias que servem para o plantão da cota: sem outro plantão perto, sem afastamento, e onde falta gente vem primeiro */
+function serve(m){const x=[UI.pr9.y,UI.pr9.m];return D().filter(d=>(iso(...x,d)>HOJE9)&&!(m.af&&d>=m.af[0]-1&&d<=m.af[1]+1)&&m.p.every(q=>Math.abs(q-d)>4)).map(d=>{const fu=furo(...x,d)&&!SOL[iso(...x,d)+'|op'],we=wd(d)%6===0;return {d,fu,we,o:(fu?0:10)+(we?0:3)}}).sort((a,b)=>a.o-b.o||a.d-b.d).slice(0,8)}
+function gEsc(i){const m=M()[i],L=serve(m);abre8d(`${cab(`${m.f}, ciclo ${m.c}`,`Escalar ${mi(m.n)}`)}
+ <dl class="dl8d"><dt>Cota do mês</dt><dd>${m.p.length} de ${COTA} plantões de 24h${m.p.length?`<small>Já tem ${m.p.map(dt).join(' e ')}</small>`:''}</dd>${m.af?`<dt>Afastado</dt><dd>${dt(m.af[0])} a ${dt(m.af[1])}<small>${m.af[2]}</small></dd>`:''}</dl>
+ <h3>Dias que servem</h3><table class="tb9t tg9"><thead><tr><th>Dia</th><th>Por que serve</th><th>Folga do expediente</th><th></th></tr></thead><tbody>${L.map(({d,fu,we})=>{const f=folga({p:[d]})[0];return `<tr><td data-l="Dia"><b>${DL9[wd(d)].replace(/^./,z=>z.toUpperCase())}, ${dt(d)}</b></td><td data-l="Por quê">${fu?'Falta gente no operacional':we?'Não tira do expediente':'Descanso conferido'}</td><td data-l="Folga">${f?dt(f):'<span class="nt9">No mês seguinte</span>'}</td><td><button class="btn pq" data-x="poe:${i}:${d}" aria-label="Escalar em ${dt(d)}">Escolher</button></td></tr>`}).join('')}</tbody></table>
+ <div class="rg9"><button class="btn" data-x="fec">Cancelar</button></div>`);fila8d(M().filter(z=>z.p.length<COTA&&passa(z)).map(z=>String(z.i)),String(i),'esc')}
+UI.soDia=1;UI.vz9='Ninguém com esse nome no expediente';
+boot({titulo:'Escala administrativa',nav:1,tab:1,lembra:1,
+ novo:()=>{aplica46(S46());return {F:{},mi:'',p:{},or:['s',1]}},
+ tela(){const L=M(),falta=L.filter(m=>m.p.length<COTA),mes=MES9[UI.pr9.m].toLowerCase(),b=barra9(nav9(),[['',filtro9('s','Cota',[['falta','Incompleta',falta.length],['ok','Completa',L.length-falta.length]],'marcadas')+busca9(NM.map((n,i)=>[n,FU[i]]))]]);
+  if(fase(UI.pr9.y,UI.pr9.m)==='nao')return b+cartao('','<div class="es9"><b>Escala não gerada</b>Os plantões da cota saem junto com a escala do mês.</div>');
+  const dU=D().filter(util).length,dif=D().filter(d=>fer(d)&&wd(d)%6),fo=L.reduce((t,m)=>t+folga(m).length,0),C={n:m=>sob(m.n),s:m=>m.p.length,c:m=>m.c,p:m=>m.p[0]||99},R=ord9(L.filter(passa),E.or,C);
+  return b+resumo9(anel(L.length-falta.length,L.length,falta.length?'':'ok',`${L.length-falta.length}/${L.length}`,'',72),'Cotas completas em',mes,`${COTA} plantões de 24h para cada militar`,'',nb9('Sem a cota',falta.length||'Ninguém',falta.map(m=>sob(m.n)).join(', ')||'todos escalados',falta.length?'fs:falta':'',(E.F.s||[]).includes('falta'),falta.length?'cr':'')+nb9('Expediente',pl(dU,'dia'),dif.length?`diferente em ${dif.map(dt).join(', ')}`:'sem feriado')+nb9('Folgas',fo,'no expediente, depois do plantão'))
+  +card9('Cota operacional','','',R.length?`<table class="tb9t tg9 dl9"><thead><tr>${th9('n','Militar',E.or,'or')}${th9('c','Ciclo',E.or,'or')}${th9('p','Plantões',E.or,'or')}${th9('s','Cota',E.or,'or')}<th></th></tr></thead><tbody>${R.map(m=>`<tr><td data-l="Militar"><b>${mi(m.n)}</b><small>${m.f}</small></td><td data-l="Ciclo">Ciclo ${m.c}</td><td data-l="Plantões" class="pt9d">${m.p.length?m.p.map(dt).join(' e '):'<span class="nt9">Nenhum</span>'}</td><td data-l="Cota" class="pt9d">${m.p.length<COTA?si9(`Falta ${COTA-m.p.length}`,'cr'):'<span class="nt9">Completa</span>'}</td><td class="pr9d">${m.p.length<COTA?`<button class="btn pq" data-x="esc:${m.i}" aria-label="Escalar ${mi(m.n)}">Escalar</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p class="nd8d">Ninguém com esses filtros.</p>')
+  +card9('Mês no expediente','',`<button class="btn" data-x="cfg">Regras</button>`,`<div class="gx49"><div style="--n:${ult()}" role="img" aria-label="Expediente, plantões, folgas e afastamentos de cada militar em ${mes}"><span class="n"></span>${D().map(d=>`<span class="h ${wd(d)%6?'':'we'} ${iso(UI.pr9.y,UI.pr9.m,d)===HOJE9?'hj':''}">${DS9[wd(d)][0]}<b>${p2(d)}</b></span>`).join('')}${L.filter(passa).map(m=>`<span class="n">${sob(m.n)}</span>${D().map(d=>{const [c,t]=cel(m,d);return `<i class="${c}" title="${sob(m.n)}, ${dt(d)}: ${t}"></i>`}).join('')}`).join('')}</div></div>
+   <div style="margin-top:var(--e3)">${leg([['color-mix(in srgb,var(--noite-t) 26%,transparent)','Expediente'],['var(--tinta)','Plantão da cota'],['color-mix(in srgb,var(--ok) 55%,transparent)','Folga depois do plantão'],['color-mix(in srgb,var(--ambar) 50%,transparent)','Afastado']])}</div>`,.1)},
+ desfez(){fecha()},
+ x(k,v){if(filtroX(k,v))return;
+  if(k==='or'){E.or=vira9(E.or,v);render()}if(k==='fs'){E.F.s=(E.F.s||[]).includes(v)?[]:[v];render()}
+  if(k==='esc')gEsc(+v);if(k==='fec')fecha();if(k==='cfg')cfg9('horario','administrativa');
+  if(k==='poe'){const [i,d]=v.split(':').map(Number);fecha();muda(()=>{const P=E.p[mk()]=E.p[mk()]||{};(P[i]=P[i]||[]).push(d)},`${sob(NM[i])} escalado em ${dt(d)}. O militar é avisado.`)}},
+ sims:[]});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

@@ -1,57 +1,72 @@
 <title>EscalaMe Escala extraordinária</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css">
 <style>
-/* VOICE work: tela 28, escala extraordinária (escalante)
-   IDEA cada vaga extra enche como um copo; quem tem menos horas extras entra primeiro
-   PICTURE cartões de vaga com bolinhas de inscritos, candidatos com barra de horas extras frente ao limite
-   LAYOUT computador: vagas à esquerda, escolha à direita; celular: uma coluna */
-.vx{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:16px;background:var(--cartao2);border:1.5px solid transparent;text-align:left;width:100%;color:var(--tinta)}
-.vx.on{border-color:var(--brasa)}.vx b{font:600 13.5px var(--t)}.vx small{font:500 11px var(--t);color:var(--suave)}
-.vx .bo{display:flex;gap:3px;flex-wrap:wrap}.vx .bo em{display:block;width:12px;height:12px;flex:none;border-radius:50%;background:var(--linha)}.vx .bo em.v{background:none;border:1.5px dashed var(--brasa)}.vx .bo em.cc{background:var(--brasa)}
-.cx{display:grid;grid-template-columns:22px 32px minmax(0,1fr) minmax(0,.9fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:14px;background:var(--cartao2)}
-.cx.esc{box-shadow:inset 0 0 0 1.5px var(--ok)}.cx.no{opacity:.55}
-.cx .pos{font:700 13px var(--d);color:var(--suave)}.cx .av-m{width:32px;height:32px;font-size:11px}.cx b{font:600 13px var(--t);display:block}.cx small{font:500 11px var(--t);color:var(--suave)}
-.cx .ln{position:relative;height:10px;border-radius:999px;background:var(--cartao)}.cx .ln i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--ambar)}.cx .ln s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--crit)}
-@media (max-width:760px){.cx{grid-template-columns:22px 32px minmax(0,1fr) auto}.cx .ln{grid-column:2/-1;grid-row:2}}
+/* Tela 28, Extraordinária remunerada e não remunerada (#remunerada, #nao-remunerada). Segue docs/design.md.
+   IDEA cada serviço extra tem vagas; entra primeiro quem fez menos horas extras no mês
+   PICTURE tabela de serviços com quanto já encheu; Analisar abre os inscritos em ordem e termina em Confirmar
+   Dados em kit/problemas.js (extra, inscr). Falta de voluntário é problema da escala: vai para a Caixa de entrada */
+
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
-const LIM=48;
-const V=[{t:'Operação Verão',d:'Sáb 19/12 · 08:00–20:00 · Orla',h:12,rem:1,n:3,ate:'15/12',C:[['Sd BM Pires',0],['Sd BM Teles',0],['Sd BM Lopes',12],['Sd BM Vaz',24],['Sd BM Reis',40],['Sd BM Costa',0,'plantão em 19/12'],['Sd BM Melo',12]]},
- {t:'Réveillon',d:'Qui 31/12 · 18:00–06:00',h:12,rem:1,n:6,ate:'20/12',C:[['Sd BM Nunes',0],['Sd BM Barros',12],['Sd BM Souza',0],['Sd BM Lima',24],['Sd BM Viana',12]]},
- {t:'Apoio à Defesa Civil',d:'Qui 10/12 · 08:00–14:00',h:6,rem:0,n:2,ate:'08/12',C:[['Sd BM Freitas',0],['Sd BM Ramos',6]]},
- {t:'Prevenção no Círio',d:'Dom 13/12 · 06:00–14:00 · Centro',h:8,rem:0,n:4,ate:'11/12',C:[['Sd BM Gomes',0],['Cb BM Moura',8],['3º Sgt BM Prado',0],['Sd BM Melo',12],['Sd BM Honorato',24]]}];
-const TP=()=>{const h=location.hash.slice(1);return h==='nao-remunerada'?0:h==='remunerada'?1:null};
-const VI=()=>V.map((x,i)=>i).filter(i=>TP()===null||V[i].rem===TP());
-addEventListener('hashchange',()=>{if(window.E){E.sel=VI()[0];render()}});
-boot({titulo:'Escala extraordinária',nav:1,tab:1,
- topo:()=>`<button class="btn br" data-a="soon:vaga">${ic('mais','s')}Abrir vaga</button>`,
- novo:()=>({sel:VI()[0],conf:{}}),
- tela(){if(!VI().includes(E.sel))E.sel=VI()[0];const tp=TP(),v=V[E.sel],ok=c=>!c[2]&&c[1]+v.h<=LIM;
-  const L=v.C.map(c=>[...c]).sort((a,b)=>(ok(b)-ok(a))||(a[1]-b[1]));const esc=L.filter(ok).slice(0,v.n),res=L.filter(ok).slice(v.n);
-  const conf=E.conf[E.sel];
-  const falta=v.n-esc.length;
-  const tit=conf?`<em class="ok">${v.t} fechada</em>: ${esc.map(c=>sob(c[0])).join(', ')}`:falta>0?`${v.t}: <em class="cr">faltam ${pl(falta,'voluntário','voluntários')}</em> para ${pl(v.n,'vaga','vagas')}`:`${v.t}: ${pl(v.C.length,'inscrito','inscritos')} para ${v.n}; <em class="ok">entram os ${v.n} com menos horas extras</em>`;
-  const totx=212,remx=140,nv=VI().length;
-  return `${hero(`Escala extraordinária ${tp===0?'não remunerada':tp===1?'remunerada':''} · dezembro · limite de 48h por militar`,tit,
-   (tp===0?chip(`${totx-remx}h não remuneradas no mês`,'mais','')+chip('conta na faixa de horas','check','')+chip('entra no banco de horas','relogio',''):chip(`${remx}h remuneradas no mês`,'dinheiro','ok')+chip('não conta na faixa','check','')+chip('vai para o relatório de pagamento','down',''))+chip(pl(nv,'vaga aberta','vagas abertas'),'escala','br'),
-   anel(tp===0?totx-remx:remx,totx,tp===0?'br':'ok',`${Math.round((tp===0?totx-remx:remx)/totx*100)}%`,'das horas extras'))}
-  <div class="g2 dr">
-  ${cartao('Vagas abertas',`<div class="lst">${VI().map(i=>{const x=V[i],k=x.C.filter(c=>!c[2]&&c[1]+x.h<=LIM).length;return `<button class="vx ${E.sel===i?'on':''}" data-x="sel:${i}"><b>${x.t}</b><small>${x.d} · ${x.rem?'remunerada':'não remunerada'}</small><span class="bo">${Array.from({length:Math.max(x.n,x.C.length)},(_,j)=>`<em class="${j<Math.min(x.n,k)?'cc':j<x.n?'v':''}"></em>`).join('')}</span><small>${x.n} vagas · ${x.C.length} inscritos · até ${x.ate}${E.conf[i]?' · fechada':''}</small></button>`}).join('')}</div>
-   ${tp!==0?`<div class="rowx"><button class="btn" data-a="soon:pag">${ic('down','s')}Relatório para pagamento</button></div>`:''}`,.06)}
-  ${cartao(`${v.t} · ${v.d}`,`<div class="chps">${chip('misto: pelos critérios · escalante confirma','check','')}${chip(`limite ${LIM}h`,'alerta','')}${chip('soma ordinária e extra nas regras','check','')}</div>
-   <div class="lst">${L.map((c,i)=>{const e=esc.includes(c),r=res.includes(c);return `<div class="cx ${e?'esc':''} ${ok(c)?'':'no'}"><span class="pos">${i+1}</span>${av(c[0])}<span><b>${c[0]}</b><small>${c[2]||(c[1]+v.h>LIM?`passaria de ${LIM}h`:e?'escolhido':'reserva')}</small></span><span class="ln" title="${c[1]}h extras no mês"><i style="width:${c[1]/LIM*100}%"></i><s style="left:${(LIM-v.h)/LIM*100}%"></s></span><span style="font:500 11.5px var(--m)">${c[1]}h</span></div>`}).join('')}</div>
-   ${leg([['var(--ambar)','horas extras no mês'],['var(--crit)',`acima daqui passa de ${LIM}h`]])}
-   ${dep(conf?'<b>Depois:</b> escolhidos e reservas foram avisados; se alguém desistir, o primeiro reserva entra sozinho.':`<b>Depois:</b> confirmando, ${esc.map(c=>sob(c[0])).join(', ')} recebem o aviso; ${res.length?`${pl(res.length,'reserva fica','reservas ficam')} na fila`:'não há reservas'}.`)}
-   <div class="rowx"><button class="btn br" data-x="conf" ${conf||!esc.length?'disabled':''}>${ic('check','s')}${conf?'Confirmada':`Confirmar ${esc.length}`}</button><button class="btn" data-a="soon:aviso">${ic('wa','s')}Divulgar a vaga</button></div>`,.1)}
-  </div>`},
- /* o número do menu: vagas com inscritos que esperam a confirmação do escalante */
- depois(){const n=V.length-Object.keys(E.conf).length,c=document.querySelector('.lx-it[data-lx="28"] .lx-c');window.CONTA={28:n};if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n,emArea:'extra'},'*')},
- x(k,p){if(k==='sel'){E.sel=+p;render()}if(k==='conf')muda(()=>{E.conf[E.sel]=1},'Escala extraordinária confirmada. Escolhidos e reservas avisados.')},
+const LIM=48,INF={'Apoio à Defesa Civil':['08:00 às 14:00',6,'Sede da Defesa Civil'],'Prevenção no Círio':['06:00 às 14:00',8,'Centro'],'Operação Verão':['08:00 às 20:00',12,'Orla'],'Réveillon':['18:00 às 06:00',12,'Orla'],'Prevenção no Carnaval':['16:00 às 24:00',8,'Avenida do Samba'],'Prevenção em evento':['08:00 às 16:00',8,'Centro']};
+const TP=()=>({'nao-remunerada':'nrem','remunerada':'rem'})[location.hash.slice(1)]||'';
+const mi=n=>n.replace(' BM',''),sm=t=>[...t].reduce((a,c)=>a+c.charCodeAt(0),0);
+/* horas extras que o militar já fez no mês, antes deste serviço */
+const hx=n=>[0,0,6,12,0,8,24,12][sm(n)%8];
+/* um serviço: st = conf (confirmada), fech (já passou), falta, pronta (dá para confirmar) */
+function serv(k){const x=px9(k),nv=E.nv.find(z=>z.k===k),e=nv?[nv.t,nv.tp,0,nv.n,true]:extra(...x);if(!e||TP()&&e[1]!==TP())return null;
+ const i=nv?[nv.h,nv.hs,nv.l]:INF[e[0]],h=i[1],f=afa(...x).map(z=>z.split(' · ')[0]),du=ocup(...x),an=ocup(...viz(x,-1)),I=nv?[]:inscr(...x),mais=nv?[]:EQ[(eqDe(...x)+1)%5].slice(e[2],e[2]+(e[4]?0:2)).concat(e[4]?[]:du[7]||[]);
+ const C=[...new Set([...I,...mais])].map(n=>({n,h:hx(n),no:f.includes(n)?'afastado no dia':du.includes(n)?'está de plantão no dia':an.includes(n)?'sai do plantão no mesmo dia':hx(n)+h>LIM?`passaria de ${LIM}h extras`:''}));
+ const ok=C.filter(c=>!c.no).sort((a,b)=>a.h-b.h||antN(a.n)-antN(b.n)),cx=(SOL[k+'|'+e[1]]||[]).map(n=>({n,h:hx(n),cx:1})),en=[...cx,...ok].slice(0,e[3]);
+ const ps=k<HOJE9,st=ps?'fech':E.cf[k]?'conf':en.length<e[3]?'falta':'pronta';
+ return {k,x,t:e[0],tp:e[1],n:e[3],i,h,en,re:ok.filter(c=>!en.includes(c)),no:C.filter(c=>c.no),st,ate:soma9(k,-4),nv}}
+const ST={falta:['Falta gente','cr'],pronta:['Pronta para confirmar','am'],conf:['Confirmada','ok'],fech:['Encerrada','']};
+const passa=(s,sem)=>(sem||!(E.F.s||[]).length||E.F.s.includes(s.st))&&(!E.mi||s.en.some(c=>c.n===E.mi)||s.re.some(c=>c.n===E.mi));
+const todos=()=>dias9().map(serv).filter(Boolean),NT={rem:'Remunerada',nrem:'Não remunerada'};
+function gS(k){UI.sk=k;const s=serv(k),fa=s.n-s.en.length,ln=(c,i,t,cor,ap)=>`<tr><td data-l="Ordem" class="so9d">${i||''}</td><td data-l="Militar"><b>${mi(c.n)}</b></td><td data-l="Extras no mês">${pb9(c.h,LIM,'',`${c.h}h`)}</td><td data-l="Com este serviço">${c.no?'<span class="nt9">Não soma</span>':`${c.h+s.h}h`}</td><td data-l="Situação" class="pt9d">${t?si9(t,cor):''}${ap?`<span class="nt9">${ap}</span>`:''}</td></tr>`;let i=0;
+ abre8d(`${cab(`${NT[s.tp]}, ${DL9[wd9(s.x)]}, ${dm9(k)}`,s.t)}
+ <dl class="dl8d"><dt>Horário</dt><dd>${s.i[0]}<small>${s.i[2]}, ${s.h}h por militar</small></dd><dt>Vagas</dt><dd>${pb9(s.en.length,s.n,fa?'cr':'ok')}</dd><dt>Inscrição</dt><dd>até ${dm9(s.ate)}</dd></dl>
+ ${s.en.length+s.re.length+s.no.length?`<h3>Inscritos, com menos horas extras primeiro</h3><table class="tb9t tg9 ul9"><thead><tr><th></th><th>Militar</th><th>Extras no mês</th><th>Com este serviço</th><th>Situação</th></tr></thead><tbody>${s.en.map(c=>ln(c,++i,s.st==='conf'?'Confirmado':s.st==='fech'?'Trabalhou':'Entra','ok',c.cx?'escalado na Caixa de entrada':'')).join('')}${s.re.map(c=>ln(c,++i,'','','Reserva')).join('')}${s.no.map(c=>ln(c,0,'Não pode','cr',c.no)).join('')}</tbody></table>`:'<p class="nd8d">Ninguém se inscreveu ainda.</p>'}
+ ${fa&&s.st==='falta'?`<p class="nd8d">${fa===1?'Falta 1 voluntário':`Faltam ${fa} voluntários`}. ${s.nv?'A vaga já aparece para todos os militares.':'O app sugere quem pode completar na Caixa de entrada.'}</p>`:''}
+ <div class="rg9">${s.st==='pronta'?`<button class="btn br" data-x="conf:${k}">Confirmar ${s.en.length}</button>`:''}${s.st==='falta'&&!s.nv?`<button class="btn br" data-x="cx:${k}|${s.tp}">Completar vagas</button>`:''}${s.st==='falta'||s.st==='pronta'?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`${s.t}, ${dm9(k)}, ${s.i[0]}. ${s.n} vagas, inscrição até ${dm9(s.ate)}.`)}">${ic('wa','s')}Divulgar</a>`:''}${s.st==='conf'?`<button class="btn" data-x="reab:${k}">Reabrir</button>`:''}<button class="btn" data-x="fec">Fechar</button></div>`);
+ fila8d(UI.fl||[],k)}
+function gN(){abre8d(`${cab('Escala extraordinária','Abrir vaga')}
+ <div class="fo9"><div class="campo lg"><label for="n1">Serviço</label><input class="inp" id="n1" placeholder="Ex.: Prevenção em evento"></div>
+ <div class="campo"><label for="n2">Tipo</label><select class="inp" id="n2"><option value="rem" ${TP()!=='nrem'?'selected':''}>Remunerada</option><option value="nrem" ${TP()==='nrem'?'selected':''}>Não remunerada</option></select></div><div class="campo"><label for="n3">Vagas</label><input class="inp" id="n3" type="number" min="1" max="30" value="4"></div>
+ <div class="campo"><label for="n4">Dia</label><input class="inp" id="n4" type="date" min="${soma9(HOJE9,1)}" value="${soma9(HOJE9,21)}"></div><div class="campo"><label for="n5">Local</label><input class="inp" id="n5" placeholder="Ex.: Centro"></div>
+ <div class="campo"><label for="n6">Começa às</label><input class="inp" id="n6" type="time" value="08:00"></div><div class="campo"><label for="n7">Horas</label><input class="inp" id="n7" type="number" min="1" max="24" value="8"></div></div>
+ <p class="nd8d">Todos os militares recebem o aviso. A inscrição fecha 4 dias antes.</p>
+ <div class="rg9"><button class="btn br" data-x="abre">Abrir vaga</button><button class="btn" data-x="fec">Cancelar</button></div>`)}
+UI.semAno=1;UI.vz9='Ninguém com esse nome';{const v=volta9('28');if(v)UI.pr9=v}
+addEventListener('hashchange',()=>{fecha();render();scrollTo(0,0)});
+boot({titulo:'Escala extraordinária',nav:1,tab:1,lembra:1,
+ topo:()=>`<button class="btn br" data-x="nova">${ic('mais','s')}Abrir vaga</button>`,
+ novo:()=>{aplica46(S46());return {F:{},mi:'',cf:{},nv:[],or:['k',1]}},
+ tela(){const T=todos(),L=T.filter(s=>passa(s)),[a,b]=nomePer9(),V=T.reduce((t,s)=>t+s.n,0),O=T.reduce((t,s)=>t+s.en.length,0),F=T.filter(s=>s.st==='falta'),P=T.filter(s=>s.st==='pronta'),H=T.reduce((t,s)=>t+s.en.length*s.h,0),on=k=>(E.F.s||[]).includes(k);
+  const bar=barra9(nav9(),[['',filtro9('s','Situação',Object.entries(ST).map(([k,t])=>[k,t[0],T.filter(s=>s.st===k&&passa(s,1)).length]),'marcadas')+busca9(EQ.flat().map(n=>[n,VAG[vagN(n)][0]]))]]);
+  if(!T.length)return bar+cartao('','<div class="es9"><b>Nenhum serviço extra neste período</b>Abra uma vaga para receber inscrições.</div>');
+  const C={k:s=>s.k,t:s=>s.t,n:s=>s.en.length/s.n,s:s=>['falta','pronta','conf','fech'].indexOf(s.st)},R=ord9(L,E.or,C);UI.fl=R.map(s=>s.k);
+  return bar+resumo9(anel(O,V,O<V?'':'ok',`${O}/${V}`,'',72),`Vagas preenchidas ${a}`,b,TP()==='rem'?'Não conta na faixa de horas':TP()==='nrem'?'Conta na faixa de horas e no banco':'Remunerada e não remunerada','',
+   nb9('Falta gente',F.length?pl(F.reduce((t,s)=>t+s.n-s.en.length,0),'vaga'):'Nenhuma',F.map(s=>`${dm9(s.k)}`).join(', ')||'todas preenchidas',F.length?'fs:falta':'',on('falta'),F.length?'cr':'')+nb9('Para confirmar',P.length||'Nenhuma',P.map(s=>dm9(s.k)).join(', ')||'nada esperando',P.length?'fs:pronta':'',on('pronta'))+nb9('Horas extras',H+'h',`limite de ${LIM}h por militar`))
+  +card9(TP()?`Serviços ${TP()==='rem'?'remunerados':'não remunerados'}`:'Serviços extras','',TP()!=='nrem'?`<button class="btn" data-x="pag">${ic('down','s')}Planilha de pagamento</button>`:'',R.length?`<table class="tb9t tg9 dl9"><thead><tr>${th9('k','Data',E.or,'or')}${th9('t','Serviço',E.or,'or')}${th9('n','Vagas',E.or,'or')}<th>Inscrição até</th>${th9('s','Situação',E.or,'or')}<th></th></tr></thead><tbody>${R.map(s=>`<tr><td data-l="Data"><b>${dm9(s.k)}</b><small>${DL9[wd9(s.x)]}</small></td><td data-l="Serviço">${s.t}<small>${TP()?'':NT[s.tp]+', '}${s.i[0]}</small></td><td data-l="Vagas" class="pt9d">${pb9(s.en.length,s.n,s.en.length<s.n?'cr':'ok')}</td><td data-l="Inscrição até" class="so9d">${dm9(s.ate)}</td><td data-l="Situação" class="pt9d">${s.st==='fech'||s.st==='conf'?`<span class="nt9">${ST[s.st][0]}</span>`:si9(...ST[s.st])}</td><td class="pr9d"><button class="btn pq" data-x="ver:${s.k}" aria-label="Analisar ${s.t}, ${dm9(s.k)}">Analisar</button></td></tr>`).join('')}</tbody></table>`:'<p class="nd8d">Nenhum serviço com esses filtros.</p>')},
+ /* o número do menu: serviços de hoje em diante que esperam o escalante */
+ depois(){const n=[...Array(62)].map((_,i)=>serv0(soma9(HOJE9,i))).filter(Boolean).length,c=document.querySelector('.lx-it[data-lx="28"] .lx-c');window.CONTA={28:n};if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n,emArea:'extra'},'*')},
+ desfez(){fecha()},
+ x(k,v){if(filtroX(k,v))return;
+  if(k==='or'){E.or=vira9(E.or,v);render()}if(k==='fs'){E.F.s=(E.F.s||[]).includes(v)?[]:[v];render()}
+  if(k==='ver')gS(v);if(k==='nova')gN();if(k==='fec')fecha();if(k==='cx')caixa9(v,'28',UI.pr9);
+  if(k==='conf'){const n=serv(v).en.length;fecha();muda(()=>{E.cf[v]=1},`${pl(n,'militar confirmado','militares confirmados')}. Escolhidos e reservas recebem o aviso.`)}
+  if(k==='reab'){fecha();muda(()=>{delete E.cf[v]},'Escolha reaberta.')}
+  if(k==='pag')toast('Planilha de pagamento baixada, com as horas remuneradas do período.',false);
+  if(k==='abre'){const g=i=>$('#n'+i).value.trim(),d=g(4);if(!g(1)||!d||d<=HOJE9||!(+g(3)>0)||!(+g(7)>0)){toast(!g(1)?'Escreva o nome do serviço.':'Confira o dia, as vagas e as horas.',false);$(!g(1)?'#n1':'#n4').focus();return}
+   if(extra(...px9(d))||E.nv.some(z=>z.k===d)){toast('Já existe um serviço extra nesse dia.',false);$('#n4').focus();return}
+   const fi=String((+g(6).slice(0,2)+ +g(7))%24).padStart(2,'0')+g(6).slice(2),z={k:d,t:g(1),tp:g(2),n:+g(3),l:g(5)||'Local a definir',h:`${g(6)} às ${fi}`,hs:+g(7)};fecha();const [y,m]=px9(d);muda(()=>{E.nv.push(z)},`Vaga aberta para ${dm9(d)}. Todos recebem o aviso.`);if(per9()[0]>d||per9()[1]<d)trocaPer9({vw:'mes',y,m,ci:0})}},
  sims:[]});
+function serv0(k){const e=E.nv.find(z=>z.k===k)||extra(...px9(k));if(!e||E.cf[k])return null;return k}
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

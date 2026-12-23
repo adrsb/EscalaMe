@@ -1,86 +1,45 @@
-<title>EscalaMe Relatório mensal</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<title>EscalaMe Relatório periódico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css">
 <style>
-/* VOICE work: tela 24, relatório mensal (escalante, comandante)
-   IDEA uma cascata do previsto ao cumprido: cada degrau é um motivo de diferença
-   PICTURE cascata de horas, pontos dos militares na faixa, selo do visto, envio ao comando
-   LAYOUT computador: cascata larga, depois militares e envio; celular: uma coluna */
-.cq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;height:220px;align-items:stretch;position:relative}
-.cq .d{position:relative;display:flex;flex-direction:column;align-items:center}
-.cq .d i{position:absolute;left:12%;right:12%;border-radius:6px}.cq .d i.t{background:var(--brasa)}.cq .d i.m{background:var(--crit)}.cq .d i.p{background:var(--ok)}
-.cq .d b{position:absolute;font:600 11.5px var(--m);left:0;right:0;text-align:center}
-.cq .d small{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font:500 11px var(--t);color:var(--suave);line-height:1.2}
-.an .cq .d i{animation:cresceK .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.12s + .1s)}
-.pts{position:relative;height:70px;border-radius:14px;background:var(--cartao2)}
-.pts .fx{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ok) 14%,transparent);border-left:1px dashed var(--ok);border-right:1px dashed var(--ok)}
-.pts i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--tinta)}.pts i.fo{background:var(--crit)}
-.pts small{position:absolute;bottom:-18px;font:500 10px var(--m);color:var(--suave);transform:translateX(-50%)}
-.vs{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--cartao2)}.vs .ib{width:40px;height:40px}
-@media (max-width:760px){.cq{gap:4px;height:180px}.cq .d small{font-size:9.5px}.cq .d b{font-size:9.5px}}
-.cmp6{display:flex;flex-direction:column;gap:12px}
-.cl6{display:grid;grid-template-columns:minmax(0,1fr) 200px 56px;gap:14px;align-items:end}.cl6 b{display:block;font:600 13px var(--t)}.cl6 small{color:var(--suave);font-size:12px}
-.cg6{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;height:44px;align-items:end}.cg6 i{position:relative;display:block;background:color-mix(in srgb,var(--tinta) 22%,transparent);border-radius:4px 4px 0 0;min-height:4px}.cg6 i.u{background:var(--brasa)}.cg6 i.p{background:transparent;border:1.5px dashed var(--suave);border-bottom:0}
-.cg6 i:hover:before{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--tinta);color:var(--fundo);font:600 11px var(--t);padding:4px 8px;border-radius:8px;z-index:5}
-.cv6{font:600 18px var(--d);text-align:right}.cx6 .cg6{height:auto}.cx6 .cg6 span{font:500 11px var(--t);color:var(--suave);text-align:center}
-.ct6{width:100%;border-collapse:collapse;font-size:12.5px}.ct6 th,.ct6 td{padding:7px 8px;border-top:1px solid var(--linha);text-align:right}.ct6 th:first-child{text-align:left;font-weight:500}.ct6 thead th{color:var(--suave);font:600 11px var(--t);border-top:0}
-@media (max-width:760px){.cl6{grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px}}
+/* Tela 24, Relatórios › Periódico. Segue docs/design.md.
+   IDEA o fechamento de um ciclo, mês ou ano: do previsto ao cumprido, comparado com o período anterior
+   PICTURE cada linha mostra o que tirou ou somou horas; ao lado, o mesmo número antes e no ano passado
+   O relatório termina no visto do comandante e no envio ao comando */
+
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/filtro.js"></script><script src="kit/decisao.js"></script><script src="kit/plantao.js"></script><script src="kit/relat.js"></script><script src="kit/padrao.js"></script>
 <script>
 {
-/* cascata: previsto, afastamentos, faltas e atrasos, escala extraordinária, sobreaviso acionado, cumprido */
-const CQ=[['Previsto',6552,'t'],['Afastamentos',-312,'m'],['Faltas e atrasos',-26,'m'],['Escala extraordinária',212,'p'],['Sobreaviso acionado',48,'p']];
-/* comparar ciclos (veio do antigo Início, Adrian 21/12): os últimos 5; menor é melhor */
-const CMPC=['out 1','out 2','nov 1','nov 2','dez 1'],CMPN=['Ciclo 1 de outubro','Ciclo 2 de outubro','Ciclo 1 de novembro','Ciclo 2 de novembro','Ciclo 1 de dezembro (em andamento)'];
-const CMP=[['Furos na escala','',[9,7,6,4,1]],['Permutas','',[12,9,11,7,1]],['Tempo médio para cobrir um furo','h',[6.5,4.2,3.1,2.4,1.1]],['Militares com hora extra','',[5,4,4,2,2]],['Diferença de noturnos entre militares','',[4,3,3,2,2]]];
-/* mesmo período em outros exercícios (Adrian 21/12): ex. ciclo 1 de janeiro de 2025, 2026 e 2027 */
-const MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],ANOS=[2024,2025,2026,2027];
-const hsC=n=>{let x=Math.imul((n+11)^0x5bd1e995,2654435761)>>>0;x^=x>>>15;return ((x>>>0)%1000)/1000};
-const futC=(y,m,c)=>y*24+m*2+c>2026*24+11*2;
-const semD=(y,m)=>y===2024&&m<6;
-const VAL=(k,y,m,c)=>{const b=CMP[k][2][0],t=1-(y-2024)*.22,u=CMP[k][1]?10:1;return Math.max(0,Math.round(b*t*(.75+hsC(k*997+y*31+m*3+c)*.5)*u)/u)};
-const HR=[164,152,148,156,132,160,144,150,158,146,152,170,148,150,140,156,152,144,148,160,138,150,152,146,154,148,150,156,142,148,152,160,146,150,148,154,144,150,152,156,148,150];
-boot({titulo:'Relatório periódico',nav:5,tab:3,
- novo:()=>({env:false,visto:false,sec:{eq:1,cmp:0},per:'mes',ct:0,cm:'ult',cc:'0-0'}),
- tela(){const cum=CQ.reduce((a,c)=>a+c[1],0),mx=6800,mn=6000;
-  let acc=0;const bars=CQ.map(([n,v,c])=>{const a=c==='t'?0:acc;acc+=v;return [n,v,c,a,acc]});bars.push(['Cumprido',cum,'t',0,cum]);
-  const y=v=>(v-mn)/(mx-mn)*100;
-  const fora=HR.filter(h=>h<140||h>160);
-  const tit=`Novembro fechou com <em class="ok">${n1(cum/6552*100)}% do previsto</em>; afastamentos levaram ${-CQ[1][1]}h e a escala extraordinária devolveu ${CQ[3][1]}h`;
-  const PER={mes:'Relatório de novembro · 1º GBM · gerado sozinho em 01/12 às 08:00',tri:'Relatório de setembro a novembro · 1º GBM · trimestre fechado em 01/12',ano:'Relatório de 2026 até novembro · 1º GBM · fecha o ano em 01/01'};
-  return `<div style="display:flex;margin-bottom:14px">${seg('per',[['mes','Mês'],['tri','Trimestre'],['ano','Ano']],E.per)}</div>${hero(PER[E.per],tit,
-   chip('99,1% de cobertura','check','ok')+chip(`${fora.length} fora da faixa`,'alerta',fora.length?'am':'ok')+chip(E.visto?'visto do comandante':'aguarda visto',E.visto?'check':'relogio',E.visto?'ok':'am')+chip('atestado aparece só como afastado','cadeado',''),
-   anel(cum,6552,'ok',`${Math.round(cum/6552*100)}%`,'cumprido'))}
-  ${cartao('Do previsto ao cumprido · horas da unidade',`<div class="cq" role="img" aria-label="Cascata do previsto ao cumprido">${bars.map(([n,v,c,a,b],i)=>{const lo=Math.min(a,b),hi=Math.max(a,b),bot=c==='t'?0:y(lo),top=y(hi);return `<div class="d"><i class="${c}" style="bottom:${c==='t'?0:bot}%;height:${c==='t'?top:Math.max(1.5,top-bot)}%;--i:${i}"></i><b style="bottom:calc(${top}% + 4px)">${c==='t'?v.toLocaleString('pt-BR'):(v>0?'+':'')+v}h</b><small>${n}</small></div>`}).join('')}</div>
-   <div style="height:34px"></div>
-   ${leg([['var(--brasa)','total'],['var(--crit)','tirou horas'],['var(--ok)','somou horas']])}`,.04)}
-  <div class="g2">
-  ${cartao('Horas de cada militar',`<h3>${fora.length?`<em class="am">${pl(fora.length,'militar','militares')}</em> fora da faixa: ${fora.filter(h=>h<140).length} abaixo e ${fora.filter(h=>h>160).length} acima`:'Todos dentro da faixa'}</h3>
-   <div class="pts" role="img" aria-label="Horas de cada militar frente à faixa"><span class="fx" style="left:${(140-120)/60*100}%;width:${20/60*100}%"></span>${HR.map((h,i)=>`<i class="${h<140||h>160?'fo':''}" style="left:${(h-120)/60*100}%;top:${12+(i*37%46)}px" title="${h}h"></i>`).join('')}${[120,140,160,180].map(v=>`<small style="left:${(v-120)/60*100}%">${v}h</small>`).join('')}</div>
-   <div style="height:12px"></div>
-   ${nums([['424','plantões'],['1','falta'],['6','atrasos'],['14','permutas']])}`,.08)}
-  ${cartao('Visto e envio',`<div class="vs">${ibx(E.visto?'check':'relogio',E.visto?'ok':'am')}<span><b>${E.visto?'Visto dado por Maj BM Andrade':'Aguardando o visto do comandante'}</b><br><small style="color:var(--suave)">${E.visto?'01/12 às 10:12':'visto por relatório, como a unidade definiu'}</small></span></div>
-   <span class="r">Seções</span><div class="chps">${chip('resumo','check','')}${chip('horas por militar','check','')}${chip('faltas e atrasos','check','')}${bchip('equidade','sec:eq',!!E.sec.eq)}${bchip('comparar com outubro','sec:cmp',!!E.sec.cmp)}</div>
-   ${dep(E.env?'<b>Depois:</b> enviado ao comando; se alguém corrigir novembro, sai uma retificação e o visto é pedido de novo.':'<b>Depois:</b> com o visto, você envia ao comando; PDF e planilha ficam no histórico do mês.')}
-   <div class="rowx">${E.visto?'':`<button class="btn" data-x="visto">${ic('check','s')}Simular visto</button>`}<button class="btn br" data-x="env" ${!E.visto||E.env?'disabled':''}>${ic('envia','s')}${E.env?'Enviado':'Enviar ao comando'}</button><button class="btn" data-a="soon:pdf">${ic('down','s')}PDF</button><button class="btn" data-a="soon:csv">${ic('down','s')}CSV</button></div>`,.12)}
-  </div>
-  ${(()=>{const fmt=(v,u)=>String(v).replace('.',',')+(u||'');const lin=([n,u,v])=>{const mx=Math.max(...v),a=v[2],b=v[3],df=a?Math.round((b-a)/a*100):0;return `<div class="cl6"><span><b>${n}</b><small>${df<0?`caiu ${-df}%`:df>0?`subiu ${df}%`:'igual'} do ciclo 1 para o 2 de novembro</small></span><span class="cg6" role="img" aria-label="${n}: ${v.map((x,i)=>CMPC[i]+' '+fmt(x,u)).join(', ')}">${v.map((x,i)=>`<i class="${i===3?'u':''} ${i===4?'p':''}" style="height:${Math.max(8,x/mx*100)}%" data-tip="${CMPN[i]}: ${fmt(x,u)}"></i>`).join('')}</span><b class="cv6">${fmt(b,u)}</b></div>`};
-   const [cm,cc]=E.cc.split('-').map(Number);
-   const tsel=`<span style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${seg('cm',[['ult','Ciclos em sequência'],['ano','Mesmo ciclo em outros anos']],E.cm)}${E.cm==='ano'?`<select id="cc24" aria-label="Ciclo" style="padding:7px 10px;border-radius:10px;border:1px solid var(--linha);background:var(--cartao2);color:var(--tinta);font:600 12.5px var(--t)">${MS.map((n,m)=>[0,1].map(c=>`<option value="${m}-${c}" ${E.cc===m+'-'+c?'selected':''}>Ciclo ${c+1} de ${n}</option>`).join('')).join('')}</select>`:''}</span>`;
-   if(E.cm==='ano'){const st=y=>semD(y,cm)?'sem':futC(y,cm,cc)?'fut':'ok',VA=CMP.map((r,k)=>ANOS.map(y=>st(y)==='ok'?VAL(k,y,cm,cc):null));
-    const lin2=([n,u],k)=>{const ix=ANOS.map((y,i)=>i).filter(i=>VA[k][i]!=null),mx=Math.max(...ix.map(i=>VA[k][i]),1),li=ix[ix.length-1],pi=ix[ix.length-2],a=VA[k][pi],b=VA[k][li],df=a?Math.round((b-a)/a*100):0;
-     return `<div class="cl6"><span><b>${n}</b><small>${ix.length>1?`${df<0?`caiu ${-df}%`:df>0?`subiu ${df}%`:'igual'} de ${ANOS[pi]} para ${ANOS[li]}`:'só um ano com dados'}</small></span><span class="cg6" style="grid-template-columns:repeat(${ANOS.length},1fr)">${ANOS.map((y,i)=>{const x=VA[k][i],t=st(y);return x==null?`<i class="p" style="height:30%" data-tip="${MS[cm]}/${y}: ${t==='sem'?'sem dados':'ainda não aconteceu'}"></i>`:`<i class="${i===li?'u':''}" style="height:${Math.max(8,x/mx*100)}%" data-tip="Ciclo ${cc+1} de ${MS[cm]}/${y}: ${fmt(x,u)}"></i>`}).join('')}</span><b class="cv6">${b==null?'—':fmt(b,u)}</b></div>`};
-    return cartao(`Comparar ciclos · ciclo ${cc+1} de ${MS[cm]} em cada ano`,`<div class="rowx" style="justify-content:space-between;margin-top:0">${tsel}<button class="btn" data-x="ct">${E.ct?'Ver gráfico':'Ver em tabela'}</button></div>
-    ${E.ct?`<div style="overflow:auto"><table class="ct6"><thead><tr><th></th>${ANOS.map(y=>`<th>${MS[cm]}/${y}</th>`).join('')}</tr></thead><tbody>${CMP.map(([n,u],k)=>`<tr><th>${n}</th>${ANOS.map((y,i)=>`<td>${VA[k][i]==null?(st(y)==='sem'?'sem dados':'—'):fmt(VA[k][i],u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="cmp6">${CMP.map(lin2).join('')}<div class="cl6 cx6"><span></span><span class="cg6" style="grid-template-columns:repeat(${ANOS.length},1fr)">${ANOS.map(y=>`<span>${MS[cm]}/${String(y).slice(2)}</span>`).join('')}</span><span></span></div></div>`}
-    <small style="color:var(--suave);font-size:12px">O mesmo ciclo em cada exercício, para ver a sazonalidade (férias de janeiro, Carnaval, Réveillon). Em destaque, o ano mais recente com dados; tracejado, sem dados ou ainda não aconteceu (nunca zero). Se o número de ciclos do mês mudou entre os anos, a comparação passa a ser pelo mês inteiro. Menor é melhor.</small>`,.3)}
-   return cartao('Comparar ciclos · os últimos 5',`<div class="rowx" style="justify-content:space-between;margin-top:0">${tsel}<button class="btn" data-x="ct">${E.ct?'Ver gráfico':'Ver em tabela'}</button></div><div class="rowx" style="margin-top:0"><h3 style="margin:0">Novembro teve <em class="ok">${Math.round((1-CMP[0][2][3]/CMP[0][2][2])*100)}% menos furos</em> do ciclo 1 para o 2</h3></div>
-   ${E.ct?`<div style="overflow:auto"><table class="ct6"><thead><tr><th></th>${CMPC.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${CMP.map(([n,u,v])=>`<tr><th>${n}</th>${v.map(x=>`<td>${fmt(x,u)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="cmp6">${CMP.map(lin).join('')}<div class="cl6 cx6"><span></span><span class="cg6">${CMPC.map(c=>`<span>${c}</span>`).join('')}</span><span></span></div></div>`}
-   <small style="color:var(--suave);font-size:12px">Em destaque, o ciclo 2 de novembro, o último encerrado. O ciclo 1 de dezembro está em andamento (tracejado). Em todos os números, menor é melhor.</small>`,.3)})()}`},
- x(k,p){if(k==='cm'){E.cm=p;render();return}if(k==='ct'){E.ct=E.ct?0:1;render();return}if(k==='per'){E.per=p;render();return}if(k==='visto')muda(()=>{E.visto=true},'Visto do comandante registrado.');if(k==='env')muda(()=>{E.env=true},'Relatório de novembro enviado ao comando.');if(k==='sec'){E.sec[p]=E.sec[p]?0:1;render()}},
- sims:[]});
-document.addEventListener('change',e=>{if(e.target.id==='cc24'){E.cc=e.target.value;render()}});
+const p=()=>UI.pr9,ANT=()=>{const {vw,y,m,ci}=p(),nc=(a,b)=>cic9(a,b).length;if(vw==='ano')return {vw,y:y-1,m,ci};if(vw==='mes')return {vw,...am(y,m-1),ci:0};if(ci>0)return {vw,y,m,ci:ci-1};const q=am(y,m-1);return {vw,...q,ci:nc(q.y,q.m)-1}};
+const am=(y,m)=>m<0?{y:y-1,m:11}:{y,m},chave=q=>[q.vw,q.y,q.vw==='ano'?'':q.m,q.vw==='cic'?q.ci:''].join('-');
+const ms=q=>q.vw==='ano'?Array.from({length:12},(_,m)=>m).filter(m=>fase(q.y,m)==='fech'||q.y<2026):[q.m];
+const tem=q=>q.y>2024||q.y===2024&&q.m>=6,fechado=q=>q.vw==='ano'?ms(q).length>0:fase(q.y,q.m)==='fech'||q.y<2026;
+/* os números do período q; null quando ainda não há dados */
+function N(q){if(!tem(q)||!fechado(q))return null;const r=k=>sem9(chave(q)+k)%1000/1000,M=ms(q),d=M.reduce((t,m)=>t+nd(q.y,m),0)*(q.vw==='cic'?.5:1),f=q.vw==='cic'?.5:M.length,v=1+(2026-q.y)*.2,pr=Math.round(d*VAG.length)*24;
+ const af=-Math.round(f*(9+r('a')*4)*v)*24,fa=-Math.round(f*(20+r('b')*12)*v),ex=Math.round(f*(150+r('c')*90)/2)*2,so=Math.round(f*(8+r('d')*8))*4;
+ return {pr,af,fa,ex,so,cu:pr+af+fa+ex+so,fu:q.vw==='cic'?Math.ceil(cob9(q.y,q.m)[2]/2):M.reduce((t,m)=>t+cob9(q.y,m)[2],0),pm:Math.round(f*(9+r('g')*6)),tp:+((1.6+r('h')*2)*v).toFixed(1),ac:Math.round((2+r('i')*4)*v)}}
+const nf=v=>v.toLocaleString('pt-BR'),NO=q=>{const s=UI.pr9;UI.pr9=q;const r=nomePer9();UI.pr9=s;return r[1]};
+function gE(){const st=E.v[chave(p())]||0;abre8d(`${cab('Relatório de '+NO(p()),st===2?'Relatório enviado':st===1?'Enviar ao comando':'Pedir o visto')}
+ <h3>O que vai no relatório</h3><table class="tb9t tg9"><tbody>${[['re','Resumo do período','previsto, cumprido e o que mudou',1],['hm','Horas por militar','com os nomes completos',1],['fa','Faltas e atrasos','sem o motivo do afastamento',1],['cp','Comparação','com o período anterior e o ano passado',0],['eq','Equilíbrio','noturnos, fins de semana e feriados',0]].map(([k,t,s,o])=>`<tr><td><b>${t}</b><small>${s}</small></td><td>${o?'<span class="nt9">Sempre vai</span>':tg('sec:'+k,!!E.sec[k],t)}</td></tr>`).join('')}</tbody></table>
+ <h3>Andamento</h3><table class="tb9t tg9 ul9"><tbody>${[['Gerado pelo app','01/12 às 08:00',1],['Visto do comandante',st?'Maj Andrade, 01/12 às 10:12':'Aguardando',st>0],['Enviado ao comando',st===2?'01/12 às 10:20':'Depois do visto',st===2]].map(([t,s,o])=>`<tr><td><b>${t}</b></td><td>${o?si9(s,'ok'):`<span class="nt9">${s}</span>`}</td></tr>`).join('')}</tbody></table>
+ <div class="rg9">${st===0?'<button class="btn br" data-x="st:1">Pedir visto</button>':st===1?'<button class="btn br" data-x="st:2">Enviar</button>':''}<button class="btn" data-x="pdf">${ic('down','s')}PDF</button><button class="btn" data-x="csv">${ic('down','s')}Planilha</button><button class="btn" data-x="fec">Fechar</button></div>`)}
+UI.pr9={vw:'mes',y:2026,m:10,ci:0};UI.semSem=1;
+boot({titulo:'Relatório periódico',nav:5,tab:3,lembra:1,
+ topo:()=>N(p())?`<button class="btn br" data-x="env">Visto e envio</button>`:'',
+ novo:()=>({F:{},mi:'',v:{},sec:{cp:1,eq:0}}),
+ tela(){if(p().vw==='sem')p().vw='cic';const q=p(),n=N(q),bar=barra9(nav9(),[]);
+  if(!n)return bar+cartao('',`<div class="es9"><b>Este período ainda não fechou</b>O relatório sai sozinho no primeiro dia depois do fim.</div>`);
+  const [a,b]=nomePer9(),A=N(ANT()),Y=N({...q,y:q.y-1}),pc=n.cu/n.pr*100,st=E.v[chave(q)]||0,mn=n.pr+n.af+n.fa-(n.pr*.02),mx=n.pr*1.004,X=v=>Math.max(0,Math.min(100,(v-mn)/(mx-mn)*100));let ac=n.pr;
+  const W=[['Afastamentos',n.af],['Faltas e atrasos',n.fa],['Escala extraordinária',n.ex],['Sobreaviso acionado',n.so]].map(([t,v])=>{const i=ac;ac+=v;return `<div><span>${t}</span><span class="t"><i class="${v<0?'cr':'ok'}" style="left:${X(Math.min(i,ac))}%;width:${X(Math.max(i,ac))-X(Math.min(i,ac))}%"></i></span><b>${v>0?'+':'−'}${nf(Math.abs(v))}h</b></div>`}).join('');
+  const var9=(v,w,u)=>{if(w==null)return '<span class="nt9">Sem dados</span>';const d=w?Math.round((v-w)/w*100):0;return `${String(w).replace('.',',')}${u}<small>${d<0?`caiu ${-d}%`:d>0?`subiu ${d}%`:'igual'}</small>`},L=[['Vagas sem ninguém','fu',''],['Permutas','pm',''],['Tempo para cobrir um furo','tp','h'],['Militares acima de 160h','ac','']];
+  return bar+resumo9(anel(n.cu,n.pr,'ok',Math.floor(pc)+'%','',72),`Horas cumpridas ${a}`,b,`${nf(n.cu)}h de ${nf(n.pr)}h previstas`,'',nb9('Afastamentos','−'+nf(-n.af)+'h','horas que saíram da escala')+nb9('Extraordinária','+'+n.ex+'h','horas que entraram')+nb9('Relatório',['Aguarda visto','Com visto','Enviado'][st],st===2?'ao comando, 01/12':st?'pronto para enviar':'do comandante','env'))
+  +card9('Do previsto ao cumprido','','',`<div class="cs9"><div><span>Previsto</span><span class="t"><i style="left:0;width:${X(n.pr)}%"></i></span><b>${nf(n.pr)}h</b></div>${W}<div><span>Cumprido</span><span class="t"><i style="left:0;width:${X(n.cu)}%"></i></span><b>${nf(n.cu)}h</b></div></div><p class="pe9">A régua mostra só o trecho final, para as diferenças aparecerem.</p>`)
+  +card9('Comparação','Em todos, menor é melhor','',`<table class="tb9t tg9 ul9 dl9"><thead><tr><th>Indicador</th><th>${NO(q)}</th><th>${NO(ANT())}</th>${q.vw==='ano'?'':`<th>${NO({...q,y:q.y-1})}${q.vw==='ano'?'':' de '+(q.y-1)}</th>`}</tr></thead><tbody>${L.map(([t,k,u])=>`<tr><td data-l="Indicador"><b>${t}</b></td><td data-l="Neste período" class="pr9d"><b>${String(n[k]).replace('.',',')}${u}</b></td><td data-l="Antes" class="pt9d">${var9(n[k],A&&A[k],u)}</td>${q.vw==='ano'?'':`<td data-l="Ano passado" class="pt9d">${var9(n[k],Y&&Y[k],u)}</td>`}</tr>`).join('')}</tbody></table>`,.1)},
+ desfez(){fecha()},
+ x(k,v){if(filtroX(k,v))return;if(k==='env')gE();if(k==='fec')fecha();if(k==='sec'){E.sec[v]=!E.sec[v];gE()}if(k==='pdf'||k==='csv')toast(k==='pdf'?'PDF baixado.':'Planilha baixada.',false);
+  if(k==='st'){const c=chave(p());muda(()=>{E.v[c]=+v},v==='1'?'Visto registrado por Maj Andrade.':'Relatório enviado ao comando.');gE()}},sims:[]});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

@@ -1,6 +1,6 @@
 <title>EscalaMe Busca rápida</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* VOICE work: tela 18, busca rápida do escalante (design system Brasa do EscalaMe)
    IDEA um verbo e um nome bastam: a busca mostra o que vai acontecer antes de você fazer
@@ -500,6 +500,11 @@ textarea.txa{min-height:70px;resize:vertical}
 }
 .p-fecha{display:none}
 @media (max-width:760px){.p-fecha{display:grid}.p-in .kb{display:none}}
+/* padrão do sistema (docs/design.md): letra mínima 12px, sem monoespaçada, sem caixa-alta, avatar neutro */
+:root{--m:var(--t)}:root[data-tema=claro]{--brasa:#c24b0b}:root[data-tema=claro] .btn.br{color:#fff}
+.r,.p-g,.kb,.it .tx small,.faixa span,.faixa span b,.leg18,.cob-r small{font-size:12px;letter-spacing:0;text-transform:none}
+.kb::before,.kb::after{display:none}.h{font-size:12px!important}
+:is(.av-m,.av-g){background:color-mix(in srgb,var(--tinta) 13%,var(--cartao2))!important;color:var(--tinta)!important}.cob-r .avs{display:none}
 </style>
 
 <div id="app"></div>

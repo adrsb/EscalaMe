@@ -310,7 +310,7 @@ const abre=k=>{UI.fk=k;abre0(k);fila8d(UI.fl||[],k)};
 UI.ab=doHash();
 /* o que já foi decidido nesta aba continua decidido; "recomeçar" volta ao início */
 let lido46=0,cheg='',de46='50';try{cheg=sessionStorage.getItem('em46')||'';de46=sessionStorage.getItem('vt46')||'50';['em46','vt46'].forEach(k=>sessionStorage.removeItem(k))}catch(e){}
-const VT={50:['a Geral','50-escala-geral.html'],'05':['o Operacional','05-escala-ciclo.html']}[de46];
+const VT={50:['a Geral','50-escala-geral.html'],'05':['o Operacional','05-escala-ciclo.html'],'08':['o Sobreaviso','08-sobreaviso.html'],28:['a Extraordinária','28-escala-extra.html'],12:['os Afastamentos','12-afastamentos.html']}[de46];
 function acao46(k,v){if(decisaoX(k,v)||filtroX(k,v))return;
   const [a,b]=v.split(':'),p=E.P.find(q=>q.id===+a);
   if(k==='ab'){UI.ab=a;UI.dd9='';(a==='d'?['s','p']:['r']).forEach(i=>delete E.F[i]);render();document.querySelector(`[data-x="ab:${a}"]`).focus()}

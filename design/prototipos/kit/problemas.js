@@ -38,14 +38,17 @@ let MAN={};
 /* o que a geração em uso (kit/gerar.js) escalou diferente do exemplo: dia -> {vaga: militar}. Preenche furo; não é ajuste do escalante */
 let GB={};const titV=(y,m,d)=>{const g=GB[iso(y,m,d)]||{};return EQ[eqDe(y,m,d)].map((n,i)=>g[i]||n)};
 const min1=t=>t.charAt(0).toLowerCase()+t.slice(1);
-const furo=(y,m,d)=>{const f=fase(y,m),e0=f==='atual'?OK?null:FURO[d]:f==='rasc'&&m===0?FJ[d]:null,e=e0&&!(GB[iso(y,m,d)]||{})[e0[3]]?e0:null;if(e)return e;if(f!=='atual'&&f!=='rasc')return null;
+const furo=(y,m,d)=>{const f=fase(y,m),e0=f==='atual'?OK?null:FURO[d]:f==='rasc'&&m===0?FJ[d]:null,e=e0&&!(GB[iso(y,m,d)]||{})[e0[3]]&&!AFV.some(z=>e0[0].includes('('+sob(z[0])+',')&&iso(y,m,d)>=z[1])?e0:null;if(e)return e;if(f!=='atual'&&f!=='rasc')return null;
  const z=Object.entries(MAN[iso(y,m,d)]||{}).find(z=>!z[1][0]);return z?[`${min1(VAG[z[0]][1])} (${sob(z[1][1])}, ${z[1][2]})`,...VAG[z[0]],+z[0]]:null};
 const sob1=(y,m,d)=>fase(y,m)==='atual'&&d===20&&!OK; /* falta 1 de sobreaviso */
 function extra(y,m,d){const f=fase(y,m);if(f==='atual')return EXT[d]?[...EXT[d],!OK&&EXT[d][2]<EXT[d][3]]:null;if(f==='rasc')return XJ[d]?[...XJ[d],XJ[d][2]<XJ[d][3]]:null;
  if(f==='fech'&&(d===12+(m%5)*2))return ['Prevenção em evento',m%2?'rem':'nrem',3,3,false];return null}
 const inscr=(y,m,d)=>{const x=extra(y,m,d),e=eqDe(y,m,d);return x?EQ[(e+1)%5].slice(0,x[2]).concat(EQ[(e+3)%5].slice(0,Math.max(0,x[2]-9))):[]};
 const emg=(y,m,d)=>fase(y,m)==='atual'&&EMG.d.includes(d);
-function afa(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('2º Sgt BM Duarte · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
+/* afastamentos lançados (tela 12) somam ao exemplo; AFV = quem voltou antes: [militar, primeiro dia de volta] */
+let AFX=[],AFV=[];
+function afa(y,m,d){const k=iso(y,m,d),v=n=>AFV.some(z=>z[0]===n&&k>=z[1]),L=afa0(y,m,d).filter(t=>!v(t.split(' · ')[0]));AFX.forEach(z=>{if(k>=z.a&&k<=z.b&&!v(z.n)&&!L.some(t=>t.startsWith(z.n+' ·')))L.push(z.n+' · '+z.t)});return L}
+function afa0(y,m,d){if(fase(y,m)==='atual'){const L=['Sd BM Vieira · férias'];if(d>=15&&d<=19)L.push('Sd BM Reis · licença');if(d>=18)L.push('Sd BM Lopes · férias');if(d>=20&&d<=23)L.push('2º Sgt BM Duarte · curso');if(d===22||d===23)L.push('Sd BM Abreu · atestado');return L}
  if(fase(y,m)==='rasc'){const L=[];if(d>=5&&d<=9)L.push('Cb BM Tavares · curso');if(d===1)L.push('Sd BM Lopes · férias');if(d>=18&&d<=26)L.push('Sd BM Campos · curso');L.push('Sd BM Vieira · curso');return L}
  const n=1+Math.floor(hs(y*400+m*31+Math.floor(d/8))*3),P=['Sd BM Abreu · férias','Cb BM Paiva · férias','Sd BM Bento · atestado','Sd BM Leal · curso'];return P.slice(0,n)}
 /* feriados: 'mês-dia' (mês a partir de 0); f = feriado, meio = ponto facultativo */
@@ -66,7 +69,7 @@ const S05_0=()=>{const q=(d,i)=>EQ[eqDe(2026,10,d)][i],A=q(12,4),B=q(21,6),C=q(2
 const VER05=2;
 const S05=()=>{let v=null;try{v=JSON.parse(sessionStorage.getItem('s05'))}catch(e){}return v&&v.ver===VER05?Object.assign(S05_0(),v):S05_0()};
 const guarda05=v=>{try{v?sessionStorage.setItem('s05',JSON.stringify(v)):sessionStorage.removeItem('s05')}catch(e){}};
-let ETS={};{const v=S05();MAN=v.man;ETS=v.et;GB=v.gb||{}}
+let ETS={};{const v=S05();MAN=v.man;ETS=v.et;GB=v.gb||{};AFX=v.af||[];AFV=v.av||[]}
 /* etapa do ciclo: -1 não gerado, 0 rascunho, 1 prévia enviada, 2 divulgada, 3 fechada */
 const etapa=(y,m,c)=>{const f=fase(y,m);return f==='fech'?3:f==='nao'?-1:ETS[`${y}-${m}-${c}`]??(f==='atual'&&c<1?2:0)};
 /* quantas horas antes do plantão ainda dá para desfazer uma alteração (Configurações › Pedidos e prazos). Vale por mês: c47 = {'2027-01': 24}; sem ajuste, 12h */

@@ -177,7 +177,7 @@ boot({titulo:'Operacional',lembra:1,nav:1,tab:1,
   if(k==='et')anda(v);if(k==='cet')anda(v,1)},
  sims:[['sem vagas abertas',()=>{const P=plano();Object.keys(P).filter(k=>k.endsWith('|op')).forEach(k=>E.sol[k]=P[k].N);render()}],['prévia enviada',()=>{E.s.et['2026-11-1']=1;render()}],['uma falta hoje',()=>{if(!furo(...px9(HOJE9))){poeVaga(...px9(HOJE9),3,null,'falta');E.s.h.push([HOJE9,'01/12 09:00','Barros faltou'])}vaiDia9(HOJE9)}]]});
 /* o menu Novo › Gerar e outras telas abrem a gaveta por #gerar */
-const abreH=()=>{if(location.hash==='#gerar'&&!UI.gr){let v='';try{v=sessionStorage.getItem('g06')||'';sessionStorage.removeItem('g06')}catch(e){}ger9(v)}};abreH();addEventListener('hashchange',abreH);
+const abreH=()=>{if(location.hash==='#gerar'&&!UI.gr){let v='';try{v=sessionStorage.getItem('g06')||'';sessionStorage.removeItem('g06')}catch(e){}ger9(v)}if(location.hash==='#historico'||location.hash==='#exportar'){const h=location.hash;history.replaceState(null,'',location.pathname+location.search);h==='#historico'?hist9():exp9()}};abreH();addEventListener('hashchange',abreH);
 let larg=MOB();addEventListener('resize',()=>{if(larg!==MOB()){larg=MOB();render()}});
 }
 </script>
