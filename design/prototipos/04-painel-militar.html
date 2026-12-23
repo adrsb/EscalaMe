@@ -410,6 +410,8 @@ textarea.txa{min-height:70px;resize:vertical}
 <aside class="gav" id="gav" aria-modal="true" role="dialog"></aside>
 <div class="toast" id="toast" role="status"><span id="tTx"></span><button id="tDes" type="button"></button></div>
 
+<link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/tabela.css"><link rel="stylesheet" href="kit/ciclos.css">
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/decisao.js"></script><script src="kit/ciclos.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -457,7 +459,8 @@ function novoEstado(){return {
  sob:{d:'09'},perm:null,
  pend:[{id:'perm',prazo:'até 02/12, 08:00',h:9.6,tit:'O Sd BM Lopes propôs uma permuta com você',exp:'Ele assume o seu plantão de 10/12 e você assume o dele de 11/12. O app já conferiu as regras.',bt:'Ver a permuta'},
   {id:'rec',prazo:'até 10/12',h:193,tit:'Em qual semana de fim de ano você prefere trabalhar?',exp:'Natal, Ano-Novo ou tanto faz. Você folga na outra semana. Não é garantido: se lotar, decidem os critérios da unidade.',bt:'Escolher semana'},
-  {id:'pref',prazo:'até 20/12',h:433,tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a guarnição. O gerador tenta atender.',bt:'Preencher preferências'}],
+  {id:'pref',prazo:'até 20/12',h:433,tit:'Envie suas preferências de janeiro',exp:'Quantos dias seguidos de serviço e de folga você prefere, e a guarnição. O gerador tenta atender.',bt:'Preencher preferências'},
+  {id:'cic',prazo:'até 15/01',h:1090,tit:'O Sd BM Melo quer ser sua canga',exp:'A partir de fevereiro. Se você aceitar, o escalante decide.',bt:'Ver o pedido'}],
  feito:{},imp:{},prop:{},rec:null,pref:{sv:2,fg:2,semSeq:false,guar:'USB-021',obs:''},prefEnv:false,
  prev:[{d:'02',w:'Sex',set:'ABT-005'},{d:'05',w:'Seg',set:'ABT-005'},{d:'08',w:'Qui',set:'USB-021'},{d:'11',w:'Dom',set:'ABT-005'},{d:'14',w:'Qua',set:'ABT-005'},{d:'15',w:'Qui',set:'ABT-005'}].map(x=>({...x,r:null}))}}
 let E=novoEstado(),snap=null;
@@ -480,7 +483,7 @@ const cab=(ey,tit)=>`<div class="gh"><div><span class="r">${ey}</span><h2>${tit}
 function prazoRel(p){const h=UI.venc&&p.id==='perm'?-2:p.h;if(h==null)return [p.prazo,''];
  if(h<0)return [`vencido (era ${p.prazo.replace(/^até /,'até ')})`,'cr'];if(h<24)return [`faltam ${Math.floor(h)}h (${p.prazo})`,'am'];const d=Math.floor(h/24);return [`faltam ${d} ${d>1?'dias':'dia'} (${p.prazo})`,'']}
 const hp=h=>+(((h-8+24)%24)/24*100).toFixed(2);
-function tl(o){return `<div class="tl" role="img" aria-label="${o.aria}"><div class="tl-tr"><span class="tl-fd" style="width:${o.now}%"></span>${o.segs.map(([l,w,c,t])=>`<span class="tl-sg ${c}" style="left:${l}%;width:${w}%"><em>${t}</em></span>`).join('')}<span class="tl-now" style="left:${o.now}%"><i></i></span></div><div class="tl-tk">${o.ticks.map(([q,t,c])=>`<span class="${c||''}" style="left:${q}%">${t}</span>`).join('')}</div></div>`}
+function tl04(o){return `<div class="tl" role="img" aria-label="${o.aria}"><div class="tl-tr"><span class="tl-fd" style="width:${o.now}%"></span>${o.segs.map(([l,w,c,t])=>`<span class="tl-sg ${c}" style="left:${l}%;width:${w}%"><em>${t}</em></span>`).join('')}<span class="tl-now" style="left:${o.now}%"><i></i></span></div><div class="tl-tk">${o.ticks.map(([q,t,c])=>`<span class="${c||''}" style="left:${q}%">${t}</span>`).join('')}</div></div>`}
 function ring(pct,big,small){const r=52,c=2*Math.PI*r;return `<div class="ring so-pc" role="img" aria-label="${big} ${small}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" class="rg-b"/><circle cx="60" cy="60" r="${r}" class="rg-f" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}"/></svg><div><b>${big}</b><small>${small}</small></div></div>`}
 const chip=(t,ic0='',c='')=>`<span class="chp ${c}">${ic0?ic(ic0,'s'):''}${t}</span>`;
 function prazoRel(p){const h=UI.venc&&p.id==='perm'?-2:p.h;if(h==null)return [p.prazo,'',p.prazo];
@@ -489,19 +492,19 @@ function rAgora(){const g=GU[HOJE],S=UI.sit,nw=hp(22+23/60);
  const gu=`<div class="gu">${g.map(([n])=>`<span class="av-m ${n===EU?'eu':''}" style="background:${corDe(n)}" title="${n}">${ini(n)}</span>`).join('')}<span>com ${g.filter(x=>x[0]!==EU).map(x=>sob(x[0])).join(', ')}</span></div>`;
  const T={
   sv:['de serviço · ABT-005','Faltam <b>1h37</b> para o seu quarto noturno',
-   tl({aria:'Plantão das 08:00 às 08:00; quarto diurno das 14:00 às 16:00 cumprido; quarto noturno das 00:00 às 01:00; agora 22:23',now:nw,segs:[[hp(14),hp(16)-hp(14),'ok','✓ diurno'],[hp(0),hp(1)-hp(0),'prox','noturno']],ticks:[[0,'08:00'],[hp(14),'14:00','m-esc'],[nw,'22:23','nw'],[hp(0),'00:00','m-esc'],[100,'saída 08:00','fim']]}),
+   tl04({aria:'Plantão das 08:00 às 08:00; quarto diurno das 14:00 às 16:00 cumprido; quarto noturno das 00:00 às 01:00; agora 22:23',now:nw,segs:[[hp(14),hp(16)-hp(14),'ok','✓ diurno'],[hp(0),hp(1)-hp(0),'prox','noturno']],ticks:[[0,'08:00'],[hp(14),'14:00','m-esc'],[nw,'22:23','nw'],[hp(0),'00:00','m-esc'],[100,'saída 08:00','fim']]}),
    gu,ring(nw,'1h37','até o noturno'),`<button class="btn cl ${UI.lembra?'on':''}" data-lembra="1" aria-pressed="${!!UI.lembra}">${ic('sino','s')}${UI.lembra?'Aviso ligado':'Me avise 10 min antes'}</button><button class="btn cl" data-dia="01">${ic('olho','s')}Plantão de hoje</button>`],
   fg:['de folga','Você volta ao serviço em <b>2 dias</b>',
-   tl({aria:'Folga até sexta, 04/12, às 08:00',now:28,segs:[[90,10,'prox','plantão']],ticks:[[0,'ter 01'],[30,'qua 02'],[60,'qui 03'],[90,'sex 04 · 08:00','fim']]}),
+   tl04({aria:'Folga até sexta, 04/12, às 08:00',now:28,segs:[[90,10,'prox','plantão']],ticks:[[0,'ter 01'],[30,'qua 02'],[60,'qui 03'],[90,'sex 04 · 08:00','fim']]}),
    `<div class="gu">${chip('ABT-005 · socorrista','escala')}</div>`,ring(28,'2d 09h','até sex, 04/12'),`<button class="btn cl" data-kd="dez:04">${ic('olho','s')}Próximo plantão</button>`],
   sa:['de sobreaviso','Você pode ser chamado até <b>08:00</b>',
-   tl({aria:'Sobreaviso das 08:00 às 08:00, agora 22:23',now:nw,segs:[[0,100,'sa','sobreaviso']],ticks:[[0,'08:00'],[nw,'22:23','nw'],[100,'08:00','fim']]}),
+   tl04({aria:'Sobreaviso das 08:00 às 08:00, agora 22:23',now:nw,segs:[[0,100,'sa','sobreaviso']],ticks:[[0,'08:00'],[nw,'22:23','nw'],[100,'08:00','fim']]}),
    `<div class="gu">${chip('até 30 min do quartel','alerta')}${chip('8h se não for acionado','relogio')}</div>`,ring(nw,'9h37','até 08:00'),`<button class="btn cl" data-conv="1">${ic('sino','s')}Como chega a convocação</button>`],
   af:['afastado','Você volta em <b>11 dias</b>',
-   tl({aria:'Afastado até 10/12; volta no plantão de 13/12',now:2,segs:[[0,77,'af','afastado'],[92,8,'prox','volta']],ticks:[[0,'hoje'],[77,'10/12','m-esc'],[92,'dom 13','fim']]}),
+   tl04({aria:'Afastado até 10/12; volta no plantão de 13/12',now:2,segs:[[0,77,'af','afastado'],[92,8,'prox','volta']],ticks:[[0,'hoje'],[77,'10/12','m-esc'],[92,'dom 13','fim']]}),
    `<div class="gu">${chip('volta na ABT-005 · socorrista','escala')}</div>`,ring(8,'11 dias','até dom, 13/12'),`<button class="btn cl" data-kd="dez:13">${ic('olho','s')}Plantão da volta</button>`]}[S];
  return `<section class="agora-m entra s-${S}"><div class="ag-c"><span class="r"><i></i>Agora · ${AGORA} · ${T[0]}</span><h2 class="man">${T[1]}</h2>${T[2]}${T[3]}</div><div class="ac">${T[4]}<div class="ac-b">${T[5]}</div></div></section>`}
-const PIC={perm:'troca',rec:'escala',pref:'ajuste',prev:'check'};
+const PIC={cic:'troca',perm:'troca',rec:'escala',pref:'ajuste',prev:'check'};
 const PTIT={perm:'Lopes quer trocar um plantão com você',rec:'Natal ou Ano-Novo: qual semana você prefere trabalhar?',pref:'Janeiro: como você prefere trabalhar?',prev:'Janeiro chegou: confirme seus 6 plantões'};
 const dots7=(a,b,mk)=>`<span class="wk-d">${Array.from({length:7},(_,i)=>`<i class="${mk(i)?'on':''}"></i>`).join('')}</span>`;
 function visPend(p){
@@ -636,15 +639,23 @@ function rPref(){const P=E.pref;return `<div class="c"><div class="lin esp"><spa
  <span class="r" style="margin-top:2px">Para janeiro</span>
  <div class="pv-sq">${seqDias(P).slice(0,12).map(x=>`<i class="${x}"></i>`).join('')}${chip(P.guar||'qualquer guarnição','militares')}</div>
  <button class="btn" data-pend="pref">${E.prefEnv?'Editar':'Pedir para janeiro'}</button></div>`}
+/* ciclo e canga (ADR 0027): o pedido passa pelo colega e depois pelo escalante (46) */
+const OPM={t:'canga',x:'Sd BM Melo',y:EU,dur:'def'},NOVOP=(op,st,mo)=>{CS.pd=CS.pd.filter(q=>q.op.x!==op.x);CS.pd.push({id:101+CS.pd.reduce((a,q)=>Math.max(a,q.id-100),0),op,st,mo:mo||''});gravaC()};
+const SPD={col:q=>['am',`Esperando ${sob(q.op.y)} aceitar`],esp:()=>['am','Com o escalante'],ok:()=>['ok',`Aprovado, vale a partir de ${VIG.dia.slice(0,5)}`],no:q=>['cr','Negado'+(q.re?'. '+q.re:'')],aj:()=>['am','Devolvido: escolha outra troca']};
+function rCic(){const m=hojeC(EU),f=futC(EU),q=CS.pd.find(z=>z.op.x===EU),s=q&&SPD[q.st](q),ab=q&&(q.st==='col'||q.st==='esp');
+ return `<div class="c"><span class="r">Ciclo e canga</span><h3>${cicT9(m)}, ${m.cg?'canga '+m.cg:'sem canga'}</h3>
+ ${f.c!==m.c||f.cg!==m.cg||f.sem!==m.sem?`<span class="small">Em ${VIG.mes}: ${cicT9(f).toLowerCase()}, ${f.cg?'canga '+f.cg:'sem canga'}.</span>`:''}
+ ${q?`<span class="small">${frase(q.op).replace(sob(EU),'Você')}</span><span class="si9 ${s[0]}" style="white-space:normal"><i></i>${s[1]}</span>`:`<span class="small">Pedidos para ${VIG.mes} até ${VIG.pz}.</span>`}
+ <button class="btn" data-a="${ab?'cicC':'cicP'}">${ab?'Cancelar pedido':'Pedir troca'}</button></div>`}
 function telaPainel(){return `${UI.off?`<div class="offline entra" role="status">${ic('alerta','s')}<span><b>Sem internet.</b> Mostrando a escala salva às ${AGORA}. Suas respostas ficam guardadas no aparelho e são enviadas quando o sinal voltar.</span></div>`:''}
  ${rAgora()}${rPend()}
- <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rPref()}</div></div>`}
+ <div class="grade"><div class="b8 col">${rMinha()}</div><div class="b4 col dir">${rHoras()}${rPref()}${rCic()}</div></div>`}
 const NAVM=[['painel','Início'],['escala','Minha escala'],['hist','Meu histórico'],['militares','Meu perfil']];
 function shell(body){const np=pendentes().length;
  return `<div class="app"><nav class="lat" aria-label="Menu"><div class="logo" title="EscalaMe">${LOGO}</div>${NAVM.map((n,i)=>`<button class="ic ${i===0?'on':''}" title="${n[1]}" aria-label="${n[1]}" ${i===1?'data-ir="escala"':i?`data-a="soon:${n[1]}"`:''}>${ic(n[0])}</button>`).join('')}<button class="ic" style="margin-top:auto" title="Avisos e configurações" data-a="soon:Configurações">${ic('config')}</button></nav>
  <main><div class="top"><div><div class="eyebrow">Terça, 1 de dezembro · 1º GBM · ciclo 1</div><h1>Bom plantão, Sd BM Costa</h1></div><div class="acoes-top"><button class="bt" data-tema="1" title="Trocar tema" aria-label="Trocar tema">${ic(TEMA==='escuro'?'sol':'lua','s')}</button><button class="bt" aria-label="Avisos${UI.lido?'':', 3 novos'}" data-avisos="1">${ic('sino','s')}${UI.lido?'':'<i class="dot n">3</i>'}</button><span class="av so-pc"></span></div></div>
  ${body}
- <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular situação: ${[['sv','serviço'],['fg','folga'],['sa','sobreaviso'],['af','afastado']].map(([k,t])=>`<button class="lk ${UI.sit===k?'on':''}" data-sit="${k}">${t}</button>`).join(' · ')} · <button class="lk" data-venc="1">${UI.venc?'prazo em dia':'prazo vencido'}</button> · <button class="lk" data-sim="prev">${UI.prevSim?'tirar a prévia de janeiro':'chegou a prévia de janeiro'}</button> · <button class="lk" data-sim="vazio">${UI.vazio?'voltar às pendências':'tudo em dia'}</button> · <button class="lk" data-sim="off">${UI.off?'internet de volta':'sem internet'}</button> · <button class="lk" data-conv="1">convocação</button></div></main></div>
+ <div class="amostra">Protótipo navegável com dados fictícios · EscalaMe · simular situação: ${[['sv','serviço'],['fg','folga'],['sa','sobreaviso'],['af','afastado']].map(([k,t])=>`<button class="lk ${UI.sit===k?'on':''}" data-sit="${k}">${t}</button>`).join(' · ')} · <button class="lk" data-venc="1">${UI.venc?'prazo em dia':'prazo vencido'}</button> · <button class="lk" data-sim="prev">${UI.prevSim?'tirar a prévia de janeiro':'chegou a prévia de janeiro'}</button> · <button class="lk" data-sim="vazio">${UI.vazio?'voltar às pendências':'tudo em dia'}</button> · <button class="lk" data-sim="off">${UI.off?'internet de volta':'sem internet'}</button> · <button class="lk" data-conv="1">convocação</button>${CS.pd.some(q=>q.op.x===EU&&q.st==='col')?' · <button class="lk" data-a="cicS">o colega aceitou a troca</button>':''}</div></main></div>
  <div class="tabbar">${[['painel','Início',''],['escala','Minha escala','data-ir="escala"'],['sino','Avisos','data-avisos="1"'],['militares','Meu perfil','data-a="soon:Meu perfil"']].map(([k,t,a],i)=>`<button class="ic ${i===0?'on':''}" aria-label="${t}" ${a}>${ic(k)}${k==='sino'&&!UI.lido?'<i class="dot n">3</i>':''}</button>`).join('')}</div>
  ${UI.conv?rConv():''}`}
 function rConv(){return `<div class="conv" role="alertdialog" aria-modal="true" aria-labelledby="cvT"><div class="conv-c"><span class="sirene">${ic('sino')}</span><span class="r">Sobreaviso acionado · 09/12, 19:42</span><h2 id="cvT">${UI.conv===1?'Você foi convocado':UI.conv===2?'Ciente. Estamos te esperando':'Apresentação registrada'}</h2>
@@ -659,6 +670,11 @@ function abreImp(d){abreGav(`${cab(`${dnx(d)} · ${d}/12`,'Avisar impedimento')}
  <div class="aviso-f">${ic('alerta','s')}<span>O motivo fica só entre você e o escalante. Os colegas veem apenas que há um pedido.</span></div>
  <button class="btn br" data-a="imp:${d}">Enviar pedido ao escalante</button>`)}
 function abrePend(id){
+ if(id==='cic')return abreGav(`${cab('Troca de canga','O Sd BM Melo quer ser sua canga')}
+  <div class="cl8d"><div><h3>O que muda</h3><div class="mu8d">${mudaC(OPM).map(([n,t])=>`<div><b>${n===EU?'Você':sob(n)}</b><small class="w">${t.charAt(0).toUpperCase()+t.slice(1)}</small></div>`).join('')}</div></div>
+  <div><h3>O que o app conferiu</h3>${chk8d(confC(OPM))}</div></div>
+  <p class="nd8d">Seu ciclo continua o mesmo. Vale a partir de ${VIG.mes}. Se você aceitar, o escalante decide.</p>
+  <div class="rg9"><button class="btn br" data-a="cicA">Aceitar</button><button class="btn" data-a="cicR">Recusar</button></div>`);
  if(id==='perm')abreGav(`${cab('Permuta proposta · ontem, 19:05','O Sd BM Lopes quer trocar com você')}
   <div class="troca"><div><small>Você entrega</small><b>Qui, 10/12</b><span>ABT-005 · Socorrista</span></div>${ic('troca')}<div><small>Você recebe</small><b>Sex, 11/12</b><span>ABT-005 · Socorrista</span></div></div>
   <span class="r">O app já conferiu</span>${['A vaga não exige qualificação','Descanso mínimo de 24h antes e depois (você tem 13/12 depois)','Suas horas continuam 152h, dentro da faixa','A guarnição dos dois dias continua completa'].map(t=>`<div class="chk">${ic('check','s')}<span>${t}</span></div>`).join('')}
@@ -686,7 +702,12 @@ function abreAvisos(){UI.lido=true;render();const A=[['ontem, 19:05','O Sd BM Lo
 /* ---------- ações ---------- */
 function acao(a){const [k,p]=a.split(':');
  if(k==='soon'){toast(`${p}: esta tela entra no protótipo nas próximas revisões.`,false);return}
- if(k==='pend'){abrePend(p);return}if(k==='dia'){abreDiaC('dez',p);return}
+ if(k==='pend'){abrePend(p);return}
+ if(k==='cicP'){gavC(EU,1);return}
+ if(k==='cicC'){CS.pd=CS.pd.filter(q=>q.op.x!==EU);gravaC();render();toast('Pedido cancelado.',false);return}
+ if(k==='cicS'){CS.pd.find(q=>q.op.x===EU).st='esp';gravaC();render();toast('O colega aceitou. O pedido foi para o escalante.',false);return}
+ if(k==='cicA'||k==='cicR'){E.feito.cic=1;if(k==='cicA')NOVOP(OPM,'esp');fecha();render();toast(k==='cicA'?'Troca aceita. Agora o escalante decide, e você é avisado.':'Troca recusada. O Sd BM Melo foi avisado.',false);return}
+if(k==='dia'){abreDiaC('dez',p);return}
  const antes=JSON.stringify(E);let msg='';
  if(k==='permA'){E.feito.perm=1;E.perm='aceita';E.meus.find(x=>x.d==='10').pm=1;msg='Permuta aceita. Agora o escalante aprova, e você é avisado.'}
  else if(k==='permR'){E.feito.perm=1;E.perm='recusada';msg='Permuta recusada. O Sd BM Lopes foi avisado.'}
@@ -726,6 +747,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-p
  if(D.copia){try{navigator.clipboard.writeText('https://escalame.app/cal/c0sta-7f2e.ics')}catch(x){}toast('Link copiado. Cole na agenda do celular.',false);return}
  if(D.ir){const el=document.getElementById('escala');el&&el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
 });
+/* gaveta de ciclo e canga (kit/ciclos.js) */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-x]');if(!t||t.disabled)return;const i=t.dataset.x.indexOf(':'),x=t.dataset.x;cicX(i<0?x:x.slice(0,i),i<0?'':x.slice(i+1),(o,mo)=>{NOVOP(o,'col',mo);fecha();render();toast(`Pedido enviado. ${sob(o.y)} precisa aceitar.`,false)})});
 document.addEventListener('change',e=>{if(e.target.dataset.psem){E.pref.semSeq=e.target.checked;abrePend('pref');return}const f=e.target.dataset.pf;if(f){E.pref[f]=e.target.value}});
 document.addEventListener('input',e=>{const f=e.target.dataset.pf;if(f==='obs'){E.pref.obs=e.target.value}});
 function render(){$('#app').innerHTML=shell(telaPainel())}

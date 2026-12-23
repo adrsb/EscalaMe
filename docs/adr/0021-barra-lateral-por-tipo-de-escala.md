@@ -108,4 +108,4 @@ Adrian aprovou ("aplique") a revisão das três abas de Ordinária › Operacion
 - **Vaga aberta se resolve só na Caixa de entrada** (ADR 0023): Analisar leva até lá e volta com os mesmos filtros. Escalar e cobrir saem do Calendário e do Dia de serviço.
 - **Dia de serviço sem marcação de presença.** Saem Presente, Atrasou, Faltou, Todos presentes, Fechar o dia e a linha do dia: o cumprimento já sai da escala e o dia encerra sozinho. Fica um **Corrigir** por militar (faltou, chegou atrasado, saiu antes). Falta abre a vaga na Caixa. Dia encerrado pede motivo.
 - **Oficial de dia e adjunto do oficial no topo**, antes das guarnições; "Equipe N" só com equipes fixas.
-- **Ciclos e cangas**: militares por guarnição nos dois ciclos (condutores à parte) e as cangas em tabela, com guarnição e busca. Quem ficou sem par aparece no pé.
+- **Ciclos e cangas**: saiu em 23/12; é dado do cadastro do militar (ADR 0027).

@@ -16,8 +16,8 @@ const limpar9=()=>nFiltros9()?'<button class="lp9" data-x="lp9">Limpar filtros</
 const MES9=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],HOJE9='2026-12-01';
 const iso9=(y,m,d)=>new Date(Date.UTC(y,m,d)).toISOString().slice(0,10),soma9=(i,n)=>new Date(Date.parse(i)+n*864e5).toISOString().slice(0,10),dm9=i=>i.slice(8)+'/'+i.slice(5,7);
 const seg9=i=>soma9(i,-((new Date(i).getUTCDay()+6)%7)),fim9=(y,m)=>+iso9(y,m+1,0).slice(8);
-/* ciclos do mês no protótipo: dezembro e janeiro têm 2 */
-const cic9=(y,m)=>{const t=y*12+m,n=fim9(y,m);return t===24323||t===24324?[[1,16],[16,n]]:[[1,n]]};
+/* ciclos do mês no protótipo: dezembro, janeiro e fevereiro têm 2 */
+const cic9=(y,m)=>{const t=y*12+m,n=fim9(y,m);return t===24323||t===24324?[[1,16],[16,n]]:t===24325?[[1,14],[15,n]]:[[1,n]]};
 const hoje9=vw=>({vw,y:+HOJE9.slice(0,4),m:+HOJE9.slice(5,7)-1,ci:0,sw:seg9(HOJE9),d:HOJE9});UI.pr9=hoje9('mes');
 /* [primeiro dia, último dia] do período */
 function per9(){const {vw,y,m,ci,sw,d}=UI.pr9;if(vw==='dia')return [d,d];if(vw==='sem')return [sw,soma9(sw,6)];if(vw==='ano')return [y+'-01-01',y+'-12-31'];const c=vw==='cic'?cic9(y,m)[ci]:[1,fim9(y,m)];return [iso9(y,m,c[0]),iso9(y,m,c[1])]}

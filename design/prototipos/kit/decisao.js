@@ -12,8 +12,8 @@ function aviso8d(sobre,D,id,o={}){abre8d(`${cab(sobre,o.tit||'Aprovar com diverg
   ${chk8d(D)}
   <small style="font:500 var(--f1)/1.5 var(--t);color:var(--suave)">${o.txt||'Se confirmar, o pedido é aprovado mesmo assim e a divergência fica registrada na decisão.'}</small>
   <div class="rg9"><button class="btn br" data-x="${o.x||'capr'}:${id}">${o.rot||'Aprovar mesmo assim'}</button><button class="btn" data-x="${o.volta||'ver'}:${id}">Voltar</button></div>`)}
-function negar8d(sobre,tit,ids,voltar){abre8d(`${cab(sobre,tit)}
-  <h3>Motivo</h3><div class="mt8d">${MOT.map(m=>bchip(m,'mot:'+m,UI.mt===m)).join('')}</div>
+function negar8d(sobre,tit,ids,voltar,mot=MOT){abre8d(`${cab(sobre,tit)}
+  <h3>Motivo</h3><div class="mt8d">${mot.map(m=>bchip(m,'mot:'+m,UI.mt===m)).join('')}</div>
   <h3><label for="msgR">Mensagem (opcional)</label></h3><textarea class="tx8d" id="msgR" placeholder="Ex.: proponha outro dia, sem plantão no dia anterior"></textarea>
   <div class="rg9"><button class="btn br" data-x="crec:${ids}">Negar</button><button class="btn" data-x="ver:${voltar}">Voltar</button></div>`)}
 function decisaoX(k,v){if(k!=='mot')return 0;UI.mt=v;document.querySelectorAll('.mt8d .chp').forEach(c=>{const on=c.dataset.x==='mot:'+v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});return 1}

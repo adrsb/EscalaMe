@@ -1,0 +1,10 @@
+/* cópia da tabela e da situação de sistema.css, para o Início do militar (04), que ainda não segue o guia */
+@import url(tokens.css);
+.tw9{overflow-x:auto}.tb9t{width:100%;border-collapse:collapse;font:500 var(--f2)/1.4 var(--t)}
+.tb9t th{text-align:left;padding:0 var(--e3) var(--e2);white-space:nowrap;font:500 var(--f1) var(--t);color:var(--suave)}.tb9t th button{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.tb9t th button:hover,.tb9t th[aria-sort] button{color:var(--brasa-t)}
+.tb9t td{padding:var(--e3);border-top:1px solid var(--linha);vertical-align:middle}.tb9t :is(th,td):first-child{padding-left:0}.tb9t :is(th,td):last-child{padding-right:0;text-align:right}
+.tb9t b{font-weight:600}.tb9t small{display:block;font:500 var(--f1)/1.4 var(--t);color:var(--suave)}.tb9t tr[data-u]{cursor:pointer}.tb9t tbody tr:hover td{background:color-mix(in srgb,var(--brasa) 6%,transparent)}
+.si9{display:inline-flex;align-items:center;gap:6px;font:600 var(--f2) var(--t);color:var(--tinta);white-space:nowrap}.si9 i{flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}.si9.ok{color:var(--ok-t,var(--ok))}.si9.am{color:var(--ambar-t)}.si9.cr{color:var(--crit-t,var(--crit))}
+.nt9{color:var(--suave);font-weight:500}.tg9 td{vertical-align:middle}.tg9 .si9{display:flex;align-items:baseline;white-space:normal}
+@media(max-width:860px){:is(.hs9,.tg9),:is(.hs9,.tg9) tbody{display:block}:is(.hs9,.tg9) thead{display:none}:is(.hs9,.tg9) tr{display:flex;flex-direction:column;gap:var(--e1);padding:var(--e3) 0;border-top:1px solid var(--linha)}:is(.hs9,.tg9) td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 var(--e2);padding:0!important;border:0!important;text-align:left!important;white-space:normal!important}:is(.hs9,.tg9) td::before{content:attr(data-l);grid-row:1/9;color:var(--suave)}:is(.hs9,.tg9) td:not([data-l]){display:block}:is(.hs9,.tg9) td:has(>.nt9:only-child){display:none}:is(.hs9,.tg9) td>*{grid-column:2;justify-self:start}}
+@media(min-width:861px){.tg9 td[data-l^=Horas],.tg9 td[data-l=Militar]{white-space:nowrap}}

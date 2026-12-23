@@ -129,8 +129,12 @@ Divisão do mês em 1 a 5 blocos iguais de dias corridos para gerar e divulgar a
 _Avoid_: Período, quinzena
 
 **Canga de ciclo**:
-Par de militares equivalentes de ciclos diferentes, que podem trocar de ciclo entre si.
+Par de militares equivalentes de ciclos diferentes, que podem trocar de ciclo entre si. O militar pode ficar sem canga.
 _Avoid_: Par, dupla, espelho
+
+**Ciclo único mensal**:
+Forma de escala de um militar sem canga cujos plantões se espalham pelo mês inteiro, em vez de ficarem dentro de um ciclo. O escalante decide quem faz.
+_Avoid_: Escala corrida, avulso
 
 **Regime**:
 Sequência de blocos de trabalho e folga que se repete (ex.: 24x72, 12x12x12x72). Só existe regime padrão com 1 ciclo no mês (padrão 24x96); com 2 ou mais ciclos, o militar cumpre as horas nos dias do seu ciclo.

@@ -5,7 +5,8 @@
 const HY=2026,HM=11,HD=1,T0=Date.UTC(2026,11,1),MK0=HY*12+HM;
 const nd=(y,m)=>new Date(Date.UTC(y,m+1,0)).getUTCDate();
 const ix=(y,m,d)=>Math.round((Date.UTC(y,m,d)-T0)/864e5);
-const fase=(y,m)=>{const k=y*12+m-MK0;return k<0?'fech':k===0?'atual':k===1?'rasc':'nao'};
+/* meses que Gerar (06) já montou nesta aba também estão em rascunho */
+const fase=(y,m)=>{const k=y*12+m-MK0;let g='';try{g=k>1&&sessionStorage.getItem('ger')||''}catch(e){}return k<0?'fech':k===0?'atual':k===1||g.split(',').includes(`${y}-${m}`)?'rasc':'nao'};
 const hs=n=>{let x=Math.imul((n+7)^0x5bd1e995,2654435761)>>>0;x^=x>>>15;return (x%1000)/1000};
 const p2=n=>String(n).padStart(2,'0'),dm=(m,d)=>`${p2(d)}/${p2(m+1)}`,iso=(y,m,d)=>`${y}-${p2(m+1)}-${p2(d)}`;
 const VAG=[['ABT-005','Comandante da guarnição'],['ABT-005','Condutor de ABT'],['ABT-005','Chefe da 1ª linha'],['ABT-005','Auxiliar da 1ª linha'],['USB-021','Condutor de USB'],['USB-021','Socorrista'],['USB-021','Socorrista'],['Guarita','Sentinela'],['Rádio','Rádio-operador']];
@@ -70,7 +71,7 @@ const etapa=(y,m,c)=>{const f=fase(y,m);return f==='fech'?3:f==='nao'?-1:ETS[`${
 function hDesf(k){let C={};try{C=JSON.parse(sessionStorage.getItem('c47'))||{}}catch(e){}const m=Object.keys(C).filter(z=>z<=k.slice(0,7)).sort().pop();return m?C[m]:12}
 /* número do menu da Caixa: o que ela contou por último, com os problemas de agora */
 const abertos=()=>probs().filter(p=>!SOL[p.k]).length;
-function conta46(n){try{if(n==null){const v=S46();n=(v&&v.np!=null?v.n-v.np:11)+abertos()}sessionStorage.setItem('n46',n)}catch(e){}window.CONTA={46:n};const c=document.querySelector('.lx-it[data-lx="46"] .lx-c');if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')}
+function conta46(n){try{if(n==null){const v=S46();n=(v&&v.np!=null?v.n-v.np:13)+abertos()}sessionStorage.setItem('n46',n)}catch(e){}window.CONTA={46:n};const c=document.querySelector('.lx-it[data-lx="46"] .lx-c');if(c)c.textContent=n||'';if(window.parent!==window)window.parent.postMessage({emConta:n},'*')}
 /* aplica o que a Caixa decidiu: v = {P:[{a,b,t,d,mes,st,cmd,mu}],sol} */
 function aplica46(v){SOL=(v&&v.sol)||{};TRO={};DHO={};((v&&v.P)||[]).forEach(p=>{if(p.st!=='ok'||p.mes!=='dez')return;const t=(d,a,b)=>{const k=iso(HY,HM,d);(TRO[k]=TRO[k]||{})[a]=b};
   if(p.t==='pe'){t(p.d[0],p.a,p.b);t(p.d[1],p.b,p.a)}else if(p.t==='pv')t(p.d[0],p.a,p.b);(p.mu||[]).forEach(m=>DHO[m[0]]=(DHO[m[0]]||0)+m[3]-m[2])})}

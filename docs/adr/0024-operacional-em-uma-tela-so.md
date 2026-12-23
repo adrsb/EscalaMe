@@ -8,10 +8,9 @@ Pedido de Adrian em 22/12/2026 ("está meio confuso a organização... não est�
 - **Histórico** junta Alterações e Versões e abre em gaveta, sem sair da tela (Adrian, 22/12: abrir outra tela confundia): começa no período da tela, tem os mesmos filtros (tipo, guarnição, função, feito por e busca de militar) e mostra tudo em tabela. Fechar devolve a tela como estava. Cada mudança abre em Analisar e, no prazo, pode ser desfeita (ADR 0026). **Exportar** também abre em gaveta, com o período e os filtros da tela (Adrian, 22/12), e junta o Documento oficial, a Grade do período, a Planilha e o CSV: prévia do arquivo, avisos, opções e a tabela de versões e exportações. Com filtro, o PDF sai como extrato, sem versão nem visto. São os dois botões fixos do topo. O Modo TV fica no topo da Escala geral, só no computador, e mostra o serviço de hoje de todas as escalas; os afastados aparecem sem o motivo, porque o painel fica à vista de todos (Adrian, 22/12).
 - **Gerar fica no bloco do ciclo**: Gerar quando não foi gerado e a geração já abriu (30 dias antes do mês), Gerar de novo no rascunho, nada depois da prévia. O botão laranja é sempre o próximo passo: Enviar prévia ou Divulgar.
 - **Os cards seguem os da Escala geral** (Adrian, 22/12): resumo com um bloco largo por ciclo e, abaixo, Horas dos militares e Vagas abertas. No card Escala, as três visões pintam o dia como o calendário da Geral.
-- **Ciclos e cangas é a primeira etapa de Gerar**, e Comparar gerações e Simular mudança ficam lá também. Dividir militares é preparação, não consulta diária.
+- **Comparar gerações e Simular mudança ficam em Gerar.** Ciclos e cangas foi a primeira etapa de Gerar até 23/12; agora é dado do cadastro do militar (ADR 0027).
 
 ## Consequências
 
 - Substitui, na ADR 0021, as abas do Operacional e o menu Mais; o que ela diz sobre o conteúdo de cada parte continua valendo.
-- Custo aceito: Ciclos e cangas fica um clique mais longe; é usada cerca de uma vez por mês.
 - A tela 20 deixa de existir no protótipo: virou `kit/dia.js`, usado pela 05.

@@ -1,6 +1,6 @@
 <title>EscalaMe Análises</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/tokens.css"><link rel="stylesheet" href="kit/ciclos.css">
 <style>
 /* VOICE work: tela 33, análises da unidade (escalante, comandante)
    IDEA o histórico vira previsão: o que melhorou, onde a equidade abre e onde janeiro vai faltar gente
@@ -18,16 +18,21 @@
 .fz6{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--linha)}.fz6>i{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--ambar)}.fz6>i.cr{background:var(--crit)}.fz6 b{display:block;font:600 13.5px var(--t)}.fz6 small{display:block;color:var(--suave);font-size:12.5px;margin-top:2px}.fz6 em{display:block;font-style:normal;font-size:12.5px;color:var(--ok-t,var(--ok));margin-top:4px}.fz6 .rowx{margin-top:8px}
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/ciclos.js"></script>
 <script>
 {
 const MES=[['jul',97.8],['ago',98.2],['set',98.6],['out',98.8],['nov',99.1]];
-const EQ=[['Quartos noturnos',14,19,24],['Fins de semana',18,23,28],['Feriados',2,5,6],['Dobras',0,6,8]];
+const EQA=[['Quartos noturnos',14,19,24],['Fins de semana',18,23,28],['Feriados',2,5,6],['Dobras',0,6,8]];
 const FUR=Array.from({length:31},(_,d)=>d+1>=5&&d+1<=20?(d%3===0?2:1):0);
 /* risco de fadiga (veio do antigo Início; Adrian 21/12: só em Relatórios por enquanto) */
 const FAD=[['Sd BM Nunes','cr','3 plantões de 24h seguidos','03, 04 e 05/12, depois da permuta com o Sd BM Gomes.','o Sd BM Lopes cobre o 05/12, e o Nunes fica com 2 seguidos'],
  ['Cb BM Melo','am','8h de descanso antes do plantão','Sobreaviso acionado até 00:00 de 02/12 e plantão às 08:00.','trocar o sobreaviso de 01/12 com o Sd BM Moraes'],
  ['2º Sgt BM Prado','am','Triplica com 186h projetadas','12, 13 e 14/12, acima do máximo do condutor com adicional (180h).','tirar o 14/12 e passar para o 3º Sgt BM Leal']];
+/* equilíbrio dos ciclos (ADR 0027): só consulta; quem muda é a ficha do militar */
+function cicR(){const L=MILC.filter(m=>!m.ap),d=desC(balC(L)),f=desC(balC()),sc=L.filter(m=>!m.cg).length,mud=JSON.stringify(balC(L))!==JSON.stringify(balC());
+ return cartao('Equilíbrio dos ciclos · dezembro',`<h3>${d.length?`${d.map(b=>b[0].replace('-','‑')).join(' e ')} com <em class="am">${d[0][1]} no ciclo 1 e ${d[0][2]} no ciclo 2</em>`:'Todas as guarnições <em class="ok">equilibradas</em>'}</h3>
+  ${tabC(L)}<small style="color:var(--suave);font-size:12.5px">Militares por ciclo em cada guarnição principal, com os condutores à parte. A diferença máxima é 1. ${pl(sc,'militar está','militares estão')} sem canga.${mud?` A partir de ${VIG.mes}, ${f.length?`${f.map(b=>lcC(b[0])).join(' e ')} ainda fica com ${f[0][1]} e ${f[0][2]}`:'todas ficam equilibradas'}.`:''}</small>
+  <div class="rowx"><button class="btn" data-x="milC">Ver militares</button></div>`,.08)}
 boot({titulo:'Relatório geral',nav:0,tab:0,
  topo:()=>`<button class="btn" data-a="soon:csv">${ic('down','s')}CSV / Parquet</button>`,
  novo:()=>({per:5}),
@@ -44,9 +49,10 @@ boot({titulo:'Relatório geral',nav:0,tab:0,
     ${L.map(([m,v],i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===L.length-1?6:4}" fill="${i===L.length-1?'var(--ok)':'var(--cartao)'}" stroke="var(--ok)" stroke-width="2"/><text x="${X(i)}" y="172" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--suave)">${m}</text>`).join('')}
     <text x="${X(L.length-1)-8}" y="${Y(L[L.length-1][1])-14}" text-anchor="end" font-family="Inter" font-weight="600" font-size="11" fill="var(--ok)">maior do ano</text></svg></div>`,.06)}
   ${cartao('Equidade no ano · do militar com menos ao com mais',`<h3>Dobras abriram a maior diferença: <em class="cr">Lima com 6</em>, vários com 0</h3>
-   ${EQ.map(([n,a,b,t])=>`<div class="eqx"><b>${n}</b><span class="tk"><s style="left:${a/t*100}%;width:${(b-a)/t*100}%"></s><i style="left:${a/t*100}%"></i><i class="mx ${b-a>4&&n==='Dobras'?'cr':''}" style="left:${b/t*100}%"></i></span><span>${a} a ${b}</span></div>`).join('')}
+   ${EQA.map(([n,a,b,t])=>`<div class="eqx"><b>${n}</b><span class="tk"><s style="left:${a/t*100}%;width:${(b-a)/t*100}%"></s><i style="left:${a/t*100}%"></i><i class="mx ${b-a>4&&n==='Dobras'?'cr':''}" style="left:${b/t*100}%"></i></span><span>${a} a ${b}</span></div>`).join('')}
    ${leg([['var(--suave)','quem tem menos'],['var(--brasa)','quem tem mais']])}
    ${dep('<b>Depois:</b> ligando "menos dobras no ciclo" nas prioridades, o gerador passa a distribuir as dobras.')}`,.1)}
+  ${cicR()}
   ${cartao('Previsão de janeiro · furos por dia',`<h3>Entre 05 e 20/01 <em class="cr">falta condutor de USB todo dia</em>: 6 férias, 2 cursos e 1 licença já lançados</h3>
    <div class="df2w"><div class="df2" role="img" aria-label="Furos previstos por dia em janeiro">${FUR.map((f,i)=>`<i class="${f>1?'f':f?'a':''}" style="height:${f?f*40:6}%" title="${dd(i+1)}/01: ${f} furo(s)"></i>`).join('')}</div>
    <div style="display:flex;justify-content:space-between"><small>01</small><small>15</small><small>31</small></div></div>
@@ -58,7 +64,8 @@ boot({titulo:'Relatório geral',nav:0,tab:0,
    <small style="color:var(--suave);font-size:12.5px">Regras da unidade: no máximo 3 plantões de 24h seguidos, 24h de folga depois e 12h de descanso mínimo entre serviços.</small>
    ${FAD.map(([n,g,t,s,sg])=>`<div class="fz6"><i class="${g}"></i><span><b>${n} · ${t}</b><small>${s}</small><em>Sugestão: ${sg}</em><span class="rowx"><button class="btn pq" data-x="ir:05">${ic('escala','s')}Ver na escala</button></span></span></div>`).join('')}`,.22)}
   </div>`},
- x(k,p){if(k==='ir'){if(window.parent!==window)parent.postMessage({emTela:p},'*');else location.href='05-escala-ciclo.html'}},sims:[]});
+ x(k,p){if(k==='milC'){const d=desC(balC(MILC.filter(m=>!m.ap)));try{d.length&&sessionStorage.setItem('f10',JSON.stringify({u:d.map(b=>b[0])}))}catch(e){}if(window.parent!==window)parent.postMessage({emTela:'10'},'*');else location.href=/\/\d\d\.html$/.test(location.pathname)?'10.html':'10-militares.html'}
+  if(k==='ir'){if(window.parent!==window)parent.postMessage({emTela:p},'*');else location.href='05-escala-ciclo.html'}},sims:[]});
 }
 </script>
 <link rel="stylesheet" href="kit/lateral.css"><script src="kit/lateral.js"></script>

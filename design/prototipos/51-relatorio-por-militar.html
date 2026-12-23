@@ -57,7 +57,7 @@ boot({titulo:'Relatório por militar',nav:5,
     <span class="nu ${cls(m)}">${m.h}h</span><span class="nu x">${m.ex?m.ex+'h':'–'}<small>${m.ex?(m.rem?'remunerada':'não remun.'):''}</small></span><span class="nu x ${m.bh<0?'cr':''}">${m.bh>0?'+':''}${m.bh}h</span><span class="nu x">${m.af?m.af+' d':'–'}</span><span class="nu x">${m.pm||'–'}</span></button>`).join('')||'<span class="small">Ninguém com esse filtro.</span>'}</div>
    ${leg([['var(--ok)','na faixa'],['var(--ambar)','acima de 160h (hora extra)'],['var(--crit)','abaixo de 144h sem afastamento']])}
    ${dep('<b>Depois:</b> toque num militar para abrir a ficha com o mês dia a dia; a planilha sai com o nome trocado por código.')}`,.06)}`},
- x(k,p){if(k==='m'){E.m=p;render()}if(k==='o'){E.o=p;render()}if(k==='f'){E.f=p;render()}if(k==='mil')vaiT('11','11-perfil-militar.html')},
+ x(k,p){if(k==='m'){E.m=p;render()}if(k==='o'){E.o=p;render()}if(k==='f'){E.f=p;render()}if(k==='mil'){try{sessionStorage.setItem('ficha',p)}catch(e){}vaiT('11','11-perfil-militar.html')}},
  depois(){const q=document.getElementById('q51');q&&(q.oninput=()=>{E.q=q.value;render();const r=document.getElementById('q51');r.focus();r.setSelectionRange(r.value.length,r.value.length)})}});
 }
 </script>

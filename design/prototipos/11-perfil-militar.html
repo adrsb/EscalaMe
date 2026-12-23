@@ -1,6 +1,6 @@
 <title>EscalaMe Perfil do militar</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="kit/kit.css"><link rel="stylesheet" href="kit/sistema.css"><link rel="stylesheet" href="kit/decisao.css"><link rel="stylesheet" href="kit/ciclos.css">
 <style>
 /* VOICE work: tela 11, perfil do militar (visto pelo escalante)
    IDEA uma ampulheta de horas do mês: enche até a faixa e mostra quanto falta para a meta
@@ -24,21 +24,30 @@
 @media (max-width:760px){.amp{grid-template-columns:80px minmax(0,1fr)}.amp svg{width:80px;height:110px}.prx{grid-template-columns:1fr 1fr 1fr}.prx div{font-size:15px}}
 </style>
 <body>
-<script src="kit/kit.js"></script>
+<script src="kit/kit.js"></script><script src="kit/problemas.js"></script><script src="kit/decisao.js"></script><script src="kit/ciclos.js"></script>
 <script>
 {
-const MIL={n:'Sd BM Costa',mat:'123.456-7',ciclo:1,set:'ABT-005',ant:'38º de 42',des:'03/2024',tel:1};
+/* a ficha é de quem foi tocado; nome, guarnição, ciclo e canga vêm de kit/ciclos.js, o resto é o mesmo exemplo */
+let NF='';try{NF=sessionStorage.getItem('ficha')||''}catch(e){}
+const M9=hojeC(NF)||hojeC('Sd BM Costa'),MIL={n:M9.n,mat:M9.mt,set:M9.g,ant:'38º de 42',des:'03/2024'},NG=sob(MIL.n);
+/* ciclo e canga: o que vale hoje, o que já está marcado e o registro de mudanças */
+function cardCic(){const a=hojeC(MIL.n)||M9;if(a.ap)return cartao('',`<div class="ch8"><h2>Ciclo e canga</h2></div><p class="nd8d">Militar de apoio não tem ciclo nem canga: você escolhe os dias ao escalar.</p>`,.04);
+ const b=futC(a.n),H=CS.h.filter(h=>h.N.includes(a.n)),g=x=>x.cg?x.cg.replace(' BM',''):'Sem canga',v=(x,y)=>x===y?x:`${x}<small>${y} a partir de ${VIG.dia}</small>`;
+ return cartao('',`<div class="ch8"><h2>Ciclo e canga</h2><button class="btn" data-x="ciclo">Alterar</button></div>
+  <dl class="dl8d"><dt>Ciclo</dt><dd>${v(cicT9(a),cicT9(b))}</dd><dt>Canga</dt><dd>${v(g(a),g(b))}</dd>${a.cg&&b.cg?'':`<dt>Escala sem canga</dt><dd>${b.sem==='uni'?'Ciclo único, mensal<small>Plantões espalhados pelo mês inteiro</small>':`Escala normal<small>Dentro do ciclo ${b.c}</small>`}</dd>`}</dl>
+  ${H.length?`<table class="tb9t tg9 le9" style="margin-top:var(--e4)"><thead><tr><th>Quando</th><th>O que mudou</th><th>Quem alterou</th></tr></thead><tbody>${H.map(h=>`<tr><td data-l="Quando">${h.q}</td><td data-l="O que mudou"><b>${h.tx}</b><small>${h.d==='definitiva'?'Definitiva':'Só em '+VIG.mes}${h.mo?'. '+esc(h.mo):''}</small></td><td data-l="Quem alterou">${h.por.replace(' BM','')}</td></tr>`).join('')}</tbody></table>`:''}`,.04)}
 const FX=[144,160],META=156;
 const HAB=[['Carteira de motorista B','AR · vence 01/2027',2],['Curso de condutor de veículos de emergência','válido até 08/2028',20]];
 const PRX=[['06/12','ABT-005','24h'],['11/12','ABT-005','24h'],['12/12','permuta com Pires','24h']];
 boot({titulo:'Perfil do militar',nav:2,tab:2,
- novo:()=>({h:132,ciclo:1}),
+ novo:()=>({h:132}),
  tela(){const h=E.h,falta=FX[0]-h,pf=Math.min(1,h/META);
-  const tit=h<FX[0]?`A escala de dezembro dá ${h}h a Costa: <em class="am">faltam ${falta}h para a faixa</em>`:h>FX[1]?`Costa passou do máximo: <em class="cr">${h-FX[1]}h de hora extra</em>`:`Costa está <em class="ok">dentro da faixa</em> com ${h}h`;
+  const tit=h<FX[0]?`A escala de dezembro dá ${h}h a ${NG}: <em class="am">faltam ${falta}h para a faixa</em>`:h>FX[1]?`${NG} passou do máximo: <em class="cr">${h-FX[1]}h de hora extra</em>`:`${NG} está <em class="ok">dentro da faixa</em> com ${h}h`;
   const pos=v=>(v-100)/(200-100)*100;
   return `<section class="c hero entra"><div class="id"><span class="av-g" style="background:${corDe(MIL.n)}">${ini(MIL.n)}</span><div><span class="r">Mat. ${MIL.mat} · desde ${MIL.des} · antiguidade ${MIL.ant}</span><h2>${MIL.n}</h2>
-   <div class="chps">${chip('Ciclo '+E.ciclo,'repete','br')}${chip(MIL.set,'setores','')}${chip('de serviço hoje','escala','ok')}</div></div></div>
-   <div class="rowx"><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa','s')}WhatsApp</a><button class="btn" data-x="bh">${ic('dinheiro','s')}Banco de horas <b style="color:var(--ok);margin-left:2px">+6h</b></button><button class="btn" data-x="ciclo">${ic('troca','s')}Mudar de ciclo</button><button class="btn" data-x="afast">${ic('afast','s')}Lançar afastamento</button><button class="btn br" data-x="edita">${ic('lapis','s')}Editar</button></div></section>
+   <div class="chps">${chip(MIL.set,'setores','')}${chip('de serviço hoje','escala','ok')}</div></div></div>
+   <div class="rowx"><a class="btn" href="https://wa.me/" target="_blank" rel="noopener">${ic('wa','s')}WhatsApp</a><button class="btn" data-x="bh">${ic('dinheiro','s')}Banco de horas <b style="color:var(--ok);margin-left:2px">+6h</b></button><button class="btn" data-x="afast">${ic('afast','s')}Lançar afastamento</button><button class="btn br" data-x="edita">${ic('lapis','s')}Editar</button></div></section>
+  ${cardCic()}
   ${cartao('Horas escaladas em dezembro',`<h3>${tit}</h3>
    <div class="amp"><svg viewBox="0 0 110 150" aria-hidden="true"><path d="M15 6h80M15 144h80" stroke="var(--suave)" stroke-width="3" stroke-linecap="round"/><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z" fill="var(--cartao2)" stroke="var(--linha)" stroke-width="2"/>
     <clipPath id="cp"><path d="M22 8c0 34 30 46 30 67S22 108 22 142h66c0-34-30-46-30-67s30-33 30-67z"/></clipPath>
@@ -58,20 +67,21 @@ boot({titulo:'Perfil do militar',nav:2,tab:2,
    ${barRow('Atendidas em dez',75,'3 de 4','ok',null,1)}
    <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>`,.18)}
   </div>`},
- x(k){const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?arq.slice(0,2)+'.html'+(arq.includes('#')?'#'+arq.split('#')[1]:''):arq};
+ x(k,p){const vaiT=(n,arq)=>{if(window.parent!==window){try{parent.postMessage({emTela:n},'*');return}catch(e){}}location.href=/\/\d\d\.html$/.test(location.pathname)?arq.slice(0,2)+'.html'+(arq.includes('#')?'#'+arq.split('#')[1]:''):arq};
   if(k==='bh')vaiT('30','30-banco-horas.html');
   if(k==='afast')vaiT('12','12-afastamentos.html');
   if(k==='edita')abreGav(`${cab('Editar '+MIL.n,'Dados do cadastro')}
-   <div class="campo"><label for="ed1">Nome de guerra</label><input class="inp" id="ed1" value="Costa"></div>
-   <div class="campo"><label>Guarnição principal</label><div class="chps">${['ABT-005','USB-021','AR-052','Guarita','Rádio'].map((f,i)=>bchip(f,'x',i===0)).join('')}</div></div>
-   <div class="campo"><label for="ed2">E-mail</label><input class="inp" id="ed2" type="email" value="costa@exemplo.com"></div>
+   <div class="campo"><label for="ed1">Nome de guerra</label><input class="inp" id="ed1" value="${NG}"></div>
+   <div class="campo"><label>Guarnição principal</label><div class="chps">${['ABT-005','USB-021','AR-052','Guarita','Rádio'].map((f,i)=>bchip(f,'x',f===MIL.set)).join('')}</div></div>
+   <div class="campo"><label for="ed2">E-mail</label><input class="inp" id="ed2" type="email" value="militar@exemplo.com"></div>
    <div class="priv">${ic('cadeado','s')}<span>Endereço, contatos e documentos só para o escalante e o administrador geral.</span></div>
    <div class="rowx"><button class="btn br" data-x="salva">${ic('check','s')}Salvar</button><button class="btn" data-x="transf">${ic('troca','s')}Transferir</button><button class="btn" data-x="desat">${ic('lixo','s')}Desativar</button></div>
    ${dep('<b>Depois:</b> desativado, ele sai das próximas escalas e o histórico fica guardado.')}`);
-  if(k==='salva'){fecha();toast('Cadastro de Costa atualizado.',false)}
-  if(k==='transf'){fecha();muda(()=>{E.tr=1},'Costa transferido para o 2º GBM; a unidade de destino é avisada.')}
-  if(k==='desat'){fecha();muda(()=>{E.des=1},'Costa desativado. Sai das próximas escalas; o histórico fica guardado.')}
-  if(k==='ciclo')muda(()=>{E.ciclo=E.ciclo===1?2:1},`Costa foi para o ciclo ${E.ciclo===1?2:1}. Canga sugerida: Sd BM Nunes volta para o ciclo ${E.ciclo===1?1:2}.`)},
+  if(k==='salva'){fecha();toast(`Cadastro de ${NG} atualizado.`,false)}
+  if(k==='transf'){fecha();muda(()=>{E.tr=1},`${NG} transferido para o 2º GBM; a unidade de destino é avisada.`)}
+  if(k==='desat'){fecha();muda(()=>{E.des=1},`${NG} desativado. Sai das próximas escalas; o histórico fica guardado.`)}
+  if(k==='ciclo')gavC(MIL.n);
+  if(cicX(k,p,(o,mo)=>{fecha();muda(()=>aplicaC(o,ESCC,mo),`${frase(o)}. Vale a partir de ${VIG.mes}.`)}))return},
  sims:[['dentro da faixa',()=>{E.h=148;anima()}],['hora extra',()=>{E.h=172;anima()}]]});
 }
 </script>

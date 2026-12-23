@@ -61,7 +61,7 @@ Cada setor tem uma **guarnição** formada por **funções individuais e ordenad
 
 **Dados pessoais (só escalantes da unidade e administrador geral)**: data de nascimento, sexo, escolaridade e formação, endereço completo (bairro e município em campos separados), e-mail*, celular*, contato de emergência.
 
-**Lotação (com vigência)**: unidade*, ciclo, canga, guarnição principal* (com exceção individual de faixa; a função sai da antiguidade ou da qualificação), perfis de acesso* (o militar sempre; os demais se somam), permissões avulsas (com prazo opcional), situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
+**Lotação (com vigência)**: unidade*, ciclo, canga, escala de quem está sem canga (normal, dentro do ciclo, ou ciclo único mensal; padrão normal), guarnição principal* (com exceção individual de faixa; a função sai da antiguidade ou da qualificação), perfis de acesso* (o militar sempre; os demais se somam), permissões avulsas (com prazo opcional), situação (ativo, afastado, transferido, agregado, inativo), militar de apoio (registrado na escala pelo escalante que recebe: origem, período, horas contam na origem).
 
 **Capacidades**: qualificações (obtenção, validade, documento), cursos avulsos (nome, instituição, carga horária, ano, documento), funções que pode exercer (calculadas por qualificação e posto, com liberação/bloqueio manual).
 
